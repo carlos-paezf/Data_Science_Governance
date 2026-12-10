@@ -4,7 +4,7 @@ Plataforma académica estática para la Especialización en Ciencia de Datos.
 
 ## Uso
 
-Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el portal, la Clase 01 ofrece Modo Presentación, Modo Estudio, guion PDF, laboratorio y biblioteca de recursos. Para GitHub Pages se publica la raíz del repositorio.
+Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el portal, la Clase 01 ofrece Modo Presentación, Modo Estudio, Guía de repaso y apoyo, laboratorio y biblioteca de recursos. Para GitHub Pages se publica la raíz del repositorio.
 
 ## Verificación rápida
 
@@ -15,7 +15,7 @@ Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el 
 
 ## Estructura
 
-- `clases/01/`: presentación, guion, laboratorio y recursos de Clase 01.
+- `clases/01/`: presentación, Guía de repaso y apoyo, laboratorio y recursos de Clase 01. `guion.md` y `guion.pdf` se conservan como rutas de compatibilidad; la fuente canónica es `guia-repaso.md` y el PDF se regenera con `python scripts/build-guide-pdf.py`.
 - `shared/`: temporizador, cuestionario y capa de estudio reutilizables.
 - `docs/`: arquitectura, estándares, criterios y roadmap.
 

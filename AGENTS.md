@@ -7,13 +7,14 @@ Portal estático para la asignatura. La Clase 01 vive en `clases/01`; los compon
 ## Convenciones
 
 - Fondo negro, interfaz minimalista, contraste alto y formato 16:9 en presentación.
-- El modo Estudio reutiliza la misma presentación y amplía conceptos para lectura autónoma.
+- El modo Estudio reutiliza la misma presentación y amplía conceptos para lectura autónoma. Cada clase publica una Guía de repaso y apoyo dirigida a estudiantes.
 - No duplicar simulaciones ni introducir dependencias sin una necesidad comprobable.
 - Tratar contenido dinámico como datos; no incluir secretos, datos personales, entregas ni calificaciones.
 
 ## Desarrollo y cierre
 
 - Reutilizar `AcademicTimer` para cronómetros por clase/tema y `AcademicQuiz` para preguntas formativas.
+- Usar `clases/<n>/guia-repaso.md` como fuente única de la guía y regenerar su PDF con `python scripts/build-guide-pdf.py`; conservar aliases públicos solo como compatibilidad.
 - Probar navegación, modos, temporizadores, simulaciones, accesibilidad y rutas bajo subdirectorio.
 - Mantener cambios pequeños, documentar decisiones en `docs/` y trabajar fuera de `main`.
 - Consultar `docs/arquitectura.md`, `docs/estandar-visual.md`, `docs/estandar-pedagogico.md`, `docs/criterios-aceptacion.md` y `docs/roadmap.md`.

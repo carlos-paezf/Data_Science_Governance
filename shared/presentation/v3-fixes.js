@@ -1,6 +1,167 @@
-(function(){'use strict';const view=document.querySelector('.study-view'),closeStudy=[...view.querySelectorAll('button')].find(x=>x.textContent.includes('Volver a presentación')),style=document.createElement('style'),drawers=new Set();style.textContent='.timer-v3-dialog{position:fixed;inset:0;z-index:95;background:#000d;display:grid;place-items:center;padding:20px}.timer-v3-panel{width:min(620px,100%);max-height:90vh;overflow:auto;background:#0b1016;border:1px solid #2e3b47;border-radius:12px;padding:24px}.timer-v3-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.timer-v3-display{font:600 38px/1 Consolas,monospace;font-variant-numeric:tabular-nums}.academic-code{padding:12px 0}.code-keyword{color:#ff7b96}';document.head.append(style);view.setAttribute('role','dialog');view.setAttribute('aria-modal','true');
-function fmt(ms){const s=Math.floor(Math.abs(ms)/1000);return `${ms<0?'−':''}${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}setInterval(()=>drawers.forEach(fn=>fn()),250);
-function openTimers(){let dialog=document.getElementById('timerV3Dialog');if(!dialog){dialog=document.createElement('section');dialog.id='timerV3Dialog';dialog.className='timer-v3-dialog';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');document.body.append(dialog)}drawers.clear();dialog.hidden=false;dialog.replaceChildren();const panel=document.createElement('div');panel.className='timer-v3-panel';panel.append(Object.assign(document.createElement('h2'),{textContent:'Contadores de clase'}));[['presentacion','Presentación',90],[active,topics[active][0],topics[active][1]]].forEach(([id,label,minutes])=>{const timer=new AcademicTimer({classId:'01',topicId:id,durationMs:minutes*60000}),row=document.createElement('section'),display=document.createElement('p'),start=document.createElement('button'),reset=document.createElement('button'),input=document.createElement('input'),apply=document.createElement('button'),draw=()=>{display.textContent=fmt(timer.remaining());start.textContent=timer.snapshot().running?'Pausar':'Iniciar'};row.className='timer-v3-row';display.className='timer-v3-display';input.type='number';input.min='1';input.max='240';input.value=timer.state.durationMs/60000;start.onclick=()=>{timer.snapshot().running?timer.pause():timer.start();draw()};reset.onclick=()=>{timer.reset();draw()};apply.textContent='Aplicar';apply.onclick=()=>{const n=Number(input.value);if(Number.isInteger(n)&&n>0&&n<=240){timer.reset(n*60000);draw()}};drawers.add(draw);draw();row.append(Object.assign(document.createElement('strong'),{textContent:label}),display,start,reset,input,apply);panel.append(row)});const close=document.createElement('button');close.textContent='Cerrar';close.onclick=()=>{drawers.clear();dialog.hidden=true};panel.append(close);dialog.append(panel);close.focus()}
-document.querySelectorAll('.v3-timers button').forEach(button=>button.onclick=openTimers);window.showClock=openTimers;document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!view.hidden){event.preventDefault();closeStudy.click()}if(event.key.toLowerCase()==='t'&&!['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName)){event.preventDefault();event.stopImmediatePropagation();openTimers()}},true);view.addEventListener('keydown',event=>{if(event.key==='Tab'){const nodes=[...view.querySelectorAll('button,a,input')].filter(x=>!x.disabled),first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
-const source=[...view.querySelectorAll('.study-nav button')].find(x=>x.textContent.includes('Fuentes'));if(source)source.addEventListener('click',()=>{const target=view.querySelector('.study-content');if(!target.querySelector('.bash-example')){const box=document.createElement('div');box.className='bash-example codebox';AcademicCodeEditor.render(box,{language:'bash',code:'curl https://api.ejemplo.test/ventas'});target.append(box)}});
+(function () {
+  'use strict';
+
+  const view = document.querySelector('.study-view');
+  const closeStudy = [...view.querySelectorAll('button')].find(button => button.textContent.includes('Volver a presentación'));
+  const drawers = new Set();
+  const style = document.createElement('style');
+
+  style.textContent = [
+    '.timer-v3-dialog{position:fixed;inset:0;z-index:95;background:#000d;display:grid;place-items:center;padding:20px}',
+    '.timer-v3-dialog[hidden]{display:none}',
+    '.timer-v3-panel{width:min(680px,100%);max-height:90vh;overflow:auto;background:#0b1016;border:1px solid #2e3b47;border-radius:12px;padding:28px;display:grid;gap:18px}',
+    '.timer-v3-panel h2{margin:0;font-size:28px}',
+    '.timer-v3-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title time" "actions actions" "config config";gap:14px 20px;padding:18px;border:1px solid #2e3b47;border-radius:10px;background:#0e151d}',
+    '.timer-v3-row h3{grid-area:title;margin:0;color:#f5f7fa;font-size:19px;align-self:center}',
+    '.timer-v3-display{grid-area:time;margin:0;color:#66d9ef;font:600 38px/1 Consolas,monospace;font-variant-numeric:tabular-nums}',
+    '.timer-v3-actions{grid-area:actions;display:flex;gap:10px;flex-wrap:wrap}',
+    '.timer-v3-config{grid-area:config;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #2e3b47}',
+    '.timer-v3-config label{color:#a8b2bf;font-size:14px}',
+    '.timer-v3-config input{width:88px;background:#080c10;color:#f5f7fa;border:1px solid #3a4652;border-radius:7px;padding:9px}',
+    '.timer-v3-panel>button{justify-self:end}',
+    '.academic-code{padding:12px 0}.code-keyword{color:#ff7b96}',
+    '@media(max-width:560px){.timer-v3-panel{padding:20px}.timer-v3-row{grid-template-columns:1fr;grid-template-areas:"title" "time" "actions" "config"}.timer-v3-display{font-size:34px}.timer-v3-config{align-items:stretch}.timer-v3-config label{width:100%}.timer-v3-config input{width:100%}}'
+  ].join('');
+  document.head.append(style);
+  view.setAttribute('role', 'dialog');
+  view.setAttribute('aria-modal', 'true');
+
+  const fmt = ms => {
+    const seconds = Math.floor(Math.abs(ms) / 1000);
+    return (ms < 0 ? '−' : '') + String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+  };
+
+  setInterval(() => drawers.forEach(draw => draw()), 250);
+
+  function timerRow(label, timer) {
+    const row = document.createElement('section');
+    const title = document.createElement('h3');
+    const display = document.createElement('p');
+    const actions = document.createElement('div');
+    const config = document.createElement('div');
+    const durationLabel = document.createElement('label');
+    const input = document.createElement('input');
+    const start = document.createElement('button');
+    const reset = document.createElement('button');
+    const apply = document.createElement('button');
+    const inputId = 'timer-duration-' + timer.key.replace(/[^a-z0-9]/gi, '-');
+
+    row.className = 'timer-v3-row';
+    title.textContent = label;
+    display.className = 'timer-v3-display';
+    actions.className = 'timer-v3-actions';
+    config.className = 'timer-v3-config';
+    durationLabel.htmlFor = inputId;
+    durationLabel.textContent = 'Duración (minutos)';
+    input.id = inputId;
+    input.type = 'number';
+    input.min = '1';
+    input.max = '240';
+    input.value = timer.state.durationMs / 60000;
+    start.type = reset.type = apply.type = 'button';
+    start.className = 'primary';
+    reset.textContent = 'Reiniciar';
+    apply.textContent = 'Aplicar duración';
+
+    const draw = () => {
+      display.textContent = fmt(timer.remaining());
+      start.textContent = timer.snapshot().running ? 'Pausar' : 'Iniciar';
+    };
+
+    start.onclick = () => {
+      timer.snapshot().running ? timer.pause() : timer.start();
+      draw();
+    };
+    reset.onclick = () => {
+      timer.reset();
+      draw();
+    };
+    apply.onclick = () => {
+      const minutes = Number(input.value);
+      if (Number.isInteger(minutes) && minutes > 0 && minutes <= 240) {
+        timer.reset(minutes * 60000);
+        draw();
+      }
+    };
+
+    drawers.add(draw);
+    draw();
+    actions.append(start, reset);
+    config.append(durationLabel, input, apply);
+    row.append(title, display, actions, config);
+    return row;
+  }
+
+  function openTimers() {
+    const timers = window.getV3Timers?.();
+    if (!timers) return;
+
+    let dialog = document.getElementById('timerV3Dialog');
+    if (!dialog) {
+      dialog = document.createElement('section');
+      dialog.id = 'timerV3Dialog';
+      dialog.className = 'timer-v3-dialog';
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      document.body.append(dialog);
+    }
+
+    drawers.clear();
+    dialog.replaceChildren();
+    const panel = document.createElement('div');
+    const close = document.createElement('button');
+
+    panel.className = 'timer-v3-panel';
+    panel.append(Object.assign(document.createElement('h2'), { textContent: 'Contadores de clase' }));
+    panel.append(timerRow('Presentación', timers.presentation), timerRow(timers.label, timers.topic));
+    close.type = 'button';
+    close.textContent = 'Cerrar';
+    close.onclick = () => {
+      dialog.hidden = true;
+    };
+    panel.append(close);
+    dialog.append(panel);
+    dialog.hidden = false;
+    close.focus();
+  }
+
+  document.querySelectorAll('.v3-timers button').forEach(button => {
+    button.onclick = openTimers;
+  });
+  window.showClock = openTimers;
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !view.hidden) {
+      event.preventDefault();
+      closeStudy.click();
+    }
+    if (event.key.toLowerCase() === 't' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openTimers();
+    }
+  }, true);
+  view.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const nodes = [...view.querySelectorAll('button,a,input')].filter(node => !node.disabled);
+    const first = nodes[0];
+    const last = nodes.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  const source = [...view.querySelectorAll('.study-nav button')].find(button => button.textContent.includes('Fuentes'));
+  if (source) source.addEventListener('click', () => {
+    const target = view.querySelector('.study-content');
+    if (!target.querySelector('.bash-example')) {
+      const box = document.createElement('div');
+      box.className = 'bash-example codebox';
+      AcademicCodeEditor.render(box, { language: 'bash', code: 'curl https://api.ejemplo.test/ventas' });
+      target.append(box);
+    }
+  });
 })();
