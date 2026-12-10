@@ -14,12 +14,10 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import BaseDocTemplate, Frame, KeepTogether, PageBreak, Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus import BaseDocTemplate, Frame, KeepTogether, PageBreak, Paragraph, Spacer, Table, TableStyle, XPreformatted
 from reportlab.platypus.tableofcontents import TableOfContents
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT = Path(r"C:\Windows\Fonts\arial.ttf")
-FONT_BOLD = Path(r"C:\Windows\Fonts\arialbd.ttf")
 ACCENT = colors.HexColor("#1f7185")
 INK = colors.HexColor("#172d42")
 MUTED = colors.HexColor("#5f7488")
@@ -38,7 +36,7 @@ class GuideDoc(BaseDocTemplate):
         if isinstance(flowable, Paragraph) and flowable.style.name in {"GuideH1", "GuideH2"}:
             level = 0
             text = flowable.getPlainText()
-            if text in {"Guía de repaso y apoyo", "Índice"}:
+            if getattr(flowable, "skip_toc", False):
                 return
             key = f"heading-{self.seq.nextf('heading')}"
             self.canv.bookmarkPage(key)
@@ -48,11 +46,11 @@ class GuideDoc(BaseDocTemplate):
 
 def page(canvas, doc):
     canvas.saveState()
-    canvas.setTitle("Guía de repaso y apoyo | Clase 01")
-    canvas.setAuthor("Data Science Governance")
+    canvas.setTitle(doc.guide_title)
+    canvas.setAuthor(doc.guide_author)
     canvas.setFillColor(MUTED)
     canvas.setFont("Guide", 9)
-    canvas.drawString(2 * cm, 1.35 * cm, "DATA SCIENCE GOVERNANCE / CLASE 01")
+    canvas.drawString(2 * cm, 1.35 * cm, doc.guide_footer)
     canvas.drawRightString(A4[0] - 2 * cm, 1.35 * cm, f"{doc.page}")
     canvas.restoreState()
 
@@ -99,16 +97,46 @@ def flow_from(parts, st):
     return KeepTogether([table, Spacer(1, 8)])
 
 
-def build(source: Path, output: Path, legacy: Path):
-    pdfmetrics.registerFont(TTFont("Guide", str(FONT)))
-    pdfmetrics.registerFont(TTFont("GuideBold", str(FONT_BOLD)))
-    pdfmetrics.registerFont(TTFont("GuideMono", r"C:\Windows\Fonts\consola.ttf"))
+def build(source: Path, output: Path, legacy: Path | None = None, *, class_id="01",
+          title="Adquisición y exploración de datos", author="Data Science Governance",
+          guide_name="Guía de repaso y apoyo", footer=None, subtitle="Material público para aprendizaje autónomo",
+          skip_lines=0, font=None, font_bold=None):
+    candidates = [
+        (Path("C:/Windows/Fonts/arial.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")),
+        (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")),
+        (Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"), Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf")),
+        (Path("/Library/Fonts/Arial.ttf"), Path("/Library/Fonts/Arial Bold.ttf")),
+    ]
+    if bool(font) != bool(font_bold):
+        raise ValueError("Se requieren tanto --font como --font-bold.")
+    pair = (font, font_bold) if font else next((p for p in candidates if all(f.is_file() for f in p)), None)
+    if not pair:
+        raise FileNotFoundError("No se encontraron fuentes compatibles; indique --font y --font-bold.")
+    normal = TTFont("Guide", str(pair[0]))
+    bold = TTFont("GuideBold", str(pair[1]))
+    text = source.read_text(encoding="utf-8")
+    required = {ord(c) for c in text + title + guide_name + author + (footer or "") + subtitle if not c.isspace()}
+    missing = sorted(c for c in required if c not in normal.face.charWidths or c not in bold.face.charWidths)
+    if missing:
+        raise ValueError("Las fuentes no incluyen caracteres necesarios: " + ", ".join(f"U+{c:04X}" for c in missing))
+    pdfmetrics.registerFont(normal)
+    pdfmetrics.registerFont(bold)
+    pdfmetrics.registerFont(pdfmetrics.Font("GuideMono", "Courier", "WinAnsiEncoding"))
+    pdfmetrics.registerFontFamily("GuideMono", normal="GuideMono", bold="GuideMono", italic="GuideMono", boldItalic="GuideMono")
+    pdfmetrics.registerFontFamily("Guide", normal="Guide", bold="GuideBold", italic="Guide", boldItalic="GuideBold")
     st = styles()
     doc = GuideDoc(str(output), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2.1 * cm, bottomMargin=2.1 * cm)
+    doc.guide_title = f"{guide_name} | Clase {class_id}"
+    doc.guide_author = author
+    doc.guide_footer = footer or f"{author.upper()} / CLASE {class_id}"
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="body")
     doc.addPageTemplates([__import__("reportlab.platypus", fromlist=["PageTemplate"]).PageTemplate(id="Guide", frames=[frame], onPage=page)])
-    lines = source.read_text(encoding="utf-8").splitlines()[4:]
-    story = [Spacer(1, 3.4 * cm), Paragraph("Guía de repaso y apoyo", st["h1"]), Paragraph("Clase 01 - Adquisición y exploración de datos", ParagraphStyle("Cover", parent=st["h2"], fontSize=19, textColor=ACCENT)), Spacer(1, 1.2 * cm), Paragraph("Material público para aprendizaje autónomo", st["body"]), PageBreak(), Paragraph("Índice", st["h1"])]
+    lines = text.splitlines()[skip_lines:]
+    cover_heading = Paragraph(inline(guide_name), st["h1"])
+    cover_heading.skip_toc = True
+    index_heading = Paragraph("Índice", st["h1"])
+    index_heading.skip_toc = True
+    story = [Spacer(1, 3.4 * cm), cover_heading, Paragraph(inline(f"Clase {class_id} - {title}"), ParagraphStyle("Cover", parent=st["h2"], fontSize=19, textColor=ACCENT)), Spacer(1, 1.2 * cm), Paragraph(inline(subtitle), st["body"]), PageBreak(), index_heading]
     toc = TableOfContents(); toc.levelStyles = [ParagraphStyle("TOC0", parent=st["toc"], fontName="GuideBold", spaceBefore=5), ParagraphStyle("TOC1", parent=st["toc"], leftIndent=14, spaceBefore=2)]
     story.extend([toc, PageBreak()])
     paragraph, table, code = [], [], []
@@ -120,7 +148,7 @@ def build(source: Path, output: Path, legacy: Path):
             story.extend([table_from(table, st), Spacer(1, 8)]); table.clear()
     def flush_code():
         if code:
-            story.append(Paragraph("<br/>".join(html.escape(item) for item in code), st["code"])); code.clear()
+            story.append(XPreformatted("\n".join(html.escape(item) for item in code), st["code"])); code.clear()
     in_code = False
     for line in lines:
         if line.startswith("```"):
@@ -140,13 +168,29 @@ def build(source: Path, output: Path, legacy: Path):
     flush_paragraph(); flush_table(); flush_code()
     output.parent.mkdir(parents=True, exist_ok=True)
     doc.multiBuild(story)
-    shutil.copyfile(output, legacy)
+    if legacy:
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(output, legacy)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=ROOT / "clases/01/guia-repaso.md")
     parser.add_argument("--output", type=Path, default=ROOT / "clases/01/guia-repaso.pdf")
-    parser.add_argument("--legacy-output", type=Path, default=ROOT / "clases/01/guion.pdf")
+    parser.add_argument("--legacy-output", type=Path)
+    parser.add_argument("--class-id", default="01")
+    parser.add_argument("--title", default="Adquisición y exploración de datos")
+    parser.add_argument("--author", default="Data Science Governance")
+    parser.add_argument("--guide-name", default="Guía de repaso y apoyo")
+    parser.add_argument("--footer")
+    parser.add_argument("--subtitle", default="Material público para aprendizaje autónomo")
+    parser.add_argument("--skip-lines", type=int)
+    parser.add_argument("--font", type=Path)
+    parser.add_argument("--font-bold", type=Path)
     args = parser.parse_args()
-    build(args.source, args.output, args.legacy_output)
+    default_guide = args.source == ROOT / "clases/01/guia-repaso.md" and args.output == ROOT / "clases/01/guia-repaso.pdf" and args.class_id == "01"
+    legacy = args.legacy_output or (ROOT / "clases/01/guion.pdf" if default_guide else None)
+    build(args.source, args.output, legacy, class_id=args.class_id, title=args.title,
+          author=args.author, guide_name=args.guide_name, footer=args.footer,
+          subtitle=args.subtitle, skip_lines=args.skip_lines if args.skip_lines is not None else (4 if default_guide else 0),
+          font=args.font, font_bold=args.font_bold)
