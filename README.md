@@ -1,14 +1,22 @@
 # Adquisición, Gestión y Gobernanza de Datos
 
-Abre `index.html` en Chrome o Edge tras descargar y descomprimir el repositorio. No requiere servidor. Clase 01 disponible en revisión; clases 02–05 planificadas.
+Plataforma académica estática para la Especialización en Ciencia de Datos.
 
-## Estándar
-Presentación HTML 16:9, fondo negro, código resaltado, ampliaciones conceptuales y contador de 90 minutos configurable. Guion PDF de estudio y fuente Markdown alineados con las diapositivas. 80 minutos de contenido, 10 de descanso, 10 de contingencia, 10 de ingreso y 10 de salida. Sin suscripciones de IA para estudiantes. No incluir documentos institucionales originales, entregas, credenciales ni información personal en el repositorio público.
+## Uso
 
-## Archivos
-- `index.html`: portal.
-- `clases/01/presentacion.html`: HTML v2 original.
-- `clases/01/guion.md`: fuente editable.
-- `clases/01/guion.pdf`: guion de estudio ampliado v3.0 (32 páginas).
+Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el portal, la Clase 01 ofrece Modo Presentación, Modo Estudio, Guía de repaso y apoyo, laboratorio y biblioteca de recursos. Para GitHub Pages se publica la raíz del repositorio.
 
-Las siguientes clases se incorporarán cuando se elaboren y revisen; no hay enlaces a archivos inexistentes. GitHub Pages no está configurado por este paquete.
+## Verificación rápida
+
+1. Abre el portal y confirma los enlaces de Clase 01.
+2. En la presentación, navega con flechas, abre Ampliar y alterna Modo Estudio.
+3. Inicia, pausa y reinicia los cronómetros de presentación y tema; recarga para comprobar persistencia local.
+4. Ejecuta el notebook con su muestra sintética antes de cargar un CSV real manualmente.
+
+## Estructura
+
+- `clases/01/`: presentación, Guía de repaso y apoyo, laboratorio y recursos de Clase 01. `guion.md` y `guion.pdf` se conservan como rutas de compatibilidad; la fuente canónica es `guia-repaso.md` y el PDF se regenera con `python scripts/build-guide-pdf.py`.
+- `shared/`: temporizador, cuestionario y capa de estudio reutilizables.
+- `docs/`: arquitectura, estándares, criterios y roadmap.
+
+No se incluyen credenciales, datos personales, calificaciones ni documentos institucionales restringidos. Las clases 02–05 están planificadas; no existen aún enlaces a material no publicado.
