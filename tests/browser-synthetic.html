@@ -33,6 +33,24 @@ async function run() {
     check(doc.querySelector('.study-content h2')?.textContent === 'Tema beta', 'navegación sintética al segundo tema');
     check(new URL(win.location.href).searchParams.get('tema') === 'beta', 'enlace profundo sintético actualizado');
     win.getV3Timers().presentation.pause();
+    [...doc.querySelectorAll('.study-head button')].find(button => button.textContent.includes('Volver')).click();
+    doc.querySelector('#next').click();
+    doc.querySelector('#noteBtn').click();
+    const notes = doc.querySelector('#notes');
+    check(!notes.hidden && notes.querySelector('h2')?.textContent === 'Ampliación beta', 'ampliación sintética abierta en diapositiva beta');
+    notes.querySelectorAll('.expansion-tabs button')[1].click();
+    check(notes.querySelector('.expansion-body')?.textContent.includes('Aplicación beta'), 'sección de aplicación sintética');
+    notes.querySelector('.expansion-v4-head button').click();
+    check(notes.hidden, 'ampliación sintética cerrada');
+    doc.querySelector('.v3-timers button').click();
+    const timerDialog = doc.querySelector('#timerV3Dialog');
+    check(!!timerDialog && !timerDialog.hidden, 'modal compartido de temporizadores abierto');
+    const start = timerDialog.querySelector('.timer-v3-actions button');
+    start.click();
+    check(start.textContent === 'Pausar' && win.getV3Timers().presentation.snapshot().running, 'control iniciar temporizador sintético');
+    timerDialog.querySelector('.timer-v3-panel > button').click();
+    check(timerDialog.hidden && win.getV3Timers().presentation.snapshot().running, 'cerrar modal conserva temporizador sintético');
+    win.getV3Timers().presentation.pause();
   } catch (error) { failures.push(error.stack || String(error)); }
   document.querySelector('#result').textContent = failures.length ? 'FAIL\n' + failures.join('\n') : 'PASS: clase sintética, persistencia y aislamiento';
 }

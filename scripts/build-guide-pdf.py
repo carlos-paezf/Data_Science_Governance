@@ -75,7 +75,17 @@ def table_from(lines, st):
             continue
         style = ParagraphStyle("TableHead", parent=st["body"], textColor=colors.white, fontName="GuideBold") if not rows else st["body"]
         rows.append([Paragraph(inline(cell), style) for cell in cells])
-    widths = [15.5 * cm / len(rows[0])] * len(rows[0])
+    equal = 15.5 * cm / len(rows[0])
+    # Preserve long header tokens by borrowing only the space other columns can spare.
+    minimums = [max(40, max((pdfmetrics.stringWidth(word, cell.style.fontName, cell.style.fontSize)
+                             for word in cell.getPlainText().split()), default=0) + 12)
+                for cell in rows[0]]
+    deficits = [max(0, value - equal) for value in minimums]
+    spare = [max(0, equal - value) for value in minimums]
+    transfer = min(sum(deficits), sum(spare))
+    widths = [equal + (transfer * deficit / sum(deficits) if sum(deficits) else 0)
+              - (transfer * available / sum(spare) if sum(spare) else 0)
+              for deficit, available in zip(deficits, spare)]
     table = Table(rows, colWidths=widths, repeatRows=1, hAlign="LEFT")
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1a455b")),

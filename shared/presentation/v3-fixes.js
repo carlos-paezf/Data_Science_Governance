@@ -176,13 +176,14 @@
     }
   });
 
-  const source = [...view.querySelectorAll('.study-nav button')].find(button => button.textContent.includes('Fuentes'));
+  const example = window.AcademicClassConfig.codeExample;
+  const source = example && [...view.querySelectorAll('.study-nav button')].find(button => button.dataset.id === example.topic);
   if (source) source.addEventListener('click', () => {
     const target = view.querySelector('.study-content');
     if (!target.querySelector('.bash-example')) {
       const box = document.createElement('div');
       box.className = 'bash-example codebox';
-      AcademicCodeEditor.render(box, { language: 'bash', code: 'curl https://api.ejemplo.test/ventas' });
+      AcademicCodeEditor.render(box, { language: example.language, code: example.code });
       target.append(box);
     }
   });

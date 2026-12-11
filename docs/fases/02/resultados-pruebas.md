@@ -7,3 +7,5 @@
 - Viewports exactos de 1280×720, 1366×768 y 1920×1080: geometría y captura inspeccionada de diapositiva 11; no cubren todos los estados. Estudio inicial inspeccionado en viewport efectivo de 390 px.
 
 Estas son evidencias de avance, no una regresión final sobre un commit final. Quedan pendientes simulaciones y conservación de su estado, segunda clase real, casos de almacenamiento en navegador, enlaces completos, accesibilidad y capturas de todos los componentes exigidos.
+
+La fixture sintética pasó en Chrome aislado navegación, recarga, aislamiento, ampliaciones y diálogo de temporizador (`tmp/synthetic-dom3.txt`); usa adaptador de presentación mínimo. Las pruebas actuales de navegador también cubrieron Escape del contador, concepto desconocido, foco de Estudio con controles ocultos y enlaces directos a diapositiva. Los eventos de teclado siguen siendo sintéticos. La guía se regeneró con 36 páginas; sus referencias por página tienen comprobación de regresión y el generador corrigió sangría y ancho de encabezados. La inspección de la salida final exacta está en curso.

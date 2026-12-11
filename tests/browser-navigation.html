@@ -39,6 +39,10 @@ async function run() {
   check(d.getElementById(expected)?.getBoundingClientRect().top < frame.clientHeight,'concepto visible tras navegar');
   await load('../biblioteca/index.html?concepto=desconocido'); d=frame.contentDocument;
   check(d.querySelector('#result-count').textContent.includes('No se encontró el concepto'), 'concepto desconocido comunica el problema');
+  await load('../clases/01/presentacion.html?diapositiva=tipos'); d=frame.contentDocument;
+  check([...d.querySelectorAll('.slide')].findIndex(slide=>slide.classList.contains('active'))===18, 'enlace directo abre diapositiva por ID');
+  await load('../clases/01/presentacion.html?diapositiva=desconocida'); d=frame.contentDocument;
+  check(!d.querySelector('#toast').hidden && d.querySelector('#toast').textContent.includes('No se encontró'), 'diapositiva desconocida comunica el problema');
  } catch(error) { failures.push(error.stack || String(error)); }
  document.querySelector('#result').textContent=failures.length?'FAIL\n'+failures.join('\n'):'PASS: recarga, reinicio aislado, tema y concepto';
 }

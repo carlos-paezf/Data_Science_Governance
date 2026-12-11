@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clase sintética de prueba</title></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clase sintética de prueba</title><style>.dialog[hidden]{display:none}.dialog{position:fixed;inset:0;background:#000c;display:grid;place-items:center;z-index:50}.modal{background:#10151b;color:#f5f7fa}</style></head>
 <body>
 <main id="stage">
   <section class="slide active" data-section="Tema alfa"><h1>Clase sintética: alfa</h1></section>
   <section class="slide" data-section="Tema beta" hidden><h1>Clase sintética: beta</h1></section>
   <button id="prev" type="button">Anterior</button><button id="next" type="button">Siguiente</button>
   <button id="noteBtn" type="button">Ampliar</button><button id="full" type="button">Pantalla completa</button>
-  <div id="noteText"></div>
+  <div class="dialog" id="notes" hidden role="dialog" aria-modal="true"><div class="modal"><div id="noteText"></div></div></div>
 </main>
 <script>
 // Adaptador mínimo de presentación para ejercitar el motor compartido; no publica contenido académico.
@@ -16,8 +16,10 @@ function go(index) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   slides.forEach((slide, i) => { slide.hidden = i !== current; slide.classList.toggle('active', i === current); });
 }
-function showNotes() {}
-function closeModal() {}
+let lastFocus = null;
+function modal(id) { lastFocus = document.activeElement; document.getElementById(id).hidden = false; document.getElementById(id).querySelector('button').focus(); }
+function showNotes() { modal('notes'); }
+function closeModal() { document.getElementById('notes').hidden = true; lastFocus?.focus(); }
 document.getElementById('prev').onclick = () => go(current - 1);
 document.getElementById('next').onclick = () => go(current + 1);
 window.AcademicClassConfig = {
@@ -25,6 +27,8 @@ window.AcademicClassConfig = {
   topics:{alpha:['Tema alfa',2],beta:['Tema beta',4]},
   text:{alpha:['Tema alfa','Introducción alfa','Fundamento alfa','Aplicación alfa'],beta:['Tema beta','Introducción beta','Fundamento beta','Aplicación beta']},
   questions:[{id:'test-alpha',topic:'alpha',prompt:'¿Cuál es la opción de prueba?',options:['A','B'],answer:0,explanation:'Ejemplo sintético.',related:'Tema alfa'}],
+  expansions:[['Ampliación alfa','Propósito alfa','Fundamento alfa','Aplicación alfa','¿Pregunta alfa?','Respuesta alfa.'],['Ampliación beta','Propósito beta','Fundamento beta','Aplicación beta','¿Pregunta beta?','Respuesta beta.']],
+  expansionDetails:[['Detalle alfa.'],['Detalle beta.']],
   presentationMinutes:3, guide:'../../clases/01/guia-repaso.pdf', lab:'../../clases/01/laboratorios/data_profiling_colab.ipynb'
 };
 </script>
@@ -32,4 +36,7 @@ window.AcademicClassConfig = {
 <script src="../../shared/progress/progress.js"></script>
 <script src="../../shared/quiz/quiz.js"></script>
 <script src="../../shared/presentation/v3.js"></script>
+<script src="../../shared/presentation/v3-fixes.js"></script>
+<script src="../../shared/presentation/expansions.js"></script>
+<script src="../../shared/presentation/expansions-a11y.js"></script>
 </body></html>

@@ -76,7 +76,9 @@ const referenceSections=[
   '21. Actividad 1.1: orientación y criterios de evaluación','22–23. Cierre, repaso y lecturas','22–23. Cierre, repaso y lecturas',
   '24. Reserva: saturación, colas y capacidad'
 ];
-global.AcademicClassConfig.expansionReferences=referenceSections.map(section=>({label:'Guía de repaso · '+section,href:global.AcademicClassConfig.guide}));
+// Las páginas corresponden al PDF publicado; deben verificarse al regenerar la guía.
+const referencePages=[5,5,5,6,7,8,10,11,12,15,16,17,20,21,23,23,24,25,26,28,32,33,33,34];
+global.AcademicClassConfig.expansionReferences=referenceSections.map((section,index)=>({label:'Guía de repaso · '+section,href:global.AcademicClassConfig.guide+'#page='+referencePages[index]}));
 const extras=Array(data.length).fill(null);
 extras[8]={code:{language:'python',source:'import pandas as pd\ndf = pd.read_csv("ventas.csv")\nprint(df.head())',explanation:'Este ejemplo lee un CSV local autorizado y muestra las primeras filas. El nombre es ilustrativo; head no demuestra que la extracción esté completa ni valida permisos o codificación.'}};
 extras[17]={code:{language:'python',source:'print(df.shape)\nprint(df.head())\ndf.info()',explanation:'Se supone que df ya está cargado. shape informa filas y columnas; head muestra las primeras filas e info resume tipos y valores no nulos. Las salidas dependen del archivo cargado y deben interpretarse junto con su procedencia.'}};

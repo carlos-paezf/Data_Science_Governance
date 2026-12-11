@@ -10,6 +10,8 @@ for (const file of ['../clases/01/config.js', '../clases/01/ampliaciones.js', '.
 const { questions, topics } = window.AcademicClassConfig;
 assert.equal(window.AcademicClassConfig.expansions.length, window.AcademicClassConfig.map.length);
 assert.equal(window.AcademicClassConfig.expansionDetails.length, window.AcademicClassConfig.map.length);
+assert.equal(window.AcademicClassConfig.slideIds.length, window.AcademicClassConfig.map.length);
+assert.equal(new Set(window.AcademicClassConfig.slideIds).size, window.AcademicClassConfig.slideIds.length);
 const ids = new Set(window.AcademicCatalog.concepts.map(concept => concept.id));
 assert.equal(window.AcademicClassConfig.expansionConcepts.length, window.AcademicClassConfig.map.length);
 for (const concepts of window.AcademicClassConfig.expansionConcepts) {

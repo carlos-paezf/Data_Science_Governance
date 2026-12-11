@@ -45,7 +45,15 @@ class GuidePdfTest(unittest.TestCase):
             self.assertIn("λ", text)
             self.assertIn("μ", text)
             self.assertIn('perfil = pd.DataFrame({\n    "tipo":', text)
+            self.assertIn('MonthlyCharges', pdf.pages[27].extract_text(), 'el encabezado de la tabla debe permanecer íntegro')
             self.assertTrue(pdf.outline)
+            # Las páginas enlazadas desde ampliaciones deben revisarse si cambia la paginación.
+            for page, heading in [(5, '01–03.'), (6, '04.'), (7, '05.'), (8, '06.'),
+                                  (10, '07.'), (11, '08.'), (12, '09.'), (15, '10.'),
+                                  (16, '11.'), (17, '12.'), (20, '13.'), (21, '14.'),
+                                  (23, '15–16.'), (24, '17.'), (25, '18.'), (26, '19.'),
+                                  (28, '20.'), (32, '21.'), (33, '22–23.'), (34, '24.')]:
+                self.assertIn(heading, pdf.pages[page - 1].extract_text(), f'enlace PDF página {page}')
 
 
 if __name__ == "__main__":
