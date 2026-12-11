@@ -1,3 +1,6 @@
+import importlib.util
+import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -8,6 +11,47 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "build-guide-pdf.py"
+
+# Fragmentos que deben aparecer en el texto de cada guía publicada (protegen contenido concreto de cada clase).
+EXPECTED_TEXT = {
+    "01": ["Cómo utilizar esta guía", "Glosario esencial", "λ", "μ", 'perfil = pd.DataFrame({\n    "tipo":'],
+    "02": ["ETL y ELT", "Data Owner", "drop_duplicates", "to_numeric"],
+    "03": ["Completeness", "Consistency", "ISO/IEC 25012", "PRAGMA foreign_keys", "FOREIGN KEY"],
+}
+
+
+def published_classes() -> list[str]:
+    course = (ROOT / "curso.js").read_text(encoding="utf-8")
+    return re.findall(r"\{\s*id:\s*'(\d\d)'[^{}]*?status:\s*'published'", course)
+
+
+def guide_config(class_id: str) -> dict:
+    return json.loads((ROOT / "clases" / class_id / "guia.config.json").read_text(encoding="utf-8"))
+
+
+def versioned_map(path: Path) -> dict:
+    return json.loads(re.search(r"guidePages: (\{.*\}) \}\);", path.read_text(encoding="utf-8"), re.S).group(1))
+
+
+def markdown_headings(class_id: str) -> list[str]:
+    config = guide_config(class_id)
+    lines = (ROOT / "clases" / class_id / config["source"]).read_text(encoding="utf-8").splitlines()[config.get("skipLines", 0):]
+    headings, fence = [], False
+    for line in lines:
+        if line.startswith("```"):
+            fence = not fence
+        elif not fence and re.match(r"^#{1,2}\s", line):
+            headings.append(re.sub(r"^#{1,2}\s+", "", line).strip())
+    return headings
+
+
+def code_characters(class_id: str) -> set[str]:
+    source = (ROOT / "clases" / class_id / guide_config(class_id)["source"]).read_text(encoding="utf-8")
+    return {c for block in re.findall(r"^```[a-z]*\n(.*?)^```", source, re.S | re.M) for c in block if not c.isspace()}
+
+
+def base_fonts(doc):
+    return {str(f["/BaseFont"]).split("+")[-1] for f in doc.pages[2]["/Resources"]["/Font"].values()}
 
 
 class GuidePdfTest(unittest.TestCase):
@@ -33,72 +77,87 @@ class GuidePdfTest(unittest.TestCase):
             self.assertIn("Clase 99", pdf.metadata.title)
             self.assertEqual(output.read_bytes(), alias.read_bytes())
 
-    def test_class_one_from_config_with_page_map(self):
-        import json, re
-        with tempfile.TemporaryDirectory() as folder:
-            folder = Path(folder)
-            config = json.loads((ROOT / "clases/01/guia.config.json").read_text(encoding="utf-8"))
-            config.update(source=str(ROOT / "clases/01" / config["source"]), output=str(folder / "class01.pdf"),
-                          aliases=[str(folder / "guion.pdf")], pagesOutput=str(folder / "paginas.js"))
-            cfg = folder / "guia.config.json"
-            cfg.write_text(json.dumps(config), encoding="utf-8")
-            subprocess.run([sys.executable, str(SCRIPT), "--config", str(cfg)], check=True)
-            pdf = PdfReader(folder / "class01.pdf")
-            text = "\n".join(page.extract_text() for page in pdf.pages)
-            for expected in ["Cómo utilizar esta guía", "Glosario esencial", "λ", "μ", 'perfil = pd.DataFrame({\n    "tipo":']:
-                self.assertIn(expected, text)
-            self.assertIn("Clase 01", pdf.metadata.title)
-            self.assertTrue(pdf.outline)
-            self.assertEqual((folder / "class01.pdf").read_bytes(), (folder / "guion.pdf").read_bytes())
-            # El mapa sección→página generado coincide con el contenido real de cada página.
-            mapping = json.loads(re.search(r"guidePages: (\{.*\}) \}\);", (folder / "paginas.js").read_text(encoding="utf-8"), re.S).group(1))
-            self.assertGreaterEqual(len(mapping), 30)
-            for heading, page in mapping.items():
-                prefix = heading.split(" ")[0]
-                self.assertIn(prefix, pdf.pages[page - 1].extract_text(), f"{heading} en página {page}")
-            # El PDF publicado coincide con la fuente actual (misma cantidad de páginas y texto).
-            published = PdfReader(ROOT / "clases/01/guia-repaso.pdf")
-            base_fonts = lambda doc: {str(f["/BaseFont"]).split("+")[-1] for f in doc.pages[2]["/Resources"]["/Font"].values()}
-            if base_fonts(published) != base_fonts(pdf):
-                # Otro sistema con otras fuentes: la paginación puede variar legítimamente.
-                print(f"Aviso: fuentes distintas {base_fonts(published)} / {base_fonts(pdf)}; se omite la comparación byte a byte del texto.")
-                return
-            self.assertEqual(len(published.pages), len(pdf.pages))
-            self.assertEqual([p.extract_text() for p in published.pages], [p.extract_text() for p in pdf.pages],
-                             "regenera el PDF publicado: python scripts/build-guide-pdf.py")
 
-    def test_class_two_from_config_with_page_map(self):
-        import json, re
-        with tempfile.TemporaryDirectory() as folder:
-            folder = Path(folder)
-            config = json.loads((ROOT / "clases/02/guia.config.json").read_text(encoding="utf-8"))
-            config.update(source=str(ROOT / "clases/02" / config["source"]), output=str(folder / "class02.pdf"),
-                          aliases=[], pagesOutput=str(folder / "paginas.js"))
-            cfg = folder / "guia.config.json"
-            cfg.write_text(json.dumps(config), encoding="utf-8")
-            subprocess.run([sys.executable, str(SCRIPT), "--config", str(cfg)], check=True)
-            pdf = PdfReader(folder / "class02.pdf")
-            text = "\n".join(page.extract_text() for page in pdf.pages)
-            self.assertIn("Clase 02", pdf.metadata.title)
-            self.assertNotIn("�", text, "glifos sin representar")
-            for expected in ["ETL y ELT", "Data Owner", "drop_duplicates", "to_numeric"]:
-                self.assertIn(expected, text)
-            mapping = json.loads(re.search(r"guidePages: (\{.*\}) \}\);", (folder / "paginas.js").read_text(encoding="utf-8"), re.S).group(1))
-            for heading, page in mapping.items():
-                self.assertIn(heading.split(" ")[0], pdf.pages[page - 1].extract_text(), f"{heading} en página {page}")
-            # Toda sección citada por ampliaciones y conceptos tiene página en el mapa.
-            cited = set()
-            for name in ("ampliaciones.js", "conocimiento.js"):
-                source = (ROOT / "clases/02" / name).read_text(encoding="utf-8")
-                cited |= set(re.findall(r"section:\s*'([^']+)'", source))
-                cited |= set(re.findall(r"'(\d\d(?:–\d\d)?\. [^\d'][^']*|Contingencia: [^']*)'", source))
-            missing = sorted(s for s in cited if s not in mapping)
-            self.assertEqual(missing, [], "secciones citadas sin página en la guía")
-            published = PdfReader(ROOT / "clases/02/guia-repaso.pdf")
-            base_fonts = lambda doc: {str(f["/BaseFont"]).split("+")[-1] for f in doc.pages[2]["/Resources"]["/Font"].values()}
-            if base_fonts(published) == base_fonts(pdf):
-                self.assertEqual([p.extract_text() for p in published.pages], [p.extract_text() for p in pdf.pages],
-                                 "regenera el PDF publicado: python scripts/build-guide-pdf.py --config clases/02/guia.config.json")
+    def test_published_guides_regenerate_with_page_map(self):
+        """Cada clase publicada regenera su guía desde la configuración, con mapa sección→página coherente."""
+        classes = published_classes()
+        self.assertGreaterEqual(len(classes), 2)
+        for class_id in classes:
+            with self.subTest(clase=class_id), tempfile.TemporaryDirectory() as folder:
+                folder = Path(folder)
+                config = guide_config(class_id)
+                aliases = [str(folder / f"alias-{i}.pdf") for i, _ in enumerate(config.get("aliases", []))]
+                config.update(source=str(ROOT / "clases" / class_id / config["source"]), output=str(folder / "guia.pdf"),
+                              aliases=aliases, pagesOutput=str(folder / "paginas.js"))
+                (folder / "guia.config.json").write_text(json.dumps(config), encoding="utf-8")
+                subprocess.run([sys.executable, str(SCRIPT), "--config", str(folder / "guia.config.json")], check=True)
+                pdf = PdfReader(folder / "guia.pdf")
+                text = "\n".join(page.extract_text() for page in pdf.pages)
+                self.assertIn(f"Clase {class_id}", pdf.metadata.title)
+                self.assertNotIn("\ufffd", text, "glifos sin representar")
+                for expected in EXPECTED_TEXT.get(class_id, []):
+                    self.assertIn(expected, text)
+                self.assertTrue(pdf.outline)
+                for alias in aliases:
+                    self.assertEqual(Path(alias).read_bytes(), (folder / "guia.pdf").read_bytes())
+                mapping = versioned_map(folder / "paginas.js")
+                self.assertEqual(list(mapping), markdown_headings(class_id), "el mapa debe contener cada encabezado # y ## en orden")
+                for heading, page in mapping.items():
+                    self.assertIn(heading.split(" ")[0], pdf.pages[page - 1].extract_text(), f"{heading} en página {page}")
+                # Toda sección citada por ampliaciones y conceptos tiene página en el mapa.
+                cited = set()
+                for name in ("ampliaciones.js", "conocimiento.js"):
+                    source = (ROOT / "clases" / class_id / name).read_text(encoding="utf-8")
+                    cited |= set(re.findall(r"section:\s*'([^']+)'", source))
+                    cited |= set(re.findall(r"guideSection:\s*'([^']+)'", source))
+                self.assertEqual(sorted(s for s in cited if s not in mapping), [], "secciones citadas sin página en la guía")
+                published = PdfReader(ROOT / "clases" / class_id / "guia-repaso.pdf")
+                if base_fonts(published) == base_fonts(pdf):
+                    self.assertEqual([p.extract_text() for p in published.pages], [p.extract_text() for p in pdf.pages],
+                                     f"regenera el PDF publicado: python scripts/build-guide-pdf.py --config clases/{class_id}/guia.config.json")
+                else:
+                    print(f"Aviso: clase {class_id} con fuentes distintas {base_fonts(published)} / {base_fonts(pdf)}; "
+                          "la paginación puede variar y no se compara el texto con el PDF publicado.")
+
+    def test_versioned_page_map_matches_published_pdf(self):
+        """Independiente de las fuentes del entorno: el mapa versionado describe el PDF versionado."""
+        for class_id in published_classes():
+            with self.subTest(clase=class_id):
+                config = guide_config(class_id)
+                folder = ROOT / "clases" / class_id
+                pdf = PdfReader(folder / config["output"])
+                mapping = versioned_map(folder / config["pagesOutput"])
+                self.assertEqual(list(mapping), markdown_headings(class_id), "regenera guia-paginas.js con el PDF")
+                pages = [page.extract_text() for page in pdf.pages]
+                for heading, page in mapping.items():
+                    self.assertLessEqual(page, len(pages), f"{heading}: página {page} fuera del PDF")
+                    words = heading.split()
+                    self.assertIn(" ".join(words[:2]) if len(words) > 1 else words[0], " ".join(pages[page - 1].split()),
+                                  f"{heading} no está en la página {page} del PDF publicado")
+                for alias in config.get("aliases", []):
+                    self.assertEqual((folder / alias).read_bytes(), (folder / config["output"]).read_bytes(), f"alias {alias} desactualizado")
+
+    def test_code_block_characters_are_covered_by_code_font(self):
+        """Los caracteres de los bloques de código existen en la fuente monoespaciada que usará el generador."""
+        spec = importlib.util.spec_from_file_location("guide", SCRIPT)
+        guide = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(guide)
+        font = guide.code_font()
+        widths = getattr(getattr(font, "face", None), "charWidths", None)
+        covered = (lambda c: ord(c) in widths) if widths is not None else (lambda c: c.encode("cp1252", "strict") is not None)
+        for class_id in published_classes():
+            with self.subTest(clase=class_id):
+                missing = []
+                for c in sorted(code_characters(class_id)):
+                    try:
+                        if not covered(c):
+                            missing.append(f"U+{ord(c):04X}")
+                    except UnicodeEncodeError:
+                        missing.append(f"U+{ord(c):04X}")
+                self.assertEqual(missing, [], f"caracteres de código sin glifo en {font.fontName}")
+                pdf_text = "".join(p.extract_text() for p in PdfReader(ROOT / "clases" / class_id / "guia-repaso.pdf").pages)
+                self.assertEqual(sorted(c for c in code_characters(class_id) if c not in pdf_text), [],
+                                 "caracteres de código ausentes del PDF publicado")
 
     def test_second_synthetic_config_and_portable_fonts(self):
         import json, os, reportlab

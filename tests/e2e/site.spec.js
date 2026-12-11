@@ -4,7 +4,7 @@ import { test, expect, openDeck, registry, PREFIX, P01, P99 } from './helpers.js
 const ready = page => page.locator('body[data-ready="true"]').waitFor();
 
 test.describe('Portal', () => {
-  test('01 · el portal lista 5 clases: la 01 y la 02 con enlaces y la 03–05 planificadas sin enlaces', async ({ page }) => {
+  test('01 · el portal lista 5 clases: las publicadas del manifiesto con enlaces y el resto planificadas sin enlaces', async ({ page }) => {
     await page.goto('index.html');
     await ready(page);
     await expect(page.locator('#classes article.class')).toHaveCount(5);
@@ -16,16 +16,20 @@ test.describe('Portal', () => {
     const labels = await c01.locator('.links a').allInnerTexts();
     expect(labels).toEqual(expect.arrayContaining(['Modo Presentación', 'Modo Estudio', 'Guía de repaso y apoyo · PDF', 'Laboratorio', 'Recursos', 'Biblioteca de la clase']));
     await expect(c01.getByRole('link', { name: 'Modo Presentación' })).toHaveAttribute('href', 'clases/01/presentacion.html');
-    const c02 = page.locator('#clase-02');
-    await expect(c02).toHaveClass(/published/);
-    expect(await c02.locator('.links a').allInnerTexts()).toEqual(expect.arrayContaining(['Modo Presentación', 'Modo Estudio', 'Guía de repaso y apoyo · PDF', 'Laboratorio', 'Recursos', 'Biblioteca de la clase']));
-    await expect(c02.getByRole('link', { name: 'Modo Presentación' })).toHaveAttribute('href', 'clases/02/presentacion.html');
-    for (const id of ['03', '04', '05']) {
+    const classes = await page.evaluate(() => window.AcademicCourse.classes.map(c => ({ id: c.id, status: c.status })));
+    expect(classes.filter(c => c.status === 'published').map(c => c.id)).toEqual(['01', '02', '03']);
+    for (const { id, status } of classes) {
       const c = page.locator(`#clase-${id}`);
-      await expect(c).toHaveClass(/planned/);
-      await expect(c).toContainText('PLANIFICADA');
-      await expect(c.locator('a')).toHaveCount(0);
-      await expect(c.locator('.class-progress')).toHaveCount(0);
+      if (status === 'published') {
+        await expect(c).toHaveClass(/published/);
+        expect(await c.locator('.links a').allInnerTexts()).toEqual(expect.arrayContaining(['Modo Presentación', 'Modo Estudio', 'Guía de repaso y apoyo · PDF', 'Laboratorio', 'Recursos', 'Biblioteca de la clase']));
+        await expect(c.getByRole('link', { name: 'Modo Presentación' })).toHaveAttribute('href', `clases/${id}/presentacion.html`);
+      } else {
+        await expect(c).toHaveClass(/planned/);
+        await expect(c).toContainText('PLANIFICADA');
+        await expect(c.locator('a')).toHaveCount(0);
+        await expect(c.locator('.class-progress')).toHaveCount(0);
+      }
     }
     await expect(page.locator('#clase-99')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText(/Clase 99|Clase sintética|Tema alfa/);
@@ -59,8 +63,8 @@ test.describe('Portal', () => {
     await expect(page.locator('#glossary dt')).toHaveCount(0);
     await page.goto('progreso.html');
     await ready(page);
-    // Una tarjeta por clase publicada (01 y 02), ninguna para la 99.
-    await expect(page.locator('.progress-class')).toHaveCount(2);
+    // Una tarjeta por clase publicada, ninguna para la 99.
+    await expect(page.locator('.progress-class')).toHaveCount(await page.evaluate(() => window.AcademicCourse.classes.filter(c => c.status === 'published').length));
     await expect(page.locator('main')).not.toContainText('Clase 99');
   });
 });

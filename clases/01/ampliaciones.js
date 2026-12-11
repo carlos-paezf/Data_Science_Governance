@@ -103,7 +103,7 @@ AcademicRegistry.define('01', { expansions: {
         { type: 'list', items: [
           '**Actividad 1.1 (27 dic. 2026, 40 %):** la clase 01 prepara su componente de carga y perfilamiento; la descripción completa y la rúbrica oficiales están en el aula virtual.',
           '**Actividad 2.1 (19 ene. 2027, 50 %):** su enunciado y rúbrica oficiales se consultan en el aula virtual.',
-          '**Cuestionario final (10 %):** la fecha debe consultarse en el aula virtual.',
+          '**Cuestionario final (20–22 ene. 2027, 10 %):** disponible del 20 al 22 de enero de 2027.',
           '**Foros:** son formativos y no califican.'
         ] },
         { type: 'callout', tone: 'tip', title: 'Recomendación', text: 'Guarda desde el primer día los resultados del perfilamiento y las decisiones de limpieza con su justificación: son la base de ambas actividades. Los criterios oficiales de evaluación se consultan en el aula, no en este material.' }

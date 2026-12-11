@@ -64,3 +64,7 @@ Abiertos (BAJO, aceptados):
 - B10: la guía salta de §11 a §13 (la §12 es el descanso).
 - B13: indicadores de monitoreo sencillos rozan el tema de la Clase 03; sin umbrales.
 - E2E solo en Chromium; notebook probado con pandas 2.3 (aviso para pandas ≥ 3); en CI la prueba de notebooks se omite si faltan pandas/nbconvert.
+
+## Cierre (actualizado en la Fase 3B)
+
+Integrada en `main` mediante el PR #3 (commit de fusión `9e3a386`, 11-dic-2026). GitHub Actions («Comprobaciones académicas», evento push) y «pages build and deployment» de ese commit: completados con éxito (consulta a la API pública de GitHub). `https://carlos-paezf.github.io/Data_Science_Governance/` y la presentación de la Clase 02 responden HTTP 200. El commit `4b4ddce` (ajustes visuales y de PDF) se publicó después de la fusión y quedó fuera del PR #3; se integra en la rama de la Fase 3B.

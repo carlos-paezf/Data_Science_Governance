@@ -1,0 +1,103 @@
+{
+  "_descripcion": "Clase 03 · datos sintéticos canónicos (ficticios). Fuente única para simulaciones, guía, notebook y pruebas. Los valores numéricos del lote llegan como texto, como en un CSV.",
+  "columnas_obligatorias": ["customerID", "gender", "Contract", "tenure", "MonthlyCharges", "TotalCharges", "email", "Churn"],
+  "columnas_opcionales": ["telefono"],
+  "lote": [
+    {"customerID": "C01", "gender": "Female", "Contract": "Month-to-month", "tenure": "1",  "MonthlyCharges": "29.85", "TotalCharges": "29.85",   "email": "c01@correo.test", "telefono": "3001112201", "Churn": "No"},
+    {"customerID": "C02", "gender": "Male",   "Contract": "One year",       "tenure": "34", "MonthlyCharges": "56.95", "TotalCharges": "1889.50", "email": "c02@correo.test", "telefono": null,         "Churn": "No"},
+    {"customerID": "C03", "gender": "Male",   "Contract": "Month-to-month", "tenure": "2",  "MonthlyCharges": "53.85", "TotalCharges": "108.15",  "email": "",                "telefono": "3001112203", "Churn": "Yes"},
+    {"customerID": "C04", "gender": "Female", "Contract": "Two year",       "tenure": "45", "MonthlyCharges": "42.30", "TotalCharges": "1840.75", "email": "c04@correo.test", "telefono": "3001112204", "Churn": "No"},
+    {"customerID": "C05", "gender": "Female", "Contract": "Month-to-month", "tenure": "8",  "MonthlyCharges": "70.70", "TotalCharges": null,      "email": "c05@correo.test", "telefono": null,         "Churn": "Yes"},
+    {"customerID": "C06", "gender": "Female", "Contract": "One year",       "tenure": "22", "MonthlyCharges": "89.10", "TotalCharges": "1949.40", "email": null,              "telefono": "3001112206", "Churn": "No"},
+    {"customerID": "C07", "gender": "Male",   "Contract": "Two year",       "tenure": null, "MonthlyCharges": "99.65", "TotalCharges": "820.50",  "email": "c07@correo.test", "telefono": "3001112207", "Churn": "No"},
+    {"customerID": "C08", "gender": null,     "Contract": "Month-to-month", "tenure": "10", "MonthlyCharges": null,    "TotalCharges": "301.90",  "email": "c08@correo.test", "telefono": null,         "Churn": "Yes"},
+    {"customerID": "C09", "gender": "Male",   "Contract": "Month-to-month", "tenure": "0",  "MonthlyCharges": "20.25", "TotalCharges": "0.00",    "email": "c09correo.test",  "telefono": "3001112209", "Churn": "No"},
+    {"customerID": "C10", "gender": "Male",   "Contract": "Three year",     "tenure": "12", "MonthlyCharges": "65.00", "TotalCharges": "780.00",  "email": "c10@correo.test", "telefono": null,         "Churn": "No"},
+    {"customerID": "C11", "gender": "Female", "Contract": "One year",       "tenure": "24", "MonthlyCharges": "80.00", "TotalCharges": "45.00",   "email": "c11@correo.test", "telefono": "3001112211", "Churn": "Yes"},
+    {"customerID": "C12", "gender": "Male",   "Contract": "Month-to-month", "tenure": "3",  "MonthlyCharges": "35.40", "TotalCharges": "1O5.20",  "email": "c12@correo.test", "telefono": null,         "Churn": "No"},
+    {"customerID": "C07", "gender": "Male",   "Contract": "Two year",       "tenure": "15", "MonthlyCharges": "99.65", "TotalCharges": "820.50",  "email": "c07@nuevo.test",  "telefono": "3001112207", "Churn": "No"}
+  ],
+  "referencia": {
+    "_descripcion": "Contratos firmados y verificados (fuente de referencia sintética para exactitud). Solo cubre parte de los clientes.",
+    "registros": [
+      {"customerID": "C01", "Contract": "Month-to-month", "MonthlyCharges": 29.85},
+      {"customerID": "C02", "Contract": "One year",       "MonthlyCharges": 56.95},
+      {"customerID": "C03", "Contract": "Month-to-month", "MonthlyCharges": 53.85},
+      {"customerID": "C04", "Contract": "Two year",       "MonthlyCharges": 45.30},
+      {"customerID": "C06", "Contract": "Two year",       "MonthlyCharges": 89.10},
+      {"customerID": "C09", "Contract": "Month-to-month", "MonthlyCharges": 20.25},
+      {"customerID": "C10", "Contract": "Two year",       "MonthlyCharges": 65.00},
+      {"customerID": "C11", "Contract": "One year",       "MonthlyCharges": 80.00}
+    ]
+  },
+  "facturas": [
+    {"factura": "F001", "customerID": "C01", "fecha": "2026-12-01", "monto": 29.85},
+    {"factura": "F002", "customerID": "C02", "fecha": "2026-12-01", "monto": 59.95},
+    {"factura": "F003", "customerID": "C03", "fecha": "2026-12-02", "monto": 53.85},
+    {"factura": "F004", "customerID": "C05", "fecha": "2026-12-02", "monto": 70.70},
+    {"factura": "F005", "customerID": "C09", "fecha": "2026-12-03", "monto": 20.25},
+    {"factura": "F006", "customerID": "C11", "fecha": "2026-12-03", "monto": 80.00},
+    {"factura": "F007", "customerID": "C99", "fecha": "2026-12-04", "monto": 35.00},
+    {"factura": "F008", "customerID": null,  "fecha": "2026-12-04", "monto": 41.00},
+    {"factura": "F009", "customerID": "C10", "fecha": "2026-12-05", "monto": -12.00}
+  ],
+  "dominios": {
+    "gender": ["Female", "Male"],
+    "Contract": ["Month-to-month", "One year", "Two year"],
+    "Churn": ["Yes", "No"]
+  },
+  "umbrales_ilustrativos": {
+    "_nota": "Umbrales didácticos de esta organización ficticia. No son exigencias institucionales ni normativas.",
+    "completitud": {"minimo": 95.0, "criticidad": "alta"},
+    "validez": {"minimo": 98.0, "criticidad": "media"},
+    "consistencia": {"minimo": 95.0, "criticidad": "alta"},
+    "exactitud": {"minimo": 95.0, "criticidad": "crítica"},
+    "unicidad": {"minimo": 100.0, "criticidad": "crítica"},
+    "integridad_referencial": {"minimo": 100.0, "criticidad": "crítica"}
+  },
+  "remediacion": {
+    "_descripcion": "Plan de remediación de referencia. Corregir solo con evidencia de la referencia; aislar conserva el registro en cuarentena; ningún registro se borra sin evidencia.",
+    "corregir": [
+      {"customerID": "C04", "columna": "MonthlyCharges", "nuevo": "45.30", "evidencia": "contrato verificado"},
+      {"customerID": "C06", "columna": "Contract", "nuevo": "Two year", "evidencia": "contrato verificado"},
+      {"customerID": "C10", "columna": "Contract", "nuevo": "Two year", "evidencia": "contrato verificado"}
+    ],
+    "aislar": [
+      {"customerID": "C12", "motivo": "TotalCharges no numérico; sin referencia para corregir"},
+      {"customerID": "C07", "motivo": "clave duplicada con datos en conflicto (ambas filas)"}
+    ],
+    "investigar": [
+      {"customerID": "C11", "motivo": "TotalCharges menor que MonthlyCharges con 24 meses de antigüedad"},
+      {"customerID": "C09", "motivo": "correo sin @: solicitar corrección al origen"}
+    ],
+    "solicitar_al_origen": [
+      {"customerID": "C03", "motivo": "correo vacío"},
+      {"customerID": "C06", "motivo": "correo ausente"}
+    ],
+    "facturas": [
+      {"factura": "F002", "accion": "investigar", "motivo": "monto distinto del cargo mensual del cliente"},
+      {"factura": "F007", "accion": "aislar", "motivo": "cliente C99 inexistente (huérfana)"},
+      {"factura": "F008", "accion": "rechazar", "motivo": "clave foránea obligatoria vacía"},
+      {"factura": "F009", "accion": "investigar", "motivo": "monto negativo: posible nota crédito mal registrada"}
+    ]
+  },
+  "monitoreo": {
+    "_descripcion": "Lotes semanales sintéticos. Cada indicador se calcula con los conteos, no se declara.",
+    "lotes": [
+      {"lote": "S1", "fecha": "2026-11-02", "registros": 200, "email_presentes": 196, "fk_evaluadas": 180, "fk_validas": 180, "contract_validos": 199},
+      {"lote": "S2", "fecha": "2026-11-09", "registros": 210, "email_presentes": 206, "fk_evaluadas": 190, "fk_validas": 190, "contract_validos": 209},
+      {"lote": "S3", "fecha": "2026-11-16", "registros": 205, "email_presentes": 201, "fk_evaluadas": 185, "fk_validas": 184, "contract_validos": 204},
+      {"lote": "S4", "fecha": "2026-11-23", "registros": 198, "email_presentes": 194, "fk_evaluadas": 178, "fk_validas": 178, "contract_validos": 197},
+      {"lote": "S5", "fecha": "2026-11-30", "registros": 215, "email_presentes": 172, "fk_evaluadas": 195, "fk_validas": 195, "contract_validos": 214},
+      {"lote": "S6", "fecha": "2026-12-07", "registros": 220, "email_presentes": 176, "fk_evaluadas": 200, "fk_validas": 199, "contract_validos": 219},
+      {"lote": "S7", "fecha": "2026-12-14", "registros": 212, "email_presentes": 207, "fk_evaluadas": 192, "fk_validas": 192, "contract_validos": 211},
+      {"lote": "S8", "fecha": "2026-12-21", "registros": 208, "email_presentes": 204, "fk_evaluadas": 188, "fk_validas": 188, "contract_validos": 207}
+    ],
+    "umbrales": {"completitud_email": 95.0, "integridad_referencial": 99.0, "validez_contract": 98.0},
+    "evento": {"fecha": "2026-11-27", "descripcion": "Despliegue de la versión 2 del formulario web de registro"},
+    "hipotesis": "La caída de completitud del correo coincide con el despliegue del formulario v2; la coincidencia temporal por sí sola no prueba la causa.",
+    "causa_confirmada": "El Data Steward revisó la configuración del formulario v2: el campo correo quedó marcado como opcional. Evidencia: configuración versionada y registros de prueba.",
+    "accion": "Restaurar la obligatoriedad del correo (equipo del formulario) y solicitar el dato faltante a los clientes de S5 y S6.",
+    "responsables": {"data_owner": "Gerencia comercial (aprueba umbral y prioridad)", "data_steward": "Analista de datos de clientes (investiga, documenta y coordina la corrección)", "data_custodian": "Equipo de plataforma (aplica el cambio técnico)"}
+  }
+}
