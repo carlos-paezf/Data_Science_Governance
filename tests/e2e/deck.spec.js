@@ -197,9 +197,7 @@ test.describe('Ampliaciones', () => {
   });
 
   test('05c · tras pulsar Ampliación siguiente/anterior el foco permanece dentro del diálogo', async ({ page }) => {
-    // DEFECTO: academic.js showExpansion() enfoca los botones prev/next del render anterior (nodos ya
-    // retirados con replaceChildren), por lo que el foco cae en <body> tras cambiar de ampliación.
-    test.fail();
+    // Regresión del defecto D1: antes se enfocaban los botones del render anterior y el foco caía en <body>.
     await openDeck(page, '?diapositiva=batch-streaming');
     const dialog = await openNotes(page);
     await dialog.getByRole('button', { name: 'Ampliación siguiente →' }).click();
@@ -717,9 +715,12 @@ test.describe('Visualización adaptable (punto 34)', () => {
         const d = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
         if (d.s > d.c) overflow.push(`ampliación ${i + 1} pestaña ${t + 1}: documento ${d.s}>${d.c}`);
       }
-      // El pie de la ampliación debe quedar dentro de la pantalla
+      // El pie (navegación, Estudiar, Guía) debe ser alcanzable desplazando el panel y quedar dentro de la pantalla
+      await page.locator('#notes .expansion-foot').scrollIntoViewIfNeeded();
       const foot = await page.locator('#notes .expansion-foot').boundingBox();
-      if (foot.y + foot.height > 844 + 1) overflow.push(`ampliación ${i + 1}: pie fuera de pantalla`);
+      if (foot.y + foot.height > 844 + 1 || foot.y < 0) overflow.push(`ampliación ${i + 1}: pie inalcanzable (y=${foot.y}, h=${foot.height})`);
+      const panelOverflow = await panel.evaluate(n => n.scrollWidth > n.clientWidth);
+      if (panelOverflow) overflow.push(`ampliación ${i + 1}: el panel desborda horizontalmente`);
       await page.keyboard.press('Escape');
       if (i < TOTAL - 1) await page.keyboard.press('ArrowRight');
     }

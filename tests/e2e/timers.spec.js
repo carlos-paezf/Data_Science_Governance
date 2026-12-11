@@ -6,7 +6,7 @@ async function setup(page, query = '', path) {
   await openDeck(page, query, path);
   await freezeClock(page);
 }
-const startFirst = async page => { await page.keyboard.press('t'); await page.locator('#timerDialog .timer-row').nth(0).getByRole('button', { name: 'Iniciar' }).click(); };
+const startFirst = async page => { await page.keyboard.press('t'); await page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary').click(); };
 
 test.describe('Contadores', () => {
   test('12 · contador de clase: valor inicial, inicio, avance y HUD sincronizado', async ({ page }) => {
@@ -19,8 +19,8 @@ test.describe('Contadores', () => {
     await expect(dialog.locator('.timer-row')).toHaveCount(2);
     const row = dialog.locator('.timer-row').nth(0);
     await expect(row.getByRole('timer')).toHaveText('90:00');
-    await row.getByRole('button', { name: 'Iniciar' }).click();
-    await expect(row.getByRole('button', { name: 'Pausar' })).toBeVisible();
+    await row.locator('.timer-actions .primary').click();
+    await expect(row.locator('.timer-actions .primary')).toHaveText('Pausar');
     await page.clock.fastForward(5 * 60000);
     await expect(row.getByRole('timer')).toHaveText('85:00');
     await expect(hud(page).nth(0)).toContainText('85:00');
@@ -35,7 +35,7 @@ test.describe('Contadores', () => {
     const dialog = page.locator('#timerDialog');
     const row = dialog.locator('.timer-row').nth(1);
     await expect(row.locator('h3')).toHaveText('Tema: Fundamentos del dato');
-    await row.getByRole('button', { name: 'Iniciar' }).click();
+    await row.locator('.timer-actions .primary').click();
     await page.clock.fastForward(2 * 60000);
     await expect(row.getByRole('timer')).toHaveText('10:00');
     await page.keyboard.press('Escape');
@@ -80,7 +80,7 @@ test.describe('Contadores', () => {
     await page.keyboard.press('n');
     await page.keyboard.press('Escape');
     await page.keyboard.press('t');
-    await page.locator('#timerDialog .timer-row').nth(0).getByRole('button', { name: /Iniciar|Continuar/ }).click();
+    await page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary').click();
     const timers = await storageKeys(page, 'academic-timer:v1:');
     expect(timers).toContain('academic-timer:v1:01:presentacion');
     expect(timers).toContain('academic-timer:v1:99:presentacion');
@@ -97,7 +97,7 @@ test.describe('Contadores', () => {
     expect(p01.visited).toEqual(['fund']);
     expect(p99.visited).toEqual(['alfa']);
     // Pausar el contador de 99 no afecta al de 01
-    await page.locator('#timerDialog .timer-row').nth(0).getByRole('button', { name: 'Pausar' }).click();
+    await page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary').click();
     expect((await storageJson(page, 'academic-timer:v1:99:presentacion')).running).toBe(false);
     expect((await storageJson(page, 'academic-timer:v1:01:presentacion')).running).toBe(true);
   });
@@ -116,20 +116,20 @@ test.describe('Contadores', () => {
     const text = await hud(page).nth(0).innerText();
     expect(text).not.toContain('90:00');
     await page.keyboard.press('t');
-    await expect(page.locator('#timerDialog .timer-row').nth(0).getByRole('button', { name: 'Pausar' })).toBeVisible();
+    await expect(page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary')).toHaveText('Pausar');
   });
 
   test('15b · un contador pausado conserva exactamente su valor tras recargar', async ({ page }) => {
     await setup(page);
     await startFirst(page);
     await page.clock.fastForward(7 * 60000);
-    await page.locator('#timerDialog .timer-row').nth(0).getByRole('button', { name: 'Pausar' }).click();
+    await page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary').click();
     await expect(page.locator('#timerDialog .timer-row').nth(0).getByRole('timer')).toHaveText('83:00');
     await page.reload();
     await page.locator('#count').waitFor();
     await expect(hud(page).nth(0)).toContainText('83:00');
     await page.keyboard.press('t');
-    await expect(page.locator('#timerDialog .timer-row').nth(0).getByRole('button', { name: 'Continuar' })).toBeVisible();
+    await expect(page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary')).toHaveText('Continuar');
   });
 
   test('16 · tiempo negativo: prefijo «−» y clase overtime en HUD y diálogo', async ({ page }) => {
@@ -143,12 +143,12 @@ test.describe('Contadores', () => {
     await expect(hud(page).nth(0)).toHaveClass(/overtime/);
     await expect(hud(page).nth(1)).not.toHaveClass(/overtime/);
     // Contador de tema
-    await page.locator('#timerDialog .timer-row').nth(1).getByRole('button', { name: 'Iniciar' }).click();
+    await page.locator('#timerDialog .timer-row').nth(1).locator('.timer-actions .primary').click();
     await page.clock.fastForward(13 * 60000);
     await expect(hud(page).nth(1)).toContainText('−01:00');
     await expect(hud(page).nth(1)).toHaveClass(/overtime/);
     // Reiniciar quita el estado excedido
-    await page.locator('#timerDialog .timer-row').nth(0).getByRole('button', { name: 'Reiniciar' }).click();
+    await page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions button').nth(1).click();
     await expect(hud(page).nth(0)).not.toHaveClass(/overtime/);
     await expect(hud(page).nth(0)).toContainText('90:00');
   });
@@ -158,17 +158,17 @@ test.describe('Contadores', () => {
     await startFirst(page);
     const row = page.locator('#timerDialog .timer-row').nth(0);
     await page.clock.fastForward(4 * 60000);
-    await row.getByRole('button', { name: 'Pausar' }).click();
+    await row.locator('.timer-actions .primary').click();
     await expect(row.getByRole('timer')).toHaveText('86:00');
     await page.clock.fastForward(10 * 60000);
     await expect(row.getByRole('timer')).toHaveText('86:00');
-    await expect(row.getByRole('button', { name: 'Continuar' })).toBeVisible();
-    await row.getByRole('button', { name: 'Continuar' }).click();
+    await expect(row.locator('.timer-actions .primary')).toHaveText('Continuar');
+    await row.locator('.timer-actions .primary').click();
     await page.clock.fastForward(60000);
     await expect(row.getByRole('timer')).toHaveText('85:00');
-    await row.getByRole('button', { name: 'Reiniciar' }).click();
+    await row.locator('.timer-actions button').nth(1).click();
     await expect(row.getByRole('timer')).toHaveText('90:00');
-    await expect(row.getByRole('button', { name: 'Iniciar' })).toBeVisible();
+    await expect(row.locator('.timer-actions .primary')).toHaveText('Iniciar');
     expect((await storageJson(page, 'academic-timer:v1:01:presentacion')).running).toBe(false);
   });
 

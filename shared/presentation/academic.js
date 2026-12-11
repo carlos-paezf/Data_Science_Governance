@@ -232,8 +232,18 @@
       prev.type = next.type = 'button';
       prev.disabled = index === 0;
       next.disabled = index === slides.length - 1;
-      prev.onclick = () => { deck.go(index - 1); showExpansion(index - 1); prev.disabled ? next.focus() : prev.focus(); };
-      next.onclick = () => { deck.go(index + 1); showExpansion(index + 1); next.disabled ? prev.focus() : next.focus(); };
+      prev.dataset.nav = 'prev';
+      next.dataset.nav = 'next';
+      // El render reemplaza los botones: se enfoca el equivalente del render nuevo (o su alterno si quedó deshabilitado).
+      const move = (target, preferred, fallback) => {
+        deck.go(target);
+        showExpansion(target);
+        const pick = name => expansionDialog.dialog.querySelector(`.expansion-nav [data-nav="${name}"]`);
+        const button = pick(preferred);
+        (button && !button.disabled ? button : pick(fallback))?.focus();
+      };
+      prev.onclick = () => move(index - 1, 'prev', 'next');
+      next.onclick = () => move(index + 1, 'next', 'prev');
       navBox.append(prev, next);
       const links = el('div', null, 'expansion-links');
       const studyButton = el('button', 'Estudiar este tema');
