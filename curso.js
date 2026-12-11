@@ -12,7 +12,9 @@ window.AcademicCourse = {
     { id: '02', title: 'Transformación y gobernanza', date: '2026-12-21', status: 'published',
       summary: 'ETL y ELT, limpieza y estandarización, consultas, políticas y roles de gobernanza.',
       base: 'clases/02/', data: ['config.js', 'temas.js', 'conocimiento.js', 'ampliaciones.js', 'preguntas.js', 'guia-paginas.js'] },
-    { id: '03', title: 'Calidad e integridad', date: '2026-12-28', status: 'planned', summary: 'Dimensiones, reglas e indicadores.' },
+    { id: '03', title: 'Calidad e integridad', date: '2026-12-28', status: 'published',
+      summary: 'Dimensiones de calidad, reglas e indicadores, Quality Gates, integridad, remediación y monitoreo.',
+      base: 'clases/03/', data: ['config.js', 'temas.js', 'conocimiento.js', 'ampliaciones.js', 'preguntas.js', 'guia-paginas.js'] },
     { id: '04', title: 'Integración y arquitectura', date: '2027-01-11', status: 'planned', summary: 'Federación, joins y almacenamiento analítico.' },
     { id: '05', title: 'Gobernanza avanzada e IA', date: '2027-01-18', status: 'planned', summary: 'Calidad para ML, tecnologías emergentes y auditoría.' }
   ],

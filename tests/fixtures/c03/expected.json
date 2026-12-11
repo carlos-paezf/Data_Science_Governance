@@ -1,0 +1,514 @@
+{
+  "_generado_por": "tests/support/c03_reference.py",
+  "antes": {
+    "registros": 13,
+    "completitud": {
+      "celdas": 104,
+      "presentes": 98,
+      "faltantes": [
+        [
+          "C03",
+          "email"
+        ],
+        [
+          "C05",
+          "TotalCharges"
+        ],
+        [
+          "C06",
+          "email"
+        ],
+        [
+          "C07",
+          "tenure"
+        ],
+        [
+          "C08",
+          "gender"
+        ],
+        [
+          "C08",
+          "MonthlyCharges"
+        ]
+      ],
+      "indicador": 94.2,
+      "por_columna": {
+        "customerID": {
+          "presentes": 13,
+          "registros": 13,
+          "indicador": 100.0
+        },
+        "gender": {
+          "presentes": 12,
+          "registros": 13,
+          "indicador": 92.3
+        },
+        "Contract": {
+          "presentes": 13,
+          "registros": 13,
+          "indicador": 100.0
+        },
+        "tenure": {
+          "presentes": 12,
+          "registros": 13,
+          "indicador": 92.3
+        },
+        "MonthlyCharges": {
+          "presentes": 12,
+          "registros": 13,
+          "indicador": 92.3
+        },
+        "TotalCharges": {
+          "presentes": 12,
+          "registros": 13,
+          "indicador": 92.3
+        },
+        "email": {
+          "presentes": 11,
+          "registros": 13,
+          "indicador": 84.6
+        },
+        "Churn": {
+          "presentes": 13,
+          "registros": 13,
+          "indicador": 100.0
+        }
+      },
+      "registros_completos": 8,
+      "indicador_registros": 61.5
+    },
+    "validez": {
+      "evaluadas": 98,
+      "conformes": 95,
+      "no_evaluables": 6,
+      "invalidas": [
+        [
+          "C09",
+          "email",
+          "c09correo.test"
+        ],
+        [
+          "C10",
+          "Contract",
+          "Three year"
+        ],
+        [
+          "C12",
+          "TotalCharges",
+          "1O5.20"
+        ]
+      ],
+      "indicador": 96.9
+    },
+    "consistencia": {
+      "regla": "tenure = 0 -> TotalCharges = 0; tenure >= 1 -> TotalCharges >= MonthlyCharges",
+      "evaluados": 9,
+      "conformes": 8,
+      "no_conformes": [
+        "C11"
+      ],
+      "no_evaluables": [
+        "C05",
+        "C07",
+        "C08",
+        "C12"
+      ],
+      "indicador": 88.9
+    },
+    "exactitud": {
+      "verificables": 8,
+      "confirmados": [
+        "C01",
+        "C02",
+        "C03",
+        "C09",
+        "C11"
+      ],
+      "discrepancias": [
+        "C04",
+        "C06",
+        "C10"
+      ],
+      "sin_verificar": [
+        "C05",
+        "C07",
+        "C08",
+        "C12",
+        "C07·2"
+      ],
+      "detalle": [
+        {
+          "id": "C04",
+          "diferencias": [
+            {
+              "columna": "MonthlyCharges",
+              "lote": "42.30",
+              "referencia": "45.30"
+            }
+          ]
+        },
+        {
+          "id": "C06",
+          "diferencias": [
+            {
+              "columna": "Contract",
+              "lote": "One year",
+              "referencia": "Two year"
+            }
+          ]
+        },
+        {
+          "id": "C10",
+          "diferencias": [
+            {
+              "columna": "Contract",
+              "lote": "Three year",
+              "referencia": "Two year"
+            }
+          ]
+        }
+      ],
+      "indicador": 62.5,
+      "cobertura": 61.5,
+      "por_atributo": {
+        "Contract": {
+          "verificables": 8,
+          "coinciden": 6,
+          "indicador": 75.0
+        },
+        "MonthlyCharges": {
+          "verificables": 8,
+          "coinciden": 7,
+          "indicador": 87.5
+        }
+      }
+    },
+    "unicidad": {
+      "registros": 13,
+      "claves_distintas": 12,
+      "indicador": 92.3,
+      "filas_en_conflicto": [
+        "C07",
+        "C07·2"
+      ]
+    },
+    "opcional_telefono": {
+      "presentes": 8,
+      "indicador": 61.5
+    }
+  },
+  "despues": {
+    "registros": 10,
+    "completitud": {
+      "celdas": 80,
+      "presentes": 75,
+      "faltantes": [
+        [
+          "C03",
+          "email"
+        ],
+        [
+          "C05",
+          "TotalCharges"
+        ],
+        [
+          "C06",
+          "email"
+        ],
+        [
+          "C08",
+          "gender"
+        ],
+        [
+          "C08",
+          "MonthlyCharges"
+        ]
+      ],
+      "indicador": 93.8,
+      "por_columna": {
+        "customerID": {
+          "presentes": 10,
+          "registros": 10,
+          "indicador": 100.0
+        },
+        "gender": {
+          "presentes": 9,
+          "registros": 10,
+          "indicador": 90.0
+        },
+        "Contract": {
+          "presentes": 10,
+          "registros": 10,
+          "indicador": 100.0
+        },
+        "tenure": {
+          "presentes": 10,
+          "registros": 10,
+          "indicador": 100.0
+        },
+        "MonthlyCharges": {
+          "presentes": 9,
+          "registros": 10,
+          "indicador": 90.0
+        },
+        "TotalCharges": {
+          "presentes": 9,
+          "registros": 10,
+          "indicador": 90.0
+        },
+        "email": {
+          "presentes": 8,
+          "registros": 10,
+          "indicador": 80.0
+        },
+        "Churn": {
+          "presentes": 10,
+          "registros": 10,
+          "indicador": 100.0
+        }
+      },
+      "registros_completos": 6,
+      "indicador_registros": 60.0
+    },
+    "validez": {
+      "evaluadas": 75,
+      "conformes": 74,
+      "no_evaluables": 5,
+      "invalidas": [
+        [
+          "C09",
+          "email",
+          "c09correo.test"
+        ]
+      ],
+      "indicador": 98.7
+    },
+    "consistencia": {
+      "regla": "tenure = 0 -> TotalCharges = 0; tenure >= 1 -> TotalCharges >= MonthlyCharges",
+      "evaluados": 8,
+      "conformes": 7,
+      "no_conformes": [
+        "C11"
+      ],
+      "no_evaluables": [
+        "C05",
+        "C08"
+      ],
+      "indicador": 87.5
+    },
+    "exactitud": {
+      "verificables": 8,
+      "confirmados": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C06",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "discrepancias": [],
+      "sin_verificar": [
+        "C05",
+        "C08"
+      ],
+      "detalle": [],
+      "indicador": 100.0,
+      "cobertura": 80.0,
+      "por_atributo": {
+        "Contract": {
+          "verificables": 8,
+          "coinciden": 8,
+          "indicador": 100.0
+        },
+        "MonthlyCharges": {
+          "verificables": 8,
+          "coinciden": 8,
+          "indicador": 100.0
+        }
+      }
+    },
+    "unicidad": {
+      "registros": 10,
+      "claves_distintas": 10,
+      "indicador": 100.0,
+      "filas_en_conflicto": []
+    },
+    "opcional_telefono": {
+      "presentes": 6,
+      "indicador": 60.0
+    }
+  },
+  "cuarentena": [
+    "C07",
+    "C12",
+    "C07"
+  ],
+  "gates_antes": {
+    "completitud": {
+      "indicador": 94.2,
+      "minimo": 95.0,
+      "criticidad": "alta",
+      "resultado": "FAIL"
+    },
+    "validez": {
+      "indicador": 96.9,
+      "minimo": 98.0,
+      "criticidad": "media",
+      "resultado": "FAIL"
+    },
+    "consistencia": {
+      "indicador": 88.9,
+      "minimo": 95.0,
+      "criticidad": "alta",
+      "resultado": "FAIL"
+    },
+    "exactitud": {
+      "indicador": 62.5,
+      "minimo": 95.0,
+      "criticidad": "crítica",
+      "resultado": "FAIL"
+    },
+    "unicidad": {
+      "indicador": 92.3,
+      "minimo": 100.0,
+      "criticidad": "crítica",
+      "resultado": "FAIL"
+    }
+  },
+  "gates_despues": {
+    "completitud": {
+      "indicador": 93.8,
+      "minimo": 95.0,
+      "criticidad": "alta",
+      "resultado": "FAIL"
+    },
+    "validez": {
+      "indicador": 98.7,
+      "minimo": 98.0,
+      "criticidad": "media",
+      "resultado": "PASS"
+    },
+    "consistencia": {
+      "indicador": 87.5,
+      "minimo": 95.0,
+      "criticidad": "alta",
+      "resultado": "FAIL"
+    },
+    "exactitud": {
+      "indicador": 100.0,
+      "minimo": 95.0,
+      "criticidad": "crítica",
+      "resultado": "PASS"
+    },
+    "unicidad": {
+      "indicador": 100.0,
+      "minimo": 100.0,
+      "criticidad": "crítica",
+      "resultado": "PASS"
+    }
+  },
+  "integridad": {
+    "facturas": 9,
+    "pk_facturas_unica": true,
+    "pk_clientes": {
+      "registros": 13,
+      "distintas": 12,
+      "duplicadas": [
+        "C07"
+      ]
+    },
+    "fk_nula": [
+      "F008"
+    ],
+    "fk_evaluadas": 8,
+    "fk_validas": 7,
+    "huerfanas": [
+      "F007"
+    ],
+    "integridad_referencial": 87.5,
+    "dominio_monto_positivo": [
+      "F009"
+    ],
+    "regla_negocio_monto_igual_cargo": [
+      "F002"
+    ]
+  },
+  "monitoreo": {
+    "lotes": [
+      {
+        "lote": "S1",
+        "fecha": "2026-11-02",
+        "completitud_email": 98.0,
+        "integridad_referencial": 100.0,
+        "validez_contract": 99.5,
+        "incumple": []
+      },
+      {
+        "lote": "S2",
+        "fecha": "2026-11-09",
+        "completitud_email": 98.1,
+        "integridad_referencial": 100.0,
+        "validez_contract": 99.5,
+        "incumple": []
+      },
+      {
+        "lote": "S3",
+        "fecha": "2026-11-16",
+        "completitud_email": 98.0,
+        "integridad_referencial": 99.5,
+        "validez_contract": 99.5,
+        "incumple": []
+      },
+      {
+        "lote": "S4",
+        "fecha": "2026-11-23",
+        "completitud_email": 98.0,
+        "integridad_referencial": 100.0,
+        "validez_contract": 99.5,
+        "incumple": []
+      },
+      {
+        "lote": "S5",
+        "fecha": "2026-11-30",
+        "completitud_email": 80.0,
+        "integridad_referencial": 100.0,
+        "validez_contract": 99.5,
+        "incumple": [
+          "completitud_email"
+        ]
+      },
+      {
+        "lote": "S6",
+        "fecha": "2026-12-07",
+        "completitud_email": 80.0,
+        "integridad_referencial": 99.5,
+        "validez_contract": 99.5,
+        "incumple": [
+          "completitud_email"
+        ]
+      },
+      {
+        "lote": "S7",
+        "fecha": "2026-12-14",
+        "completitud_email": 97.6,
+        "integridad_referencial": 100.0,
+        "validez_contract": 99.5,
+        "incumple": []
+      },
+      {
+        "lote": "S8",
+        "fecha": "2026-12-21",
+        "completitud_email": 98.1,
+        "integridad_referencial": 100.0,
+        "validez_contract": 99.5,
+        "incumple": []
+      }
+    ],
+    "lotes_con_incumplimiento": [
+      "S5",
+      "S6"
+    ]
+  }
+}

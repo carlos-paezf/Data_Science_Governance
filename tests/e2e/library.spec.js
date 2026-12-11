@@ -18,11 +18,13 @@ test.describe('Biblioteca', () => {
     await openLib(page);
     const data = await registry(page);
     await expect(page.locator('#status')).toContainText('elementos publicados');
-    await expect(page.locator('#results .group > h2')).toHaveText(['Clase 01 · Adquisición y exploración', 'Clase 02 · Transformación y gobernanza']);
+    const headings = await page.evaluate(() => window.AcademicCourse.classes.filter(c => c.status === 'published').map(c => `Clase ${c.id} · ${c.title}`));
+    expect(headings.length).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('#results .group > h2')).toHaveText(headings);
     const subgroups = page.locator('#results .subgroup > h3');
     expect(await subgroups.count()).toBeGreaterThan(5);
     await expect(page.locator('#results .subgroup h3 a').first()).toHaveAttribute('href', /presentacion\.html\?modo=estudio&tema=/);
-    await expect(page.locator('#clase option')).toHaveText(['Todas', 'Clase 01 · Adquisición y exploración', 'Clase 02 · Transformación y gobernanza']);
+    await expect(page.locator('#clase option')).toHaveText(['Todas', ...headings]);
     await expect(page.locator('#results')).not.toContainText('Clase 99');
     await expect(page.locator('#results')).not.toContainText(/Concepto sintético|Clase 99/);
     expect(data.concepts.length).toBeGreaterThan(40);

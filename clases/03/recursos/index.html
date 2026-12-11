@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recursos · Clase 03</title>
+  <link rel="icon" href="data:,"><style>body{margin:0;background:#000;color:#f5f7fa;font:17px/1.55 Inter,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere}main{max-width:850px;margin:auto;padding:52px 24px}h1{font-size:42px;line-height:1.15}h2{margin-top:38px;color:#66d9ef}h3{margin-top:26px;color:#f5f7fa}a{color:#66d9ef}a:focus-visible{outline:3px solid #66d9ef;outline-offset:3px;border-radius:2px}li{margin:14px 0}.muted{color:#a8b2bf}.note{border-left:3px solid #66d9ef;padding:2px 14px;color:#d5dbe3}.tag{display:inline-block;border:1px solid #66d9ef;border-radius:4px;padding:0 8px;margin-right:6px;font-size:14px;color:#66d9ef;white-space:nowrap}@media (max-width:480px){main{padding:32px 16px}h1{font-size:32px}}</style><main><a href="../../../index.html">← Portal académico</a><h1>Recursos · Clase 03</h1><p class="muted">Calidad e integridad de datos. Verifica siempre la vigencia y los términos de cada sitio externo.</p>
+
+<h2>Material de la clase</h2><ul>
+<li><a href="../guia-repaso.pdf">Guía de repaso y apoyo · PDF</a> — dimensiones de calidad, indicadores, integridad, técnicas de aseguramiento, monitoreo y gobernanza, con fórmulas, código, ejercicios y preguntas con respuesta explicada.</li>
+<li><a href="../laboratorios/calidad_integridad_colab.ipynb">Notebook de evaluación de calidad</a> — se ejecuta en Google Colab sin instalar nada (requiere una cuenta de Google) o en Jupyter local: construye en el propio notebook un lote sintético de 13 registros, calcula los indicadores con numerador y denominador, aplica un Quality Gate y remedia conservando el original.</li>
+<li><a href="../presentacion.html">Presentación de la clase</a> y <a href="../presentacion.html?modo=estudio">modo Estudio</a> — la misma secuencia ampliada para lectura autónoma.</li>
+<li><a href="../../../biblioteca/index.html?clase=03">Biblioteca filtrada por la Clase 03</a> — conceptos, glosario y ampliaciones de esta clase.</li></ul>
+
+<h2>Orientaciones para el diagnóstico de calidad de la Actividad 2.1</h2>
+<p class="note">Estas orientaciones sitúan lo que esta clase aporta al paso de diagnóstico de la actividad (Actividad 2.1, pp. 2–8; el diagnóstico con exactitud, completitud y consistencia en pandas aparece en la p. 3). No resuelven la actividad, no añaden criterios a la rúbrica, no son una plantilla calificable y no sustituyen el documento oficial ni las indicaciones del aula. Si el documento oficial y esta página difieren, prevalece el documento oficial.</p>
+
+<h3>Qué cubre esta clase</h3><ul>
+<li>Identificar problemas de calidad en las fuentes y medirlos con las tres dimensiones que el libro presenta como las más comúnmente aceptadas: exactitud (el libro la llama «precisión (Accuracy)»), completitud y consistencia (Libro institucional, pp. 56–58).</li>
+<li>Documentar la validación, la normalización y la estandarización (Libro institucional, pp. 58–59).</li>
+<li>La actividad pondera 50 % del curso (Actividad 2.1, p. 2; ruta de aprendizaje general, pp. 8–9). La fecha de entrega remite al cronograma académico del aula: el calendario del curso publicado en el portal indica el 19 de enero de 2027, pero confírmala en el aula virtual.</li></ul>
+
+<h3>Preguntas para orientar tu propio diagnóstico</h3>
+<p class="muted">No son criterios de evaluación: son preguntas que ayudan a razonar y a explicar cada cifra.</p><ul>
+<li>¿Qué regla verificable define cada indicador, y cuáles son su numerador y su denominador?</li>
+<li>¿Qué registros no se pueden evaluar y cómo los trataste? Un registro no evaluable sale del denominador: declara el tratamiento.</li>
+<li>¿Con qué referencia verificable comparas la exactitud? Si no existe, ¿qué puedes afirmar y qué no? Informa la cobertura de verificación por separado del resultado.</li>
+<li>¿Qué cambiaste, con qué evidencia y con cuántas filas afectadas? ¿Conservaste el original y puedes reproducir el proceso desde él?</li>
+<li>¿Tu interpretación evita afirmar causas que los datos no prueban y extrapolar a una población?</li></ul>
+
+<h3>Evidencias que conviene conservar</h3><ul>
+<li>El diagnóstico antes y después, con las cifras y su denominador, y la bitácora de decisiones.</li>
+<li>El registro de excepciones o de registros apartados, que muestre que no se borró información sin justificación.</li>
+<li>Una declaración transparente del uso de herramientas de IA: la ruta de aprendizaje establece que debe declararse y no sustituir el trabajo propio.</li></ul>
+
+<h2>Ruta anticipada · <span class="tag">introductoria</span><span class="tag">no obligatoria</span></h2>
+<p class="note">Esta sección es una vista previa para orientarte. <strong>Nada de lo que sigue es requisito de la Clase 03.</strong> Cada tema se trabaja en su clase; aquí solo se indica dónde encaja dentro de la Actividad 2.1.</p><ul>
+<li><strong>Clase 04 · Integración de datos.</strong> Combinar fuentes, y comparar Data Warehouse, Data Lake y virtualización (pasos 6 y 7 de la actividad; Libro institucional, apartado 2.5, pp. 60–71). La integridad referencial de esta clase prepara la unión de tablas.</li>
+<li><strong>Clases 04 y 05 · Agregación y aprendizaje automático.</strong> Agregar datos y aplicar agrupamiento o clasificación supervisada (paso 8). La calidad de los datos condiciona la calidad de los modelos.</li>
+<li><strong>Clase 05 · Inteligencia artificial.</strong> Uso de IA o Blockchain para calidad, trazabilidad, auditoría y monitoreo (paso 9; Libro institucional, apartado 2.6.3, pp. 83–85).</li></ul>
+
+<h2>Documentación externa</h2><ul>
+<li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html" target="_blank" rel="noopener">pandas · Datos faltantes</a> — representación de faltantes (<code>NaN</code>, <code>None</code>, <code>NA</code>) y funciones <code>isna</code>, <code>notna</code> y <code>fillna</code>.</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/merging.html" target="_blank" rel="noopener">pandas · merge e indicador de coincidencia</a> — uniones entre tablas y el parámetro <code>indicator</code>, útil para detectar registros huérfanos.</li>
+<li><a href="https://www.sqlite.org/lang_createtable.html" target="_blank" rel="noopener">SQLite · CREATE TABLE y restricciones</a> — <code>PRIMARY KEY</code>, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> y <code>FOREIGN KEY</code> en el dialecto SQLite.</li></ul>
+
+<h2>Lecturas</h2>
+<p class="muted">Ampliaciones de literatura externa: no son requisito institucional ni forman parte de la rúbrica. Las dimensiones de validez, unicidad y oportunidad, los tipos de integridad de bases de datos, la normalización relacional y las características de ISO/IEC 25012 distintas de las citadas por el libro pertenecen a esta categoría. La norma define un modelo de características; los umbrales y las fórmulas de la clase son didácticos y no se atribuyen a ella.</p><ul>
+<li>DAMA International (2017). <em>DAMA-DMBOK: Data Management Body of Knowledge</em> (2.ª ed.). Technics Publications.</li>
+<li>ISO/IEC 25012:2008. <em>Software engineering — SQuaRE — Data quality model</em>.</li>
+<li>Wang, R. Y. y Strong, D. M. (1996). Beyond accuracy: What data quality means to data consumers. <em>Journal of Management Information Systems</em>, 12(4), 5-33.</li>
+<li>Elmasri, R. y Navathe, S. B. (2016). <em>Fundamentals of Database Systems</em> (7.ª ed.). Pearson.</li>
+<li>Batini, C. y Scannapieco, M. (2016). <em>Data and Information Quality</em>. Springer.</li></ul></main></html>
