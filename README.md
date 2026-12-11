@@ -4,7 +4,7 @@ Plataforma académica estática para la Especialización en Ciencia de Datos.
 
 ## Uso
 
-Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el portal, la Clase 01 ofrece Modo Presentación, Modo Estudio, Guía de repaso y apoyo, laboratorio y biblioteca de recursos. Para GitHub Pages se publica la raíz del repositorio.
+Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el portal, las Clases 01 y 02 ofrecen Modo Presentación, Modo Estudio, Guía de repaso y apoyo, laboratorio y biblioteca de recursos. Para GitHub Pages se publica la raíz del repositorio.
 
 La biblioteca permite buscar conceptos, temas y recursos y consultar el glosario. El progreso es anónimo y permanece en el almacenamiento local del navegador: visitar un tema y marcarlo como estudiado son acciones distintas. El reinicio del portal afecta únicamente la clase indicada; no mide aprendizaje por tiempo de navegación.
 
@@ -46,6 +46,6 @@ Para regenerar todas las guías: `python scripts/build-guide-pdf.py` (o `--confi
 - `biblioteca/`: búsqueda, catálogo por clase/tema y glosario.
 - `progreso.html`: progreso local por clase y tema, con reinicio por clase.
 - `tests/`: unitarias (`tests/unit`), E2E (`tests/e2e`), PDF y clase sintética (`tests/fixtures/clase-99`).
-- `docs/`: arquitectura, estándares, criterios, roadmap y evidencia de fases (`docs/fases/02`).
+- `docs/`: arquitectura, estándares, criterios, roadmap y evidencia de fases (`docs/fases/02`, `docs/fases/03a`).
 
-No se incluyen credenciales, datos personales, calificaciones ni documentos institucionales restringidos. Las clases 02–05 están planificadas; no existen aún enlaces a material no publicado.
+No se incluyen credenciales, datos personales, calificaciones ni documentos institucionales restringidos. Las clases 03–05 están planificadas; no existen aún enlaces a material no publicado.

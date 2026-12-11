@@ -53,7 +53,7 @@ AcademicRegistry.define('01', {
   resources: [
     { id: 'guia-01', name: 'Guía de repaso y apoyo · Clase 01', category: 'Guía', href: 'guia-repaso.pdf', description: 'Profundización académica de la clase en PDF, con índice navegable, diagramas, código y preguntas de repaso.' },
     { id: 'notebook-01', name: 'Notebook de Data Profiling', category: 'Laboratorio', href: 'laboratorios/data_profiling_colab.ipynb', description: 'Laboratorio en Python y Pandas con una muestra sintética y carga manual del CSV de Telco Customer Churn.' },
-    { id: 'recursos-01', name: 'Recursos complementarios de la Clase 01', category: 'Recursos', href: 'recursos/', description: 'Dataset, documentación de Pandas y materiales de análisis exploratorio.' },
+    { id: 'recursos-01', name: 'Recursos complementarios de la Clase 01', category: 'Recursos', href: 'recursos/index.html', description: 'Dataset, documentación de Pandas y materiales de análisis exploratorio.' },
     { id: 'kaggle-telco', name: 'Telco Customer Churn · Kaggle', category: 'Dataset', href: 'https://www.kaggle.com/datasets/blastchar/telco-customer-churn', external: true, description: 'Conjunto público de abandono de clientes de telecomunicaciones utilizado en el caso de la clase. Requiere cuenta en Kaggle para descargar.' },
     { id: 'pandas-docs', name: 'Documentación de Pandas', category: 'Documentación', href: 'https://pandas.pydata.org/docs/', external: true, description: 'Referencia oficial de funciones de carga, inspección y conversión usadas en el laboratorio.' }
   ]

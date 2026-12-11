@@ -4,7 +4,7 @@ import { test, expect, openDeck, registry, PREFIX, P01, P99 } from './helpers.js
 const ready = page => page.locator('body[data-ready="true"]').waitFor();
 
 test.describe('Portal', () => {
-  test('01 · el portal lista 5 clases: la 01 con enlaces y la 02–05 planificadas sin enlaces', async ({ page }) => {
+  test('01 · el portal lista 5 clases: la 01 y la 02 con enlaces y la 03–05 planificadas sin enlaces', async ({ page }) => {
     await page.goto('index.html');
     await ready(page);
     await expect(page.locator('#classes article.class')).toHaveCount(5);
@@ -16,7 +16,11 @@ test.describe('Portal', () => {
     const labels = await c01.locator('.links a').allInnerTexts();
     expect(labels).toEqual(expect.arrayContaining(['Modo Presentación', 'Modo Estudio', 'Guía de repaso y apoyo · PDF', 'Laboratorio', 'Recursos', 'Biblioteca de la clase']));
     await expect(c01.getByRole('link', { name: 'Modo Presentación' })).toHaveAttribute('href', 'clases/01/presentacion.html');
-    for (const id of ['02', '03', '04', '05']) {
+    const c02 = page.locator('#clase-02');
+    await expect(c02).toHaveClass(/published/);
+    expect(await c02.locator('.links a').allInnerTexts()).toEqual(expect.arrayContaining(['Modo Presentación', 'Modo Estudio', 'Guía de repaso y apoyo · PDF', 'Laboratorio', 'Recursos', 'Biblioteca de la clase']));
+    await expect(c02.getByRole('link', { name: 'Modo Presentación' })).toHaveAttribute('href', 'clases/02/presentacion.html');
+    for (const id of ['03', '04', '05']) {
       const c = page.locator(`#clase-${id}`);
       await expect(c).toHaveClass(/planned/);
       await expect(c).toContainText('PLANIFICADA');
@@ -40,10 +44,13 @@ test.describe('Portal', () => {
     }
     await page.goto('biblioteca/index.html');
     await ready(page);
-    await page.locator('#q').fill('Concepto sintético');
-    await expect(page.locator('#status')).toContainText('No hay resultados');
+    // «sintético» aparece en la Clase 02 (dataset sintético): se exige que ningún resultado sea de la clase 99.
+    await page.locator('#q').fill('Concepto sintético A');
+    await expect(page.locator('#status')).not.toContainText('elementos publicados');
+    await expect(page.locator('#results')).not.toContainText(/Concepto sintético A|Clase 99/);
     await page.locator('#q').fill('Clase 99');
-    await expect(page.locator('#status')).toContainText('No hay resultados');
+    await expect(page.locator('#status')).not.toContainText('Concepto sintético A');
+    await expect(page.locator('#results')).not.toContainText(/Concepto sintético|Clase 99 ·|Tema alfa/);
     await page.goto('biblioteca/index.html?concepto=sint-concepto-a');
     await ready(page);
     await expect(page.locator('#detail h2')).toHaveText('Concepto no encontrado');
@@ -52,7 +59,9 @@ test.describe('Portal', () => {
     await expect(page.locator('#glossary dt')).toHaveCount(0);
     await page.goto('progreso.html');
     await ready(page);
-    await expect(page.locator('.progress-class')).toHaveCount(1);
+    // Una tarjeta por clase publicada (01 y 02), ninguna para la 99.
+    await expect(page.locator('.progress-class')).toHaveCount(2);
+    await expect(page.locator('main')).not.toContainText('Clase 99');
   });
 });
 

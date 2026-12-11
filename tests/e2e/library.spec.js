@@ -1,5 +1,5 @@
 // Biblioteca, glosario y buscador (puntos 18-22, y 23 para ?concepto).
-import { test, expect, registry, storageKeys } from './helpers.js';
+import { test, expect, registry, storageKeys, publishedConceptCount } from './helpers.js';
 
 const LIB = 'biblioteca/index.html';
 const GLOS = 'biblioteca/glosario.html';
@@ -18,11 +18,11 @@ test.describe('Biblioteca', () => {
     await openLib(page);
     const data = await registry(page);
     await expect(page.locator('#status')).toContainText('elementos publicados');
-    await expect(page.locator('#results .group > h2')).toHaveText(['Clase 01 · Adquisición y exploración']);
+    await expect(page.locator('#results .group > h2')).toHaveText(['Clase 01 · Adquisición y exploración', 'Clase 02 · Transformación y gobernanza']);
     const subgroups = page.locator('#results .subgroup > h3');
     expect(await subgroups.count()).toBeGreaterThan(5);
     await expect(page.locator('#results .subgroup h3 a').first()).toHaveAttribute('href', /presentacion\.html\?modo=estudio&tema=/);
-    await expect(page.locator('#clase option')).toHaveText(['Todas', 'Clase 01 · Adquisición y exploración']);
+    await expect(page.locator('#clase option')).toHaveText(['Todas', 'Clase 01 · Adquisición y exploración', 'Clase 02 · Transformación y gobernanza']);
     await expect(page.locator('#results')).not.toContainText('Clase 99');
     await expect(page.locator('#results')).not.toContainText(/Concepto sintético|Clase 99/);
     expect(data.concepts.length).toBeGreaterThan(40);
@@ -120,9 +120,9 @@ test.describe('Biblioteca', () => {
 test.describe('Glosario', () => {
   test('19a · lista todos los conceptos publicados, con letras de índice y sin la clase 99', async ({ page }) => {
     await openGlos(page);
-    const data = await registry(page);
-    await expect(page.locator('#glossary dt')).toHaveCount(data.concepts.length);
-    await expect(page.locator('#status')).toHaveText(`${data.concepts.length} términos.`);
+    const total = await publishedConceptCount(page);
+    await expect(page.locator('#glossary dt')).toHaveCount(total);
+    await expect(page.locator('#status')).toHaveText(`${total} términos.`);
     expect(await page.locator('#letters a').count()).toBeGreaterThan(5);
     await expect(page.locator('#glossary')).not.toContainText(/Concepto sintético|Clase 99/);
   });
@@ -142,8 +142,7 @@ test.describe('Glosario', () => {
     await expect(page.locator('#status')).toContainText('Ningún término coincide');
     await expect(page.locator('#glossary dt')).toHaveCount(0);
     await page.getByRole('button', { name: 'Limpiar' }).click();
-    const data = await registry(page);
-    await expect(page.locator('#glossary dt')).toHaveCount(data.concepts.length);
+    await expect(page.locator('#glossary dt')).toHaveCount(await publishedConceptCount(page));
   });
 
   test('19c · ?termino= resalta y enfoca el término; los relacionados navegan; enlaces de ficha y clase', async ({ page, request }) => {

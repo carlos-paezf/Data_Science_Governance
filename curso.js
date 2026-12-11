@@ -9,7 +9,9 @@ window.AcademicCourse = {
     { id: '01', title: 'Adquisición y exploración', date: '2026-12-14', status: 'published',
       summary: 'Fuentes, ciclo de vida, Batch vs. Streaming, almacenamiento y Data Profiling.',
       base: 'clases/01/', data: ['config.js', 'temas.js', 'conocimiento.js', 'ampliaciones.js', 'preguntas.js', 'guia-paginas.js'] },
-    { id: '02', title: 'Transformación y gobernanza', date: '2026-12-21', status: 'planned', summary: 'ETL, limpieza, consultas y roles.' },
+    { id: '02', title: 'Transformación y gobernanza', date: '2026-12-21', status: 'published',
+      summary: 'ETL y ELT, limpieza y estandarización, consultas, políticas y roles de gobernanza.',
+      base: 'clases/02/', data: ['config.js', 'temas.js', 'conocimiento.js', 'ampliaciones.js', 'preguntas.js', 'guia-paginas.js'] },
     { id: '03', title: 'Calidad e integridad', date: '2026-12-28', status: 'planned', summary: 'Dimensiones, reglas e indicadores.' },
     { id: '04', title: 'Integración y arquitectura', date: '2027-01-11', status: 'planned', summary: 'Federación, joins y almacenamiento analítico.' },
     { id: '05', title: 'Gobernanza avanzada e IA', date: '2027-01-18', status: 'planned', summary: 'Calidad para ML, tecnologías emergentes y auditoría.' }

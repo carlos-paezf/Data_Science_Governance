@@ -44,4 +44,4 @@ Requisito transversal de `AGENTS.md`: cronómetros por clase y tema con `Academi
 - ADV-09: sin prueba automática bajo `file://` (verificado a mano); `tests/fixtures/` se publicaría en Pages si se despliega la raíz.
 - Observación de re-verificación: si faltan `temas.js`, `conocimiento.js`, `preguntas.js` o `guia-paginas.js`, la presentación se degrada sin aviso (no pasa por el cargador).
 - ACA-23, ACA-28 y parte de ACA-14: comprobación adicional en el validador, reestructuración editorial de ampliaciones densas y referencias externas en tres ampliaciones.
-- CI definido pero no ejecutado en GitHub (sin push autorizado); E2E solo en Chromium.
+- E2E solo en Chromium. (CI ejecutado en GitHub en verde sobre `a96136b` tras el push autorizado; PR #2 fusionado como `58424e9`.)

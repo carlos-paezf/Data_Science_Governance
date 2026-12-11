@@ -26,6 +26,8 @@ export const test = base.extend({
 export const norm = s => String(s ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Lee el registro de una clase en la página actual. */
+// Número de conceptos de todas las clases publicadas cargadas en la página (biblioteca, glosario).
+export const publishedConceptCount = page => page.evaluate(() => window.AcademicCourse.classes.filter(c => c.status === 'published').reduce((n, c) => n + ((window.AcademicRegistry.get(c.id) || {}).concepts || []).length, 0));
 export const registry = (page, id = '01') => page.evaluate(classId => JSON.parse(JSON.stringify(window.AcademicRegistry.get(classId))), id);
 
 /** Abre la presentación de la clase 01 y espera a que el motor esté montado. */
