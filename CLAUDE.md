@@ -42,6 +42,8 @@ Portal estático para la asignatura *Adquisición, Gestión y Gobernanza de Dato
 - Bloques admitidos en ampliaciones: `p`, `h`, `list`, `table`, `code`, `flow`, `callout`, `question`, `references`, `formula`; negrita `**…**` y código `` `…` `` en línea.
 - Tras editar datos de una clase: `node tests/support/validate-content.mjs`.
 - Tras editar `guia-repaso.md`: `python scripts/build-guide-pdf.py` (regenera PDF, alias y `guia-paginas.js`).
+- Las cifras de simulaciones salen de una fuente canónica (`tests/fixtures/<cNN>/dataset.json`) y de una referencia independiente (`tests/support/<cNN>_reference.py --check` → `expected.json`); el contenido no escribe cifras a mano. Los generadores de una clase se versionan en `scripts/` (nunca solo en `tmp/`); el código de las guías se comprueba con `python scripts/verify-guide-code.py <NN>`.
+- La escala del escenario usa el bloque contenedor inicial (`clientWidth`), no `innerWidth`; los cambios de maquetación se prueban con emulación móvil real (`tests/e2e/mobile.spec.js`).
 
 ## Git
 
