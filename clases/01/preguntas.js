@@ -194,7 +194,7 @@ AcademicRegistry.define('01', { questions: [
       },
       {
         "text": "Un contrato de datos con unidad y versión que bloquee mezclas",
-        "feedback": "Correcto: la unidad es semántica y solo un contrato versionado, con regla asociada, permite detectar el cambio."
+        "feedback": "Correcto: la unidad es semántica; el contrato versionado la declara y, junto con un control de plausibilidad (rango o distribución esperada), permite detectar un cambio silencioso."
       }
     ],
     "answer": 3,
@@ -331,7 +331,7 @@ AcademicRegistry.define('01', { questions: [
     "slide": "formatos",
     "difficulty": "intermedia",
     "type": "codigo",
-    "prompt": "El archivo `clientes.csv` tiene una columna `cod` con el valor `00123` en la primera fila. Se leen dos versiones, A sin parámetros y B con `dtype`. ¿Qué imprime el código y por qué?",
+    "prompt": "El archivo `clientes.csv` tiene una columna `cod` cuyas filas contienen solo dígitos, con el valor `00123` en la primera fila. Con pandas 2.x o 3.x se leen dos versiones, A sin parámetros y B con `dtype`. ¿Qué imprime el código y por qué?",
     "code": {
       "language": "python",
       "source": "import pandas as pd\na = pd.read_csv(\"clientes.csv\")\nb = pd.read_csv(\"clientes.csv\", dtype={\"cod\": \"string\"})\nprint(a[\"cod\"][0], b[\"cod\"][0])"
@@ -342,7 +342,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "Correcto: sin `dtype` pandas infiere un entero; declarar `string` preserva el identificador tal como viene."
       },
       {
-        "text": "Imprime `00123 00123`: pandas siempre conserva el texto original",
+        "text": "Imprime `00123 00123`: pandas conserva el texto original al leer",
         "feedback": "Pandas infiere tipos al leer; un valor con apariencia numérica se convierte en entero y pierde los ceros iniciales."
       },
       {
@@ -371,7 +371,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "Correcto: el valor puede ser una devolución o un ajuste legítimo; el significado define si es anomalía."
       },
       {
-        "text": "Eliminar el registro, porque un importe negativo siempre es un error",
+        "text": "Eliminar el registro, porque un importe negativo es un error de captura",
         "feedback": "No siempre lo es: eliminar sin evidencia puede borrar devoluciones válidas y sesgar los totales."
       },
       {
@@ -665,11 +665,11 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "Invierte las necesidades: el lote nocturno no cumple una alerta de segundos."
       },
       {
-        "text": "(a) y (b) flujo continuo, porque streaming siempre es mejor",
+        "text": "(a) y (b) flujo continuo, porque streaming es la opción más moderna",
         "feedback": "Streaming añade complejidad (estado, orden, reentrega) que el informe mensual no justifica."
       },
       {
-        "text": "(a) y (b) lote, porque siempre cuesta menos",
+        "text": "(a) y (b) lote, porque el lote es la opción de menor costo",
         "feedback": "El costo depende de recursos y operación; además un lote no cumple la latencia exigida por la alerta."
       }
     ],
@@ -683,7 +683,7 @@ AcademicRegistry.define('01', { questions: [
     "slide": "almacenamiento",
     "difficulty": "basica",
     "type": "aplicacion",
-    "prompt": "Se registran pagos individuales con alta frecuencia y garantías transaccionales. ¿Qué patrón de carga responde mejor?",
+    "prompt": "Un sistema registra miles de pagos individuales por hora; cada operación toca pocas filas, debe quedar completa o no registrarse y se confirma en milisegundos. ¿Qué patrón de carga responde mejor?",
     "options": [
       {
         "text": "OLAP, orientado a agregar grandes históricos",
@@ -770,14 +770,14 @@ AcademicRegistry.define('01', { questions: [
     "slide": "consulta-prediccion",
     "difficulty": "avanzada",
     "type": "codigo",
-    "prompt": "La consulta cuenta abandonos por tipo de contrato en una tabla con una fila por cliente. Resultado (ilustrativo): mensual 90 abandonos; anual 60. Los registros totales son 600 mensuales y 200 anuales. ¿Qué conclusión es correcta?",
+    "prompt": "La consulta cuenta abandonos por tipo de contrato en una tabla con una fila por cliente. Resultado (ilustrativo): mensual 60 abandonos; anual 90. Los registros totales son 200 mensuales y 900 anuales. ¿Qué conclusión es correcta?",
     "code": {
       "language": "sql",
       "source": "SELECT tipo_contrato, COUNT(*) AS abandonos\nFROM clientes\nWHERE abandono = 'Yes'\nGROUP BY tipo_contrato;"
     },
     "options": [
       {
-        "text": "El grupo mensual abandona más, porque acumula 90 abandonos frente a 60",
+        "text": "El grupo anual abandona más, porque acumula 90 abandonos frente a 60",
         "feedback": "Compara conteos absolutos entre grupos de distinto tamaño; la tasa exige dividir por el total de cada grupo."
       },
       {
@@ -785,12 +785,12 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "La consulta solo cuenta registros con abandono; no calcula ninguna tasa."
       },
       {
-        "text": "La tasa anual es 40 %, porque aporta 60 de los 150 abandonos",
+        "text": "La tasa mensual es 40 %, porque aporta 60 de los 150 abandonos",
         "feedback": "Es la participación en el total de abandonos, no la tasa; la tasa usa el total de registros del grupo."
       },
       {
-        "text": "El grupo anual tiene la mayor tasa: 30 % frente a 15 %",
-        "feedback": "Correcto: 60 / 200 = 30 % y 90 / 600 = 15 %; el denominador cambia la comparación."
+        "text": "El grupo mensual tiene la mayor tasa: 30 % frente a 10 %",
+        "feedback": "Correcto: 60 / 200 = 30 % y 90 / 900 = 10 %; el denominador cambia la comparación."
       }
     ],
     "answer": 3,
@@ -972,7 +972,7 @@ AcademicRegistry.define('01', { questions: [
       },
       {
         "text": "Resume cuatro clientes distintos, pues `count` cuenta entidades",
-        "feedback": "`count` cuenta valores no nulos, no entidades; C02 aporta dos de ellos con el mismo valor."
+        "feedback": "`count` cuenta valores no nulos, no entidades; C02 aporta tres de ellos (85, 85 y 90)."
       },
       {
         "text": "Trata los dos valores no convertibles como cero, y por eso la media es 82,50",
@@ -1197,5 +1197,411 @@ AcademicRegistry.define('01', { questions: [
     "answer": 3,
     "justification": "Fuente, mecanismo, formato y destino son capas distintas, y confundirlas dificulta el diagnóstico. Si el archivo trae menos filas que el origen, el primer sospechoso es la extracción: filtros, corte y permisos. Registrar parámetros y conteos en la adquisición permite hacer esa comprobación.",
     "concept": "trazabilidad"
+  },
+  {
+    "id": "fund-05",
+    "topic": "fund",
+    "slide": "introduccion",
+    "difficulty": "basica",
+    "type": "conceptual",
+    "prompt": "En el proyecto de abandono de clientes, el equipo debe definir quién autoriza el uso del cargo mensual y por cuánto tiempo. ¿Qué perspectiva responde esa pregunta?",
+    "options": [
+      {
+        "text": "Gobernanza de datos: quién decide y con qué reglas",
+        "feedback": "Correcto: autorizar el uso y fijar plazos y responsabilidades es una decisión de gobernanza."
+      },
+      {
+        "text": "Ciencia de datos, que fija qué evidencia sustenta una decisión",
+        "feedback": "Se ocupa de la evidencia analítica; no establece quién autoriza el uso de un dato."
+      },
+      {
+        "text": "Ingeniería de datos, que construye los procesos de extracción",
+        "feedback": "Construye cómo llega el dato; las reglas de uso y los responsables se definen fuera de esos procesos."
+      },
+      {
+        "text": "Gestión de datos, centrada en elegir el algoritmo de predicción",
+        "feedback": "La gestión conserva y recupera los datos; elegir el algoritmo corresponde al análisis, no a la gestión."
+      }
+    ],
+    "answer": 0,
+    "justification": "Las cuatro perspectivas responden preguntas distintas: la ciencia de datos, qué evidencia sustenta la decisión; la ingeniería, cómo llega el dato; la gestión, cómo se conserva y recupera; la gobernanza, quién decide y con qué reglas.",
+    "concept": "adquisicion"
+  },
+  {
+    "id": "src-05",
+    "topic": "src",
+    "slide": "formatos",
+    "difficulty": "basica",
+    "type": "conceptual",
+    "prompt": "Se recibe un archivo de clientes donde cada registro trae `id`, `cargo` y una lista variable de `servicios`, y solo algunos incluyen un objeto `contrato`. ¿Cómo se clasifican estos datos?",
+    "options": [
+      {
+        "text": "Estructurados, porque todos los registros comparten un campo `id`",
+        "feedback": "Un campo común no basta: las listas y los objetos opcionales no encajan en columnas fijas con tipos propios de una tabla."
+      },
+      {
+        "text": "No estructurados, porque no están organizados en una tabla",
+        "feedback": "No estar en una tabla no implica ausencia de estructura: las claves y la jerarquía son explícitas y se pueden validar."
+      },
+      {
+        "text": "Semiestructurados: claves y jerarquía explícitas",
+        "feedback": "Correcto: la organización está dada por claves y anidamiento, y admite campos que no aparecen en todos los registros."
+      },
+      {
+        "text": "No se pueden clasificar sin conocer el tamaño del archivo",
+        "feedback": "El tamaño no define la organización; la clasificación depende de cómo se representan los datos."
+      }
+    ],
+    "answer": 2,
+    "justification": "La clasificación describe cómo se organizan los datos, no su calidad. Un JSON con listas y campos opcionales es semiestructurado: tiene estructura validable sin ser una tabla relacional.",
+    "concept": "datos-semiestructurados"
+  },
+  {
+    "id": "src-06",
+    "topic": "src",
+    "slide": "formatos",
+    "difficulty": "intermedia",
+    "type": "resultados",
+    "prompt": "Cada uno de 1.000 clientes tiene cargo 70 y dos servicios. Se aplana el JSON con `explode(\"servicios\")` y se suma la columna `cargo` de la tabla resultante. ¿Qué suma se obtiene y qué significa?",
+    "options": [
+      {
+        "text": "140.000: el cargo se repite por servicio, el doble del real",
+        "feedback": "Correcto: al pasar a granularidad cliente-servicio el cargo del cliente se repite en cada fila."
+      },
+      {
+        "text": "70.000, porque `explode` no repite los demás campos de la fila",
+        "feedback": "`explode` copia los campos restantes en cada fila nueva; por eso el cargo se multiplica."
+      },
+      {
+        "text": "70.000, porque Pandas detecta que el cargo pertenece al cliente y no al servicio",
+        "feedback": "Pandas no conoce la semántica de las columnas; suma lo que hay en las filas, sin advertencia alguna."
+      },
+      {
+        "text": "2.000, porque se suman los servicios y no el cargo",
+        "feedback": "Se está sumando la columna `cargo`; el número de filas de servicios no interviene en esa suma."
+      }
+    ],
+    "answer": 0,
+    "justification": "El cargo es un atributo del cliente. Si la fila pasa a ser cliente-servicio y se suma sin cuidado, se sobreestima el ingreso sin ningún error técnico. Se corrige agregando a la unidad correcta antes de sumar o separando clientes y servicios en dos tablas.",
+    "concept": "json"
+  },
+  {
+    "id": "acq-05",
+    "topic": "acq",
+    "slide": "fuentes",
+    "difficulty": "intermedia",
+    "type": "caso",
+    "prompt": "Dos tableros muestran el mismo cargo mensual de un cliente y un analista lo toma como confirmación independiente, aunque ambos se alimentan de copias del mismo CRM. ¿Qué debe hacer para evaluar esa confirmación?",
+    "options": [
+      {
+        "text": "Aceptarla, porque dos coincidencias reducen la probabilidad de error",
+        "feedback": "Si comparten origen también comparten sus errores; la coincidencia no es una confirmación independiente."
+      },
+      {
+        "text": "Descartar ambos tableros, porque las copias son defectuosas por naturaleza",
+        "feedback": "Copiar no es un defecto; el problema es la dependencia entre las dos cifras, no la existencia de copias."
+      },
+      {
+        "text": "Verificar que ambos tableros usen el mismo formato de archivo",
+        "feedback": "El formato no dice de qué sistema proviene el dato ni si las fuentes son independientes."
+      },
+      {
+        "text": "Revisar linaje y trazabilidad y contrastar con otra fuente",
+        "feedback": "Correcto: el linaje muestra las dependencias y la trazabilidad deja evidencia de la extracción; la confirmación exige una fuente distinta."
+      }
+    ],
+    "answer": 3,
+    "justification": "Una exportación y el sistema que la origina no son fuentes independientes. El linaje (mapa de dependencias) y la trazabilidad (registro de la extracción) permiten reconocer esa dependencia y decidir qué fuente prevalece.",
+    "concept": "linaje"
+  },
+  {
+    "id": "acq-06",
+    "topic": "acq",
+    "slide": "adquisicion",
+    "difficulty": "intermedia",
+    "type": "aplicacion",
+    "prompt": "Para poder reproducir y auditar una extracción mensual desde el sistema de facturación, ¿qué evidencias conviene registrar?",
+    "options": [
+      {
+        "text": "Solo el nombre del archivo, su tamaño en kilobytes y la carpeta donde se guardó",
+        "feedback": "Describen el contenedor; no permiten repetir la extracción ni saber qué filtros se aplicaron."
+      },
+      {
+        "text": "Fuente, fecha de corte, parámetros, conteo de registros y versión del esquema",
+        "feedback": "Correcto: con ellos se puede repetir la extracción y comprobar que el resultado coincide."
+      },
+      {
+        "text": "Únicamente el código HTTP de respuesta y la hora en que terminó la ejecución",
+        "feedback": "El éxito del transporte no demuestra que los datos recibidos sean los esperados ni completos."
+      },
+      {
+        "text": "Una captura del tablero final y el nombre del analista que lo consultó",
+        "feedback": "Documentan el resultado y a quien lo vio, no la extracción que lo produjo."
+      }
+    ],
+    "answer": 1,
+    "justification": "Una extracción reproducible deja constancia de la fuente, el corte, los parámetros y filtros, el conteo, la versión del esquema y el responsable. Sin esa evidencia, un faltante no se puede localizar.",
+    "concept": "trazabilidad"
+  },
+  {
+    "id": "quality-04",
+    "topic": "quality",
+    "slide": "calidad",
+    "difficulty": "intermedia",
+    "type": "caso",
+    "prompt": "El contrato exige entregar el cierre dentro de 5 días naturales. El archivo llega a los 9 días, con columnas completas, tipos correctos y sin duplicados. ¿Qué dimensión de calidad se incumple?",
+    "options": [
+      {
+        "text": "Completitud, porque faltan registros del cierre",
+        "feedback": "El archivo trae todas las columnas completas; el defecto está en el momento de entrega, no en los valores."
+      },
+      {
+        "text": "Unicidad, porque el cierre aparece repetido",
+        "feedback": "No hay duplicados; las claves son únicas y eso no se ve afectado por el retraso."
+      },
+      {
+        "text": "Oportunidad: el dato no está disponible cuando se necesita",
+        "feedback": "Correcto: la oportunidad mide si el dato está disponible y vigente dentro del plazo acordado."
+      },
+      {
+        "text": "Validez, porque la fecha de entrega tiene un formato incorrecto",
+        "feedback": "El formato de la fecha puede ser correcto; lo incumplido es el plazo, no la forma del valor."
+      }
+    ],
+    "answer": 2,
+    "justification": "Cada dimensión responde una pregunta distinta. Aquí el contenido es completo, válido y único, pero llegó después del plazo: se incumple la oportunidad, vinculada con el SLA de frescura del contrato.",
+    "concept": "calidad-datos"
+  },
+  {
+    "id": "store-05",
+    "topic": "store",
+    "slide": "almacenamiento",
+    "difficulty": "intermedia",
+    "type": "resultados",
+    "prompt": "Una tabla de pagos está particionada en cuatro archivos trimestrales del mismo tamaño. Una consulta filtra por la columna de partición y pide solo el cuarto trimestre. En un modelo simplificado, sin compresión ni metadatos, ¿qué fracción de los datos se lee?",
+    "options": [
+      {
+        "text": "Aproximadamente el 25 %, porque se omiten los otros tres trimestres",
+        "feedback": "Correcto: con partición por trimestre y filtro por esa columna, el motor puede leer solo uno de los cuatro archivos."
+      },
+      {
+        "text": "El 100 %, porque el filtro se aplica después de leer todos los archivos",
+        "feedback": "Con el filtro sobre la columna de partición el motor puede omitir archivos antes de leerlos."
+      },
+      {
+        "text": "El 75 %, porque se leen los tres trimestres que no se pidieron",
+        "feedback": "Invierte la lógica: se omiten los trimestres no solicitados, no se leen."
+      },
+      {
+        "text": "El 4 %, porque se lee una fila de cada cien del archivo",
+        "feedback": "No hay relación entre el número de particiones y esa proporción de filas."
+      }
+    ],
+    "answer": 0,
+    "justification": "El particionado reduce la lectura cuando la consulta filtra por la columna de partición. Es un modelo ilustrativo: en la práctica influyen metadatos, tamaño de archivos y compresión.",
+    "concept": "almacenamiento-columnar"
+  },
+  {
+    "id": "profile-08",
+    "topic": "profile",
+    "slide": "laboratorio-perfilamiento",
+    "difficulty": "avanzada",
+    "type": "resultados",
+    "prompt": "En la muestra, los cargos convertibles son 70, 85, 85 y 90, con Q1 = 81,25 y Q3 = 86,25. Aplicando el criterio IQR con factor 1,5, ¿qué ocurre con el valor 70?",
+    "options": [
+      {
+        "text": "Queda dentro de los límites 73,75 y 93,75, por lo que no se señala",
+        "feedback": "El límite inferior es 73,75 y 70 queda por debajo, de modo que sí se señala."
+      },
+      {
+        "text": "Se elimina porque el criterio lo identifica como un error de captura",
+        "feedback": "El criterio IQR es una señal estadística, no una prueba de error ni una regla de negocio."
+      },
+      {
+        "text": "No puede evaluarse, porque con cuatro valores no se calculan cuartiles",
+        "feedback": "Los cuartiles se calculan igual; lo que ocurre es que su utilidad es limitada con pocas observaciones."
+      },
+      {
+        "text": "Se señala como posible atípico, aunque sigue siendo un cargo plausible",
+        "feedback": "Correcto: IQR = 5, límite inferior 73,75; la decisión sobre 70 requiere una regla de negocio."
+      }
+    ],
+    "answer": 3,
+    "justification": "IQR = Q3 − Q1 = 5, y los límites son 81,25 − 7,5 = 73,75 y 86,25 + 7,5 = 93,75. Un valor señalado merece revisión, no eliminación automática.",
+    "concept": "estadistica-descriptiva"
+  },
+  {
+    "id": "profile-09",
+    "topic": "profile",
+    "slide": "perfilamiento",
+    "difficulty": "basica",
+    "type": "conceptual",
+    "prompt": "Un equipo revisa tipos, nulos y número de columnas; luego compara rangos y repeticiones de cada columna; por último comprueba si cada `customerID` de la factura existe en el maestro de clientes. ¿Qué niveles de Data Profiling recorrió, en ese orden?",
+    "options": [
+      {
+        "text": "Relaciones, contenido y estructura, de mayor a menor alcance",
+        "feedback": "Invierte el orden: la revisión de tipos y columnas es estructural y la de claves entre tablas es de relaciones."
+      },
+      {
+        "text": "Estructural, de contenido y de relaciones",
+        "feedback": "Correcto: primero la forma, luego los valores de cada columna y al final los vínculos entre tablas."
+      },
+      {
+        "text": "Descriptivo, exploratorio y predictivo, según la pregunta analítica",
+        "feedback": "Son tipos de pregunta analítica, no niveles de perfilamiento."
+      },
+      {
+        "text": "Técnico, semántico y de negocio, según el tipo de control",
+        "feedback": "Corresponden a clases de control de calidad, no a niveles de perfilamiento."
+      }
+    ],
+    "answer": 1,
+    "justification": "El perfilamiento recorre tres niveles: estructural (columnas, tipos, nulos), de contenido (rangos, repeticiones, distribución) y de relaciones (claves y dependencias entre tablas).",
+    "concept": "data-profiling"
+  },
+  {
+    "id": "stream-09",
+    "topic": "stream",
+    "slide": "batch-streaming",
+    "difficulty": "avanzada",
+    "type": "resultados",
+    "prompt": "Con ventanas fijas de 5 s, E03 ocurre en el segundo 6 y es el mayor tiempo de evento visto. E04 ocurrió en el 4 y llega en el 8. Con retraso permitido de 1 s, ¿qué ocurre con E04?",
+    "options": [
+      {
+        "text": "La marca vale 5, la ventana [0, 5) ya cerró y E04 es tardío",
+        "feedback": "Correcto: 6 − 1 = 5 alcanza el límite superior de la ventana, así que E04 llega después del cierre."
+      },
+      {
+        "text": "La marca vale 1 y la ventana sigue abierta, de modo que E04 se cuenta en [0, 5)",
+        "feedback": "Eso ocurriría con un retraso permitido de 5 s; con 1 s la ventana ya está cerrada."
+      },
+      {
+        "text": "E04 pasa a la ventana [5, 10) porque se asigna por tiempo de recepción",
+        "feedback": "Si se agrega por tiempo de evento, E04 pertenece a [0, 5) aunque llegue después."
+      },
+      {
+        "text": "E04 se descarta de forma automática en cualquier motor de flujo",
+        "feedback": "Descartar es una política posible, pero debe declararse; también puede actualizarse el resultado o derivarse a revisión."
+      }
+    ],
+    "answer": 0,
+    "justification": "La marca de agua = mayor tiempo de evento visto − retraso permitido. Con 1 s vale 5 y cierra [0, 5); con 5 s valdría 1 y E04 se incorporaría. Más retraso da resultados más completos pero los publica más tarde.",
+    "concept": "watermark"
+  },
+  {
+    "id": "stream-10",
+    "topic": "stream",
+    "slide": "batch-streaming",
+    "difficulty": "intermedia",
+    "type": "caso",
+    "prompt": "Un consumidor con entrega al menos una vez guarda un checkpoint cada 100 eventos. Procesa del 101 al 130 sumando importes en una tabla, falla y reinicia desde el checkpoint. ¿Qué ocurre con el total y cómo se evita el error?",
+    "options": [
+      {
+        "text": "Nada: el checkpoint garantiza que los eventos 101 a 130 no se repitan",
+        "feedback": "El checkpoint restaura la posición 100, de modo que esos eventos se leen otra vez."
+      },
+      {
+        "text": "Se pierden los eventos 101 a 130, por lo que hay que ampliar el buffer",
+        "feedback": "No se pierden: se reprocesan desde la última posición guardada, y un buffer mayor no cambia eso."
+      },
+      {
+        "text": "Se reprocesan del 101 al 130 y se duplica la suma; se evita con idempotencia",
+        "feedback": "Correcto: reconocer los identificadores ya aplicados evita que la reentrega repita el efecto."
+      },
+      {
+        "text": "El total se duplica completo y la única salida es pasar a entrega a lo sumo una vez",
+        "feedback": "Solo se repiten los eventos posteriores al checkpoint, y a lo sumo una vez admite pérdidas."
+      }
+    ],
+    "answer": 2,
+    "justification": "El checkpoint permite reanudar, pero reprocesa lo posterior a la posición guardada. Combinar entrega al menos una vez con idempotencia es la forma práctica de que el efecto ocurra una sola vez dentro de una frontera declarada.",
+    "concept": "checkpoint-recuperacion"
+  },
+  {
+    "id": "stream-11",
+    "topic": "stream",
+    "slide": "capacidad-cola",
+    "difficulty": "intermedia",
+    "type": "arquitectura",
+    "prompt": "Un consumidor procesa 6 eventos por segundo y recibe 10 de forma sostenida. Alguien propone ampliar el buffer. ¿Qué valoración es correcta?",
+    "options": [
+      {
+        "text": "Resuelve el problema, porque un buffer mayor elimina la diferencia entre llegada y servicio",
+        "feedback": "La diferencia de 4 eventos por segundo persiste; el buffer solo cambia dónde se acumula."
+      },
+      {
+        "text": "Solo retrasa la saturación: hace falta frenar al productor o aumentar la capacidad",
+        "feedback": "Correcto: un buffer absorbe picos transitorios, pero con λ > μ sostenido la cola sigue creciendo."
+      },
+      {
+        "text": "Es innecesario, porque la cola se estabilizará cuando el consumidor se ajuste",
+        "feedback": "Con llegada mayor que servicio, la cola crece 4 eventos por segundo sin ajuste alguno."
+      },
+      {
+        "text": "Es la única opción, ya que cualquier otra alternativa implica perder datos",
+        "feedback": "Frenar al productor, redistribuir carga o aumentar la capacidad no pierden datos."
+      }
+    ],
+    "answer": 1,
+    "justification": "La contrapresión responde a una entrada sostenida mayor que la capacidad. Las alternativas (más capacidad, menos llegada, redistribuir, limitar o descartar bajo una política explícita) afectan latencia, costo y consistencia; un buffer no es una solución por sí mismo.",
+    "concept": "backpressure"
+  },
+  {
+    "id": "stream-12",
+    "topic": "stream",
+    "slide": "batch-streaming",
+    "difficulty": "intermedia",
+    "type": "aplicacion",
+    "prompt": "Se quiere agrupar las interacciones de un cliente en la app hasta que pasen 15 minutos sin actividad. ¿Qué tipo de ventana corresponde?",
+    "options": [
+      {
+        "text": "Fija, porque agrupa en bloques consecutivos de 15 minutos",
+        "feedback": "La ventana fija usa intervalos regulares sin solapamiento; no se cierra por inactividad."
+      },
+      {
+        "text": "Deslizante, porque avanza en pasos menores que su duración",
+        "feedback": "La deslizante se define por duración y paso, no por periodos sin actividad."
+      },
+      {
+        "text": "Ninguna, porque un flujo no admite agregaciones por tiempo",
+        "feedback": "Las ventanas existen justamente para agregar en un flujo sin total final."
+      },
+      {
+        "text": "De sesión: se cierra tras un periodo de inactividad",
+        "feedback": "Correcto: agrupa actividad separada por inactividad, y cada sesión puede durar distinto."
+      }
+    ],
+    "answer": 3,
+    "justification": "Fija, deslizante y de sesión son estrategias de agregación distintas. La de sesión se usa cuando el límite lo marca un hueco de actividad y no un reloj regular.",
+    "concept": "ventana-temporal"
+  },
+  {
+    "id": "case-03",
+    "topic": "case",
+    "slide": "caso-telco",
+    "difficulty": "intermedia",
+    "type": "caso",
+    "prompt": "En Telco Customer Churn, un estudiante propone incluir `Churn` entre las variables de entrada para predecir `Churn`. ¿Qué problema tiene la propuesta?",
+    "options": [
+      {
+        "text": "Ninguno: Churn es la columna más informativa y mejora el modelo",
+        "feedback": "La mejora sería aparente: la variable ya contiene la respuesta que se quiere predecir."
+      },
+      {
+        "text": "Solo de formato, porque Yes y No deben convertirse a 1 y 0",
+        "feedback": "La conversión de formato no resuelve el problema de fondo, que es de diseño."
+      },
+      {
+        "text": "Reduce la cardinalidad de las demás variables categóricas",
+        "feedback": "No hay relación entre incluir el objetivo y la cardinalidad de otras columnas."
+      },
+      {
+        "text": "El objetivo no puede ser predictor de sí mismo: hay fuga de información",
+        "feedback": "Correcto: es fuga de información; en producción el valor de Churn no estaría disponible al predecir."
+      }
+    ],
+    "answer": 3,
+    "justification": "En un modelo supervisado la variable objetivo no puede ser predictora de sí misma. Es un problema de diseño, no de limpieza: se resuelve fijando qué variables están disponibles en el momento de predecir.",
+    "concept": "fuga-informacion"
   }
 ] });

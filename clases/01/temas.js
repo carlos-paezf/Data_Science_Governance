@@ -44,7 +44,10 @@ AcademicRegistry.define('01', {
         'Calcular la espera media de un lote completo con (B − 1) / 2 y contrastarla con streaming para B = 2, 4 y 6.',
         'Distinguir latencia, throughput y lag, y explicar por qué no son intercambiables.',
         'Interpretar tasas de llegada y de publicación para estimar eventos pendientes, sin deducir la latencia media.',
-        'Explicar el efecto de un evento tardío sobre una ventana y la diferencia entre tiempo de evento y de procesamiento.'
+        'Explicar el efecto de un evento tardío sobre una ventana y la diferencia entre tiempo de evento y de procesamiento.',
+        'Distinguir ventanas fija, deslizante y de sesión, y explicar para qué se conserva estado y cómo la marca de agua decide si un evento llega tarde.',
+        'Justificar batch, streaming o microbatch según la tolerancia de espera, los duplicados admisibles y la complejidad operativa, y distinguir un microbatch de un batch frecuente.',
+        'Explicar cómo el checkpoint y la idempotencia evitan efectos duplicados tras un fallo con entrega al menos una vez.'
       ]
     },
     store: {

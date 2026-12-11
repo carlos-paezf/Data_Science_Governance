@@ -80,7 +80,7 @@ AcademicRegistry.define('01', { expansions: {
       repaso: [
         { type: 'question', prompt: 'Con corte el 30/09/2026 y ventana de observación en octubre, ¿puede usarse como predictor el número de reclamos registrados entre el 1 y el 15 de octubre? Justifica.', answer: 'No. Esos reclamos ocurren dentro de la ventana de observación, es decir, después del corte; en el momento real de predicción no existen. Incluirlos introduce fuga de información: el modelo aprendería de hechos que pueden ser consecuencia del abandono. Sí podría usarse el número de reclamos registrados hasta el 30/09/2026.' },
         { type: 'question', prompt: '¿Es suficiente contar con miles de registros para construir un modelo confiable de abandono?', answer: 'No. Importan la cobertura de la población, la representatividad, la unidad de análisis, el significado de cada variable, la calidad y la oportunidad. Miles de filas de facturas no responden una pregunta sobre clientes, y registros sin corte temporal claro pueden contener fuga. El volumen no corrige un problema mal delimitado.' },
-        { type: 'references', items: [{ label: 'Guía de repaso, 01–03. El problema antes que la tecnología (Conceptos teóricos y Ejemplo y precisión técnica)' }] }
+        { type: 'references', items: [{ label: 'Guía de repaso, 01–03. El problema antes que la tecnología (Conceptos teóricos y Ejemplo y precisión técnica)' }, { label: 'Kaufman, S., Rosset, S., Perlich, C. y Stitelman, O. (2012). Leakage in Data Mining: Formulation, Detection, and Avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4)' }] }
       ]
     }
   },
@@ -101,8 +101,8 @@ AcademicRegistry.define('01', { expansions: {
           ['Clase 05', '18 ene. 2027', 'Gobernanza avanzada e IA']
         ] },
         { type: 'list', items: [
-          '**Actividad 1.1 (27 dic. 2026, 40 %):** evalúa la preparación y el diagnóstico inicial de un conjunto de datos; se apoya en lo visto en las dos primeras sesiones.',
-          '**Actividad 2.1 (19 ene. 2027, 50 %):** amplía el trabajo hacia calidad, integración y análisis en un entorno distribuido.',
+          '**Actividad 1.1 (27 dic. 2026, 40 %):** la clase 01 prepara su componente de carga y perfilamiento; la descripción completa y la rúbrica oficiales están en el aula virtual.',
+          '**Actividad 2.1 (19 ene. 2027, 50 %):** su enunciado y rúbrica oficiales se consultan en el aula virtual.',
           '**Cuestionario final (10 %):** la fecha debe consultarse en el aula virtual.',
           '**Foros:** son formativos y no califican.'
         ] },
@@ -124,7 +124,7 @@ AcademicRegistry.define('01', { expansions: {
       fundamentos: [
         { type: 'h', text: 'Definiciones operativas' },
         { type: 'p', text: 'Un **dato** es una representación registrada de una observación, medición o hecho: un número, una categoría, un texto, una imagen o una señal. No es necesariamente verdadero; puede estar incompleto, mal medido o corresponder a un hecho ficticio. La **información** surge cuando el dato tiene contexto y significado: sabemos qué representa, a qué entidad pertenece y bajo qué condiciones se obtuvo. El **conocimiento** aparece al interpretar información y relacionarla con el dominio para formular conclusiones o hipótesis fundamentadas. La **evidencia** es la información o el análisis que, con procedencia conocida y método verificable, permite justificar una conclusión.' },
-        { type: 'flow', caption: 'El valor 85 en cada nivel', steps: ['Dato: 85', 'Contexto: cargo mensual en USD', 'Información: cliente C02 pagó 85 USD', 'Hipótesis: relación con abandono', 'Evidencia: comparación documentada'] },
+        { type: 'flow', caption: 'El valor 85 en cada nivel', steps: ['Dato: 85', 'Contexto: cargo mensual en USD', 'Información: cliente C02 tiene un cargo mensual de 85 USD', 'Hipótesis: relación con abandono', 'Evidencia: comparación documentada'] },
         { type: 'p', text: 'Por sí solo, `85` puede ser una edad, un código postal parcial, una duración en minutos o un importe. Solo al añadir atributo, unidad y entidad deja de ser ambiguo. Esa capa de contexto son los **metadatos**: nombre del atributo, tipo, unidad, origen, fecha de actualización, significado, restricciones, responsable o versión.' },
         { type: 'table', caption: 'Qué metadato resuelve cada pregunta sobre el valor 85', headers: ['Elemento', 'Ejemplo', 'Pregunta que resuelve'], rows: [
           ['Valor', '85', '¿Qué se registró?'],
@@ -199,7 +199,7 @@ AcademicRegistry.define('01', { expansions: {
       repaso: [
         { type: 'question', prompt: 'Un indicador de ventas mensuales no coincide con el del sistema de origen. ¿Por qué el ciclo de vida sugiere revisar más allá de la capa de análisis?', answer: 'Porque la diferencia puede haberse introducido en cualquier etapa anterior: el origen pudo omitir operaciones, la adquisición pudo filtrar filas, o el procesamiento pudo transformar la fecha o la moneda. El ciclo tiene retroalimentación: si el defecto nace en el origen, conviene corregirlo allí o ajustar el contrato de datos, y cualquier corrección posterior debe conservar evidencia del cambio.' },
         { type: 'question', prompt: '¿La etapa de disposición equivale siempre a borrar los datos? Fundamenta.', answer: 'No. Puede incluir archivado, anonimización o eliminación autorizada, según la finalidad y las obligaciones aplicables. Conservar indefinidamente todo tampoco es apropiado. La decisión la fija la gobernanza mediante políticas de retención y debe conservar evidencia suficiente para auditoría.' },
-        { type: 'references', items: [{ label: 'Guía de repaso, 05. Ciclo de vida del dato' }, { label: 'DAMA International, DAMA-DMBOK (marco de gestión de datos), capítulo sobre gestión del ciclo de vida de los datos' }] }
+        { type: 'references', items: [{ label: 'Guía de repaso, 05. Ciclo de vida del dato' }, { label: 'DAMA International (2017). DAMA-DMBOK2, cap. 1 (gestión de datos) y cap. 6 (almacenamiento y operaciones de datos)' }] }
       ]
     }
   },
@@ -224,10 +224,10 @@ AcademicRegistry.define('01', { expansions: {
           ['Esquema', 'Campos, tipos y formatos', 'cliente_id texto; cargo_mensual decimal; corte fecha ISO'],
           ['Semántica', 'Significado de cada atributo', 'cargo_mensual: importe facturado en el mes, sin impuestos, en USD'],
           ['Granularidad', 'Qué representa una fila', 'Un cliente por corte mensual'],
-          ['Frecuencia', 'Cada cuánto se entrega', 'Mensual, dentro de los 3 días hábiles siguientes al cierre'],
+          ['Frecuencia', 'Cada cuánto se entrega', 'Mensual, dentro de los 5 días naturales siguientes al cierre'],
           ['Responsable', 'Quién responde ante cambios', 'Área de facturación (propietario del dato)'],
           ['Permisos', 'Quién puede usarlo y para qué', 'Solo analítica de retención; sin documento de identidad'],
-          ['SLA de frescura', 'Antigüedad máxima aceptable', 'Datos con no más de 72 horas desde el cierre'],
+          ['SLA de frescura', 'Antigüedad máxima aceptable', 'Al recibirlos, no más de 5 días naturales desde el cierre'],
           ['Versión', 'Control de cambios', 'v1.2; todo cambio de unidad exige v2.0']
         ] }
       ],
@@ -248,7 +248,7 @@ AcademicRegistry.define('01', { expansions: {
         { type: 'callout', tone: 'tip', title: 'Minimización', text: 'Para una tasa agregada de abandono normalmente no se necesita el documento de identidad; puede bastar una clave técnica o seudonimizada. Que un atributo esté disponible no justifica recopilarlo.' }
       ],
       repaso: [
-        { type: 'question', prompt: 'Una extracción mensual filtra las ventas por fecha de registro del día 3 y descarta una venta ocurrida el día 1 que se registró el día 3 de otro lote. ¿Qué decisión del proceso de adquisición faltó y cómo se corrige?', answer: 'Faltó definir en los requerimientos qué fecha gobierna la extracción: ocurrencia, registro o adquisición. Se corrige especificando en el contrato el criterio temporal (por ejemplo, fecha de ocurrencia con ventana de reingesta que recoja registros tardíos) y verificándolo con conteos y reglas de aceptación documentadas por ejecución.' },
+        { type: 'question', prompt: 'Una extracción diaria del día 1 filtra las ventas por fecha de ocurrencia y se ejecuta al cierre de ese día; una venta ocurrida el día 1 se registra en el sistema el día 3 y nunca entra en ninguna extracción. ¿Qué decisión del proceso de adquisición faltó y cómo se corrige?', answer: 'Faltó definir en los requerimientos qué fecha gobierna la extracción: ocurrencia, registro o adquisición. Se corrige especificando en el contrato el criterio temporal (por ejemplo, fecha de ocurrencia con ventana de reingesta que recoja registros tardíos) y verificándolo con conteos y reglas de aceptación documentadas por ejecución.' },
         { type: 'question', prompt: 'Un conteo de filas y una huella del archivo coinciden con los de la semana pasada. ¿Qué conclusiones sí y cuáles no se pueden sacar?', answer: 'La huella coincidente indica que los bytes del archivo son idénticos a los de la copia anterior; el conteo igual descarta cierta pérdida de volumen. No prueba que los datos sean correctos, completos respecto al origen ni que la semántica no cambió. Para eso se requieren reglas de aceptación, versión del contrato y comparación contra la fuente.' },
         { type: 'references', items: [{ label: 'Guía de repaso, 06. Adquisición de datos: requerimientos, fuentes y viabilidad' }, { label: 'Guía de repaso, 06. Profundización: diseñar una adquisición confiable' }] }
       ]
@@ -285,13 +285,13 @@ AcademicRegistry.define('01', { expansions: {
           ['Costo de acceso', '¿Cuánto cuesta obtenerlo en tiempo y recursos?', 'API con límite de solicitudes frente a exportación manual mensual']
         ] },
         { type: 'p', text: 'En redes sociales, quienes publican comentarios no representan necesariamente a todos los clientes (sesgo de selección). En IoT, un sensor mal calibrado produce valores perfectamente formateados pero inexactos. En datos abiertos, la fecha de publicación no siempre coincide con la fecha de observación. Una fuente pública, además, no garantiza libre reutilización para todos los fines.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: confundir copias con confirmación independiente', text: 'Dos copias del mismo CRM no confirman un dato de forma independiente si ambas derivan de la misma fuente y comparten sus errores. La trazabilidad (linaje) permite reconocer esa dependencia y decidir qué fuente prevalece cuando discrepan.' },
+        { type: 'callout', tone: 'error', title: 'Error frecuente: confundir copias con confirmación independiente', text: 'Dos copias del mismo CRM no confirman un dato de forma independiente si ambas derivan de la misma fuente y comparten sus errores. El linaje (mapa de dependencias) y la trazabilidad (registro de la extracción) permiten reconocer esa dependencia y decidir qué fuente prevalece cuando discrepan.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Cuando dos fuentes discrepen, define una política de precedencia por atributo y conserva evidencia de la discrepancia; no la resuelvas silenciosamente en la transformación.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Un CSV exportado del CRM tiene menos clientes que el sistema de origen. ¿Por qué no es correcto concluir que el CRM está incompleto, y cómo localizarías el defecto?', answer: 'Porque fuente, mecanismo, formato y destino son capas distintas: la diferencia puede deberse a filtros de la exportación, a paginación incompleta, a un corte temporal distinto o a una transformación posterior. Se localiza comparando conteos en cada capa (origen, exportación, archivo, destino) con los mismos criterios de corte y registrando los parámetros de la extracción.' },
         { type: 'question', prompt: 'Una encuesta de satisfacción en redes sociales muestra poca insatisfacción. ¿Puede usarse como evidencia de baja probabilidad de abandono en toda la cartera?', answer: 'No sin análisis adicional. Quienes comentan en redes no representan necesariamente a todos los clientes (sesgo de selección), y el vínculo entre cuenta social y cliente puede ser incompleto o implicar problemas de privacidad. Serviría como señal complementaria, no como medida de la población.' },
-        { type: 'references', items: [{ label: 'Guía de repaso, 07. Fuentes de datos: procedencia y confiabilidad' }, { label: 'Kleppmann, M., Designing Data-Intensive Applications, O\'Reilly (capítulos sobre sistemas de registro y datos derivados)' }] }
+        { type: 'references', items: [{ label: 'Guía de repaso, 07. Fuentes de datos: procedencia y confiabilidad' }, { label: 'Kleppmann, M. (2017). Designing Data-Intensive Applications. O\'Reilly, introducción de la Parte III («Systems of record and derived data»)' }] }
       ]
     }
   },
@@ -455,17 +455,18 @@ def extraer(url, token, fecha):
       { type: 'h', text: 'Ejemplo empresarial (ilustrativo): conciliación de pagos de una telecomunicadora' },
       { type: 'p', text: 'Una operadora ficticia necesita conciliar cada día los pagos de sus clientes. Recibe un archivo CSV mensual de la entidad recaudadora (histórico), consulta por SQL la tabla de contratos de su sistema comercial, llama a la API de la pasarela de pagos para el detalle diario y se suscribe a eventos `pago_confirmado` para alertas operativas. Cada fuente tiene su propio control crítico: conteo y codificación en el CSV, corte lógico en SQL, cursor y límites en la API, identidad y reentrega en los eventos. Tratarlas con la misma rutina genérica oculta justamente esos riesgos.' },
       { type: 'h', text: 'Extracción completa frente a incremental' },
-      { type: 'p', text: 'Una extracción **completa** solicita el conjunto definido para un corte y es la más simple de razonar, pero repite trabajo cuando la fuente crece. Una extracción **incremental** solicita solo lo cambiado desde una referencia llamada **marca de agua** (watermark de extracción): la fecha o clave hasta la que ya se leyó. La trampa clásica es guardar solo la fecha y filtrar con `>`: si varias filas comparten la misma marca y la lectura se cortó en medio de ellas, las no leídas se pierden. Un cursor compuesto por fecha y clave, con orden estable, evita ese caso.' },
+      { type: 'p', text: 'Una extracción **completa** solicita el conjunto definido para un corte y es la más simple de razonar, pero repite trabajo cuando la fuente crece. Una extracción **incremental** solicita solo lo cambiado desde una referencia llamada **cursor de extracción** (o *high-water mark*, la última posición leída): la fecha o clave hasta la que ya se leyó. No es la «marca de agua» (watermark) del procesamiento de flujos, que estima el progreso del tiempo de evento. La trampa clásica es guardar solo la fecha y filtrar con `>`: si varias filas comparten la misma marca y la lectura se cortó en medio de ellas, las no leídas se pierden. Un cursor compuesto por fecha y clave, con orden estable, evita ese caso.' },
       { type: 'code', language: 'sql', source: `SELECT id, importe, actualizado_en
 FROM pagos
 WHERE (actualizado_en, id) > (:ultima_fecha, :ultimo_id)
 ORDER BY actualizado_en, id
-LIMIT 1000;`, explanation: 'La comparación de fila `(actualizado_en, id) > (...)` avanza por pares ordenados, de modo que dos pagos con la misma `actualizado_en` quedan separados por `id`. `ORDER BY` fija un orden determinista y `LIMIT` acota cada lectura. Después de cargar el lote se guarda el último par `(actualizado_en, id)` como nueva marca. La sintaxis de comparación de filas existe en motores como PostgreSQL, MySQL y SQLite, pero no en todos; en otros se reescribe con condiciones `OR`. Una eliminación física no aparece en esta consulta: requiere otro mecanismo (borrado lógico o captura de cambios).' },
+LIMIT 1000;`, explanation: 'La comparación de fila `(actualizado_en, id) > (...)` avanza por pares ordenados, de modo que dos pagos con la misma `actualizado_en` quedan separados por `id`. `ORDER BY` fija un orden determinista y `LIMIT` acota cada lectura. Después de cargar el lote se guarda el último par `(actualizado_en, id)` como nueva marca. La sintaxis de comparación de filas existe en motores como PostgreSQL, MySQL y SQLite, pero no en todos; en otros se reescribe con condiciones `OR`. Una eliminación física no aparece en esta consulta: requiere otro mecanismo (borrado lógico o captura de cambios). Tampoco cubre las transacciones que confirman tarde con una `actualizado_en` anterior al cursor ya guardado: esas filas se omitirían, y se mitiga con una ventana de solape (releer un intervalo reciente, con carga idempotente) o con captura de cambios.' },
       { type: 'code', language: 'sql', source: `INSERT INTO pagos_dw (id, importe, actualizado_en)
 VALUES (:id, :importe, :actualizado_en)
 ON CONFLICT (id) DO UPDATE
 SET importe = EXCLUDED.importe,
-    actualizado_en = EXCLUDED.actualizado_en;`, explanation: 'Sintaxis de PostgreSQL. Si el `id` ya existe, actualiza la fila en lugar de insertar otra: cargar dos veces la misma página deja el mismo resultado final. Esa es la **idempotencia de la carga**, y es lo que permite reintentar con seguridad cuando falló la confirmación del avance, que es la situación en la que se guarda la página pero no se registra el cursor.' },
+    actualizado_en = EXCLUDED.actualizado_en
+WHERE EXCLUDED.actualizado_en >= pagos_dw.actualizado_en;`, explanation: 'Sintaxis de PostgreSQL. La cláusula `WHERE` evita que reaplicar una página antigua pise una versión más nueva ya cargada. Si el `id` ya existe, actualiza la fila en lugar de insertar otra: cargar dos veces la misma página deja el mismo resultado final. Esa es la **idempotencia de la carga**, y es lo que permite reintentar con seguridad cuando falló la confirmación del avance, que es la situación en la que se guarda la página pero no se registra el cursor.' },
       { type: 'h', text: 'Ventajas, limitaciones y criterios' },
       { type: 'table', headers: ['Mecanismo', 'Ventaja principal', 'Limitación principal'], rows: [
         ['CSV', 'Universal, fácil de entregar y archivar', 'Sin tipos ni esquema; contenido no verificado por el formato'],
@@ -479,9 +480,9 @@ SET importe = EXCLUDED.importe,
     ],
     repaso: [
       { type: 'question', prompt: 'Una API responde 200 con `items: []` para un día de ventas. ¿Se puede concluir que no hubo ventas?', answer: 'No. El 200 solo informa que la solicitud fue atendida. Una lista vacía puede ser legítima, pero también puede deberse a un filtro mal construido, a un rango fuera del contrato o a un fallo de cobertura del servicio. Hay que validar el esquema, comparar con un conteo de referencia o con días comparables y registrar la evidencia antes de aceptar el resultado.' },
-      { type: 'question', prompt: 'Una extracción incremental guarda como marca de agua la mayor fecha leída y filtra con `fecha > marca`. ¿Qué puede salir mal y cómo se corrige?', answer: 'Si varias filas comparten la misma fecha y la lectura terminó antes de leerlas todas, las restantes quedan excluidas en la ejecución siguiente porque no cumplen `>`. Se corrige con una marca compuesta (fecha y clave) y un orden estable. Además, una eliminación física no se ve con este método y requiere otro mecanismo.' },
+      { type: 'question', prompt: 'Una extracción incremental guarda como cursor la mayor fecha leída y filtra con `fecha > cursor`. ¿Qué puede salir mal y cómo se corrige?', answer: 'Si varias filas comparten la misma fecha y la lectura terminó antes de leerlas todas, las restantes quedan excluidas en la ejecución siguiente porque no cumplen `>`. Se corrige con un cursor compuesto (fecha y clave) y un orden estable. Además, una eliminación física no se ve con este método y requiere otro mecanismo.' },
       { type: 'question', prompt: 'La carga guarda una página y falla antes de registrar el cursor. Al reintentar se vuelve a leer la misma página. ¿Qué evita duplicados?', answer: 'Una carga idempotente: escribir con la clave del registro (por ejemplo, actualizar si el `id` existe) o deduplicar por identificador. Así leer dos veces la misma página produce el mismo estado final.' },
-      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 09 (I), 09 (II) y 09 Profundización: contratos HTTP y extracción reproducible' }, { label: 'Documentación oficial de Pandas: pandas.read_csv (parámetros sep, decimal, dtype)', href: 'https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html' }, { label: 'Kleppmann, M. Designing Data-Intensive Applications, cap. 11 (flujos de eventos y mensajería)' }] }
+      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 09 (I), 09 (II) y 09 Profundización: contratos HTTP y extracción reproducible' }, { label: 'Documentación oficial de Pandas: pandas.read_csv (parámetros sep, decimal, dtype)', href: 'https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html' }, { label: 'Kleppmann, M. (2017). Designing Data-Intensive Applications. O’Reilly, cap. 11 (flujos de eventos y mensajería)' }] }
     ]
   }
 },
@@ -500,15 +501,25 @@ calidad: {
       { type: 'h', text: 'Controles técnicos y semánticos' },
       { type: 'p', text: 'Un **control técnico** (validación de esquema) verifica que el archivo pueda leerse, que tenga las columnas y tipos esperados y que los campos obligatorios existan. Un **control semántico** o de negocio verifica que el dato sea coherente con las reglas del dominio. Ambos son necesarios y ninguno sustituye al otro: un importe puede ser un número perfectamente válido para el esquema y, aun así, incoherente con el significado de la operación. Superar los controles de formato no demuestra exactitud respecto de la realidad.' },
       { type: 'callout', tone: 'info', title: 'El importe negativo: ¿error o devolución?', text: 'Un importe de -5 pasa cualquier control técnico (es un número decimal). Si el sistema solo registra ventas, es un defecto; si también registra devoluciones, es un dato válido. La regla semántica correcta depende del tipo de operación: «el importe es negativo solo si `tipo = devolucion`». Rechazar todo importe negativo eliminaría datos legítimos; aceptarlo sin condición dejaría pasar errores.' },
-      { type: 'table', caption: 'Reglas de calidad: tipo, control, evidencia y responsable (ejemplos ilustrativos)', headers: ['Regla', 'Tipo', 'Ejemplo de control', 'Evidencia', 'Responsable'], rows: [
-        ['Tipo', 'Técnica (validez)', '`importe` convertible a número', 'Conteo de filas no convertibles', 'Ingeniería de datos'],
-        ['Rango', 'Técnica (validez)', '`antiguedad_meses` mayor o igual a 0', 'Filas fuera de rango y ejemplos', 'Ingeniería de datos'],
-        ['Unicidad de clave', 'Técnica (unicidad)', 'Un `id` por fila si esa es la unidad', 'Cantidad de claves repetidas', 'Dueño del dato'],
-        ['Completitud', 'Técnica (completitud)', '`id` y `fecha` no nulos', 'Porcentaje de nulos por columna', 'Ingeniería de datos'],
-        ['Coherencia', 'Semántica (consistencia)', '`fecha_cancelacion` no anterior a `fecha_inicio`', 'Filas incoherentes registradas en cuarentena', 'Dueño del dominio'],
-        ['Importe negativo', 'Semántica', 'Negativo solo si `tipo = devolucion`', 'Filas negativas con tipo distinto de devolución', 'Facturación (dueño del dominio)']
+      { type: 'p', text: 'La **dimensión** (validez, unicidad, completitud, consistencia…) dice qué propiedad se mide; el **tipo de control** dice qué conocimiento hace falta para medirla. Son ejes distintos: una regla de validez puede ser técnica (el valor es convertible a número) o semántica (la antigüedad no puede ser negativa porque así funciona el negocio).' },
+      { type: 'table', caption: 'Reglas de calidad: dimensión, tipo de control, evidencia y responsable (ejemplos ilustrativos)', headers: ['Regla', 'Dimensión', 'Tipo de control', 'Ejemplo de control', 'Evidencia', 'Responsable'], rows: [
+        ['Tipo', 'Validez', 'Técnico', '`importe` convertible a número', 'Conteo de filas no convertibles', 'Ingeniería de datos'],
+        ['Rango', 'Validez', 'Semántico (regla de dominio)', '`antiguedad_meses` mayor o igual a 0', 'Filas fuera de rango y ejemplos', 'Ingeniería de datos'],
+        ['Unicidad de clave', 'Unicidad', 'Semántico (depende de la unidad de análisis)', 'Un `id` por fila si esa es la unidad', 'Cantidad de claves repetidas', 'Dueño del dato'],
+        ['Completitud', 'Completitud', 'Técnico (campos obligatorios)', '`id` y `fecha` no nulos', 'Porcentaje de nulos por columna', 'Ingeniería de datos'],
+        ['Coherencia', 'Consistencia', 'Semántico', '`fecha_cancelacion` no anterior a `fecha_inicio`', 'Filas incoherentes registradas en cuarentena', 'Dueño del dominio'],
+        ['Importe negativo', 'Validez', 'Semántico', 'Negativo solo si `tipo = devolucion`', 'Filas negativas con tipo distinto de devolución', 'Facturación (dueño del dominio)']
       ] },
-      { type: 'p', text: 'Estas dimensiones (completitud, validez, unicidad, consistencia, exactitud y oportunidad) se sistematizan en clases posteriores. Dos precisiones ya son necesarias hoy. Primero, una **anomalía** es una señal que exige investigación, no un error demostrado: un cargo excepcionalmente alto puede ser legítimo. Segundo, **exactitud** solo se evalúa contra una referencia fiable (por ejemplo, contrastar un cargo con la facturación), algo que un control de formato nunca hace.' },
+      { type: 'p', text: 'Las seis dimensiones que usa esta clase se resumen en la tabla siguiente, cada una con la pregunta que responde y un control posible. Son ilustrativas: otros marcos agrupan o nombran las dimensiones de forma distinta.' },
+      { type: 'table', caption: 'Seis dimensiones de calidad: pregunta y control (ejemplos ilustrativos)', headers: ['Dimensión', 'Pregunta que responde', 'Control posible'], rows: [
+        ['Completitud', '¿Están presentes los datos que se necesitan?', 'Porcentaje de no nulos de `id` y `fecha`'],
+        ['Validez', '¿El valor respeta tipo, formato y dominio?', '`importe` convertible a número; `antiguedad_meses` mayor o igual a 0'],
+        ['Unicidad', '¿Cada entidad aparece una sola vez?', 'Conteo de claves repetidas con `duplicated`'],
+        ['Consistencia', '¿Concuerdan los valores entre campos o entre fuentes?', '`fecha_cancelacion` no anterior a `fecha_inicio`'],
+        ['Exactitud', '¿El valor refleja la realidad?', 'Contraste de una muestra con una referencia fiable, como la facturación'],
+        ['Oportunidad', '¿Está disponible y vigente cuando se necesita?', 'Días entre el cierre y la carga, frente al máximo acordado (por ejemplo, 5 días naturales)']
+      ] },
+      { type: 'p', text: 'La oportunidad se vincula con el SLA de frescura del contrato de datos. Dos precisiones adicionales son necesarias hoy. Primero, una **anomalía** es una señal que exige investigación, no un error demostrado: un cargo excepcionalmente alto puede ser legítimo. Segundo, **exactitud** solo se evalúa contra una referencia fiable (por ejemplo, contrastar un cargo con la facturación), algo que un control de formato nunca hace.' },
       { type: 'h', text: 'Trazabilidad y prácticas de adquisición' },
       { type: 'p', text: 'Para que los controles sean auditables se registran procedencia, momento de extracción, versión del esquema, número de registros, reglas aplicadas, incidencias y responsables. Se conserva el dato original (o una referencia reproducible, cuando la política lo permita) separado del dato tratado. El perfilamiento **diagnostica**; la limpieza **actúa** según una política. Imputar un faltante mejora la completitud, pero no demuestra que el valor imputado sea exacto.' }
     ],
@@ -543,7 +554,7 @@ print(((pagos["importe"] < 0) & (pagos["tipo"] != "devolucion")).sum())`, explan
     repaso: [
       { type: 'question', prompt: 'Un archivo de pagos contiene un importe de -5. ¿Debe rechazarse siempre?', answer: 'No. Pasa los controles técnicos de tipo y puede ser una devolución o un ajuste válido. La decisión depende de una regla semántica ligada al tipo de operación: si el registro es una devolución, es válido; si es una venta, se aísla para revisión. Rechazar todos los negativos eliminaría datos legítimos y distorsionaría los ingresos.' },
       { type: 'question', prompt: '¿Por qué conviene aislar en cuarentena los registros dudosos en lugar de eliminarlos?', answer: 'Porque una anomalía es una señal y no un error demostrado. Eliminarla destruye evidencia y puede sesgar los resultados; aislarla permite investigar con el responsable del dominio, corregir el origen si procede y mantener la trazabilidad de qué se excluyó y por qué.' },
-      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · sección 10. Calidad por diseño y buenas prácticas' }, { label: 'DAMA International. DAMA-DMBOK (Data Management Body of Knowledge), capítulo de calidad de datos' }] }
+      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · sección 10. Calidad por diseño y buenas prácticas' }, { label: 'DAMA International (2017). DAMA-DMBOK2, cap. 13 (calidad de datos)' }, { label: 'ISO/IEC 25012:2008. Software engineering: Software product Quality Requirements and Evaluation (SQuaRE), Data quality model' }] }
     ]
   }
 },
@@ -552,7 +563,7 @@ print(((pagos["importe"] < 0) & (pagos["tipo"] != "devolucion")).sum())`, explan
 'batch-streaming': {
   kind: 'academic',
   context: 'Dos políticas de procesamiento sobre la misma entrada: cuándo se dispara el cómputo, qué latencia y qué complejidad implica, y cómo se gestionan tiempo, estado y fallos.',
-  concepts: ['batch', 'streaming', 'microbatch', 'latencia', 'throughput', 'lag', 'backpressure', 'ventana-temporal', 'tiempo-evento', 'gestion-estado', 'semantica-entrega', 'idempotencia'],
+  concepts: ['batch', 'streaming', 'microbatch', 'conjunto-acotado-no-acotado', 'disparador', 'latencia', 'throughput', 'lag', 'backpressure', 'ventana-temporal', 'tiempo-evento', 'watermark', 'evento-tardio', 'gestion-estado', 'checkpoint-recuperacion', 'semantica-entrega', 'idempotencia'],
   guide: { section: '11. Batch, streaming y microbatch' },
   sections: {
     fundamentos: [
@@ -560,7 +571,8 @@ print(((pagos["importe"] < 0) & (pagos["tipo"] != "devolucion")).sum())`, explan
       { type: 'p', text: 'El **procesamiento por lotes** (batch) trabaja sobre un **conjunto acotado**: una colección finita de registros que ya está completa cuando empieza el cómputo, por ejemplo todos los pagos de noviembre. El **procesamiento de flujos** (streaming) trabaja sobre un **flujo potencialmente no acotado**: eventos que siguen llegando y para los que no existe necesariamente un «total final». Esta diferencia de modelo, y no la velocidad, es lo que separa ambos enfoques: el lote puede preguntar «¿cuánto fue el total?», mientras que el flujo debe preguntar «¿cuánto hay en esta ventana de tiempo?».' },
       { type: 'flow', caption: 'Batch', steps: ['Eventos', 'Acumulación', 'Disparo del lote', 'Procesamiento', 'Resultado'] },
       { type: 'flow', caption: 'Streaming', steps: ['Eventos', 'Canal continuo', 'Procesamiento', 'Estado o ventana', 'Resultado'] },
-      { type: 'p', text: 'Un lote no es necesariamente un archivo ni se ejecuta una vez al día. Streaming no significa tiempo cero, ausencia de buffers ni procesamiento necesariamente individual: un flujo real contiene eventos tardíos, duplicados y desordenados. **Microbatch** divide una corriente en lotes pequeños por tiempo o por cantidad; combina procesamiento frecuente con agrupación, pero no es una garantía de latencia: esta depende de la frecuencia, la espera y el costo de ejecución.' },
+      { type: 'p', text: 'Un lote no es necesariamente un archivo ni se ejecuta una vez al día. Streaming no significa tiempo cero, ausencia de buffers ni procesamiento necesariamente individual: un flujo real contiene eventos tardíos, duplicados y desordenados. **Microbatch** es la ejecución, por un motor de flujo, de lotes pequeños (por intervalo de tiempo o por cantidad) sobre una fuente no acotada, con posiciones de lectura (offsets) y estado persistentes; combina procesamiento frecuente con agrupación, pero no es una garantía de latencia: esta depende de la frecuencia, la espera y el costo de ejecución. Su estado de ventanas o de deduplicación es el mismo que el de un flujo por evento: lo que cambia es la granularidad de ejecución y de confirmación.' },
+      { type: 'p', text: '**Criterio para pasar de lote a microbatch.** Se justifica cuando se cumplen a la vez tres condiciones: la fuente sigue llegando de forma continua (no es un conjunto cerrado), la espera tolerable baja de horas a minutos o pocos segundos y conviene conservar la ejecución e incluso el reproceso por intervalos. Si la fuente es un conjunto acotado y solo se programa el mismo trabajo con más frecuencia, es un **batch frecuente**, no un microbatch. Si la tolerancia es de segundos o menos, o la lógica debe reaccionar a cada evento, corresponde streaming. Aclaración sobre la simulación: allí la etiqueta «Batch» designa la **política de acumulación** (publicar al completar B eventos), no una frontera de producto; un lote de 2 es un caso ilustrativo de agrupación pequeña.' },
       { type: 'h', text: 'Disparadores y acumulación' },
       { type: 'p', text: 'Un **disparador** (trigger) es la condición que inicia el cómputo de un lote. Hay tres familias: **por horario** (todos los días a las 02:00), **por tamaño** (al acumular 4 eventos o 10 000 registros) y **por evento** (al llegar un registro, propio del flujo). Mientras no se cumple el disparador, los eventos permanecen **acumulados**: esa espera es el costo del lote, a cambio de operar sobre un conjunto delimitado, reintentar el lote completo y amortizar costos fijos.' },
       { type: 'callout', tone: 'info', title: 'Cálculo temporal: espera de acumulación frente a tiempo total', text: 'Con llegada regular de 1 evento por segundo y disparador por tamaño de 4 eventos: el evento 1 llega en t = 1 s y el lote se publica en t = 4 s, así que su espera de acumulación es 4 - 1 = 3 s. Los eventos 2, 3 y 4 esperan 2, 1 y 0 s. Esa cifra es solo la espera ideal de acumulación: el tiempo total hasta que el resultado es visible incluye además transporte, cómputo y entrega.' },
@@ -617,7 +629,7 @@ print(total)`, explanation: 'El segundo `T001` simula una reentrega tras un fall
       { type: 'table', caption: 'Selección según el servicio esperado', headers: ['Criterio', 'Batch', 'Streaming', 'Microbatch'], rows: [
         ['Latencia tolerable', 'Minutos a horas o más', 'Segundos o menos', 'Segundos a pocos minutos'],
         ['Volumen y costo', 'Eficiente en cómputo masivo programado', 'Recursos permanentes encendidos', 'Intermedio'],
-        ['Complejidad operativa', 'Gestión de lotes y reintentos', 'Estado, orden, reentrega y recuperación', 'Gestión de intervalos más estado reducido'],
+        ['Complejidad operativa', 'Gestión de lotes y reintentos', 'Estado, orden, reentrega y recuperación', 'Gestión de intervalos; el estado entre microlotes depende del motor'],
         ['Corrección', 'Fácil de reproducir sobre conjunto fijo', 'Depende de marcas de agua y política de tardíos', 'Reproducible por intervalo'],
         ['Caso típico', 'Informe periódico, conciliación', 'Alerta operacional', 'Tablero casi en vivo']
       ] }
@@ -627,7 +639,7 @@ print(total)`, explanation: 'El segundo `T001` simula una reentrega tras un fall
       { type: 'list', items: [
         '**Liquidación mensual de comisiones: batch.** Se necesita el conjunto completo del mes, el resultado es auditable y reproducible, y una espera de horas es aceptable. Ejecutar la liquidación sobre un flujo agregaría complejidad sin beneficio.',
         '**Alerta de fraude en un pago: streaming.** Una transacción sospechosa pierde valor si se detecta horas después. Se usan eventos, estado por cliente (por ejemplo, número de pagos en los últimos minutos) y ventanas deslizantes. Aun así necesita información histórica calculada por lotes (perfil habitual del cliente): la arquitectura suele combinar ambos modos.',
-        '**Tablero de ventas actualizado cada 5 minutos: microbatch.** Un disparador por tiempo de 5 min agrupa lo llegado y actualiza el tablero. Con llegadas uniformes la espera media de acumulación es 2,5 min y la máxima 5 min. No exige estado fino por evento ni latencia de segundos, y conserva la simplicidad de reprocesar un intervalo.'
+        '**Tablero de ventas actualizado cada 5 minutos: microbatch.** Un disparador por tiempo de 5 min agrupa lo llegado y actualiza el tablero. Con llegadas uniformes la espera media de acumulación es 2,5 min y la máxima 5 min. Si el trabajo solo lee una tabla o un archivo acotado cada 5 minutos, es un batch frecuente programado; se considera microbatch cuando un motor de flujo lee una fuente no acotada por intervalos, con offsets y estado persistentes. En ambos casos la latencia no es de segundos y se puede reprocesar un intervalo completo.'
       ] },
       { type: 'p', text: 'En los tres casos la decisión no la determina la tecnología disponible, sino el **servicio esperado**: cuánta espera tolera el consumidor, qué ocurre si hay duplicados o pérdidas, y cuánta complejidad operativa puede sostener el equipo.' },
       { type: 'h', text: 'Interpretación de resultados' },
@@ -645,7 +657,7 @@ print(total)`, explanation: 'El segundo `T001` simula una reentrega tras un fall
       { type: 'question', prompt: 'Llegan 1 evento por segundo y el lote se dispara al acumular 4. ¿Qué espera de acumulación tiene el primer evento y cuál es la latencia total?', answer: 'El primer evento llega en t = 1 y se publica en t = 4, así que espera 3 s de acumulación. La latencia total es esa espera más el transporte, el cómputo y la entrega, que dependen de la infraestructura y no se pueden deducir del modelo; por tanto la latencia total es mayor que 3 s.' },
       { type: 'question', prompt: 'Un evento ocurre en el segundo 4 y llega en el 8, con ventanas fijas de 5 s. ¿A qué ventana pertenece y qué determina si se cuenta?', answer: 'Por tiempo de evento pertenece a [0, 5); por tiempo de recepción caería en [5, 10). Si se usa tiempo de evento, se cuenta en la primera ventana siempre que no haya cerrado según la marca de agua; si ya cerró, es un evento tardío y se aplica la política declarada (actualizar, derivar a revisión o descartar).' },
       { type: 'question', prompt: 'Un consumidor at-least-once persiste el efecto de T001 y falla antes de confirmar el avance. ¿Qué ocurre y cómo se evita el doble conteo?', answer: 'Al reiniciar se reprocesa desde el último checkpoint y T001 se entrega de nuevo. Si el efecto es sumar su importe, el indicador se infla. Se evita haciendo el efecto idempotente: reconocer el identificador ya aplicado, de forma consistente con la escritura del efecto, para que la reentrega no lo repita.' },
-      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 11 y 11–12 Profundización: ventanas, estado y métricas de streaming' }, { label: 'Akidau, T., Chernyak, S. y Lax, R. Streaming Systems. O’Reilly (ventanas, marcas de agua y disparadores)' }, { label: 'Kleppmann, M. Designing Data-Intensive Applications, caps. 10 y 11 (procesamiento por lotes y de flujos)' }] }
+      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 11 y 11–12 Profundización: ventanas, estado y métricas de streaming' }, { label: 'Zaharia, M., Das, T., Li, H., Hunter, T., Shenker, S. y Stoica, I. (2013). Discretized Streams: Fault-Tolerant Streaming Computation at Scale. Proceedings of SOSP 2013 (modelo de microlotes)' }, { label: 'Akidau, T., Chernyak, S. y Lax, R. (2018). Streaming Systems. O’Reilly (ventanas, marcas de agua y disparadores)' }, { label: 'Kleppmann, M. (2017). Designing Data-Intensive Applications. O’Reilly, caps. 10 y 11 (procesamiento por lotes y de flujos)' }] }
     ]
   }
 },
@@ -728,7 +740,7 @@ print(espera_media(6))`, explanation: 'La función reproduce la fórmula de la p
       { type: 'question', prompt: 'Con lote de 4, ¿por qué la espera media del primer lote es 1,5 s y no 3 s?', answer: 'Porque 3 s es solo la espera del primer evento. Los cuatro eventos esperan 3, 2, 1 y 0 s hasta que se completa el lote en t = 4, y la media es (3 + 2 + 1 + 0) / 4 = 1,5 s. Coincide con (B - 1) / 2 = (4 - 1) / 2.' },
       { type: 'question', prompt: 'En t = 3 con lote de 4, la métrica muestra «—». ¿Significa que la espera es cero?', answer: 'No. Significa que todavía no hay eventos publicados, de modo que no hay valores sobre los que calcular una media. La espera de los eventos acumulados no se ha materializado hasta que el lote se publica.' },
       { type: 'question', prompt: '¿Qué supuestos del modelo impiden usar 1,5 s como latencia de un sistema real?', answer: 'La llegada regular de un evento por segundo, la publicación instantánea y la ausencia de transporte, cómputo, fallos y límites de capacidad. La cifra es la espera ideal de acumulación del modelo; la latencia real añade los demás componentes y varía con la carga.' },
-      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · sección 12. Simulación: cómo interpretar los eventos en movimiento' }, { label: 'Akidau, T., Chernyak, S. y Lax, R. Streaming Systems (disparadores y latencia de agrupación)' }] }
+      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · sección 12. Simulación: cómo interpretar los eventos en movimiento' }, { label: 'Akidau, T., Chernyak, S. y Lax, R. (2018). Streaming Systems. O’Reilly (disparadores y latencia de agrupación)' }] }
     ]
   }
 },
@@ -770,6 +782,14 @@ GROUP BY c.region, DATE_TRUNC('month', p.fecha_pago)
 ORDER BY mes, c.region;`, explanation: 'El primer bloque es una transacción: `BEGIN` y `COMMIT` hacen que insertar el pago y descontar el saldo ocurran juntos o no ocurran; toca dos filas. El segundo bloque lee todo el historial de pagos, los une con la región del cliente (`JOIN` por clave, que no multiplica filas si `cliente_id` es único en `clientes`), agrupa por región y mes y suma el monto. Las tablas, identificadores y montos son ficticios.' },
       { type: 'h', text: 'Filas frente a columnas' },
       { type: 'p', text: 'En una organización **por filas** los atributos de cada observación se guardan juntos: es eficiente para leer o modificar un registro completo, típico de OLTP. En una organización **columnar** se agrupan los valores de cada columna: una consulta que solo necesita dos columnas de una tabla de veinte lee, en un modelo simplificado con columnas del mismo tamaño y sin compresión, 2 / 20 = 10 % de los datos, y los valores parecidos de una misma columna comprimen bien. Ese beneficio depende de compresión, metadatos, filtros y tamaño de archivos; es un modelo ilustrativo, no una medición. Parquet es un formato columnar de archivos: no es por sí solo una base transaccional ni garantiza propiedades ACID.' },
+      { type: 'h', text: 'Particionado: leer solo lo necesario' },
+      { type: 'p', text: 'El **particionado** divide una tabla en archivos o carpetas según el valor de una columna (por ejemplo, el trimestre). Es una técnica distinta de la organización columnar: no elige columnas, elige qué trozos de la tabla se leen. Si una tabla se guarda en cuatro archivos trimestrales del mismo tamaño y una consulta filtra solo el cuarto trimestre, el motor puede omitir los otros tres.' },
+      { type: 'table', caption: 'Lectura aproximada según la organización (modelo simplificado: archivos y columnas del mismo tamaño, sin compresión ni metadatos)', headers: ['Situación', 'Datos leídos', 'Proporción'], rows: [
+        ['Sin partición: un archivo con todo el año', '4 de 4 trimestres', '100 %'],
+        ['Partición por trimestre y filtro del cuarto trimestre', '1 de 4 trimestres', '25 %'],
+        ['Partición por trimestre, filtro del cuarto y 2 de 20 columnas (formato columnar)', '1/4 × 2/20', 'Aprox. 2,5 %']
+      ] },
+      { type: 'p', text: 'El beneficio solo aparece si la consulta filtra por la columna de partición: una consulta que necesita todos los trimestres lee el 100 % igualmente. Además, demasiadas particiones pequeñas aumentan los metadatos y el costo de listar archivos. Las cifras son un modelo ilustrativo, no una medición de rendimiento.' },
       { type: 'h', text: 'Lake, warehouse y NoSQL: criterios de elección' },
       { type: 'table', caption: 'Perfiles de almacenamiento (orientativos; existen soluciones híbridas)', headers: ['Perfil', 'Organización', 'Uso típico', 'Elegir cuando', 'Precaución'], rows: [
         ['Relacional', 'Tablas, claves y restricciones de integridad', 'Operación de contratos y facturas', 'Hay relaciones entre entidades y se requiere integridad transaccional', 'Cargas analíticas pesadas compiten con la operación'],
@@ -804,7 +824,7 @@ ORDER BY mes, c.region;`, explanation: 'El primer bloque es una transacción: `B
       { type: 'question', prompt: 'Registrar el pago de un cliente y calcular los ingresos mensuales por región de los últimos 24 meses: ¿qué perfil de carga corresponde a cada caso y por qué?', answer: 'Registrar el pago es OLTP: una transacción corta sobre una o pocas filas, con consistencia inmediata y respuesta en milisegundos. El cálculo de ingresos es OLAP: una consulta que escanea muchas filas históricas, usa pocas columnas, agrupa y tolera un corte con desfase. Son patrones de carga, no productos.' },
       { type: 'question', prompt: '¿Por qué una copia analítica de pagos no es solo «los mismos datos en otro lugar»?', answer: 'Porque es un nuevo activo con su propio ciclo de vida: necesita procedencia (origen, corte, esquema, transformaciones) para reconciliar resultados y control de acceso para no ampliar la exposición de datos sensibles. Sin ambos, los reportes no son reproducibles y se crea riesgo de privacidad.' },
       { type: 'question', prompt: '¿Un data lake elimina la necesidad de definir esquemas?', answer: 'No. Permite almacenar datos sin fijar el esquema al escribir, pero la lectura requiere reglas, tipos y significado. Con catálogo, contratos y controles de calidad un lago es gobernable; sin ellos se vuelve difícil de usar.' },
-      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 13 y 13–14 Profundización: diseño de almacenamiento y consulta' }, { label: 'Kleppmann, M. Designing Data-Intensive Applications, cap. 3 (almacenamiento orientado a filas y columnas; OLTP y OLAP)' }, { label: 'DAMA International. DAMA-DMBOK (almacenamiento y operaciones de datos)' }] }
+      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 13 y 13–14 Profundización: diseño de almacenamiento y consulta' }, { label: 'Kleppmann, M. (2017). Designing Data-Intensive Applications. O’Reilly, cap. 3 (almacenamiento orientado a filas y columnas; OLTP y OLAP)' }, { label: 'DAMA International (2017). DAMA-DMBOK2, cap. 6 (almacenamiento y operaciones de datos)' }] }
     ]
   }
 },
@@ -822,7 +842,7 @@ ORDER BY mes, c.region;`, explanation: 'El primer bloque es una transacción: `B
       { type: 'table', caption: 'Consultar, descubrir y predecir', headers: ['Actividad', 'Pregunta típica', 'Resultado', 'Cautela principal'], rows: [
         ['Consultar', '¿Cuántos clientes abandonaron?', 'Una cifra o tabla verificable sobre los datos', 'Definir denominador y granularidad'],
         ['Descubrir (explorar)', '¿Qué patrones aparecen?', 'Hipótesis a partir de distribuciones y relaciones', 'Asociación no implica causalidad'],
-        ['Predecir', '¿Qué clientes podrían abandonar?', 'Un modelo con una estimación para casos nuevos', 'Fuga temporal y evaluación sobre datos no usados para ajustar']
+        ['Predecir', '¿Qué clientes podrían abandonar?', 'Un modelo con una estimación para casos nuevos', 'Fuga de información y evaluación sobre datos no usados para ajustar']
       ] },
       { type: 'h', text: 'Consultar y agregar' },
       { type: 'p', text: 'Una **agregación** combina muchas observaciones en una estadística: conteo, suma, promedio o proporción. Para que el número signifique algo hay que fijar la **granularidad** (qué representa cada fila) y el **denominador** (sobre qué población se divide). Si una fila corresponde a un contrato, una tasa calculada sobre filas es una tasa de contratos, no necesariamente de clientes. Un conteo absoluto responde «cuántos»; una tasa responde «qué proporción», y los grupos grandes pueden tener más casos absolutos con una tasa menor.' },
@@ -841,7 +861,7 @@ Anual         |       800 |        80 |     10.0` },
       { type: 'p', text: 'El **análisis exploratorio (EDA)** busca comprender distribuciones, relaciones y posibles problemas mediante estadísticas y visualizaciones. La minería de datos busca patrones útiles con métodos sistemáticos. Su producto son **hipótesis**, no conclusiones: observar mayor abandono entre contratos mensuales es una asociación. No demuestra que obligar a los clientes a pasar a contrato anual reduzca el abandono, porque puede haber variables de confusión: antigüedad, precio, perfil o preferencias. Pasar de la asociación a la causalidad requiere diseño (experimento o análisis causal) y evidencia adicional.' },
       { type: 'callout', tone: 'warning', title: 'Asociación no implica causalidad', text: 'Si los clientes con contrato mensual abandonan más, pueden ser clientes más nuevos, con planes más caros o con menor compromiso previo, y es eso, y no el contrato, lo que explica la diferencia. Una decisión sobre contratos exige hipótesis y evidencia adicional, idealmente un experimento controlado.' },
       { type: 'h', text: 'Predecir' },
-      { type: 'p', text: 'Un **modelo supervisado** aprende una relación entre variables predictoras y un objetivo definido (por ejemplo, abandono en el próximo mes) a partir de ejemplos, y se evalúa sobre datos que no se usaron para ajustarlo. Explorar una relación no equivale a entrenar un modelo predictivo. El riesgo central es la **fuga temporal** (data leakage): usar para predecir información que no estaría disponible en el momento de la predicción. Dos formas típicas: incluir como predictor una variable que se registra después del hecho (por ejemplo, «llamadas de cancelación» para predecir una cancelación) y mezclar al azar registros de periodos distintos, de modo que el entrenamiento «ve» el futuro del conjunto de prueba. El resultado es un modelo con métricas excelentes en la evaluación y mal desempeño en producción.' }
+      { type: 'p', text: 'Un **modelo supervisado** aprende una relación entre variables predictoras y un objetivo definido (por ejemplo, abandono en el próximo mes) a partir de ejemplos, y se evalúa sobre datos que no se usaron para ajustarlo. Explorar una relación no equivale a entrenar un modelo predictivo. El riesgo central es la **fuga de información** (data leakage): usar para predecir información que no estaría disponible en el momento de la predicción. Dos mecanismos distintos: la **fuga de objetivo**, que consiste en incluir como predictor una variable que se registra después del hecho (por ejemplo, «llamadas de cancelación» para predecir una cancelación), y la **contaminación entre entrenamiento y prueba**, por ejemplo al mezclar al azar registros de periodos distintos, de modo que el entrenamiento «ve» el futuro del conjunto de prueba. El resultado es un modelo con métricas excelentes en la evaluación y mal desempeño en producción.' }
     ],
     aplicacion: [
       { type: 'h', text: 'Ejemplo empresarial (ilustrativo): del indicador a la acción de retención' },
@@ -873,7 +893,7 @@ True` },
     repaso: [
       { type: 'question', prompt: 'Una consulta muestra más abandonos absolutos en contratos anuales que en mensuales. ¿Se concluye que el contrato anual es peor?', answer: 'No. Hay que dividir por el denominador de cada grupo. Un grupo grande puede acumular más abandonos y tener una tasa menor (por ejemplo, 80 de 800 es 10,0 % y 60 de 200 es 30,0 %). Además, aun con la tasa correcta solo se observa una asociación.' },
       { type: 'question', prompt: 'Los clientes con contrato mensual abandonan más. ¿Por qué no se puede afirmar que pasarlos a contrato anual reducirá el abandono?', answer: 'Porque asociación no implica causalidad: pueden existir variables de confusión, como antigüedad, precio o perfil, que expliquen la diferencia. La intervención requiere hipótesis y evidencia adicional, idealmente un experimento controlado.' },
-      { type: 'question', prompt: '¿Qué es la fuga temporal y cómo se previene al construir un modelo de abandono?', answer: 'Es el uso, durante el entrenamiento, de información que no estaría disponible en el momento de predecir, o de datos del futuro para evaluar el pasado. Se previene definiendo el momento de predicción, excluyendo variables registradas después del evento y dividiendo entrenamiento y prueba por tiempo.' },
+      { type: 'question', prompt: '¿Qué es la fuga de información y cómo se previene al construir un modelo de abandono?', answer: 'Es el uso, durante el entrenamiento, de información que no estaría disponible en el momento de predecir, o de datos del futuro para evaluar el pasado. Se previene definiendo el momento de predicción, excluyendo variables registradas después del evento y dividiendo entrenamiento y prueba por tiempo.' },
       { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 14 y 13–14 Profundización: diseño de almacenamiento y consulta' }, { label: 'Libro institucional, § 1.5.3 (recuperación de datos), según se cita en la guía' }] }
     ]
   }
@@ -1035,7 +1055,7 @@ expansions['perfilamiento'] = {
       { type: 'references', items: [
         { label: GUIA + '17. Data Profiling: diagnosticar antes de transformar' },
         { label: 'Documentación de Pandas: pandas.to_numeric', href: PD + 'pandas.to_numeric.html' },
-        { label: 'DAMA International, DAMA-DMBOK, capítulo de calidad de datos (perfilamiento como técnica de evaluación)' }
+        { label: 'DAMA International (2017). DAMA-DMBOK2, cap. 13 (calidad de datos; perfilamiento como técnica de evaluación)' }
       ] }
     ]
   }
@@ -1079,6 +1099,7 @@ expansions['carga-inspeccion'] = {
         '**RangeIndex: 6 entries, 0 to 5**: el índice automático va de 0 a 5; confirma las seis filas.',
         '**Non-Null Count de `tenure` = 5**: hay un valor faltante (fila de C03). `tenure` es `float64` y no entero porque un NaN no puede representarse en un entero de NumPy.',
         '**`MonthlyCharges` es `object`** con 6 non-null: la columna mezcla números (70, 85, 90) y textos (un espacio y `abc`). Pandas recurre a `object` cuando no puede unificar los valores. Que figuren 6 no nulos no prueba que los 6 sean números utilizables.',
+        '**Versión de Pandas:** estas salidas corresponden a pandas 2.x (verificadas con 2.3.3). En versiones con tipo `str` por defecto para el texto (pandas 3.x), `customerID`, `MonthlyCharges` y `Churn` pueden mostrarse como `str` en lugar de `object`; compruebe la versión con `pd.__version__`.',
         '**`customerID` y `Churn` son `object`**: texto, lo esperado para un identificador y una categoría.'
       ] },
       { type: 'callout', tone: 'warning', title: 'Límites de la inspección inicial', text: '`shape`, `head` e `info` describen forma y tipos inferidos, no calidad. `info()` cuenta nulos reconocidos como tales; un espacio o un centinela como `abc` cuentan como presentes. Ninguna salida reemplaza la comprensión de la fuente.' }
@@ -1127,10 +1148,10 @@ expansions['tipos'] = {
   guide: { section: '19. Tipos físicos, tipos semánticos y variables críticas' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'El **tipo físico** indica cómo la herramienta representa un valor (`object`, `int64`, `float64`); el **tipo semántico** indica qué significa en el dominio y qué operaciones tienen sentido. Los dos pueden no coincidir, y los tipos inferidos deben contrastarse con el diccionario de datos.' },
+      { type: 'p', text: 'El **tipo físico** indica cómo la herramienta representa un valor (`object`, `int64`, `float64`); el **tipo semántico** indica qué significa en el dominio y qué operaciones tienen sentido. Los dos pueden no coincidir, y los tipos inferidos deben contrastarse con el diccionario de datos. Nota de versión: las salidas con `object` y `float64` de esta ampliación son de pandas 2.x; en pandas 3.x el texto puede mostrarse como `str`.' },
       { type: 'h', text: 'Dos desajustes típicos' },
       { type: 'list', items: [
-        '**Número que se almacena como texto.** Una columna cuantitativa como MonthlyCharges se infiere `object` cuando contiene espacios, símbolos o palabras. En la muestra, un espacio y `abc` obligan a Pandas a usar `object` para toda la columna. Si la columna TotalCharges está presente en el archivo real, debe revisarse igual tras la carga.',
+        '**Número que se almacena como texto.** Una columna cuantitativa como MonthlyCharges se infiere `object` cuando contiene espacios, símbolos o palabras. En la muestra, un espacio y `abc` obligan a Pandas a usar `object` para toda la columna. Cualquier columna numérica de cargos acumulados o totales debe revisarse igual tras la carga.',
         '**Identificador que parece magnitud.** Un código de cliente formado solo por dígitos puede inferirse como entero aunque no tenga sentido aritmético: promediarlo o sumarlo carece de significado. Peor: un código ilustrativo como `00123` leído como entero se convierte en 123 y pierde el cero inicial, con riesgo de colisiones. Para evitarlo puede declararse el tipo en la lectura, por ejemplo `dtype={"customerID": "string"}`.'
       ] },
       { type: 'table', caption: 'Tipos semánticos y operaciones pertinentes', headers: ['Tipo semántico', 'Ejemplo', 'Operaciones pertinentes'], rows: [
@@ -1175,7 +1196,7 @@ expansions['tipos'] = {
       { type: 'references', items: [
         { label: GUIA + '19. Tipos físicos, tipos semánticos y variables críticas' },
         { label: 'Documentación de Pandas: pandas.to_numeric', href: PD + 'pandas.to_numeric.html' },
-        { label: 'DAMA International, DAMA-DMBOK, capítulos de calidad de datos y metadatos' }
+        { label: 'DAMA International (2017). DAMA-DMBOK2, cap. 13 (calidad de datos) y cap. 12 (gestión de metadatos)' }
       ] }
     ]
   }
@@ -1233,7 +1254,17 @@ expansions['laboratorio-perfilamiento'] = {
         '5        C02     3.0             90   Yes') },
       { type: 'p', text: 'Con estas columnas no se puede determinar cuál de las tres filas de C02 es la correcta: puede ser una actualización, otra observación legítima o un conflicto. Si se espera una fila por cliente, el excedente de claves es 2/6 = 33,33 % de las filas; si el conjunto fuera cliente-mes, haría falta una clave compuesta.' },
       { type: 'p', text: '**Paso 8: estadística sobre cuatro valores.** La media es (70 + 85 + 85 + 90) / 4 = 82,50 y la mediana es 85. `describe()` excluye los NaN: el conteo es 4, no 6. La desviación estándar muestral (n − 1) es aproximadamente 8,66 y los cuartiles con interpolación lineal son 81,25, 85 y 86,25. Con cuatro observaciones, cualquier criterio de atípicos tiene valor limitado.' },
-      { type: 'p', text: '**Paso 9: el denominador cambia la respuesta.** `value_counts()` da No 3 y Yes 3; por filas, la proporción Yes es 3/6 = 50 %. Retirando solo el duplicado exacto quedarían cinco filas con dos Yes (40 %). Si se confirmara una única observación válida por cliente y C02 fuera el único con Yes, serían cuatro clientes con proporción 25 %. Cada cifra responde a una unidad y a una política distintas; el informe debe declarar numerador, denominador, tratamiento y limitaciones.' },
+      { type: 'p', text: '**Paso 8 (continuación): el criterio IQR.** Con los cuatro cargos convertibles (70, 85, 85, 90) los cuartiles interpolados son Q1 = 81,25 y Q3 = 86,25, de modo que IQR = Q3 - Q1 = 5. Los límites habituales son Q1 - 1,5 × IQR = 73,75 y Q3 + 1,5 × IQR = 93,75. El cargo 70 queda por debajo del límite inferior y se señala como posible atípico; 90 queda dentro. Es una señal estadística sobre solo cuatro valores, no un error: 70 es un cargo plausible y la decisión depende de una regla de negocio.' },
+      { type: 'code', language: 'python', source: L(
+        'cargos = pd.to_numeric(df["MonthlyCharges"], errors="coerce")',
+        'q1, q3 = cargos.quantile(0.25), cargos.quantile(0.75)',
+        'iqr = q3 - q1',
+        'inferior, superior = q1 - 1.5 * iqr, q3 + 1.5 * iqr',
+        'print(q1, q3, iqr)',
+        'print(inferior, superior)',
+        'print(cargos[(cargos < inferior) | (cargos > superior)].tolist())'
+      ), explanation: '`quantile` interpola por defecto y omite los NaN, así que Q1 y Q3 se calculan sobre los cuatro valores convertibles. La máscara final selecciona los cargos fuera de los límites. Verificado con pandas 2.3.3.', output: L('81.25 86.25 5.0', '73.75 93.75', '[70.0]') },
+      { type: 'p', text: '**Paso 9: el denominador cambia la respuesta. `value_counts()` da No 3 y Yes 3; por filas, la proporción Yes es 3/6 = 50 %. Retirando solo el duplicado exacto quedarían cinco filas con dos Yes (40 %). Si se confirmara una única observación válida por cliente y C02 fuera el único con Yes, serían cuatro clientes con proporción 25 %. Cada cifra responde a una unidad y a una política distintas; el informe debe declarar numerador, denominador, tratamiento y limitaciones.' },
       { type: 'callout', tone: 'tip', title: 'Cómo estudiar con la simulación', text: 'Avance de uno en uno. Antes del paso 3 decida si cero nulos implica que todos los cargos están disponibles. Antes del paso 4 anticipe qué ocurrirá con `abc`. Compruebe que la conversión produce una Series nueva y no limpia el original.' }
     ],
     repaso: [
@@ -1342,11 +1373,11 @@ expansions['sintesis'] = {
     repaso: [
       { type: 'question', prompt: '¿Por qué un nulo no debe eliminarse automáticamente?', answer: 'Porque no siempre es un error: puede ser un campo no aplicable u opcional, y su eliminación cambia la población observada. Hay que decidir según obligatoriedad, propósito y mecanismo de ausencia, y registrar el tratamiento aplicado sobre una copia.' },
       { type: 'question', prompt: 'En la muestra, ¿qué parte del análisis es un hecho medido y qué parte una hipótesis?', answer: 'Es un hecho medido que 2 de 6 cargos no se convierten y que C02 aparece 3 veces. Es una hipótesis que la fila con cargo 90 sea una actualización: las columnas disponibles no permiten confirmarlo. Lo que no puede afirmarse es el número de clientes que abandonaron.' },
-      { type: 'question', prompt: '¿Es lo mismo validez que exactitud?', answer: 'No. La validez comprueba que un valor cumple una regla (tipo, rango, formato); la exactitud requiere contrastarlo con una referencia fiable de la realidad. Un valor puede ser válido y estar equivocado.' },
+      { type: 'question', prompt: '¿Es lo mismo validez que exactitud?', answer: 'No. La validez comprueba que un valor cumple una regla declarada, técnica (tipo, formato) o de dominio (rango permitido); la exactitud requiere contrastarlo con una referencia fiable de la realidad. Un valor puede ser válido y estar equivocado.' },
       { type: 'references', items: [
         { label: GUIA + '22–23. Cierre, repaso y lecturas' },
         { label: GUIA + '17. Data Profiling: diagnosticar antes de transformar' },
-        { label: 'DAMA International, DAMA-DMBOK, capítulos de calidad de datos y gobierno de datos' }
+        { label: 'DAMA International (2017). DAMA-DMBOK2, cap. 13 (calidad de datos) y cap. 3 (gobierno de datos)' }
       ] }
     ]
   }
@@ -1408,7 +1439,7 @@ expansions['capacidad-cola'] = {
       { type: 'h', text: 'Retraso (lag) y utilización' },
       { type: 'p', text: 'El **lag** es la distancia entre lo recibido y lo procesado, medido en eventos pendientes. También puede expresarse en tiempo: un evento nuevo debe esperar a que se procesen los anteriores. Con 12 pendientes y μ = 6 eventos/s, un evento recién llegado a los 3 s esperaría del orden de 12 / 6 = 2 s adicionales (en el modelo ideal).' },
       { type: 'formula', expression: 'ρ = λ / μ', explanation: 'La utilización compara la llegada con el servicio. En el ejemplo, ρ = 10 / 6 ≈ 1,67. Si ρ > 1 sostenido, la cola crece sin límite; si ρ < 1 puede estabilizarse y vaciarse tras un pico.' },
-      { type: 'p', text: 'Por qué ρ ≥ 1 implica cola creciente: si cada segundo llegan al menos tantos eventos como los que se pueden servir, la cola nunca puede reducirse. Con ρ > 1 el crecimiento es de (λ − μ) por segundo. Con ρ = 1 exactamente el modelo determinista no crece, pero cualquier variabilidad real (ráfagas, tiempos de servicio desiguales) hace que se acumule trabajo, y en la teoría de colas el retraso medio crece sin cota al acercarse ρ a 1 (por ejemplo, en el modelo M/M/1 el número medio en el sistema es ρ/(1 − ρ) para ρ < 1).' }
+      { type: 'p', text: 'Por qué ρ ≥ 1 implica que la cola nunca disminuye, y crece si ρ > 1: si cada segundo llegan al menos tantos eventos como los que se pueden servir, la cola no puede reducirse. Con ρ > 1 el crecimiento es de (λ − μ) por segundo. Con ρ = 1 exactamente el modelo determinista no crece, pero cualquier variabilidad real (ráfagas, tiempos de servicio desiguales) hace que se acumule trabajo, y en la teoría de colas el retraso medio crece sin cota al acercarse ρ a 1 (por ejemplo, en el modelo M/M/1 el número medio en el sistema es ρ/(1 − ρ) para ρ < 1).' }
     ],
     aplicacion: [
       { type: 'h', text: 'Cómo se recupera una cola' },

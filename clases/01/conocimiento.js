@@ -33,10 +33,11 @@
   };
   const guia = seccion => ({ label: 'Guía de repaso, Clase 01: ' + seccion });
   const pandasDoc = (nombre, ruta) => ({ label: 'Documentación de Pandas: ' + nombre, href: 'https://pandas.pydata.org/docs/reference/api/' + ruta + '.html' });
-  const KLEPPMANN = { label: 'Kleppmann, M. Designing Data-Intensive Applications. O\'Reilly' };
-  const AKIDAU = { label: 'Akidau, T., Chernyak, S. y Lax, R. Streaming Systems. O\'Reilly' };
-  const DAMA = { label: 'DAMA International. DAMA-DMBOK: Data Management Body of Knowledge' };
-  const REIS = { label: 'Reis, J. y Housley, M. Fundamentals of Data Engineering. O\'Reilly' };
+  const KLEPPMANN = { label: 'Kleppmann, M. (2017). Designing Data-Intensive Applications. O\'Reilly' };
+  const AKIDAU = { label: 'Akidau, T., Chernyak, S. y Lax, R. (2018). Streaming Systems. O\'Reilly' };
+  const ZAHARIA = { label: 'Zaharia, M., Das, T., Li, H., Hunter, T., Shenker, S. y Stoica, I. (2013). Discretized Streams: Fault-Tolerant Streaming Computation at Scale. Proceedings of SOSP 2013' };
+  const DAMA = { label: 'DAMA International (2017). DAMA-DMBOK: Data Management Body of Knowledge (2.ª ed.). Technics Publications' };
+  const REIS = { label: 'Reis, J. y Housley, M. (2022). Fundamentals of Data Engineering. O\'Reilly' };
 
   AcademicRegistry.define('01', { concepts: [
 
@@ -168,7 +169,7 @@
       category: 'Adquisición', topic: 'acq',
       definition: 'Acuerdo sobre estructura, semántica, calidad, disponibilidad y responsabilidades de un intercambio de datos: qué se entrega, cómo se interpreta, qué condiciones deben cumplirse y quién responde cuando cambian.',
       explanation: 'No se reduce a un esquema técnico: identifica la entidad, la granularidad, el significado de los atributos, los formatos, las reglas, la frecuencia y las expectativas de disponibilidad. Puede materializarse en un documento, una especificación de API o un esquema versionado acompañado de reglas de negocio. Su valor se ve cuando algo cambia sin avisar: una validación de tipo no detecta que una columna pasó de USD a COP, pero un contrato con unidad declarada y versión sí permite impedir que se mezclen importes no comparables. En esta clase se estudia como idea; implementar contratos automatizados no es requisito de la actividad 1.1.',
-      example: 'El contrato de la entrega mensual de facturación declara: una fila por factura, `MonthlyCharges` en USD, versión 2 del esquema, entrega antes del día 5 y responsable de datos nombrado. Si el proveedor cambia la unidad, debe cambiar la versión (ejemplo ilustrativo).',
+      example: 'El contrato de la entrega mensual de facturación declara: una fila por cliente y corte mensual, `MonthlyCharges` en USD, versión 2 del esquema, entrega dentro de los 5 días naturales siguientes al cierre y responsable de datos nombrado. Si el proveedor cambia la unidad, debe cambiar la versión (ejemplo ilustrativo).',
       related: ['adquisicion', 'validacion-esquema', 'metadatos', 'granularidad', 'trazabilidad'],
       slides: ['adquisicion', 'mecanismos'], guideSection: G.adqProf,
       references: [guia(G.adqProf), DAMA]
@@ -185,9 +186,9 @@
     },
     {
       id: 'fuga-informacion', name: 'Fuga de información', english: 'Data leakage', aliases: ['data leakage', 'filtración de información futura', 'target leakage', 'leakage'],
-      category: 'Adquisición', topic: 'acq',
+      category: 'Fundamentos', topic: 'fund',
       definition: 'Uso, como variable de entrada, de información que no estaría disponible en el momento en que se haría la predicción, típicamente porque se deriva del propio resultado o del futuro.',
-      explanation: 'Se previene definiendo en los requerimientos el corte temporal de observación: las variables predictoras deben ser observables antes del resultado, aunque la variable objetivo se construya con el resultado histórico para entrenar. Un modelo con fuga parece muy preciso al evaluarse y falla en producción. En un modelo supervisado, la variable objetivo no puede ser a la vez predictora de sí misma. No es un problema de limpieza sino de diseño: se decide al adquirir datos.',
+      explanation: 'Se previene definiendo en los requerimientos el corte temporal de observación: las variables predictoras deben ser observables antes del resultado, aunque la variable objetivo se construya con el resultado histórico para entrenar. Un modelo con fuga parece muy preciso al evaluarse y falla en producción. Hay al menos dos mecanismos distintos: la fuga de objetivo (una variable de entrada que se deriva del resultado o se registra después de él) y la contaminación entre entrenamiento y prueba (por ejemplo, dividir al azar una serie temporal, de modo que el entrenamiento incluya registros posteriores a los de la prueba); en datos con orden temporal conviene dividir por tiempo. En un modelo supervisado, la variable objetivo no puede ser a la vez predictora de sí misma. No es un problema de limpieza sino de diseño: se decide al adquirir datos.',
       example: 'Para predecir el abandono del próximo mes, la fecha de cancelación del mes siguiente no puede ser un atributo de entrada. En Telco Customer Churn, `Churn` describe el resultado observado o es el objetivo, nunca un predictor.',
       related: ['requerimiento-datos', 'unidad-analisis'],
       slides: ['problema-requisitos', 'caso-telco'], guideSection: G.problema,
@@ -257,7 +258,7 @@
     },
     {
       id: 'consulta-sql', name: 'Consulta SQL', english: 'SQL query', aliases: ['SQL', 'SELECT', 'consulta a base de datos', 'GROUP BY', 'agregación'],
-      category: 'Adquisición', topic: 'src',
+      category: 'Fuentes y formatos', topic: 'src',
       definition: 'Instrucción en lenguaje SQL que selecciona, filtra, une o agrega datos de un sistema que lo soporta; en adquisición interesa que sea autorizada y acotada.',
       explanation: '`SELECT` proyecta columnas, `FROM` identifica la tabla y `WHERE` filtra filas. Las agregaciones y los joins pueden hacerse en el origen, considerando el impacto operativo y el significado del resultado. SQL es un lenguaje, no un dispositivo de almacenamiento. Filtrar con `WHERE` reduce las filas transferidas, pero el costo para el origen depende del plan de ejecución, los índices y el motor. Para extraer de manera reproducible se registran corte, consulta, esquema y fecha de adquisición, con permisos de lectura mínimos y sin credenciales embebidas.',
       example: '`SELECT tipo_contrato, COUNT(*) AS registros FROM clientes WHERE abandono = \'Yes\' GROUP BY tipo_contrato;` cuenta registros con abandono por tipo de contrato. No es una tasa: falta dividir por el total de registros elegibles del mismo grupo.',
@@ -267,7 +268,7 @@
     },
     {
       id: 'api', name: 'API', english: 'Application Programming Interface', aliases: ['API HTTP', 'API REST', 'interfaz de programación', 'servicio web', 'endpoint'],
-      category: 'Adquisición', topic: 'src',
+      category: 'Fuentes y formatos', topic: 'src',
       definition: 'Contrato de interacción entre componentes de software; en una API HTTP el cliente solicita un recurso con un método y una ruta y el servidor responde con un estado y, con frecuencia, un cuerpo de datos.',
       explanation: 'No es sinónimo de HTTP ni de JSON, ni de streaming: es un contrato de acceso, mientras que streaming es un patrón de procesamiento. Un código 200 indica éxito de la solicitud según HTTP, no exactitud ni completitud de los datos, así que se validan esquema, atributos, rango temporal y completitud. Hay que tratar autenticación, límites de solicitudes (429), errores transitorios (5xx) con reintentos acotados y paginación. Se distingue el éxito del transporte, el del servicio y la aceptación de los datos; una respuesta de error nunca debe interpretarse como un conjunto vacío válido.',
       example: '`GET /api/ventas?fecha=2026-12-14` es una ruta ficticia: el servidor interpreta el parámetro `fecha`. Un 200 con `items` vacío puede ser legítimo (sin ventas), pero un 401 o un 500 no equivale a «cero ventas».',
@@ -277,7 +278,7 @@
     },
     {
       id: 'paginacion', name: 'Paginación', english: 'Pagination', aliases: ['cursor', 'paginación por cursor', 'next_cursor', 'páginas de resultados'],
-      category: 'Adquisición', topic: 'src',
+      category: 'Fuentes y formatos', topic: 'src',
       definition: 'Mecanismo por el que una API divide un resultado grande en varias respuestas, que el cliente recorre siguiendo un cursor o regla de navegación hasta completar la extracción.',
       explanation: 'El cursor es una referencia opaca cuya interpretación pertenece al servicio: no se debe inventar la página siguiente ni asumir que es un número. La extracción termina según el contrato, por ejemplo cuando `next_cursor` es nulo. Si la fuente cambia mientras se recorren las páginas pueden aparecer omisiones o repeticiones; un corte consistente reduce el riesgo. Guardar la respuesta y confirmar el avance de manera coordinada evita saltar una página, y si falla la confirmación después de guardar habrá relectura que requiere deduplicación o escritura idempotente.',
       example: 'Bucle: solicitar página, validar respuesta, guardar datos, registrar cursor, continuar o terminar. Registrar «se descargaron 500 filas» no basta: falta el alcance, los filtros y el estado de la última página (ilustrativo).',
@@ -287,7 +288,7 @@
     },
     {
       id: 'evento', name: 'Evento', english: 'Event', aliases: ['mensaje', 'evento de cambio', 'productor y consumidor', 'cola de mensajes', 'event', 'message'],
-      category: 'Adquisición', topic: 'src',
+      category: 'Fuentes y formatos', topic: 'src',
       definition: 'Registro de algo que ocurrió (una venta creada, un contrato actualizado, un pago confirmado), emitido por un productor y recibido por uno o más consumidores.',
       explanation: 'Un intermediario o cola puede almacenarlo o distribuirlo, lo que desacopla productores y consumidores sin resolver por sí mismo la consistencia ni evitar pérdidas. Un evento de cambio no es el estado completo de la entidad: necesita identidad y contexto suficientes para interpretar su efecto. Los sistemas de entrega pueden reenviar mensajes y la secuencia de llegada puede diferir de la de ocurrencia, por lo que importan la identidad del evento, el orden y la idempotencia. Se distingue de la fila de una tabla porque describe un hecho en el tiempo.',
       example: '`{"event": "venta_creada", "id": "T001"}` es un evento de ejemplo. Si se entrega dos veces y el consumidor suma el importe cada vez, el indicador se infla; el identificador `T001` permite reconocer la repetición.',
@@ -332,39 +333,39 @@
     {
       id: 'batch', name: 'Procesamiento por lotes', english: 'Batch processing', aliases: ['batch', 'lote', 'procesamiento batch', 'carga por lotes', 'batch processing'],
       category: 'Procesamiento', topic: 'stream',
-      definition: 'Procesamiento que agrupa un conjunto de registros y lo procesa al cumplirse un criterio de disparo: horario, volumen acumulado, ventana o disponibilidad.',
+      definition: 'Procesamiento que agrupa un conjunto acotado de registros y lo procesa al cumplirse un criterio de disparo: horario, volumen acumulado, ventana o disponibilidad.',
       explanation: 'Facilita operar sobre un conjunto delimitado y se usa en reportes periódicos, cargas de históricos y conciliaciones, pero introduce una espera antes de que el lote se dispare. Un lote no es necesariamente un archivo ni se ejecuta una vez al día. Su complejidad está en gestionar lotes y reintentos. No es siempre más lento: depende de la métrica, los recursos y la configuración. En la simulación de la clase (12 eventos, uno por segundo), con lote de tamaño B la espera media de un lote completo es (B − 1) / 2 s: 0,5 s para B = 2, 1,5 s para B = 4 y 2,5 s para B = 6.',
       example: 'Lote de 4: se publica en t = 4 s; los cuatro eventos esperaron 3, 2, 1 y 0 s, media (3 + 2 + 1 + 0) / 4 = 1,5 s. En t = 3 hay 3 eventos pendientes y en t = 5 hay 1 pendiente.',
-      related: ['streaming', 'microbatch', 'latencia', 'throughput'],
+      related: ['streaming', 'microbatch', 'latencia', 'throughput', 'conjunto-acotado-no-acotado', 'disparador', 'checkpoint-recuperacion'],
       slides: ['batch-streaming', 'simulacion-procesamiento'], guideSection: G.batch,
       references: [guia(G.batch), guia(G.sim)]
     },
     {
       id: 'streaming', name: 'Procesamiento de flujos', english: 'Stream processing', aliases: ['streaming', 'stream', 'tiempo real', 'procesamiento continuo', 'flujo de eventos', 'real time'],
       category: 'Procesamiento', topic: 'stream',
-      definition: 'Procesamiento de eventos a medida que están disponibles, normalmente con lógica que puede mantener estado y ventanas.',
+      definition: 'Procesamiento de eventos a medida que están disponibles, normalmente sobre un flujo no acotado y con lógica que puede mantener estado y ventanas.',
       explanation: 'Permite respuestas de menor latencia cuando el caso lo exige, pero no significa tiempo cero, ausencia de buffers ni procesamiento necesariamente individual. Un flujo puede contener eventos tardíos, duplicados y desordenados, por lo que su complejidad está en el estado, el orden, la reentrega y la recuperación. Es un patrón de procesamiento, no un mecanismo de acceso: no es equivalente a una API. Frente a batch, publica al llegar; en la simulación, en t = 3 ya publicó 3 eventos mientras un lote de 4 no ha publicado ninguno.',
       example: 'Una alerta de fraude que evalúa cada pago al recibirlo es un caso típico; puede combinar además información histórica calculada por lotes (ejemplo ilustrativo de pagos).',
-      related: ['batch', 'microbatch', 'evento', 'latencia', 'ventana-temporal'],
+      related: ['batch', 'microbatch', 'evento', 'latencia', 'ventana-temporal', 'conjunto-acotado-no-acotado', 'gestion-estado', 'semantica-entrega', 'tiempo-evento'],
       slides: ['batch-streaming', 'simulacion-procesamiento'], guideSection: G.batch,
       references: [guia(G.batch), AKIDAU]
     },
     {
       id: 'microbatch', name: 'Microbatch', english: 'Micro-batch', aliases: ['micro lote', 'microlotes', 'micro-batch', 'lotes pequeños'],
       category: 'Procesamiento', topic: 'stream',
-      definition: 'Forma de implementación que divide una corriente de eventos en lotes pequeños, por tiempo o por cantidad, combinando procesamiento frecuente con agrupación.',
-      explanation: 'Se sitúa entre batch y streaming, pero no constituye una garantía de latencia: esta depende de la frecuencia del disparo, de la espera y del costo de ejecución. Reducir el tamaño del lote reduce la espera media, ya que con llegada regular es (B − 1) / 2 segundos. Un microbatch de 2 eventos, por ejemplo, espera 0,5 s de media en el modelo de la clase, aunque el modelo ignora cómputo, transporte y escritura.',
+      definition: 'Ejecución, por un motor de flujo, de lotes pequeños (por intervalo de tiempo o por cantidad) sobre una fuente no acotada, con posiciones de lectura y estado persistentes: combina procesamiento frecuente con agrupación.',
+      explanation: 'Se sitúa entre batch y streaming, pero no constituye una garantía de latencia: esta depende de la frecuencia del disparo, de la espera y del costo de ejecución. El estado (ventanas, deduplicación) y las posiciones de lectura existen igual que en streaming por evento: lo que cambia es la granularidad de ejecución y de confirmación, que es por intervalo. Criterio para pasar de lote a microbatch: la fuente sigue llegando de forma continua, la espera tolerable baja de horas a minutos o pocos segundos y se prefiere conservar la ejecución por intervalos. Si la fuente es un conjunto acotado y solo se aumenta la frecuencia de un trabajo programado, se trata de un batch frecuente, no de un microbatch. Reducir el tamaño del lote reduce la espera media, ya que con llegada regular es (B − 1) / 2 segundos; en la simulación de la clase la etiqueta «Batch» designa la política de acumulación, no una frontera de producto, y un lote de 2 eventos espera 0,5 s de media, aunque el modelo ignora cómputo, transporte y escritura.',
       example: 'En la simulación, lotes de 2 con un evento por segundo publican en t = 2, 4, 6, ...; espera media 0,5 s y máxima 1 s, frente a 2,5 s y 5 s con lotes de 6.',
-      related: ['batch', 'streaming'],
+      related: ['batch', 'streaming', 'disparador'],
       slides: ['batch-streaming'], guideSection: G.batch,
-      references: [guia(G.batch), guia(G.sim)]
+      references: [guia(G.batch), guia(G.sim), ZAHARIA]
     },
     {
       id: 'latencia', name: 'Latencia', english: 'Latency', aliases: ['retraso extremo a extremo', 'tiempo de respuesta', 'espera', 'end-to-end latency'],
       category: 'Procesamiento', topic: 'stream',
       definition: 'Tiempo que transcurre entre un origen definido (por ejemplo, la ocurrencia o llegada de un evento) y un efecto observado (por ejemplo, que un resultado quede disponible).',
       explanation: 'Puede incluir transporte, espera, cómputo y publicación, por lo que siempre hay que declarar de dónde a dónde se mide. Se mide por evento; un promedio no revela las esperas extremas, y no puede deducirse de tasas: si en 10 s llegan 100 eventos y se publican 80, no se puede afirmar que la latencia media sea 2 s. Es distinta del throughput (cuánto se procesa por unidad de tiempo) y del lag (diferencia respecto a un estado de referencia). Un sistema puede tener alto throughput y alta latencia, como un lote grande.',
-      example: 'Ilustrativo en pagos: un pago se aprueba a las 10:00:02 y la alerta queda visible a las 10:00:05; la latencia de esa alerta es 3 s. En la simulación de lote de 4, el primer evento tuvo latencia de 3 s y el cuarto de 0 s.',
+      example: 'Ilustrativo en pagos: un pago se aprueba a las 10:00:02 y la alerta queda visible a las 10:00:05; la latencia de esa alerta es 3 s. En la simulación de lote de 4, la espera de acumulación del primer evento fue de 3 s y la del cuarto de 0 s; la latencia extremo a extremo suma además el tiempo de procesamiento del lote.',
       related: ['throughput', 'lag', 'batch', 'streaming', 'tiempo-evento'],
       slides: ['batch-streaming', 'simulacion-procesamiento'], guideSection: G.batch,
       references: [guia(G.batch), guia(G.streamProf)]
@@ -403,19 +404,19 @@
       id: 'ventana-temporal', name: 'Ventana temporal', english: 'Window', aliases: ['ventana fija', 'ventana deslizante', 'ventana de sesión', 'tumbling window', 'sliding window', 'session window', 'windowing'],
       category: 'Procesamiento', topic: 'stream',
       definition: 'Horizonte de observación sobre un flujo que delimita qué eventos se agregan juntos: fija (intervalos sin solapamiento), deslizante (puede solaparse) o de sesión (actividad separada por inactividad).',
-      explanation: 'En un flujo continuo no siempre existe un «total final», por lo que una agregación como ventas por minuto requiere ventana. Son estrategias de agregación, no mecanismos de transporte. Su asignación depende de qué tiempo se use (de evento o de procesamiento) y de la política de eventos tardíos. Un watermark es una estimación o frontera de progreso temporal definida por el motor; no prueba que nunca llegarán eventos anteriores.',
+      explanation: 'En un flujo continuo no siempre existe un «total final», por lo que una agregación como ventas por minuto requiere ventana. Son estrategias de agregación, no mecanismos de transporte. Su asignación depende de qué tiempo se use (de evento o de procesamiento) y de la política de eventos tardíos. La marca de agua (watermark) es una estimación o frontera de progreso temporal definida por el motor; no prueba que nunca llegarán eventos anteriores.',
       example: 'Ventana [0, 5) con E01 (ocurre en s 1) y E02 (s 3): conteo 2. E04 ocurre en s 4 pero se recibe en s 8; si se admiten tardíos, el conteo de [0, 5) pasa de 2 a 3.',
-      related: ['tiempo-evento', 'streaming', 'gestion-estado'],
+      related: ['tiempo-evento', 'streaming', 'gestion-estado', 'watermark', 'evento-tardio', 'conjunto-acotado-no-acotado', 'disparador'],
       slides: ['batch-streaming'], guideSection: G.streamProf,
       references: [guia(G.streamProf), AKIDAU]
     },
     {
-      id: 'tiempo-evento', name: 'Tiempo de evento', english: 'Event time', aliases: ['tiempo de ocurrencia', 'tiempo de procesamiento', 'processing time', 'eventos tardíos', 'late events', 'watermark', 'out-of-order'],
+      id: 'tiempo-evento', name: 'Tiempo de evento', english: 'Event time', aliases: ['tiempo de ocurrencia', 'tiempo de procesamiento', 'processing time', 'out-of-order', 'desorden'],
       category: 'Procesamiento', topic: 'stream',
       definition: 'Instante en que ocurrió un hecho, que se distingue del instante en que se recibe o procesa el evento; determina la ventana a la que pertenece cuando se agrega por ocurrencia.',
       explanation: 'Un evento puede ocurrir a las 10:00:02 y recibirse a las 10:00:07; con ventana [10:00:00, 10:00:05) pertenece a la primera por tiempo de evento y a la siguiente por tiempo de recepción. Lo mismo ocurre con fechas en datos: fecha de ocurrencia, de registro y de adquisición pueden diferir. Los eventos tardíos exigen una política declarada: actualizar la agregación, derivar a revisión o descartar. La simulación de la diapositiva 12 supone orden y procesamiento inmediato, así que no representa este problema.',
       example: 'E03 ocurre en s 6 y se recibe en s 6; E04 ocurre en s 4 y se recibe en s 8, después de E03. Por tiempo de evento E04 va a [0, 5); por tiempo de recepción, a [5, 10).',
-      related: ['ventana-temporal', 'evento', 'latencia', 'gestion-estado'],
+      related: ['ventana-temporal', 'evento', 'latencia', 'gestion-estado', 'streaming', 'watermark', 'evento-tardio'],
       slides: ['batch-streaming'], guideSection: G.streamProf,
       references: [guia(G.streamProf), AKIDAU]
     },
@@ -425,7 +426,7 @@
       definition: 'Propiedad por la cual repetir una operación no altera el resultado más allá de la primera aplicación válida.',
       explanation: 'Importa porque los sistemas de entrega y los reintentos pueden repetir mensajes o lecturas. Una lectura puede repetirse sin alterar el recurso, pero una escritura que suma importes no es idempotente. Se logra reconociendo identificadores ya aplicados de forma consistente con la escritura, por ejemplo con una clave única o una deduplicación. Es la estrategia práctica frente a la entrega al-menos-una-vez: no evita que el mensaje llegue dos veces, pero evita que el efecto se repita.',
       example: 'El consumidor persiste T001 (importe 100.000) y falla antes de confirmar; el evento reaparece. Si la escritura suma, el indicador se infla; si se reconoce `T001` como ya aplicado, la reentrega no repite el efecto (ejemplo de la guía).',
-      related: ['semantica-entrega', 'evento', 'extraccion-incremental', 'api', 'gestion-estado'],
+      related: ['semantica-entrega', 'evento', 'extraccion-incremental', 'api', 'gestion-estado', 'checkpoint-recuperacion'],
       slides: ['mecanismos', 'batch-streaming'], guideSection: G.streamProf,
       references: [guia(G.streamProf), KLEPPMANN]
     },
@@ -435,19 +436,71 @@
       definition: 'Garantía que ofrece un sistema sobre cuántas veces se entrega un mensaje: at-most-once permite pérdidas sin reentregas, at-least-once procura entregar al menos una vez, lo que admite repeticiones, y exactly-once exige precisar la frontera y el efecto garantizado.',
       explanation: 'Cada garantía vale dentro de una frontera definida. Recibir un mensaje una vez no equivale automáticamente a registrar una venta una sola vez en todos los sistemas, porque el efecto puede ocurrir en un destino externo. Por eso se combina entrega al-menos-una-vez con consumidores idempotentes. La elección implica un compromiso entre pérdida, duplicación, complejidad y costo. Una cola desacopla productores y consumidores, pero no garantiza por sí sola una semántica determinada.',
       example: 'Pagos: at-most-once podría perder un pago si el consumidor falla; at-least-once lo reentrega y requiere idempotencia para no cobrar dos veces; exactly-once se promete respecto a un efecto concreto, no a todo el sistema (ejemplo ilustrativo).',
-      related: ['idempotencia', 'evento', 'gestion-estado'],
+      related: ['idempotencia', 'evento', 'gestion-estado', 'streaming', 'checkpoint-recuperacion'],
       slides: ['batch-streaming'], guideSection: G.streamProf,
       references: [guia(G.streamProf), KLEPPMANN]
     },
     {
-      id: 'gestion-estado', name: 'Gestión de estado', english: 'State management', aliases: ['estado', 'stateful', 'procesamiento con estado', 'checkpoint', 'recuperación'],
+      id: 'gestion-estado', name: 'Gestión de estado', english: 'State management', aliases: ['estado', 'stateful', 'procesamiento con estado', 'retención de estado'],
       category: 'Procesamiento', topic: 'stream',
       definition: 'Conservación, entre eventos, de la información que una lógica de procesamiento necesita para producir resultados, por ejemplo conteos por ventana o identificadores ya aplicados.',
-      explanation: 'El streaming normalmente mantiene estado y ventanas, y eso lo vuelve más complejo que un lote: hay que decidir dónde se guarda, cuánto tiempo se conserva y cómo se recupera si el proceso falla. El estado permite agregar por ventana y también deduplicar y recordar qué se aplicó. Si se pierde sin respaldo, se pierden agregados parciales o la memoria de duplicados. El estado crece con el flujo, por lo que se acota con ventanas y políticas de retención.',
+      explanation: 'El streaming normalmente mantiene estado y ventanas, y eso lo vuelve más complejo que un lote: hay que decidir dónde se guarda, cuánto tiempo se conserva y cómo se recupera si el proceso falla. El estado permite agregar por ventana y también deduplicar y recordar qué se aplicó. Si se pierde sin respaldo, se pierden agregados parciales o la memoria de duplicados; el respaldo periódico del estado es el checkpoint. El estado crece con el flujo, por lo que se acota con ventanas y políticas de retención.',
       example: 'Ilustrativo: el estado de una ventana [0, 5) guarda el conteo actual (2) y los identificadores ya contados, para que E04 tardío lo actualice a 3 y una reentrega de E01 no lo cuente de nuevo.',
-      related: ['ventana-temporal', 'idempotencia', 'semantica-entrega', 'tiempo-evento'],
+      related: ['ventana-temporal', 'idempotencia', 'semantica-entrega', 'tiempo-evento', 'streaming', 'checkpoint-recuperacion', 'evento-tardio'],
       slides: ['batch-streaming'], guideSection: G.batch,
       references: [guia(G.batch), AKIDAU]
+    },
+
+    /* ---------- Conceptos de procesamiento añadidos tras la revisión académica (ACA-08) ---------- */
+    {
+      id: 'conjunto-acotado-no-acotado', name: 'Conjunto acotado y no acotado', english: 'Bounded and unbounded data', aliases: ['acotado', 'no acotado', 'bounded', 'unbounded', 'flujo no acotado', 'conjunto delimitado', 'conjunto finito'],
+      category: 'Procesamiento', topic: 'stream',
+      definition: 'Un conjunto acotado es una colección finita de registros que ya está completa cuando empieza el cómputo; uno no acotado es un flujo que sigue creciendo y para el cual no existe necesariamente un total final.',
+      explanation: 'La distinción es de modelo de datos, no de velocidad ni de tecnología. Sobre un conjunto acotado se puede preguntar por el total y reprocesar todo; sobre uno no acotado hay que preguntar por ventanas de tiempo y decidir cuándo un resultado se considera completo, para lo cual se usa la marca de agua. Un flujo puede convertirse en conjunto acotado al fijar un corte (por ejemplo, los pagos de un mes ya cerrado). Esta diferencia es la que separa en lo conceptual al procesamiento por lotes del procesamiento de flujos.',
+      example: 'Ilustrativo: los pagos de noviembre, cerrados el 1 de diciembre, forman un conjunto acotado y su total se puede calcular. Los pagos que siguen llegando forman un flujo no acotado: «ventas por minuto» exige una ventana.',
+      related: ['batch', 'streaming', 'ventana-temporal', 'disparador'],
+      slides: ['batch-streaming'], guideSection: G.batch,
+      references: [guia(G.batch), AKIDAU]
+    },
+    {
+      id: 'disparador', name: 'Disparador', english: 'Trigger', aliases: ['trigger', 'criterio de disparo', 'disparo del lote', 'disparador por horario', 'disparador por tamaño', 'disparador por evento'],
+      category: 'Procesamiento', topic: 'stream',
+      definition: 'Condición que inicia un cómputo o la emisión de un resultado: un horario, un tamaño acumulado o la llegada de un evento.',
+      explanation: 'En un lote define cuándo se procesa lo acumulado; en un flujo con ventanas define cuándo se emite el resultado de una ventana. Mientras no se cumple, los eventos permanecen acumulados y esa espera es el costo del lote: con disparo por tamaño B y llegada regular de un evento por segundo, la espera media de un lote completo es (B − 1) / 2 s. Elegir el disparador es un compromiso entre espera, costo de ejecución y completitud del resultado. El disparo por evento es el propio del flujo.',
+      example: 'Tres disparadores sobre los mismos pagos (ilustrativo): cada día a las 02:00 (por horario), al acumular 4 eventos (por tamaño; con llegada de 1 por segundo el primero espera 3 s) o al recibir cada pago (por evento).',
+      related: ['batch', 'microbatch', 'ventana-temporal', 'conjunto-acotado-no-acotado', 'watermark'],
+      slides: ['batch-streaming'], guideSection: G.batch,
+      references: [guia(G.batch), AKIDAU]
+    },
+    {
+      id: 'watermark', name: 'Marca de agua', english: 'Watermark', aliases: ['watermark', 'marca de agua de evento', 'retraso permitido', 'progreso del tiempo de evento'],
+      category: 'Procesamiento', topic: 'stream',
+      definition: 'Estimación, definida por el motor, del progreso del tiempo de evento: indica hasta qué instante se considera que ya se recibieron los eventos.',
+      explanation: 'Una regla habitual es marca = mayor tiempo de evento visto − retraso permitido; una ventana se cierra cuando la marca alcanza su límite superior. La marca no prueba que no llegarán eventos más antiguos: los que lleguen tras el cierre son eventos tardíos. Un retraso permitido mayor da resultados más completos pero los publica más tarde, de modo que es un compromiso entre completitud y latencia. No debe confundirse con la marca temporal o cursor de una extracción incremental, que es la última posición leída en la fuente.',
+      example: 'Ventanas fijas de 5 s y E03 con tiempo de evento 6. Con retraso permitido de 5 s la marca vale 1: la ventana [0, 5) sigue abierta y E04 (ocurre en 4, llega en 8) se incorpora. Con retraso de 1 s la marca vale 5, la ventana cierra y E04 es un evento tardío.',
+      related: ['tiempo-evento', 'ventana-temporal', 'evento-tardio', 'disparador'],
+      slides: ['batch-streaming'], guideSection: G.streamProf,
+      references: [guia(G.streamProf), AKIDAU]
+    },
+    {
+      id: 'checkpoint-recuperacion', name: 'Checkpoint y recuperación', english: 'Checkpoint and recovery', aliases: ['checkpoint', 'punto de control', 'recuperación ante fallos', 'reprocesamiento', 'reinicio desde checkpoint'],
+      category: 'Procesamiento', topic: 'stream',
+      definition: 'Instantánea periódica del estado y de la posición leída en la fuente que permite reanudar un procesamiento tras un fallo.',
+      explanation: 'Al reiniciar se restaura el último checkpoint y se reprocesa desde esa posición: los eventos procesados después del checkpoint y antes del fallo se repiten, por lo que el efecto sobre el destino necesita idempotencia o escritura transaccional para no duplicarse. El checkpoint no evita el fallo ni garantiza por sí solo que el efecto ocurra una sola vez. En un lote la recuperación suele consistir en volver a ejecutar el lote fallido. La frecuencia del checkpoint equilibra el costo de guardarlo con la cantidad de trabajo que habrá que repetir.',
+      example: 'Ilustrativo: checkpoint en la posición 100 con total 5.000. El consumidor procesa T101 y T102, falla antes del siguiente checkpoint, reinicia en 100 y recibe de nuevo T101 y T102. Si el efecto es idempotente, el total final no cambia.',
+      related: ['gestion-estado', 'semantica-entrega', 'idempotencia', 'batch'],
+      slides: ['batch-streaming'], guideSection: G.streamProf,
+      references: [guia(G.streamProf), KLEPPMANN]
+    },
+    {
+      id: 'evento-tardio', name: 'Evento tardío', english: 'Late event', aliases: ['late event', 'late data', 'dato tardío', 'eventos tardíos', 'llegada tardía'],
+      category: 'Procesamiento', topic: 'stream',
+      definition: 'Evento que llega cuando la marca de agua ya pasó el final de la ventana a la que pertenece por su tiempo de evento.',
+      explanation: 'Surge porque el tiempo de evento y el de procesamiento difieren (red, reintentos, dispositivos desconectados). Exige una política declarada: actualizar el resultado ya publicado, derivarlo a revisión o descartarlo, y cada opción afecta exactitud, latencia y complejidad. Si la ventana aún está abierta, un evento fuera de orden no es tardío. La simulación de la clase supone orden y procesamiento inmediato, así que no representa este caso.',
+      example: 'E04 ocurre en el segundo 4 y se recibe en el 8. Con retraso permitido de 1 s la ventana [0, 5) ya cerró cuando llega: es tardío, y actualizar la ventana llevaría su conteo de 2 a 3.',
+      related: ['watermark', 'tiempo-evento', 'ventana-temporal', 'gestion-estado'],
+      slides: ['batch-streaming'], guideSection: G.streamProf,
+      references: [guia(G.streamProf), AKIDAU]
     },
 
     /* ---------- Almacenamiento y uso ---------- */
@@ -479,7 +532,7 @@
       example: 'Consultar los abandonos por región y tipo de contrato de los últimos 24 meses en un warehouse, sin competir con el sistema que registra contratos (ejemplo ilustrativo).',
       related: ['oltp', 'data-warehouse', 'almacenamiento-columnar', 'consulta-sql', 'almacenamiento'],
       slides: ['almacenamiento', 'consulta-prediccion'], guideSection: G.almProf,
-      references: [guia(G.almProf), { label: 'Kimball, R. y Ross, M. The Data Warehouse Toolkit. Wiley' }]
+      references: [guia(G.almProf), { label: 'Kimball, R. y Ross, M. (2013). The Data Warehouse Toolkit (3.ª ed.). Wiley' }]
     },
     {
       id: 'data-lake', name: 'Data Lake', english: 'Data lake', aliases: ['lago de datos', 'datalake', 'repositorio de archivos', 'lakehouse'],
@@ -499,7 +552,7 @@
       example: 'Tabla de hechos de facturación mensual con dimensiones cliente, región y tipo de contrato, que alimenta un tablero de abandono (diseño ilustrativo).',
       related: ['data-lake', 'olap', 'almacenamiento', 'almacenamiento-columnar', 'oltp'],
       slides: ['almacenamiento'], guideSection: G.alm,
-      references: [guia(G.alm), { label: 'Kimball, R. y Ross, M. The Data Warehouse Toolkit. Wiley' }]
+      references: [guia(G.alm), { label: 'Kimball, R. y Ross, M. (2013). The Data Warehouse Toolkit (3.ª ed.). Wiley' }]
     },
     {
       id: 'almacenamiento-columnar', name: 'Almacenamiento columnar', english: 'Columnar storage', aliases: ['orientado a columnas', 'Parquet', 'formato columnar', 'column-oriented', 'partición'],
@@ -546,7 +599,7 @@
     {
       id: 'duplicados', name: 'Duplicados', english: 'Duplicates', aliases: ['filas duplicadas', 'duplicados exactos', 'claves repetidas', 'duplicated', 'deduplicación'],
       category: 'Exploración', topic: 'profile',
-      definition: 'Observaciones repetidas: exactos si coinciden todas las columnas, o de clave si repiten el identificador con otros valores distintos.',
+      definition: 'Observaciones repetidas: exactos si coinciden todas las columnas, o de clave si repiten el identificador, con valores iguales o distintos en el resto de columnas.',
       explanation: 'Hay que distinguir tres conteos: grupos de repetición, filas en grupos y ocurrencias excedentes. `duplicated()` marca por defecto las ocurrencias posteriores y no elimina filas; con `keep=False` marca todo el grupo. Una clave repetida con valores distintos puede ser una actualización, otra observación legítima o un conflicto, y la regla de negocio decide. No existe una política universal: `keep="first"` depende del orden físico del archivo y puede ser arbitrario; se necesita una precedencia (versión, fecha, fuente).',
       example: 'Muestra sintética: `df.duplicated().sum()` da 1 (fila 3 repite la 2). `df.duplicated(subset=["customerID"]).sum()` da 2 (filas 3 y 6 repiten C02; la 6 tiene cargo 90, no 85). Con `keep=False` se ven 3 filas de C02.',
       related: ['data-profiling', 'cardinalidad', 'granularidad', 'estadistica-descriptiva'],
@@ -557,7 +610,7 @@
       id: 'cardinalidad', name: 'Cardinalidad', english: 'Cardinality', aliases: ['valores distintos', 'nunique', 'conteo distinto', 'distinct count'],
       category: 'Exploración', topic: 'profile',
       definition: 'Número de valores distintos de un atributo dentro de un conjunto observado.',
-      explanation: 'Describe valores distintos, no unicidad de cada fila: una cardinalidad alta no implica unicidad, y una columna de identificadores con cardinalidad igual al número de filas solo sugiere que cada identificador aparece una vez. `nunique()` excluye nulos por defecto y no equivale a contar categorías válidas. Que los identificadores distintos sean cuatro no significa que sean válidos ni que representen cuatro clientes reales.',
+      explanation: 'Describe valores distintos, no unicidad de cada fila: una cardinalidad alta no implica unicidad de la fila. Para una columna sin nulos, `nunique()` igual al número de filas implica que no hay valores repetidos, y una cardinalidad menor implica que hay repetidos. `nunique()` excluye nulos por defecto y no equivale a contar categorías válidas. Que los identificadores distintos sean cuatro no significa que sean válidos ni que representen cuatro clientes reales.',
       example: 'En la muestra de seis filas, `df["customerID"].nunique()` devuelve 4 (C01 a C04). Si se espera una fila por cliente, el excedente es 2/6 = 33,33 % de las filas.',
       related: ['duplicados', 'data-profiling', 'unidad-analisis', 'tipo-fisico-semantico'],
       slides: ['perfilamiento', 'laboratorio-perfilamiento'], guideSection: G.labB,
