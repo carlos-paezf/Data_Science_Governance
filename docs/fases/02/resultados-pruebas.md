@@ -24,6 +24,6 @@ Ejecución local en Windows 11, Node 22, Python 3, Chrome del sistema (Playwrigh
 
 ## Límites
 
-- CI (`.github/workflows/checks.yml`) está definido pero no se ha ejecutado en GitHub porque no hay push autorizado.
+- CI (`.github/workflows/checks.yml`): tras el push autorizado, la ejecución sobre `a96136b` (eventos push y pull_request del PR #2) terminó en verde en los tres trabajos; el despliegue de Pages tras la fusión (`58424e9`) también.
 - Las pruebas E2E corren en Chromium/Chrome; no se probaron Firefox ni Safari.
 - La comparación byte a byte del PDF publicado solo aplica cuando las fuentes base coinciden con las de la generación.

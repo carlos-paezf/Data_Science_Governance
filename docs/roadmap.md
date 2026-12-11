@@ -1,8 +1,12 @@
 # Roadmap
 
-## Fase 2 · Aprendizaje autónomo (en cierre)
+## Fase 2 · Aprendizaje autónomo (cerrada)
 
-Motor académico reutilizable, modelo de conocimiento común, ampliaciones de las 24 diapositivas de la Clase 01, biblioteca, glosario, búsqueda local, progreso anónimo, autoevaluación ampliada, generador PDF portable y portal integrado. Evidencia en `docs/fases/02/`.
+Motor académico reutilizable, modelo de conocimiento común, ampliaciones de las 24 diapositivas de la Clase 01, biblioteca, glosario, búsqueda local, progreso anónimo, autoevaluación ampliada, generador PDF portable y portal integrado. Evidencia en `docs/fases/02/`. Integrada en `main` mediante el PR #2 (`58424e9`), con GitHub Actions y despliegue de Pages en verde.
+
+## Fase 3A · Clase 02 (preparada para revisión)
+
+Transformación y gobernanza de datos sobre el motor de la Fase 2, sin cambios en `shared/`: presentación de 29 diapositivas, 29 ampliaciones, 26 conceptos nuevos, 45 preguntas, cuatro simulaciones (ETL/ELT, laboratorio de transformación, consultas, caso de roles), guía PDF y notebook. Evidencia en `docs/fases/03a/`. Pendiente de autorización: commit, push y PR.
 
 ## Fase 3 · Laboratorios e integración
 
