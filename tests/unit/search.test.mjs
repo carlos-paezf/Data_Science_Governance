@@ -41,11 +41,13 @@ const streamConcepts = search(index, '', { classId: '01', topic: 'stream', type:
 assert.ok(streamConcepts.length >= 5);
 assert.ok(streamConcepts.every(r => r.doc.topic === 'stream' && r.doc.type === 'concept' && r.doc.category === 'Procesamiento'));
 assert.equal(search(index, 'latencia', { type: 'resource' }).length, 0);
-assert.equal(search(index, 'latencia', { classId: '02' }).length, 0, 'clase planificada sin contenido');
+assert.equal(search(index, 'latencia', { classId: '03' }).length, 0, 'clase planificada sin contenido');
 
 // No indexa contenido no publicado (clase sintética ni clases planificadas).
 assert.ok(index.every(d => published.some(c => c.id === d.classId)));
-assert.equal(search(index, 'sintético').length, 0);
+// «sintético» aparece legítimamente en la Clase 02 (dataset sintético); se comprueban términos exclusivos de la clase 99.
+assert.equal(search(index, 'tema alfa').length, 0);
+assert.ok(index.every(d => d.classId !== '99'));
 
 // Enlaces: rutas relativas a la raíz, sin barras iniciales.
 index.filter(d => !d.external).forEach(d => assert.ok(!d.href.startsWith('/') && !/^https?:/.test(d.href), `ruta relativa ${d.href}`));

@@ -67,6 +67,39 @@ class GuidePdfTest(unittest.TestCase):
             self.assertEqual([p.extract_text() for p in published.pages], [p.extract_text() for p in pdf.pages],
                              "regenera el PDF publicado: python scripts/build-guide-pdf.py")
 
+    def test_class_two_from_config_with_page_map(self):
+        import json, re
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            config = json.loads((ROOT / "clases/02/guia.config.json").read_text(encoding="utf-8"))
+            config.update(source=str(ROOT / "clases/02" / config["source"]), output=str(folder / "class02.pdf"),
+                          aliases=[], pagesOutput=str(folder / "paginas.js"))
+            cfg = folder / "guia.config.json"
+            cfg.write_text(json.dumps(config), encoding="utf-8")
+            subprocess.run([sys.executable, str(SCRIPT), "--config", str(cfg)], check=True)
+            pdf = PdfReader(folder / "class02.pdf")
+            text = "\n".join(page.extract_text() for page in pdf.pages)
+            self.assertIn("Clase 02", pdf.metadata.title)
+            self.assertNotIn("�", text, "glifos sin representar")
+            for expected in ["ETL y ELT", "Data Owner", "drop_duplicates", "to_numeric"]:
+                self.assertIn(expected, text)
+            mapping = json.loads(re.search(r"guidePages: (\{.*\}) \}\);", (folder / "paginas.js").read_text(encoding="utf-8"), re.S).group(1))
+            for heading, page in mapping.items():
+                self.assertIn(heading.split(" ")[0], pdf.pages[page - 1].extract_text(), f"{heading} en página {page}")
+            # Toda sección citada por ampliaciones y conceptos tiene página en el mapa.
+            cited = set()
+            for name in ("ampliaciones.js", "conocimiento.js"):
+                source = (ROOT / "clases/02" / name).read_text(encoding="utf-8")
+                cited |= set(re.findall(r"section:\s*'([^']+)'", source))
+                cited |= set(re.findall(r"'(\d\d(?:–\d\d)?\. [^\d'][^']*|Contingencia: [^']*)'", source))
+            missing = sorted(s for s in cited if s not in mapping)
+            self.assertEqual(missing, [], "secciones citadas sin página en la guía")
+            published = PdfReader(ROOT / "clases/02/guia-repaso.pdf")
+            base_fonts = lambda doc: {str(f["/BaseFont"]).split("+")[-1] for f in doc.pages[2]["/Resources"]["/Font"].values()}
+            if base_fonts(published) == base_fonts(pdf):
+                self.assertEqual([p.extract_text() for p in published.pages], [p.extract_text() for p in pdf.pages],
+                                 "regenera el PDF publicado: python scripts/build-guide-pdf.py --config clases/02/guia.config.json")
+
     def test_second_synthetic_config_and_portable_fonts(self):
         import json, os, reportlab
         with tempfile.TemporaryDirectory() as folder:
