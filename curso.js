@@ -16,5 +16,5 @@ window.AcademicCourse = {
     { id: '04', title: 'Integración y arquitectura', date: '2027-01-11', status: 'planned', summary: 'Federación, joins y almacenamiento analítico.' },
     { id: '05', title: 'Gobernanza avanzada e IA', date: '2027-01-18', status: 'planned', summary: 'Calidad para ML, tecnologías emergentes y auditoría.' }
   ],
-  assessments: 'Actividad 1.1 · 27 dic. 2026 (40 %) | Actividad 2.1 · 19 ene. 2027 (50 %) | Cuestionario final · 10 % (fecha por confirmar)'
+  assessments: 'Actividad 1.1 · 27 dic. 2026 (40 %) | Actividad 2.1 · 19 ene. 2027 (50 %) | Cuestionario final · 20–22 ene. 2027 (10 %)'
 };

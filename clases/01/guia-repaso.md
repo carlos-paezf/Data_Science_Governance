@@ -48,7 +48,7 @@ Para predecir el abandono del próximo mes, la fecha de cancelación del mes sig
 
 ### Ruta académica
 
-La actividad 1.1 se entrega el 27 de diciembre (40 %), la actividad 2.1 el 19 de enero (50 %) y el cuestionario final representa el 10 %, con fecha por confirmar en el aula. Los foros son formativos. Esta guía ayuda a iniciar el diagnóstico de la actividad 1.1; los tratamientos de limpieza, consultas y gobernanza se desarrollan en las unidades siguientes.
+La actividad 1.1 se entrega el 27 de diciembre (40 %), la actividad 2.1 el 19 de enero (50 %) y el cuestionario final (10 %) estará disponible del 20 al 22 de enero. Los foros son formativos. Esta guía ayuda a iniciar el diagnóstico de la actividad 1.1; los tratamientos de limpieza, consultas y gobernanza se desarrollan en las unidades siguientes.
 
 ===
 ## 04. Dato, información, conocimiento y evidencia
