@@ -1,0 +1,212 @@
+/*
+ * Núcleo genérico de presentación 16:9.
+ * Gestiona diapositivas, escala, navegación, teclado, índice, diálogos con foco atrapado,
+ * notificaciones y botones de copia. No contiene información de ninguna clase.
+ * Contrato: la página aporta <main id="stage"> con <section class="slide" data-title data-section>.
+ */
+(function (global) {
+  'use strict';
+
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  const plain = html => String(html || '').replace(/<[^>]*>/g, ' ').replace(/&lt;br&gt;/g, ' ').replace(/\s+/g, ' ').trim();
+  const FOCUSABLE = 'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+  /* ---------- Diálogos: pila con foco atrapado y restauración ---------- */
+  const stack = [];
+  function visibleFocusables(root) {
+    return [...root.querySelectorAll(FOCUSABLE)].filter(n => n.getClientRects().length > 0 && !n.closest('[hidden]'));
+  }
+  function openDialog(dialog, { initialFocus, onClose, returnFocus } = {}) {
+    const existing = stack.findIndex(entry => entry.dialog === dialog);
+    if (existing >= 0) stack.splice(existing, 1);
+    const active = document.activeElement;
+    const opener = active && active !== document.body && !dialog.contains(active) ? active : returnFocus;
+    stack.push({ dialog, opener, onClose });
+    dialog.hidden = false;
+    (initialFocus || visibleFocusables(dialog)[0] || dialog).focus();
+  }
+  function closeDialog(dialog = stack.at(-1)?.dialog) {
+    const index = stack.findIndex(entry => entry.dialog === dialog);
+    if (index < 0) return;
+    const [entry] = stack.splice(index, 1);
+    entry.dialog.hidden = true;
+    entry.onClose?.();
+    if (entry.opener && document.contains(entry.opener) && entry.opener.getClientRects().length) entry.opener.focus();
+  }
+  const topDialog = () => stack.at(-1)?.dialog || null;
+  document.addEventListener('keydown', event => {
+    const dialog = topDialog();
+    if (!dialog) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeDialog(dialog);
+    } else if (event.key === 'Tab') {
+      const nodes = visibleFocusables(dialog);
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes.at(-1);
+      if (!dialog.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+      else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  }, true);
+
+  /** Crea un diálogo modal estándar con encabezado y botón de cierre. */
+  function createDialog({ id, label, className = '' }) {
+    const dialog = el('div', null, 'dialog');
+    dialog.id = id;
+    dialog.hidden = true;
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-label', label);
+    const panel = el('div', null, `modal ${className}`.trim());
+    dialog.append(panel);
+    dialog.addEventListener('click', event => { if (event.target === dialog) closeDialog(dialog); });
+    document.body.append(dialog);
+    return { dialog, panel };
+  }
+
+  function mount({ classLabel = '' } = {}) {
+    const stage = document.getElementById('stage');
+    const slides = [...stage.querySelectorAll('.slide')];
+    const listeners = [];
+    const shortcuts = new Map();
+    let current = -1;
+
+    const fit = () => stage.style.setProperty('--scale', Math.min(innerWidth / 1280, innerHeight / 720));
+    addEventListener('resize', fit);
+    fit();
+
+    /* Barra de navegación */
+    const nav = el('nav', null, 'nav');
+    nav.setAttribute('aria-label', 'Controles de presentación');
+    const prev = el('button', '←'); prev.id = 'prev'; prev.setAttribute('aria-label', 'Diapositiva anterior');
+    const count = el('span', null, 'count'); count.id = 'count'; count.setAttribute('aria-live', 'polite');
+    const next = el('button', '→'); next.id = 'next'; next.setAttribute('aria-label', 'Diapositiva siguiente');
+    const progress = el('div', null, 'progress'); progress.setAttribute('aria-hidden', 'true');
+    const bar = el('div'); bar.id = 'navProgress'; progress.append(bar);
+    const index = el('button', 'Índice'); index.id = 'index'; index.title = 'O · Índice';
+    const full = el('button', 'Pantalla completa'); full.id = 'full'; full.title = 'F · Pantalla completa';
+    [prev, next, index, full].forEach(b => { b.type = 'button'; });
+    nav.append(prev, count, next, progress, index, full);
+    stage.append(nav);
+
+    const toastBox = el('div', null, 'toast');
+    toastBox.id = 'toast';
+    toastBox.hidden = true;
+    toastBox.setAttribute('role', 'status');
+    stage.append(toastBox);
+    let toastTimer;
+    function toast(message) {
+      toastBox.textContent = message;
+      toastBox.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastBox.hidden = true; }, 2600);
+    }
+
+    function go(target) {
+      const i = Math.max(0, Math.min(slides.length - 1, Number(target) || 0));
+      const previous = current;
+      current = i;
+      slides.forEach((slide, j) => {
+        slide.classList.toggle('active', j === i);
+        slide.setAttribute('aria-hidden', String(j !== i));
+        slide.inert = j !== i;
+      });
+      count.textContent = `${String(i + 1).padStart(2, '0')} / ${slides.length}`;
+      bar.style.width = `${(i + 1) / slides.length * 100}%`;
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      document.title = `${i + 1} · ${plain(slides[i].dataset.title)}${classLabel ? ' | ' + classLabel : ''}`;
+      if (previous !== i) listeners.forEach(fn => fn(i, previous));
+    }
+
+    /* Índice */
+    const overview = createDialog({ id: 'overview', label: 'Índice de diapositivas' });
+    function showOverview() {
+      const head = el('div', null, 'modal-head');
+      const close = el('button', 'Cerrar ✕'); close.type = 'button'; close.onclick = () => closeDialog(overview.dialog);
+      head.append(el('h2', 'Ir a una diapositiva'), close);
+      const grid = el('div', null, 'overview-grid');
+      slides.forEach((slide, i) => {
+        const b = el('button', null, i === current ? 'current' : '');
+        b.type = 'button';
+        if (i === current) b.setAttribute('aria-current', 'true');
+        b.append(el('small', `${i + 1} · ${slide.dataset.section}`), document.createTextNode(plain(slide.dataset.title)));
+        b.onclick = () => { closeDialog(overview.dialog); go(i); };
+        grid.append(b);
+      });
+      overview.panel.replaceChildren(head, grid);
+      openDialog(overview.dialog, { initialFocus: grid.querySelector('.current') || close });
+    }
+
+    async function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch (_) { toast('Usa F11 para activar pantalla completa.'); }
+    }
+
+    prev.onclick = () => go(current - 1);
+    next.onclick = () => go(current + 1);
+    index.onclick = showOverview;
+    full.onclick = toggleFullscreen;
+    shortcuts.set('f', toggleFullscreen);
+    shortcuts.set('o', showOverview);
+
+    document.addEventListener('keydown', event => {
+      if (topDialog() || event.defaultPrevented) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName) || event.target.isContentEditable) return;
+      const key = event.key;
+      if (key === 'ArrowRight' || key === 'PageDown') { event.preventDefault(); go(current + 1); }
+      else if (key === 'ArrowLeft' || key === 'PageUp') { event.preventDefault(); go(current - 1); }
+      else if (key === 'Home') { event.preventDefault(); go(0); }
+      else if (key === 'End') { event.preventDefault(); go(slides.length - 1); }
+      else if (shortcuts.has(key.toLowerCase())) { event.preventDefault(); shortcuts.get(key.toLowerCase())(); }
+    });
+
+    /* Botones de copia de código */
+    stage.querySelectorAll('[data-copy]').forEach(button => {
+      button.onclick = async () => {
+        try { await navigator.clipboard.writeText(button.dataset.copy); toast('Código copiado.'); }
+        catch (_) { toast('No se pudo copiar; selecciona el código manualmente.'); }
+      };
+    });
+    global.AcademicCode?.formatStatic(stage, language => language === 'python' ? 2 : -1);
+
+    const api = {
+      slides,
+      stage,
+      go,
+      current: () => current,
+      onChange: fn => listeners.push(fn),
+      toast,
+      shortcut: (key, fn) => shortcuts.set(key.toLowerCase(), fn),
+      /** Inserta un botón de acción en la barra antes de «Pantalla completa». */
+      addNavButton(label, { title, onClick, id } = {}) {
+        const b = el('button', label);
+        b.type = 'button';
+        if (id) b.id = id;
+        if (title) b.title = title;
+        b.onclick = onClick;
+        full.before(b);
+        return b;
+      },
+      openDialog,
+      closeDialog,
+      createDialog,
+      topDialog
+    };
+    go(0);
+    return api;
+  }
+
+  global.AcademicDeck = { mount, openDialog, closeDialog, createDialog, topDialog };
+})(window);

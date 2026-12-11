@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glosario · Gobernanza de datos</title>
+  <link rel="stylesheet" href="../shared/site/site.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-head">
+    <nav class="crumbs" aria-label="Navegación principal">
+      <a href="../index.html">Portal</a>
+      <a href="index.html">Biblioteca y buscador</a>
+      <a href="glosario.html" aria-current="page">Glosario</a>
+      <a href="../progreso.html">Progreso</a>
+    </nav>
+    <h1>Glosario</h1>
+    <p class="lead">Términos de las clases publicadas con su equivalente en inglés. Comparte el catálogo de la biblioteca: cada definición existe en un único lugar.</p>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <form id="glossary-filter" class="filters" role="search" aria-label="Filtrar el glosario">
+      <label class="field grow">Filtrar términos
+        <input id="term" type="search" autocomplete="off" placeholder="Español o inglés: backpressure, contrapresión, lag…">
+      </label>
+      <label class="field">Clase <select id="clase"><option value="">Todas</option></select></label>
+      <button type="reset">Limpiar</button>
+    </form>
+    <nav id="letters" class="letters" aria-label="Índice alfabético"></nav>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <dl id="glossary" class="glossary"></dl>
+  </main>
+  <script src="../curso.js"></script>
+  <script src="../shared/course/registry.js"></script>
+  <script src="../shared/course/loader.js"></script>
+  <script src="../shared/library/search.js"></script>
+  <script src="../shared/library/library.js"></script>
+  <script>AcademicLibrary.mountGlossary({ rootPath: '../' });</script>
+</body>
+</html>

@@ -1,29 +1,57 @@
-(function(global){
-'use strict';
-const map=['fund','fund','fund','fund','fund','acq','acq','src','src','quality','stream','stream','store','store','case','case','profile','profile','profile','profile','activity','close','resources','stream'];
-const topics={fund:['Fundamentos del dato',15],acq:['Requerimientos y adquisición',15],src:['Fuentes y mecanismos',15],quality:['Calidad por diseño',8],stream:['Batch, streaming y capacidad',17],store:['Almacenamiento y uso',10],case:['Caso Telco Customer Churn',10],profile:['Data Profiling',20],activity:['Actividad aplicada',7],close:['Cierre',3],resources:['Recursos autónomos',3]};
-const text={fund:['Del dato a la evidencia','Un dato necesita definición, contexto, procedencia y una pregunta para convertirse en evidencia.','Un dato registra una observación; la información la organiza; la evidencia además declara metadatos, trazabilidad y límites.','Problema → pregunta → dato observable → contexto → análisis → decisión. Una fila no siempre equivale a un cliente.'],acq:['Adquirir con propósito','La adquisición se diseña antes de conectar una fuente.','Define propósito, unidad de análisis, periodo, latencia, permisos, responsable y contrato de datos. Registra la procedencia después de extraer.','Una extracción reproducible permite auditoría, pero no elimina sesgos de cobertura ni vuelve apta una fuente para toda decisión.'],src:['Fuentes, formatos y mecanismos','Fuente, mecanismo de acceso y destino son conceptos distintos.','CSV intercambia archivos; SQL consulta un sistema autorizado; API HTTP expone un contrato; un evento comunica un cambio. API y streaming no son equivalentes.','`isna()` no detecta una cadena con espacios; validar esquema sigue siendo necesario en cualquier mecanismo.'],quality:['Calidad por diseño','La calidad se construye con reglas y responsabilidades antes del análisis.','Valida tipos, rangos, claves, duplicados, completitud y coherencia. Conserva versión de esquema, evidencia de excepciones y responsable.','Una regla detecta señales; no determina por sí sola si un dato representa bien el fenómeno.'],stream:['Batch, streaming y capacidad','Batch procesa conjuntos delimitados; streaming trata secuencias potencialmente continuas.','Batch publica al completar un lote; streaming produce resultados progresivos; microbatch agrupa por tiempo o cantidad. Latencia es espera hasta resultado y throughput es tasa procesada.','La simulación usa 12 eventos ideales: no modela red, CPU, costos ni fallos. Streaming no garantiza instantaneidad y batch no siempre cuesta menos.'],store:['Almacenamiento y uso','El almacenamiento depende de patrones de acceso, consistencia, volumen y retención.','OLTP registra operaciones; OLAP facilita análisis. Lake, warehouse y NoSQL responden a necesidades distintas.','Elige con criterios de modelo, índice, partición, gobierno de acceso y costo de consulta.'],case:['Caso Telco Customer Churn','El caso sirve para practicar diagnóstico, no para inventar resultados del dataset.','Antes de una tasa, confirma si cada fila representa cliente, contrato, factura o evento: el denominador cambia la interpretación.','El notebook funciona con una muestra sintética y permite cargar manualmente el CSV de Kaggle.'],profile:['Data Profiling antes de transformar','Profiling describe estructura, calidad y comportamiento para orientar decisiones.','Inspecciona dimensiones, tipos, nulos, vacíos, duplicados, cardinalidad, estadísticas y frecuencias.','`to_numeric(errors="coerce")` identifica valores no convertibles; no equivale a limpiar. Hallazgo, evidencia, impacto e hipótesis deben conservarse.'],activity:['Actividad 1.1: evidencia antes de transformación','La actividad pide un diagnóstico inicial justificable.','Carga el CSV manualmente y documenta dimensiones, tipos, faltantes, claves y variables críticas.','Este recurso es formativo y no resuelve la actividad calificable.'],close:['Síntesis de la sesión','Transformar antes de comprender puede ocultar problemas relevantes.','Pregunta por origen, evidencia de calidad y decisión habilitada.','Distingue hechos medidos, hipótesis y limitaciones.'],resources:['Biblioteca de recursos','Contrasta conceptos y practica con fuentes identificadas.','El repositorio enlaza el dataset Telco, Pandas, recursos de EDA y notebook.','Comprueba fecha, alcance y autorización de cada recurso externo.']};
-const questions=[];
-// Las preguntas son formativas y describen situaciones sintéticas.
-questions.splice(0, questions.length,
-{id:'fund-01',topic:'fund',prompt:'¿Qué metadatos permiten interpretar el valor 85?',options:['Entidad, atributo, unidad y fecha','Tipo numérico y número de decimales','Nombre de columna y tamaño del archivo'],answer:0,explanation:'Sin contexto, el mismo valor puede describir una edad, un importe o un código.',related:'Dato e información'},
-{id:'fund-02',topic:'fund',prompt:'¿Qué información permite valorar un resultado como evidencia para una decisión?',options:['El resultado y el formato de publicación','Fuente, método y límites explícitos','La media y la cantidad de registros'],answer:1,explanation:'La evidencia necesita procedencia y método para valorar su interpretación.',related:'Evidencia'},
-{id:'acq-01',topic:'acq',prompt:'Una tasa pretende medir clientes que abandonan. ¿Cuál es la unidad adecuada?',options:['Facturas sin agrupar','Clientes del periodo definido','Todas las transacciones'],answer:1,explanation:'La unidad y el periodo deben corresponder a la pregunta; un cliente puede tener varias facturas.',related:'Unidad de análisis'},
-{id:'acq-02',topic:'acq',prompt:'Para predecir abandono, ¿cómo se trata la fecha futura de cancelación?',options:['Se usa como predictor','Se excluye de predictores disponibles al corte','Se sustituye por el resultado real'],answer:1,explanation:'Un predictor debe estar disponible al momento de decidir; utilizar información futura produce fuga.',related:'Fuga de información'},
-{id:'src-01',topic:'src',prompt:'¿Cómo se clasifican una base de facturación y la consulta SQL utilizada para leerla?',options:['La base es fuente y SQL mecanismo de acceso','SQL es fuente y la base mecanismo de acceso','Ambas son fuentes independientes'],answer:0,explanation:'La procedencia y la manera de acceder a ella son responsabilidades distintas.',related:'Fuentes y mecanismos'},
-{id:'src-02',topic:'src',prompt:'Una API devuelve resultados paginados. ¿Qué comprobación protege la cobertura autorizada?',options:['Validar el esquema de la primera página','Recorrer todas las páginas autorizadas','Comparar solo el total de columnas'],answer:1,explanation:'Omitir páginas deja registros fuera; el contrato también define permisos y límites.',related:'API'},
-{id:'quality-01',topic:'quality',prompt:'Un importe negativo aparece en una transacción. ¿Cuál es el primer paso?',options:['Eliminarlo siempre','Compararlo con la regla de negocio','Convertirlo a positivo'],answer:1,explanation:'Puede representar una devolución legítima; la anomalía exige contexto antes de transformar.',related:'Calidad'},
-{id:'quality-02',topic:'quality',prompt:'¿Qué garantiza una validación de tipo numérico?',options:['Que el valor representa la realidad','Que el valor cumple un formato técnico','Que la fuente cubre toda la población'],answer:1,explanation:'El tipo no demuestra exactitud, cobertura ni significado semántico.',related:'Validación'},
-{id:'stream-01',topic:'stream',prompt:'Si un lote espera seis eventos antes de procesar, ¿qué afecta al primero?',options:['Espera hasta que se alcance el disparador','Siempre se publica instantáneamente','Se elimina al llegar el segundo'],answer:0,explanation:'El disparador de tamaño introduce espera; la latencia concreta depende de la llegada y del procesamiento.',related:'Batch'},
-{id:'stream-02',topic:'stream',prompt:'Si llegan diez eventos por segundo y se procesan seis, ¿qué ocurre en el modelo ideal?',options:['La cola crece cuatro por segundo','La cola disminuye cuatro por segundo','Se demuestra pérdida automática'],answer:0,explanation:'La diferencia entre entrada y servicio se acumula; el modelo no representa pérdidas.',related:'Colas'},
-{id:'store-01',topic:'store',prompt:'Para registrar pagos individuales frecuentes con garantías transaccionales, ¿qué patrón responde mejor?',options:['OLTP para operaciones individuales','OLAP para agregación histórica','Un repositorio de archivos para informes'],answer:0,explanation:'OLTP está orientado a operaciones transaccionales; la selección definitiva depende de requisitos.',related:'OLTP'},
-{id:'store-02',topic:'store',prompt:'¿Cuál es el aporte directo de un catálogo en un lago de datos?',options:['Descubrir activos y comprender su contexto','Demostrar la exactitud de cada registro','Corregir automáticamente los valores faltantes'],answer:0,explanation:'Los metadatos ayudan a descubrir y gobernar datos; no reemplazan controles de calidad.',related:'Catálogo'},
-{id:'case-01',topic:'case',prompt:'Antes de calcular abandono por cliente, ¿qué debe verificarse en customerID?',options:['Su unicidad y significado por fila','Solo la longitud del nombre','Que sea una magnitud promediable'],answer:0,explanation:'La unidad representada determina el denominador y evita contar varias filas como clientes distintos.',related:'Unidad de análisis'},
-{id:'case-02',topic:'case',prompt:'¿Qué permite concluir una asociación observada entre contrato mensual y abandono?',options:['Que existe una diferencia observada, no necesariamente causal','Que el contrato causa por sí solo el abandono','Que cambiar contratos producirá la misma diferencia'],answer:0,explanation:'Variables de contexto pueden explicar una asociación; el efecto de una intervención debe evaluarse.',related:'Asociación'},
-{id:'profile-01',topic:'profile',prompt:'¿Qué puede no contar Pandas isna() como nulo?',options:['Una cadena con espacios','Un valor NaN reconocido','Un valor None reconocido'],answer:0,explanation:'Cadenas vacías o con espacios requieren una regla adicional según el contexto.',related:'Valores faltantes'},
-{id:'profile-02',topic:'profile',prompt:'Dos filas comparten customerID pero difieren en importe. ¿Qué compara df.duplicated(subset=["customerID"])?',options:['La repetición de la clave, no la igualdad de filas completas','La igualdad de todos los atributos de cada fila','La validez del importe frente al origen'],answer:0,explanation:'subset limita la comparación a la clave; una repetición requiere investigar por qué difieren los atributos.',related:'Duplicados'});
-const conceptByQuestion={'fund-01':'dato','fund-02':'evidencia','acq-01':'granularidad','acq-02':'trazabilidad','src-01':'fuente','src-02':'api','quality-01':'profiling','quality-02':'profiling','stream-01':'batch','stream-02':'streaming','store-01':'oltp','store-02':'metadatos','case-01':'granularidad','case-02':'evidencia','profile-01':'faltantes','profile-02':'duplicados'};
-questions.forEach(question => { question.conceptId = conceptByQuestion[question.id]; });
-const slideIds=['introduccion','problema-requisitos','ruta-aprendizaje','dato-evidencia','ciclo-vida','adquisicion','fuentes','formatos','mecanismos','calidad','batch-streaming','simulacion-procesamiento','almacenamiento','consulta-prediccion','descanso','caso-telco','perfilamiento','carga-inspeccion','tipos','laboratorio-perfilamiento','actividad','sintesis','recursos','capacidad-cola'];
-global.AcademicClassConfig={id:'01',title:'Clase 01',map,slideIds,topics,text,questions,presentationMinutes:90,guide:'guia-repaso.pdf',lab:'laboratorios/data_profiling_colab.ipynb',glossary:'../../biblioteca/index.html',codeExample:{topic:'src',language:'bash',code:'curl https://api.ejemplo.test/ventas'}};
-})(window);
+/* Clase 01 · configuración estructural. Contrato: docs/fases/02/contratos.md §2.1 */
+AcademicRegistry.define('01', {
+  title: 'Adquisición y exploración de datos',
+  shortTitle: 'Clase 01',
+  // 80 min de contenido + 10 min de descanso. Ingreso, contingencia y cierre administrativo quedan fuera.
+  presentationMinutes: 90,
+  guide: { pdf: 'guia-repaso.pdf', markdown: 'guia-repaso.md', label: 'Guía de repaso y apoyo' },
+  lab: { href: 'laboratorios/data_profiling_colab.ipynb', label: 'Notebook de Data Profiling' },
+  topics: [
+    { id: 'fund', name: 'Fundamentos del dato', minutes: 12 },
+    { id: 'acq', name: 'Requerimientos y adquisición', minutes: 8 },
+    { id: 'src', name: 'Fuentes, formatos y mecanismos', minutes: 10 },
+    { id: 'quality', name: 'Calidad por diseño', minutes: 6 },
+    { id: 'stream', name: 'Batch, streaming y capacidad', minutes: 12 },
+    { id: 'store', name: 'Almacenamiento y uso', minutes: 8 },
+    { id: 'pausa', name: 'Descanso', minutes: 10 },
+    { id: 'case', name: 'Caso Telco Customer Churn', minutes: 4 },
+    { id: 'profile', name: 'Data Profiling', minutes: 15 },
+    { id: 'activity', name: 'Actividad aplicada', minutes: 3 },
+    { id: 'close', name: 'Cierre', minutes: 1 },
+    { id: 'resources', name: 'Recursos autónomos', minutes: 1 }
+  ],
+  // `title` debe coincidir con data-title de cada .slide (verificado en tests/e2e).
+  slides: [
+    { id: 'introduccion', topic: 'fund', title: 'Adquisición y exploración de datos' },
+    { id: 'problema-requisitos', topic: 'fund', title: '¿Qué datos necesitamos para decidir?' },
+    { id: 'ruta-aprendizaje', topic: 'fund', title: 'Cinco encuentros. Dos entregas.' },
+    { id: 'dato-evidencia', topic: 'fund', title: 'Dato → información → conocimiento' },
+    { id: 'ciclo-vida', topic: 'fund', title: 'Ciclo de vida del dato' },
+    { id: 'adquisicion', topic: 'acq', title: 'Adquirir no es solo recopilar' },
+    { id: 'fuentes', topic: 'acq', title: '¿De dónde provienen los datos?' },
+    { id: 'formatos', topic: 'src', title: 'La estructura condiciona el procesamiento' },
+    { id: 'mecanismos', topic: 'src', title: 'Del sistema de origen al repositorio' },
+    { id: 'calidad', topic: 'quality', title: 'Calidad por diseño' },
+    { id: 'batch-streaming', topic: 'stream', title: 'Batch vs. Streaming' },
+    { id: 'simulacion-procesamiento', topic: 'stream', title: 'Observa los eventos en movimiento' },
+    { id: 'almacenamiento', topic: 'store', title: '¿Dónde almacenamos los datos?' },
+    { id: 'consulta-prediccion', topic: 'store', title: 'Recuperar datos para generar valor' },
+    { id: 'descanso', topic: 'pausa', title: '10 minutos' },
+    { id: 'caso-telco', topic: 'case', title: 'Telco Customer Churn' },
+    { id: 'perfilamiento', topic: 'profile', title: 'Data Profiling: observar antes de limpiar' },
+    { id: 'carga-inspeccion', topic: 'profile', title: '01 · Cargar e inspeccionar' },
+    { id: 'tipos', topic: 'profile', title: '02 · Identificar tipos y variables críticas' },
+    { id: 'laboratorio-perfilamiento', topic: 'profile', title: 'Del código a la evidencia' },
+    { id: 'actividad', topic: 'activity', title: 'Del dato crudo al dato gobernado' },
+    { id: 'sintesis', topic: 'close', title: 'Antes de transformar, comprende.' },
+    { id: 'recursos', topic: 'resources', title: 'Material de apoyo' },
+    { id: 'capacidad-cola', topic: 'stream', title: '¿Qué pasa si llegan demasiados eventos?' }
+  ],
+  resources: [
+    { id: 'guia-01', name: 'Guía de repaso y apoyo · Clase 01', category: 'Guía', href: 'guia-repaso.pdf', description: 'Profundización académica de la clase en PDF, con índice navegable, diagramas, código y preguntas de repaso.' },
+    { id: 'notebook-01', name: 'Notebook de Data Profiling', category: 'Laboratorio', href: 'laboratorios/data_profiling_colab.ipynb', description: 'Laboratorio en Python y Pandas con una muestra sintética y carga manual del CSV de Telco Customer Churn.' },
+    { id: 'recursos-01', name: 'Recursos complementarios de la Clase 01', category: 'Recursos', href: 'recursos/', description: 'Dataset, documentación de Pandas y materiales de análisis exploratorio.' },
+    { id: 'kaggle-telco', name: 'Telco Customer Churn · Kaggle', category: 'Dataset', href: 'https://www.kaggle.com/datasets/blastchar/telco-customer-churn', external: true, description: 'Conjunto público de abandono de clientes de telecomunicaciones utilizado en el caso de la clase. Requiere cuenta en Kaggle para descargar.' },
+    { id: 'pandas-docs', name: 'Documentación de Pandas', category: 'Documentación', href: 'https://pandas.pydata.org/docs/', external: true, description: 'Referencia oficial de funciones de carga, inspección y conversión usadas en el laboratorio.' }
+  ]
+});

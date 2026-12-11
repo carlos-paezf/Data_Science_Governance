@@ -1,0 +1,14 @@
+{
+  "name": "data-science-governance",
+  "private": true,
+  "description": "Plataforma académica estática. Las dependencias son solo de desarrollo (pruebas); GitHub Pages no las usa.",
+  "type": "module",
+  "scripts": {
+    "test:unit": "node tests/run-unit.mjs",
+    "test:e2e": "playwright test",
+    "test": "node tests/run-unit.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

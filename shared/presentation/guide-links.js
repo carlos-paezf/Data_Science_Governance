@@ -1,1 +1,0 @@
-(function(){'use strict';function update(){document.querySelectorAll('a[href="guion.pdf"]').forEach(link=>{link.href='guia-repaso.pdf';link.textContent='Guía de repaso y apoyo'})}new MutationObserver(update).observe(document.body,{childList:true,subtree:true});update()})();

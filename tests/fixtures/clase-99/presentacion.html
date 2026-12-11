@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Clase sintética</title>
+<link rel="stylesheet" href="../../../shared/presentation/deck.css"/><link rel="stylesheet" href="../../../shared/presentation/academic.css"/></head>
+<body><main id="stage">
+<section class="slide" data-section="Sintética" data-title="Inicio sintético"><div class="section">Sintética</div><h1>Inicio sintético</h1></section>
+<section class="slide" data-section="Sintética" data-title="Contador sintético"><div class="section">Sintética</div><h1>Contador sintético</h1><button id="synthCounter" type="button">Pulsado 0</button></section>
+<section class="slide" data-section="Sintética" data-title="Cierre sintético"><div class="section">Sintética</div><h1>Cierre sintético</h1></section>
+</main>
+<script src="../../../shared/course/registry.js"></script>
+<script src="config.js"></script>
+<script src="../../../shared/timer/timer.js"></script>
+<script src="../../../shared/progress/progress.js"></script>
+<script src="../../../shared/quiz/quiz.js"></script>
+<script src="../../../shared/code-editor/code-editor.js"></script>
+<script src="../../../shared/presentation/blocks.js"></script>
+<script src="../../../shared/presentation/deck.js"></script>
+<script src="../../../shared/presentation/academic.js"></script>
+<script>
+const deck = AcademicDeck.mount({ classLabel: 'Clase 99' });
+let presses = 0;
+document.getElementById('synthCounter').onclick = () => { presses += 1; document.getElementById('synthCounter').textContent = `Pulsado ${presses}`; };
+AcademicPresentation.mount({ classId: '99', deck, rootPath: '../../../' });
+</script>
+</body></html>

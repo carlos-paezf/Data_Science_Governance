@@ -1,0 +1,493 @@
+/*
+ * Capa académica de una presentación: contadores, ampliaciones, modo Estudio,
+ * progreso local y navegación profunda. Única inicialización: AcademicPresentation.mount().
+ * Todos los datos provienen del registro de la clase (AcademicRegistry); aquí no hay contenido de ninguna clase.
+ */
+(function (global) {
+  'use strict';
+
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  const plain = html => String(html || '').replace(/<[^>]*>/g, ' ').replace(/&lt;br&gt;/g, ' ').replace(/\s+/g, ' ').trim();
+  const pad = n => String(n).padStart(2, '0');
+  const SECTIONS = [['fundamentos', 'Fundamentos'], ['aplicacion', 'Aplicación'], ['repaso', 'Repaso']];
+
+  function formatTime(ms) {
+    const negative = ms < 0;
+    const seconds = Math.floor(Math.abs(ms) / 1000);
+    return `${negative ? '−' : ''}${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
+  }
+
+  function mount({ classId, deck, rootPath = '../../' }) {
+    const data = global.AcademicRegistry.get(classId);
+    if (!data) throw new Error(`Clase no registrada: ${classId}`);
+    const topics = new Map(data.topics.map(t => [t.id, t]));
+    const slides = data.slides;
+    const slideIndex = new Map(slides.map((s, i) => [s.id, i]));
+    const concepts = new Map((data.concepts || []).map(c => [c.id, c]));
+    const study = data.topicStudy || {};
+    const expansions = data.expansions || {};
+    const questions = data.questions || [];
+    if (slides.length !== deck.slides.length) console.error(`[clase ${classId}] la configuración declara ${slides.length} diapositivas y el documento contiene ${deck.slides.length}.`);
+
+    const progress = global.AcademicProgress.create(classId);
+    const libraryHref = conceptId => `${rootPath}biblioteca/index.html?concepto=${encodeURIComponent(conceptId)}`;
+    const conceptLink = id => concepts.has(id) ? { href: libraryHref(id), label: concepts.get(id).name } : null;
+    const guideHref = section => {
+      const page = section && data.guidePages ? data.guidePages[section] : null;
+      return data.guide.pdf + (page ? `#page=${page}` : '');
+    };
+    const slideTitle = i => plain(deck.slides[i]?.dataset.title);
+    const topicOfSlide = i => slides[i]?.topic;
+
+    /* ---------------- Contadores ---------------- */
+    const presentationTimer = new global.AcademicTimer({ classId, topicId: 'presentacion', durationMs: data.presentationMinutes * 60000 });
+    const topicTimers = new Map(data.topics.map(t => [t.id, new global.AcademicTimer({ classId, topicId: t.id, durationMs: t.minutes * 60000 })]));
+    let activeTopic = topicOfSlide(0);
+
+    const hud = el('div', null, 'v3-timers');
+    const hudPresentation = el('button');
+    const hudTopic = el('button');
+    hudPresentation.type = hudTopic.type = 'button';
+    hudPresentation.setAttribute('aria-label', 'Contadores de clase (T)');
+    hudTopic.setAttribute('aria-label', 'Contadores de clase (T)');
+    hud.append(hudPresentation, hudTopic);
+    deck.stage.append(hud);
+    const drawers = new Set();
+    function drawHud() {
+      [[presentationTimer, hudPresentation, 'PRESENTACIÓN'], [topicTimers.get(activeTopic), hudTopic, topics.get(activeTopic).name.toUpperCase()]].forEach(([timer, button, label]) => {
+        const ms = timer.remaining();
+        button.replaceChildren(el('small', label), document.createTextNode(formatTime(ms)));
+        button.classList.toggle('overtime', ms < 0);
+      });
+      drawers.forEach(draw => draw());
+    }
+    setInterval(drawHud, 250);
+    document.addEventListener('visibilitychange', drawHud);
+
+    const timerDialog = deck.createDialog({ id: 'timerDialog', label: 'Contadores de clase', className: 'timer-panel' });
+    function timerRow(label, timer, hint) {
+      const row = el('section', null, 'timer-row');
+      const display = el('p', null, 'timer-display');
+      display.setAttribute('role', 'timer');
+      const actions = el('div', null, 'timer-actions');
+      const start = el('button', null, 'primary');
+      const reset = el('button', 'Reiniciar');
+      const config = el('div', null, 'timer-config');
+      const inputId = `duration-${timer.key.replace(/[^a-z0-9]/gi, '-')}`;
+      const label2 = el('label', 'Duración (minutos)');
+      label2.htmlFor = inputId;
+      const input = el('input');
+      Object.assign(input, { id: inputId, type: 'number', min: '1', max: '240', step: '1', value: String(timer.state.durationMs / 60000) });
+      const apply = el('button', 'Aplicar y reiniciar');
+      const error = el('p', null, 'timer-error');
+      error.setAttribute('aria-live', 'polite');
+      [start, reset, apply].forEach(b => { b.type = 'button'; });
+      const draw = () => {
+        const ms = timer.remaining();
+        display.textContent = formatTime(ms);
+        display.classList.toggle('overtime', ms < 0);
+        start.textContent = timer.snapshot().running ? 'Pausar' : (timer.remaining() === timer.state.durationMs ? 'Iniciar' : 'Continuar');
+      };
+      start.onclick = () => { timer.snapshot().running ? timer.pause() : timer.start(); drawHud(); };
+      reset.onclick = () => { timer.reset(); drawHud(); };
+      apply.onclick = () => {
+        const minutes = Number(input.value);
+        if (!Number.isInteger(minutes) || minutes < 1 || minutes > 240) { error.textContent = 'Introduce un número entero entre 1 y 240.'; return; }
+        error.textContent = '';
+        timer.reset(minutes * 60000);
+        drawHud();
+      };
+      drawers.add(draw);
+      draw();
+      actions.append(start, reset);
+      config.append(label2, input, apply);
+      row.append(el('h3', label), display, actions, config, error);
+      if (hint) row.append(el('p', hint, 'timer-hint'));
+      return row;
+    }
+    function openTimers() {
+      drawers.clear();
+      const head = el('div', null, 'modal-head');
+      const close = el('button', 'Cerrar ✕');
+      close.type = 'button';
+      close.onclick = () => deck.closeDialog(timerDialog.dialog);
+      head.append(el('h2', 'Contadores de clase'), close);
+      timerDialog.panel.replaceChildren(
+        head,
+        timerRow('Presentación', presentationTimer, `Presupuesto total de ${data.presentationMinutes} min. El valor negativo indica tiempo excedido.`),
+        timerRow(`Tema: ${topics.get(activeTopic).name}`, topicTimers.get(activeTopic), 'Cada tema conserva su propio contador; se pausa al pasar a otro tema.')
+      );
+      deck.openDialog(timerDialog.dialog, { initialFocus: close, returnFocus: hudPresentation, onClose: () => drawers.clear() });
+    }
+    hudPresentation.onclick = hudTopic.onclick = openTimers;
+    deck.shortcut('t', openTimers);
+
+    deck.onChange(i => {
+      const next = topicOfSlide(i);
+      if (next && next !== activeTopic) {
+        topicTimers.get(activeTopic).pause();
+        activeTopic = next;
+      }
+      drawHud();
+      syncUrl();
+    });
+
+    /* ---------------- Ampliaciones ---------------- */
+    const expansionDialog = deck.createDialog({ id: 'notes', label: 'Ampliación conceptual', className: 'expansion-panel' });
+    let expansionIndex = 0;
+    function renderTabs(exp, container, initial) {
+      const available = SECTIONS.filter(([key]) => (exp.sections[key] || []).length);
+      const tablist = el('div', null, 'expansion-tabs');
+      tablist.setAttribute('role', 'tablist');
+      tablist.setAttribute('aria-label', 'Secciones de la ampliación');
+      const panel = el('div', null, 'expansion-body');
+      panel.id = 'expansion-panel';
+      panel.setAttribute('role', 'tabpanel');
+      panel.tabIndex = 0;
+      const tabs = available.map(([key, label], i) => {
+        const tab = el('button', label);
+        tab.type = 'button';
+        tab.id = `expansion-tab-${key}`;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panel.id);
+        tab.dataset.section = key;
+        tab.onclick = () => select(i);
+        tab.onkeydown = event => {
+          const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: available.length - 1 };
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          const target = (keys[event.key] + available.length) % available.length;
+          select(target);
+          tabs[target].focus();
+        };
+        tablist.append(tab);
+        return tab;
+      });
+      function select(i) {
+        tabs.forEach((tab, j) => {
+          tab.setAttribute('aria-selected', String(i === j));
+          tab.tabIndex = i === j ? 0 : -1;
+        });
+        panel.setAttribute('aria-labelledby', tabs[i].id);
+        panel.replaceChildren(global.AcademicBlocks.render(exp.sections[available[i][0]]));
+        panel.scrollTop = 0;
+      }
+      const start = Math.max(0, available.findIndex(([key]) => key === initial));
+      container.append(tablist, panel);
+      select(start);
+    }
+    function conceptChips(ids) {
+      const list = (ids || []).map(conceptLink).filter(Boolean);
+      if (!list.length) return null;
+      const box = el('p', null, 'concept-chips');
+      box.append(el('span', 'Conceptos: ', 'chips-label'));
+      list.forEach((link, i) => {
+        const a = el('a', link.label);
+        a.href = link.href;
+        box.append(a);
+        if (i < list.length - 1) box.append(document.createTextNode(' · '));
+      });
+      return box;
+    }
+    function showExpansion(index = deck.current(), section) {
+      expansionIndex = index;
+      const slide = slides[index];
+      const exp = expansions[slide.id];
+      const topic = topics.get(slide.topic);
+      const panel = expansionDialog.panel;
+      panel.replaceChildren();
+      if (topic) progress.visit(topic.id);
+      const head = el('header', null, 'expansion-head');
+      const headText = el('div');
+      headText.append(
+        el('p', `Diapositiva ${pad(index + 1)} · ${topic ? topic.name : ''}`, 'expansion-meta'),
+        el('h2', slideTitle(index))
+      );
+      const close = el('button', 'Cerrar ✕', 'expansion-close');
+      close.type = 'button';
+      close.onclick = () => deck.closeDialog(expansionDialog.dialog);
+      head.append(headText, close);
+      panel.append(head);
+      if (!exp) {
+        panel.append(el('p', 'Esta diapositiva no tiene ampliación publicada.', 'expansion-empty'));
+      } else {
+        headText.append(global.AcademicBlocks.inline(exp.context, 'p', 'expansion-context'));
+        renderTabs(exp, panel, section);
+      }
+      const foot = el('footer', null, 'expansion-foot');
+      const navBox = el('div', null, 'expansion-nav');
+      const prev = el('button', '← Ampliación anterior');
+      const next = el('button', 'Ampliación siguiente →');
+      prev.type = next.type = 'button';
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      prev.onclick = () => { deck.go(index - 1); showExpansion(index - 1); prev.disabled ? next.focus() : prev.focus(); };
+      next.onclick = () => { deck.go(index + 1); showExpansion(index + 1); next.disabled ? prev.focus() : next.focus(); };
+      navBox.append(prev, next);
+      const links = el('div', null, 'expansion-links');
+      const studyButton = el('button', 'Estudiar este tema');
+      studyButton.type = 'button';
+      studyButton.onclick = () => { deck.closeDialog(expansionDialog.dialog); openStudy(slide.topic, slide.id); };
+      const guide = el('a', exp?.guide?.section ? `Guía · ${exp.guide.section}` : data.guide.label);
+      guide.href = guideHref(exp?.guide?.section);
+      guide.target = '_blank';
+      guide.rel = 'noopener';
+      links.append(studyButton, guide);
+      const chips = exp ? conceptChips(exp.concepts) : null;
+      if (chips) foot.append(chips);
+      foot.append(navBox, links);
+      panel.append(foot);
+      if (deck.topDialog() !== expansionDialog.dialog) deck.openDialog(expansionDialog.dialog, { initialFocus: close, onClose: syncUrl, returnFocus: noteButton });
+      syncUrl();
+    }
+    const noteButton = deck.addNavButton('Ampliar', { id: 'noteBtn', title: 'N · Ampliar explicación', onClick: () => showExpansion() });
+    deck.shortcut('n', () => showExpansion());
+
+    /* ---------------- Modo Estudio ---------------- */
+    const view = el('section', null, 'study-view');
+    view.hidden = true;
+    view.setAttribute('role', 'dialog');
+    view.setAttribute('aria-modal', 'true');
+    view.setAttribute('aria-label', `${data.shortTitle} · modo Estudio`);
+    const shell = el('div', null, 'study-shell');
+    const head = el('header', null, 'study-head');
+    const headTitle = el('div');
+    const summary = el('p', null, 'study-summary');
+    summary.setAttribute('aria-live', 'polite');
+    headTitle.append(el('h1', `${data.shortTitle} · ${data.title}`), summary);
+    const exit = el('button', 'Volver a la presentación');
+    exit.type = 'button';
+    exit.onclick = () => deck.closeDialog(view);
+    head.append(headTitle, exit);
+    const nav = el('nav', null, 'study-nav');
+    nav.setAttribute('aria-label', 'Temas de la clase');
+    const content = el('article', null, 'study-content');
+    content.tabIndex = -1;
+    shell.append(head, nav, content);
+    view.append(shell);
+    document.body.append(view);
+    let studyTopic = null;
+
+    function drawSummary() {
+      const state = progress.snapshot();
+      const studied = data.topics.filter(t => state.studied.includes(t.id)).length;
+      const quiz = progress.summary(questions.map(q => q.id));
+      summary.textContent = `${studied} de ${data.topics.length} temas marcados como estudiados · ${quiz.attempted} de ${questions.length} preguntas intentadas` +
+        (progress.available() ? '' : ' · El almacenamiento local no está disponible: el progreso no se conservará al cerrar.');
+      [...nav.querySelectorAll('button')].forEach(button => {
+        const id = button.dataset.topic;
+        const status = state.studied.includes(id) ? 'estudiado' : state.visited.includes(id) ? 'visitado' : 'pendiente';
+        button.dataset.status = status;
+        button.querySelector('.topic-status').textContent = status;
+        button.setAttribute('aria-current', String(id === studyTopic));
+      });
+    }
+    data.topics.forEach(topic => {
+      const button = el('button');
+      button.type = 'button';
+      button.dataset.topic = topic.id;
+      button.append(el('span', topic.name, 'topic-name'), el('span', null, 'topic-status'));
+      button.onclick = () => renderStudy(topic.id);
+      nav.append(button);
+    });
+    progress.onChange(drawSummary);
+
+    function renderStudy(topicId, focusSlide) {
+      studyTopic = topicId;
+      const topic = topics.get(topicId);
+      progress.visit(topicId);
+      const info = study[topicId] || {};
+      const topicSlides = slides.map((s, i) => ({ ...s, index: i })).filter(s => s.topic === topicId);
+      content.replaceChildren();
+      content.append(el('p', `Tema · ${topic.minutes} min en clase`, 'expansion-meta'), el('h2', topic.name));
+      if (info.intro) content.append(global.AcademicBlocks.inline(info.intro, 'p', 'study-intro'));
+      if ((info.objectives || []).length) {
+        const box = el('section', null, 'study-objectives');
+        box.append(el('h3', 'Al terminar podrás'));
+        const list = el('ul');
+        info.objectives.forEach(o => list.append(global.AcademicBlocks.inline(o, 'li')));
+        box.append(list);
+        content.append(box);
+      }
+      const mark = el('button', null, 'study-mark');
+      mark.type = 'button';
+      const drawMark = () => {
+        const done = progress.snapshot().studied.includes(topicId);
+        mark.textContent = done ? '✓ Tema marcado como estudiado' : 'Marcar tema como estudiado';
+        mark.setAttribute('aria-pressed', String(done));
+      };
+      mark.onclick = () => { progress.study(topicId, !progress.snapshot().studied.includes(topicId)); drawMark(); };
+      drawMark();
+
+      const toc = el('nav', null, 'study-toc');
+      toc.setAttribute('aria-label', 'Contenido del tema');
+      const tocList = el('ol');
+      toc.append(tocList);
+      content.append(toc);
+
+      topicSlides.forEach(slide => {
+        const exp = expansions[slide.id];
+        const section = el('section', null, 'study-slide');
+        section.id = `estudio-${slide.id}`;
+        const h = el('h3', `Diapositiva ${pad(slide.index + 1)} · ${slideTitle(slide.index)}`);
+        section.append(h);
+        const tocItem = el('li');
+        const tocLink = el('a', `${pad(slide.index + 1)} · ${slideTitle(slide.index)}`);
+        tocLink.href = `#${section.id}`;
+        tocLink.onclick = event => { event.preventDefault(); section.scrollIntoView({ block: 'start' }); h.tabIndex = -1; h.focus({ preventScroll: true }); };
+        tocItem.append(tocLink);
+        tocList.append(tocItem);
+        if (exp) {
+          section.append(global.AcademicBlocks.inline(exp.context, 'p', 'study-context'));
+          SECTIONS.forEach(([key, label]) => {
+            if (!(exp.sections[key] || []).length) return;
+            const part = el('div', null, `study-part part-${key}`);
+            part.append(el('h4', label, 'study-part-title'), global.AcademicBlocks.render(exp.sections[key]));
+            section.append(part);
+          });
+          const links = el('p', null, 'study-slide-links');
+          const toSlide = el('button', 'Ver diapositiva');
+          toSlide.type = 'button';
+          toSlide.onclick = () => { deck.closeDialog(view); deck.go(slide.index); };
+          const guide = el('a', exp.guide?.section ? `Guía · ${exp.guide.section}` : data.guide.label);
+          guide.href = guideHref(exp.guide?.section);
+          guide.target = '_blank';
+          guide.rel = 'noopener';
+          links.append(toSlide, guide);
+          section.append(links);
+        }
+        content.append(section);
+      });
+
+      const topicConcepts = (data.concepts || []).filter(c => c.topic === topicId);
+      if (topicConcepts.length) {
+        const box = el('section', null, 'study-concepts');
+        box.id = 'estudio-conceptos';
+        box.append(el('h3', 'Conceptos del tema'));
+        const list = el('dl');
+        topicConcepts.forEach(c => {
+          const dt = el('dt');
+          const a = el('a', c.name);
+          a.href = libraryHref(c.id);
+          dt.append(a);
+          if (c.english) dt.append(el('span', ` · ${c.english}`, 'english'));
+          list.append(dt, global.AcademicBlocks.inline(c.definition, 'dd'));
+        });
+        box.append(list);
+        content.append(box);
+        const item = el('li');
+        const a = el('a', 'Conceptos del tema');
+        a.href = '#estudio-conceptos';
+        a.onclick = event => { event.preventDefault(); box.scrollIntoView({ block: 'start' }); };
+        item.append(a);
+        tocList.append(item);
+      }
+
+      const topicQuestions = questions.filter(q => q.topic === topicId);
+      const quizBox = el('section', null, 'study-quiz');
+      quizBox.id = 'estudio-autoevaluacion';
+      quizBox.append(el('h3', 'Autoevaluación formativa'));
+      if (topicQuestions.length) {
+        quizBox.append(el('p', 'Preguntas de práctica sin calificación. Puedes repetirlas; cada intento queda registrado solo en este navegador.', 'muted'));
+        const holder = el('div');
+        quizBox.append(holder);
+        global.AcademicQuiz.render(holder, topicQuestions, {
+          onAttempt: (id, correct) => progress.attempt(id, correct),
+          conceptLink,
+          history: id => progress.history(id)
+        });
+        const item = el('li');
+        const a = el('a', 'Autoevaluación');
+        a.href = '#estudio-autoevaluacion';
+        a.onclick = event => { event.preventDefault(); quizBox.scrollIntoView({ block: 'start' }); };
+        item.append(a);
+        tocList.append(item);
+      } else quizBox.append(el('p', 'Este bloque no es evaluable: no tiene preguntas formativas.', 'muted'));
+      content.append(quizBox);
+
+      const actions = el('div', null, 'study-actions');
+      const guide = el('a', `${data.guide.label} · PDF`);
+      guide.href = data.guide.pdf;
+      guide.target = '_blank';
+      guide.rel = 'noopener';
+      const lab = el('a', data.lab.label);
+      lab.href = data.lab.href;
+      const library = el('a', 'Biblioteca y glosario');
+      library.href = `${rootPath}biblioteca/index.html?clase=${encodeURIComponent(classId)}&tema=${encodeURIComponent(topicId)}`;
+      actions.append(mark, guide, lab, library);
+      content.append(actions);
+
+      drawSummary();
+      syncUrl();
+      const target = focusSlide && content.querySelector(`#estudio-${CSS.escape(focusSlide)}`);
+      if (target) target.scrollIntoView({ block: 'start' });
+      else content.scrollTop = 0;
+    }
+
+    function openStudy(topicId, focusSlide) {
+      const id = topics.has(topicId) ? topicId : activeTopic;
+      document.body.classList.add('study-open');
+      if (deck.topDialog() !== view) deck.openDialog(view, { initialFocus: exit, returnFocus: studyButtonNav, onClose: () => { document.body.classList.remove('study-open'); studyTopic = null; syncUrl(); } });
+      renderStudy(id, focusSlide);
+    }
+    const studyButtonNav = deck.addNavButton('Modo Estudio', {
+      id: 'studyBtn',
+      title: 'E · Modo Estudio del tema actual',
+      onClick: () => openStudy(activeTopic)
+    });
+    deck.shortcut('e', () => openStudy(activeTopic));
+
+    /* ---------------- URL y navegación profunda ---------------- */
+    let restoring = true;
+    function syncUrl() {
+      if (restoring) return;
+      const url = new URL(location.href);
+      ['diapositiva', 'ampliacion', 'seccion', 'modo', 'tema'].forEach(k => url.searchParams.delete(k));
+      const top = deck.topDialog();
+      if (top === view && studyTopic) {
+        url.searchParams.set('modo', 'estudio');
+        url.searchParams.set('tema', studyTopic);
+      } else {
+        url.searchParams.set('diapositiva', slides[deck.current()].id);
+        if (top === expansionDialog.dialog) url.searchParams.set('ampliacion', '1');
+      }
+      history.replaceState(null, '', url);
+    }
+
+    const params = new URLSearchParams(location.search);
+    const requestedSlide = params.get('diapositiva');
+    if (requestedSlide) {
+      if (slideIndex.has(requestedSlide)) deck.go(slideIndex.get(requestedSlide));
+      else deck.toast(`No se encontró la diapositiva «${requestedSlide}»; se muestra la primera.`);
+    }
+    if (params.get('modo') === 'estudio') {
+      const requestedTopic = params.get('tema');
+      const resume = progress.snapshot().lastTopic;
+      const topicId = requestedTopic && topics.has(requestedTopic) ? requestedTopic
+        : !requestedTopic && resume && topics.has(resume) ? resume : activeTopic;
+      openStudy(topicId);
+      if (requestedTopic && !topics.has(requestedTopic)) {
+        const warning = el('p', `No se encontró el tema «${requestedTopic}»; se muestra «${topics.get(topicId).name}».`, 'study-warning');
+        warning.setAttribute('role', 'status');
+        content.prepend(warning);
+      }
+    } else if (params.get('ampliacion') === '1' && slideIndex.has(requestedSlide)) {
+      showExpansion(slideIndex.get(requestedSlide), params.get('seccion'));
+    }
+    if (progress.recovered()) deck.toast('Se descartó un registro de progreso dañado; se inicia un progreso nuevo.');
+    restoring = false;
+    syncUrl();
+    drawHud();
+
+    const api = { openStudy, showExpansion, openTimers, timers: { presentation: presentationTimer, topics: topicTimers }, progress, activeTopic: () => activeTopic };
+    global.AcademicPresentation.current = api;
+    return api;
+  }
+
+  global.AcademicPresentation = { mount, formatTime };
+})(window);
