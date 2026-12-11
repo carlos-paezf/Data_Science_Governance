@@ -17,7 +17,7 @@ test.describe('Portal', () => {
     expect(labels).toEqual(expect.arrayContaining(['Modo Presentación', 'Modo Estudio', 'Guía de repaso y apoyo · PDF', 'Laboratorio', 'Recursos', 'Biblioteca de la clase']));
     await expect(c01.getByRole('link', { name: 'Modo Presentación' })).toHaveAttribute('href', 'clases/01/presentacion.html');
     const classes = await page.evaluate(() => window.AcademicCourse.classes.map(c => ({ id: c.id, status: c.status })));
-    expect(classes.filter(c => c.status === 'published').map(c => c.id)).toEqual(['01', '02', '03']);
+    expect(classes.filter(c => c.status === 'published').map(c => c.id)).toEqual(['01', '02', '03', '04']);
     for (const { id, status } of classes) {
       const c = page.locator(`#clase-${id}`);
       if (status === 'published') {
