@@ -6,17 +6,46 @@ Plataforma académica estática para la Especialización en Ciencia de Datos.
 
 Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el portal, la Clase 01 ofrece Modo Presentación, Modo Estudio, Guía de repaso y apoyo, laboratorio y biblioteca de recursos. Para GitHub Pages se publica la raíz del repositorio.
 
-## Verificación rápida
+La biblioteca permite buscar conceptos, temas y recursos y consultar el glosario. El progreso es anónimo y permanece en el almacenamiento local del navegador: visitar un tema y marcarlo como estudiado son acciones distintas. El reinicio del portal afecta únicamente la clase indicada; no mide aprendizaje por tiempo de navegación.
 
-1. Abre el portal y confirma los enlaces de Clase 01.
-2. En la presentación, navega con flechas, abre Ampliar y alterna Modo Estudio.
-3. Inicia, pausa y reinicia los cronómetros de presentación y tema; recarga para comprobar persistencia local.
-4. Ejecuta el notebook con su muestra sintética antes de cargar un CSV real manualmente.
+## Atajos en la presentación
+
+Flechas, Re Pág/Av Pág, Inicio y Fin: navegar · `O`: índice · `N`: ampliación de la diapositiva · `E`: modo Estudio · `T`: temporizadores · `F`: pantalla completa · `Esc`: cerrar diálogo.
+
+## Enlaces profundos
+
+`clases/01/presentacion.html?diapositiva=batch-streaming&ampliacion=1`, `?modo=estudio&tema=stream`, `biblioteca/index.html?concepto=latencia`, `biblioteca/index.html?q=calidad&clase=01`, `biblioteca/glosario.html?termino=latencia` y `progreso.html`.
+
+## Desarrollo y pruebas
+
+Requiere Node 20+ y Python 3.10+ con `reportlab` y `pypdf` solo para desarrollo; el sitio publicado no tiene dependencias.
+
+```powershell
+npm ci
+```
+```powershell
+npm run test:unit
+```
+```powershell
+node tests/support/validate-content.mjs
+```
+```powershell
+python -m unittest tests/test_guide_pdf.py
+```
+```powershell
+npx playwright test
+```
+
+Para regenerar todas las guías: `python scripts/build-guide-pdf.py` (o `--config clases/01/guia.config.json`).
 
 ## Estructura
 
-- `clases/01/`: presentación, Guía de repaso y apoyo, laboratorio y recursos de Clase 01. `guion.md` y `guion.pdf` se conservan como rutas de compatibilidad; la fuente canónica es `guia-repaso.md` y el PDF se regenera con `python scripts/build-guide-pdf.py`.
-- `shared/`: temporizador, cuestionario y capa de estudio reutilizables.
-- `docs/`: arquitectura, estándares, criterios y roadmap.
+- `curso.js`: manifiesto de clases publicadas y planificadas.
+- `clases/01/`: presentación, datos académicos (`config.js`, `temas.js`, `conocimiento.js`, `ampliaciones.js`, `preguntas.js`), simulaciones, Guía de repaso y apoyo (`guia-repaso.md` como fuente, `guia.config.json`, PDF y alias `guion.pdf`) y laboratorio.
+- `shared/`: motor de presentación, temporizador, autoevaluación, progreso, biblioteca y estilos del sitio; no contiene contenido de clases.
+- `biblioteca/`: búsqueda, catálogo por clase/tema y glosario.
+- `progreso.html`: progreso local por clase y tema, con reinicio por clase.
+- `tests/`: unitarias (`tests/unit`), E2E (`tests/e2e`), PDF y clase sintética (`tests/fixtures/clase-99`).
+- `docs/`: arquitectura, estándares, criterios, roadmap y evidencia de fases (`docs/fases/02`).
 
 No se incluyen credenciales, datos personales, calificaciones ni documentos institucionales restringidos. Las clases 02–05 están planificadas; no existen aún enlaces a material no publicado.

@@ -1,8 +1,8 @@
 # Roadmap
 
-## Fase 2 · Aprendizaje autónomo
+## Fase 2 · Aprendizaje autónomo (en cierre)
 
-Biblioteca temática ampliada, glosario, búsqueda, referencias y seguimiento local de aprendizaje.
+Motor académico reutilizable, modelo de conocimiento común, ampliaciones de las 24 diapositivas de la Clase 01, biblioteca, glosario, búsqueda local, progreso anónimo, autoevaluación ampliada, generador PDF portable y portal integrado. Evidencia en `docs/fases/02/`.
 
 ## Fase 3 · Laboratorios e integración
 
@@ -10,7 +10,7 @@ Notebooks Python y SQL, datasets sintéticos, ejercicios interactivos, exportaci
 
 ## Fase 4 · Clases restantes
 
-Clase 02: transformación y gobernanza; 03: calidad e integridad; 04: integración y arquitectura; 05: gobernanza avanzada e IA.
+Clase 02: transformación y gobernanza; 03: calidad e integridad; 04: integración y arquitectura; 05: gobernanza avanzada e IA. Cada clase se añade con sus archivos de datos en `clases/<n>/`, su entrada en `curso.js` y su `guia.config.json`, sin modificar `shared/`.
 
 ## Fase 5 · Empresa agéntica
 

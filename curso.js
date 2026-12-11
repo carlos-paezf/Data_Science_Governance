@@ -1,0 +1,18 @@
+/*
+ * Manifiesto del curso: única lista de clases. Solo las clases `published` se cargan en
+ * biblioteca, glosario, buscador y progreso. Añadir una clase = añadir su carpeta y su entrada.
+ */
+window.AcademicCourse = {
+  title: 'Adquisición, gestión y gobernanza de datos',
+  program: 'Especialización en Ciencia de Datos',
+  classes: [
+    { id: '01', title: 'Adquisición y exploración', date: '2026-12-14', status: 'published',
+      summary: 'Fuentes, ciclo de vida, Batch vs. Streaming, almacenamiento y Data Profiling.',
+      base: 'clases/01/', data: ['config.js', 'temas.js', 'conocimiento.js', 'ampliaciones.js', 'preguntas.js', 'guia-paginas.js'] },
+    { id: '02', title: 'Transformación y gobernanza', date: '2026-12-21', status: 'planned', summary: 'ETL, limpieza, consultas y roles.' },
+    { id: '03', title: 'Calidad e integridad', date: '2026-12-28', status: 'planned', summary: 'Dimensiones, reglas e indicadores.' },
+    { id: '04', title: 'Integración y arquitectura', date: '2027-01-11', status: 'planned', summary: 'Federación, joins y almacenamiento analítico.' },
+    { id: '05', title: 'Gobernanza avanzada e IA', date: '2027-01-18', status: 'planned', summary: 'Calidad para ML, tecnologías emergentes y auditoría.' }
+  ],
+  assessments: 'Actividad 1.1 · 27 dic. 2026 (40 %) | Actividad 2.1 · 19 ene. 2027 (50 %) | Cuestionario final · 10 % (fecha por confirmar)'
+};

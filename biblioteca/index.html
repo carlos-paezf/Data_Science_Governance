@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca académica · Gobernanza de datos</title>
+  <link rel="stylesheet" href="../shared/site/site.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-head">
+    <nav class="crumbs" aria-label="Navegación principal">
+      <a href="../index.html">Portal</a>
+      <a href="index.html" aria-current="page">Biblioteca y buscador</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="../progreso.html">Progreso</a>
+    </nav>
+    <h1>Biblioteca académica</h1>
+    <p class="lead">Conceptos, temas, ampliaciones y recursos de las clases publicadas, organizados por clase, tema y categoría. La búsqueda es local: ignora mayúsculas y tildes y reconoce equivalencias en inglés.</p>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <form id="filters" class="filters" role="search" aria-label="Buscar en la biblioteca">
+      <label class="field grow">Buscar
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Ej.: latencia, idempotencia, data contract, nulos…">
+      </label>
+      <label class="field">Clase <select id="clase" name="clase"><option value="">Todas</option></select></label>
+      <label class="field">Tema <select id="tema" name="tema"><option value="">Todos</option></select></label>
+      <label class="field">Categoría <select id="categoria" name="categoria"><option value="">Todas</option></select></label>
+      <label class="field">Tipo <select id="tipo" name="tipo"><option value="">Todos</option></select></label>
+      <button type="reset" id="clear">Limpiar</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section id="detail" class="detail" hidden aria-labelledby="detail-title"></section>
+    <section id="results" aria-label="Resultados"></section>
+  </main>
+  <script src="../curso.js"></script>
+  <script src="../shared/course/registry.js"></script>
+  <script src="../shared/course/loader.js"></script>
+  <script src="../shared/library/search.js"></script>
+  <script src="../shared/library/library.js"></script>
+  <script>AcademicLibrary.mountLibrary({ rootPath: '../' });</script>
+</body>
+</html>
