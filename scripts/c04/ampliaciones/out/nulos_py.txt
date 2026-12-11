@@ -1,0 +1,8 @@
+inner (pandas): 2 filas
+factura cliente ticket _merge
+    F12     C10    T04   both
+    F14    None    T08   both
+
+inner sin claves nulas: 1 fila(s)
+filas emparejadas por clave nula: 1
+claves nulas  facturas: 1 | tickets: 1

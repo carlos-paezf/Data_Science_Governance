@@ -1,0 +1,10 @@
+iteración 1: inercia = 2.206764
+iteración 2: inercia = 0.881407
+tamaños: [14, 12, 14]
+scikit-learn: inercia = 0.881407 | tamaños: [14, 12, 14]
+K=1: inercia = 8.8249
+K=2: inercia = 4.4301
+K=3: inercia = 0.8814
+K=4: inercia = 0.6082
+K=5: inercia = 0.4230
+K=6: inercia = 0.3303

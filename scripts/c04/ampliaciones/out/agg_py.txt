@@ -1,0 +1,11 @@
+          filas  con_valor      suma   promedio  clientes
+segmento                                                 
+Empresa       5          5  949500.0  189900.00         4
+Hogar         8          7  457300.0   65328.57         5
+promedio con el denominador equivocado (suma / filas) en Hogar: 57162.5
+
+filas antes/después de unir con promociones: 13 -> 13
+segmento
+Empresa    1899000.0
+Hogar       137700.0
+Name: valor, dtype: float64

@@ -1,0 +1,10 @@
+        n  consumo_medio  tickets_medio  antig_media  abandono
+grupo                                                         
+0      14          53.57           1.00        22.93      0.36
+1      12         190.08           1.50        28.58      0.33
+2      14          93.43           7.07        25.43      1.00
+       sum  count
+grupo            
+0        5     14
+1        4     12
+2       14     14

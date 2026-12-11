@@ -1,0 +1,4 @@
+concat de dos periodos: (5, 6) + (10, 6) -> (15, 6)
+merge CRM(10) x ERP(15): (14, 11)
+concat de CRM y ERP sin mapear: (4, 12) con 24 celdas vacías
+['customer_id', 'nombre', 'email', 'ciudad', 'segmento', 'fecha_alta', 'factura', 'id_cliente', 'periodo', 'valor', 'plan_cod', 'tipo']

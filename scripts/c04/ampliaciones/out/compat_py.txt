@@ -1,0 +1,7 @@
+object float64
+merge directo -> You are trying to merge on float64 and object columns for key 'id_cliente'. If ...
+factura  id_cliente customer_id
+    F01         1.0         C01
+    F13        11.0         C11
+    F14         NaN        None
+ids ERP sin cliente en CRM: ['C11']

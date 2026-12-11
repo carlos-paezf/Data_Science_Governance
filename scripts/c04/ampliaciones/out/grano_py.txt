@@ -1,0 +1,6 @@
+facturas: 13 | tickets asignados: 6 | suma correcta: 1406800
+filas tras el JOIN: 17 | suma: 1590400
+{'Empresa': 949500.0, 'Hogar': 640900.0}
+validate='many_to_one' -> Merge keys are not unique in right dataset; not a many-to-one merge
+filas tras agregar primero: 13 | suma: 1406800
+{'Empresa': 949500.0, 'Hogar': 457300.0}

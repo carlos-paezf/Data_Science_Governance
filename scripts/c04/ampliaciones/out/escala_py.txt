@@ -1,0 +1,8 @@
+rango de cada variable: [175.0, 9.0] -> rango escalado: 1 y 1
+tamaños sin escalar: [12, 14, 14] | escalado: [12, 14, 14]
+pares de clientes cuya pertenencia al mismo grupo cambia: 0 de 780
+sin escalar, grupo 0: n=12, tickets_6m 0-3, consumo 153-217
+sin escalar, grupo 1: n=14, tickets_6m 0-2, consumo 42-68
+sin escalar, grupo 2: n=14, tickets_6m 5-9, consumo 79-111
+distancias sin escalar: [23.087, 152.082, 34.015] -> más cercano: c0
+distancias escaladas  : [0.788, 1.031, 0.224] -> más cercano: c2

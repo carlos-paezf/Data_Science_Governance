@@ -1,0 +1,9 @@
+customer_id | nombre     | segmento | n_facturas | valor_total
+------------+------------+----------+------------+------------
+C01         | Ana Ruiz   | Hogar    | 2          | 91800
+C02         | Luis Peña  | Empresa  | 1          | 189900
+C09         | Elena Ríos | Hogar    | 0          | 0
+
+customer_id | n_facturas | valor_total
+------------+------------+------------
+C09         | 1          | 79900

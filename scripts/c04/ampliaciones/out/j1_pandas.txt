@@ -1,0 +1,8 @@
+inner  filas=5  suma_valor=551500
+left   filas=6  suma_valor=551500
+right  filas=6  suma_valor=597400
+outer  filas=7  suma_valor=597400
+cross  filas=24
+cliente factura     _merge
+    C09     NaN  left_only
+    C11     F13 right_only

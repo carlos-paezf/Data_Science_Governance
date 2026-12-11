@@ -1,0 +1,8 @@
+customer_id          nombre                  email
+        C07      Laura Vega laura.vega@correo.test
+        C07 Laura Vega Ríos laura.vega@correo.test
+
+registros: 11 -> maestros: 10 | descartado como evidencia: [['C07', 'Laura Vega']]
+id_maestro crm  erp                 correo
+       C01 C01    1   ana.ruiz@correo.test
+       C07 C07    7 laura.vega@correo.test

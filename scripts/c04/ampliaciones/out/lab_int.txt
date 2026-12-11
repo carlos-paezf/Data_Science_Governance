@@ -1,0 +1,13 @@
+filas: 11 15 8
+facturas: {'valida': 13, 'pendiente': 1, 'rechazada': 1}
+tickets: {'asignado': 6, 'pendiente': 2} | conflicto de identidad: ['T07']
+conflictos de segmento: [['C05', 'Empresa', 'Hogar']]
+filas: 10 | claves únicas: True
+suma valor_total: 1406800 | facturas válidas: 1406800
+suma n_tickets: 6 | sin facturas: ['C09']
+                      nombre segmento  n_facturas  valor_total  n_tickets
+customer_id                                                              
+C01                 Ana Ruiz    Hogar           2        91800          3
+C03                Marta Gil    Hogar           2        79900          0
+C07          Laura Vega Ríos    Hogar           1        79900          1
+C09               Elena Ríos    Hogar           0            0          0
