@@ -24,6 +24,15 @@ R.define('neg', { title: 'x', presentationMinutes: 1, topics: [{ id: 't', name: 
   expansions: { s: { kind: 'academic', context: 'c', sections: { fundamentos: [{ type: 'table', headers: ['a'], rows: [['1', '2']] }] } } },
   questions: [{ id: 'q', topic: 't', difficulty: 'x', type: 'conceptual', prompt: 'p', justification: 'j', options: [{ text: 'a', feedback: 'f' }], answer: 3, concept: 'nope' }] });
 const negErrors = R.validate(R.get('neg'));
+// 2b. Modelo de sesión (ADV-03): temas suman presentationMinutes y contenido + pausa lo igualan.
+R.define('time', { title: 'x', presentationMinutes: 90, session: { ingreso: 10, contenido: 70, pausa: 10, contingencia: 10, cierre: 10 }, topics: [{ id: 't', name: 'T', minutes: 80 }], slides: [] });
+const timeErrors = R.validate(R.get('time')).join(' | ');
+assert.match(timeErrors, /suma de minutos de los temas \(80\)/);
+assert.match(timeErrors, /contenido \+ pausa \(80\)/);
+const c01 = R.get('01');
+assert.equal(Object.values(c01.session).reduce((a, b) => a + b, 0), 120, 'sesión de 120 min');
+assert.equal(c01.topics.find(t => t.id === 'pausa').minutes, c01.session.pausa, 'el tema pausa dura lo declarado en la sesión');
+
 ['tema desconocido zz', 'relacionado inexistente nope', 'tabla inconsistente', 'requiere al menos una pregunta de repaso', 'dificultad inválida', 'al menos tres opciones', 'concepto inexistente nope']
   .forEach(m => assert.ok(negErrors.some(e => e.includes(m)), `el validador detecta: ${m}`));
 

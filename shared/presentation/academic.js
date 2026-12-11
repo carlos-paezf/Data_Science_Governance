@@ -24,7 +24,15 @@
 
   function mount({ classId, deck, rootPath = '../../' }) {
     const data = global.AcademicRegistry.get(classId);
-    if (!data) throw new Error(`Clase no registrada: ${classId}`);
+    if (!data || !Array.isArray(data.topics) || !Array.isArray(data.slides)) {
+      // Faltan datos de la clase: las diapositivas siguen navegables y se avisa en lugar de fallar en silencio.
+      const notice = document.createElement('p');
+      notice.className = 'academic-load-error';
+      notice.setAttribute('role', 'alert');
+      notice.textContent = `No se pudieron cargar los datos académicos de la clase ${classId}. Las diapositivas funcionan, pero ampliaciones, modo Estudio y contadores no están disponibles. Recarga la página.`;
+      document.body.append(notice);
+      return null;
+    }
     const topics = new Map(data.topics.map(t => [t.id, t]));
     const slides = data.slides;
     const slideIndex = new Map(slides.map((s, i) => [s.id, i]));
@@ -119,7 +127,7 @@
       head.append(el('h2', 'Contadores de clase'), close);
       timerDialog.panel.replaceChildren(
         head,
-        timerRow('Presentación', presentationTimer, `Presupuesto total de ${data.presentationMinutes} min. El valor negativo indica tiempo excedido.`),
+        timerRow('Presentación', presentationTimer, `Presupuesto total de ${data.presentationMinutes} min.${data.session ? ` Sesión de ${Object.values(data.session).reduce((a, b) => a + b, 0)} min: ${data.session.ingreso} de ingreso, ${data.session.contenido} de contenido, ${data.session.pausa} de pausa, ${data.session.contingencia} de contingencia y ${data.session.cierre} de cierre.` : ''} El valor negativo indica tiempo excedido.`),
         timerRow(`Tema: ${topics.get(activeTopic).name}`, topicTimers.get(activeTopic), 'Cada tema conserva su propio contador; se pausa al pasar a otro tema.')
       );
       deck.openDialog(timerDialog.dialog, { initialFocus: close, returnFocus: hudPresentation, onClose: () => drawers.clear() });

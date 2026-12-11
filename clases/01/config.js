@@ -2,7 +2,10 @@
 AcademicRegistry.define('01', {
   title: 'Adquisición y exploración de datos',
   shortTitle: 'Clase 01',
-  // 80 min de contenido + 10 min de descanso. Ingreso, contingencia y cierre administrativo quedan fuera.
+  // Sesión de 120 min. El contador de presentación cubre contenido + pausa (suma de los temas = 90).
+  // Ingreso, contingencia y cierre administrativo quedan fuera de los contadores por tema.
+  // La diapositiva de reserva (capacidad-cola) consume la contingencia con el contador del tema stream.
+  session: { ingreso: 10, contenido: 80, pausa: 10, contingencia: 10, cierre: 10 },
   presentationMinutes: 90,
   guide: { pdf: 'guia-repaso.pdf', markdown: 'guia-repaso.md', label: 'Guía de repaso y apoyo' },
   lab: { href: 'laboratorios/data_profiling_colab.ipynb', label: 'Notebook de Data Profiling' },

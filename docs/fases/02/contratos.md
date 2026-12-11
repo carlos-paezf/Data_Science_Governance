@@ -15,7 +15,8 @@ Cada script de datos llama `AcademicRegistry.define('<id>', parte)`. Las listas 
 | Campo | Contenido |
 |---|---|
 | `title`, `shortTitle` | Título académico y rótulo breve (`Clase 01`). |
-| `presentationMinutes` | Presupuesto del contador de presentación (80 contenido + 10 descanso). |
+| `presentationMinutes` | Presupuesto del contador de presentación (80 contenido + 10 descanso); debe igualar la suma de minutos de los temas. |
+| `session` | Opcional: `{ingreso, contenido, pausa, contingencia, cierre}` en minutos; `contenido + pausa` debe igualar `presentationMinutes`. Se muestra en el diálogo de contadores. |
 | `guide` | `{ pdf, label, markdown }` de la Guía de repaso y apoyo. |
 | `lab` | `{ href, label }` del notebook. |
 | `resources` | Lista `{ id, name, category, href, description, external }`. |

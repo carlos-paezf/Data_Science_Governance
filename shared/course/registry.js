@@ -48,6 +48,14 @@
       if (!t.name || !Number.isFinite(t.minutes) || t.minutes <= 0) fail(`tema ${t.id}: nombre o duración inválidos`);
     });
     if (new Set((data.topics || []).map(t => t.id)).size !== (data.topics || []).length) fail('identificadores de tema repetidos');
+    const topicMinutes = (data.topics || []).reduce((sum, t) => sum + (Number(t.minutes) || 0), 0);
+    if (topicMinutes !== data.presentationMinutes) fail(`la suma de minutos de los temas (${topicMinutes}) difiere de presentationMinutes (${data.presentationMinutes})`);
+    if (data.session != null) {
+      const s = data.session;
+      const parts = ['ingreso', 'contenido', 'pausa', 'contingencia', 'cierre'];
+      if (parts.some(k => !Number.isFinite(s[k]) || s[k] < 0)) fail('session: se esperan minutos de ingreso, contenido, pausa, contingencia y cierre');
+      else if (s.contenido + s.pausa !== data.presentationMinutes) fail(`session: contenido + pausa (${s.contenido + s.pausa}) difiere de presentationMinutes (${data.presentationMinutes})`);
+    }
     (data.slides || []).forEach(s => { if (!topicIds.has(s.topic)) fail(`diapositiva ${s.id}: tema desconocido ${s.topic}`); });
     if (slideIds.size !== (data.slides || []).length) fail('identificadores de diapositiva repetidos');
 

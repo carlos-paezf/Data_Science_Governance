@@ -21,13 +21,20 @@
     if (!course) throw new Error('No se encontró el manifiesto curso.js');
     const published = course.classes.filter(c => c.status === 'published');
     const failures = [];
+    const incomplete = new Set();
     for (const entry of published) {
       for (const file of entry.data) {
         try { await loadScript(`${rootPath}${entry.base}${file}`); }
-        catch (error) { failures.push(error.message); }
+        catch (error) { failures.push(error.message); incomplete.add(entry.id); }
       }
     }
-    return { course, classes: published.map(c => ({ ...c, data: global.AcademicRegistry.get(c.id) })).filter(c => c.data), failures };
+    // Una clase con algún archivo de datos ausente se excluye completa: datos parciales darían resultados engañosos.
+    const classes = published
+      .filter(c => !incomplete.has(c.id))
+      .map(c => ({ ...c, data: global.AcademicRegistry.get(c.id) }))
+      .filter(c => c.data && Array.isArray(c.data.topics) && Array.isArray(c.data.slides));
+    published.forEach(c => { if (!classes.some(x => x.id === c.id) && !incomplete.has(c.id)) failures.push(`Datos incompletos de la clase ${c.id}`); });
+    return { course, classes, failures };
   }
 
   global.AcademicLoader = { loadPublished, loadScript };

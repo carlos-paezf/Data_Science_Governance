@@ -50,4 +50,9 @@ assert.equal(search(index, 'sintético').length, 0);
 // Enlaces: rutas relativas a la raíz, sin barras iniciales.
 index.filter(d => !d.external).forEach(d => assert.ok(!d.href.startsWith('/') && !/^https?:/.test(d.href), `ruta relativa ${d.href}`));
 assert.ok(index.find(d => d.type === 'slide' && d.id === 'batch-streaming').href.endsWith('presentacion.html?diapositiva=batch-streaming&ampliacion=1'));
+// Consultas sin términos significativos (ADV-04) no devuelven todo el catálogo; la vacía sí explora.
+assert.equal(search(index, 'de').length, 0);
+assert.equal(search(index, '%').length, 0);
+assert.equal(search(index, ' de la ').length, 0);
+assert.equal(search(index, '').length, index.length);
 console.log('search.test: ok');

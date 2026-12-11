@@ -25,6 +25,14 @@ const otherTopic = new AcademicTimer({ classId: '01', topicId: 'fuentes', durati
 assert.equal(otherTopic.remaining(), 10_000, 'aísla temas');
 const otherClass = new AcademicTimer({ classId: '02', topicId: 'profiling', durationMs: 40_000 });
 assert.equal(otherClass.remaining(), 40_000, 'aísla clases incluso con el mismo tema');
+// Valores guardados implausibles se descartan y el exceso mostrado está acotado (ADV-05).
+values.set('academic-timer:v1:04:huge', JSON.stringify({ durationMs: 60_000, remainingMs: -9e12, running: false, startedAt: null }));
+assert.equal(new AcademicTimer({ classId: '04', topicId: 'huge', durationMs: 60_000 }).remaining(), 60_000);
+values.set('academic-timer:v1:04:future', JSON.stringify({ durationMs: 60_000, remainingMs: 60_000, running: true, startedAt: clock + 1e9 }));
+assert.equal(new AcademicTimer({ classId: '04', topicId: 'future', durationMs: 60_000 }).remaining(), 60_000);
+const left = new AcademicTimer({ classId: '04', topicId: 'left', durationMs: 60_000 });
+left.start(); clock += 10 * 24 * 3600_000;
+assert.equal(left.remaining(), -24 * 3600_000, 'exceso acotado a 24 h');
 values.set('academic-timer:v1:03:corrupto', '{');
 const corrupt = new AcademicTimer({ classId: '03', topicId: 'corrupto', durationMs: 20_000 });
 corrupt.start();

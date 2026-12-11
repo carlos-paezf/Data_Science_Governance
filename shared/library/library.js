@@ -28,8 +28,12 @@
     loaded.classes.forEach(c => (c.data.concepts || []).forEach(x => concepts.set(x.id, { ...x, classId: c.id, classTitle: c.title })));
     return { ...loaded, concepts };
   }
+  /** Aviso persistente (no lo sobrescriben los mensajes de búsqueda) cuando faltan datos de alguna clase. */
   function failureNotice(failures, status) {
-    if (failures.length) status.textContent = `No se pudieron cargar algunos datos: ${failures.join('; ')}`;
+    if (!failures.length) return;
+    const notice = el('p', `No se pudieron cargar algunos datos; los resultados pueden estar incompletos. ${failures.join('; ')}`, 'notice');
+    notice.setAttribute('role', 'alert');
+    status.before(notice);
   }
   const topicName = (classes, classId, topicId) => {
     const entry = classes.find(c => c.id === classId);
@@ -102,7 +106,9 @@
       results.replaceChildren();
       const active = query || Object.values(filters).some(Boolean);
       if (!found.length) {
-        status.textContent = 'No hay resultados para esta búsqueda y estos filtros. Prueba con un sinónimo, el término en inglés o limpia los filtros.';
+        status.textContent = query && !global.AcademicSearch.terms(query).length
+          ? `La consulta «${query}» no contiene términos de búsqueda (solo palabras vacías o símbolos). Escribe un concepto, por ejemplo «latencia».`
+          : 'No hay resultados para esta búsqueda y estos filtros. Prueba con un sinónimo, el término en inglés o limpia los filtros.';
         const empty = el('div', null, 'empty');
         const clear = el('button', 'Limpiar búsqueda y filtros');
         clear.type = 'button';

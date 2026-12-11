@@ -75,7 +75,7 @@ test.describe('Contadores', () => {
     await page.clock.fastForward(1000);
     await page.goto(`${P99}`);
     await page.locator('#count').waitFor();
-    await expect(hud(page).nth(0)).toContainText('30:00');
+    await expect(hud(page).nth(0)).toContainText('12:00');
     await expect(hud(page).nth(1)).toContainText('05:00');
     await page.keyboard.press('n');
     await page.keyboard.press('Escape');
@@ -89,7 +89,7 @@ test.describe('Contadores', () => {
     const t01 = await storageJson(page, 'academic-timer:v1:01:presentacion');
     const t99 = await storageJson(page, 'academic-timer:v1:99:presentacion');
     expect(t01.durationMs).toBe(90 * 60000);
-    expect(t99.durationMs).toBe(30 * 60000);
+    expect(t99.durationMs).toBe(12 * 60000);
     expect(t01.running).toBe(true);
     expect(t99.running).toBe(true);
     const p01 = await storageJson(page, 'academic-progress:v1:01');

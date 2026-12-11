@@ -5,7 +5,12 @@
   const link = (text, href) => { const a = el('a', text); a.href = href; return a; };
   const status = document.getElementById('status');
   const container = document.getElementById('classes');
-  const loaded = await AcademicLoader.loadPublished('');
+  const loaded = await AcademicLoader.loadPublished('').catch(error => ({ classes: [], failures: [error.message] }));
+  if (loaded.failures && loaded.failures.length) {
+    const notice = el('p', `No se pudieron cargar algunos datos de clases: ${loaded.failures.join('; ')}`, 'notice');
+    notice.setAttribute('role', 'alert');
+    status.before(notice);
+  }
   if (!AcademicProgress.browserStorage()) status.textContent = 'El almacenamiento local no está disponible (modo privado o bloqueado). El progreso no puede conservarse en este navegador.';
 
   function render() {

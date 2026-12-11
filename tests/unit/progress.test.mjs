@@ -68,6 +68,20 @@ const quota = create('quota', { getItem: () => null, setItem() { throw new Error
 quota.visit('t');
 assert.equal(quota.available(), false);
 
+// Varias pestañas (ADV-01): un reinicio en B no se deshace cuando A vuelve a escribir.
+const tabA = create('multi', storage);
+const tabB = create('multi', storage);
+tabA.study('fund', true);
+tabB.reset();
+tabA.visit('acq');
+assert.deepEqual(create('multi', storage).snapshot().studied, [], 'A relee antes de escribir');
+assert.deepEqual(tabA.snapshot().visited, ['acq']);
+
+// El historial de intentos está acotado (ADV-10).
+const many = create('many', storage);
+for (let i = 0; i < 1005; i++) many.attempt('q', i % 2 === 0);
+assert.equal(many.snapshot().attempts.length, 1000);
+
 // Sin datos personales: solo identificadores y booleanos.
 assert.deepEqual(Object.keys(JSON.parse(values.get(PREFIX + '02'))).sort(), ['attempts', 'lastTopic', 'studied', 'visited']);
 console.log('progress.test: ok');

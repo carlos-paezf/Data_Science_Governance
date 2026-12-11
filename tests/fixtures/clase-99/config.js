@@ -2,7 +2,7 @@
 AcademicRegistry.define('99', {
   title: 'Clase sintética de verificación',
   shortTitle: 'Clase 99',
-  presentationMinutes: 30,
+  presentationMinutes: 12,
   guide: { pdf: 'guia-sintetica.pdf', label: 'Guía sintética' },
   lab: { href: 'laboratorio.ipynb', label: 'Laboratorio sintético' },
   topics: [

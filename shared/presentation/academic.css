@@ -195,4 +195,5 @@ body > .dialog#notes > .modal.expansion-panel { display: flex; flex-direction: c
   .expansion-body p, .expansion-body li { font-size: 16px; }
   .timer-row { grid-template-columns: 1fr; grid-template-areas: "title" "time" "actions" "config" "error" "hint"; }
 }
+.academic-load-error { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); z-index: 80; max-width: min(720px, calc(100% - 32px)); margin: 0; padding: 12px 16px; border: 1px solid #fbbf60; border-radius: 8px; background: #1d1608; color: #fbd28a; font: 15px/1.45 Inter, "Segoe UI", Arial, sans-serif; }
 @media print { .v3-timers, .study-view, body > .dialog { display: none !important; } }

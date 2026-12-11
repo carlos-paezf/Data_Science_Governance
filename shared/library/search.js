@@ -68,11 +68,15 @@
   const TYPE_BOOST = { concept: 1.3, topic: 1.15, slide: 1, resource: 1, class: 0.9 };
 
   /** Devuelve resultados ordenados por pertinencia. Todas las palabras deben aparecer en algún campo. */
+  /** Términos significativos de una consulta: normalizados y sin palabras vacías. */
+  function terms(query) { return normalize(query).split(' ').filter(w => w && !STOPWORDS.has(w)); }
+
   function search(docs, query, { classId = '', category = '', type = '', topic = '' } = {}) {
     const q = normalize(query);
-    const words = q.split(' ').filter(w => w && !STOPWORDS.has(w));
+    const words = terms(query);
     const filtered = docs.filter(d => (!classId || d.classId === classId) && (!category || d.category === category) && (!type || d.type === type) && (!topic || d.topic === topic));
-    if (!words.length) return filtered.map(d => ({ doc: d, score: 0 }));
+    // Una consulta escrita sin términos significativos (solo palabras vacías o símbolos) no devuelve todo el catálogo.
+    if (!words.length) return String(query || '').trim() ? [] : filtered.map(d => ({ doc: d, score: 0 }));
     const results = [];
     filtered.forEach(d => {
       let score = 0;
@@ -96,5 +100,5 @@
     return results.sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title, 'es'));
   }
 
-  global.AcademicSearch = { normalize, buildIndex, search, TYPE_LABEL };
+  global.AcademicSearch = { normalize, terms, buildIndex, search, TYPE_LABEL };
 })(typeof window !== 'undefined' ? window : globalThis);
