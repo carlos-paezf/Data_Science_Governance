@@ -7,7 +7,7 @@ Ejecución local en Windows 11, Node 22, Python 3, Chrome del sistema (Playwrigh
 | Contratos de contenido | `node tests/support/validate-content.mjs` | Registro de todas las clases publicadas: temas, diapositivas, 57 conceptos, 24 ampliaciones, 54 preguntas | ok |
 | Unitarias | `npm run test:unit` | `content`, `progress`, `search`, `static`, `timer` (contratos, validador negativo, clase sintética, títulos frente al DOM, profundidad de ampliaciones, sesgos de preguntas, progreso, búsqueda, enlaces locales, ausencia de datos de clase en `shared/`, secretos y telemetría) | 5/5 archivos aprobados |
 | PDF | `python -m unittest tests/test_guide_pdf.py` | Metadatos e indentación, Clase 01 por configuración con mapa de páginas verificado contra el texto, segunda configuración sintética con fuente portable y dos alias, fallo claro por glifo ausente | 4/4 OK |
-| E2E | `npx playwright test` | 108 casos en 5 especificaciones que cubren los 35 puntos de la estrategia y la clase sintética 99; relojes controlados con `page.clock`; cualquier `pageerror` o `console.error` hace fallar la prueba | 108 passed |
+| E2E | `npx playwright test` | 118 casos en 6 especificaciones que cubren los 35 puntos de la estrategia y la clase sintética 99; relojes controlados con `page.clock`; cualquier `pageerror` o `console.error` hace fallar la prueba | 118 passed |
 
 
 ## Defectos detectados por las pruebas

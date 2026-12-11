@@ -26,12 +26,22 @@ Requisito transversal de `AGENTS.md`: cronómetros por clase y tema con `Academi
 | QG-01 | Arquitectura reutilizable | RF-201; `static.test` | CUMPLE |
 | QG-02 | Contratos válidos | `validate-content` ok | CUMPLE |
 | QG-03 | Unitarias y PDF | 5/5 y 4/4 | CUMPLE |
-| QG-04 | E2E | 108/108 | CUMPLE |
+| QG-04 | E2E | 118/118 | CUMPLE |
 | QG-05 | Evidencia visual | `evidencia/` en 4 resoluciones | CUMPLE |
-| QG-06 | Revisión académica sin CRÍTICO/ALTO abiertos | `revision-academica.md` §7 | CUMPLE (re-verificación en revisión adversarial) |
-| QG-07 | Revisión adversarial sin CRÍTICO/ALTO abiertos | `revision-adversarial.md` | PENDIENTE |
+| QG-06 | Revisión académica sin CRÍTICO/ALTO abiertos | `revision-academica.md` §7 | CUMPLE |
+| QG-07 | Revisión adversarial sin CRÍTICO/ALTO abiertos | `revision-adversarial.md` (0 CRÍTICO, 0 ALTO; 3 MEDIO corregidos y re-verificados) | CUMPLE |
 | QG-08 | Documentación, matriz y seguridad | README, `CLAUDE.md`, `docs/`, `static.test` (secretos y telemetría) | CUMPLE |
 
 ## Documentos históricos
 
 `revision-independiente.md` y `revision-preguntas.md` describen la iteración anterior (Codex, 16 preguntas, parches `v3`) y se conservan solo como antecedente; sus hallazgos quedaron sustituidos por esta matriz.
+
+## Riesgos residuales aceptados (BAJO)
+
+- ADV-06: tres ampliaciones administrativas (ruta, descanso, recursos) no tienen todas las pestañas; es intencional y validado por el contrato `kind: administrative`.
+- ADV-07: en CI Linux la prueba PDF no compara con el PDF publicado (fuentes distintas); la coherencia de `guia-paginas.js` se verificó manualmente.
+- ADV-08: no se comprueba cobertura de glifos de la fuente monoespaciada del PDF.
+- ADV-09: sin prueba automática bajo `file://` (verificado a mano); `tests/fixtures/` se publicaría en Pages si se despliega la raíz.
+- Observación de re-verificación: si faltan `temas.js`, `conocimiento.js`, `preguntas.js` o `guia-paginas.js`, la presentación se degrada sin aviso (no pasa por el cargador).
+- ACA-23, ACA-28 y parte de ACA-14: comprobación adicional en el validador, reestructuración editorial de ampliaciones densas y referencias externas en tres ampliaciones.
+- CI definido pero no ejecutado en GitHub (sin push autorizado); E2E solo en Chromium.
