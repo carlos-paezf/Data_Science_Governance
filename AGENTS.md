@@ -14,7 +14,8 @@ Portal estático para la asignatura. La Clase 01 vive en `clases/01`; los compon
 ## Desarrollo y cierre
 
 - Reutilizar `AcademicTimer` para cronómetros por clase/tema y `AcademicQuiz` para preguntas formativas.
-- Usar `clases/<n>/guia-repaso.md` como fuente única de la guía y regenerar su PDF con `python scripts/build-guide-pdf.py`; conservar aliases públicos solo como compatibilidad.
+- Usar `clases/<n>/guia-repaso.md` como fuente única de la guía y regenerar su PDF con `python scripts/build-guide-pdf.py` (lee `clases/*/guia.config.json`); conservar aliases públicos solo como compatibilidad.
 - Probar navegación, modos, temporizadores, simulaciones, accesibilidad y rutas bajo subdirectorio.
 - Mantener cambios pequeños, documentar decisiones en `docs/` y trabajar fuera de `main`.
-- Consultar `docs/arquitectura.md`, `docs/estandar-visual.md`, `docs/estandar-pedagogico.md`, `docs/criterios-aceptacion.md` y `docs/roadmap.md`.
+- Los datos de cada clase viven en `clases/<n>/` y se registran con `AcademicRegistry`; `shared/` no contiene contenido de clases.
+- Consultar `CLAUDE.md`, `docs/arquitectura.md`, `docs/estandar-visual.md`, `docs/estandar-pedagogico.md`, `docs/criterios-aceptacion.md` y `docs/roadmap.md`.

@@ -1,3 +1,35 @@
 # Arquitectura
 
-La plataforma usa HTML, CSS y JavaScript nativos. `index.html` es el portal; `clases/01/presentacion.html` conserva las diapositivas y simulaciones; `shared/timer/timer.js`, `shared/quiz/quiz.js` y `shared/presentation/v3.js` aportan capacidades reutilizables. `clases/01/guia-repaso.md` es la fuente académica canónica y `scripts/build-guide-pdf.py` genera `guia-repaso.pdf` y el alias público `guion.pdf`. No requiere servidor ni dependencias de compilación para usar el sitio.
+La plataforma usa HTML, CSS y JavaScript nativos en scripts clásicos (IIFE): funciona con `file://` y bajo el subdirectorio de GitHub Pages, sin compilación ni servidor. El detalle de contratos de datos y URL está en `docs/fases/02/contratos.md`.
+
+## Capas
+
+1. **Manifiesto del curso** (`curso.js`): lista de clases publicadas y planificadas, fechas y archivos de datos de cada clase. `AcademicLoader.loadPublished(rootPath)` inyecta esos archivos en portal, biblioteca, glosario y progreso.
+2. **Datos de clase** (`clases/<n>/`): `config.js` (metadatos, temas con minutos, diapositivas `{id, topic, title}`, recursos), `temas.js` (estudio por tema), `conocimiento.js` (conceptos), `ampliaciones.js` (una ampliación por diapositiva), `preguntas.js` (autoevaluación) y `guia-paginas.js` (generado por el PDF). Todas las partes se declaran con `AcademicRegistry.define('<n>', parte)`.
+3. **Registro** (`shared/course/registry.js`): fusiona partes (listas y mapas) y valida contratos. `tests/support/validate-content.mjs` lo ejecuta para todas las clases publicadas.
+4. **Motor de presentación** (`shared/presentation/`):
+   - `deck.js` y `deck.css`: núcleo 16:9 genérico (navegación, índice, pantalla completa, atajos, pila de diálogos con trampa y retorno de foco).
+   - `blocks.js`: renderizado seguro de bloques de contenido.
+   - `academic.js` y `academic.css`: ampliaciones (pestañas Fundamentos/Aplicación/Repaso), modo Estudio, temporizadores (`AcademicTimer`), progreso (`AcademicProgress`), autoevaluación (`AcademicQuiz`) y sincronización de URL.
+5. **Biblioteca** (`shared/library/search.js`, `library.js`): índice local de clases, temas, conceptos, diapositivas y recursos; normalización de mayúsculas, tildes y equivalencias ES/EN; filtros combinados; glosario A–Z.
+6. **Sitio** (`shared/site/`): portal, página de progreso y estilos comunes.
+7. **Guía PDF** (`scripts/build-guide-pdf.py`): lee `clases/*/guia.config.json`, genera PDF, alias de compatibilidad y el mapa sección→página que usan las ampliaciones.
+
+## Montaje de una clase
+
+```html
+<script src="../../shared/course/registry.js"></script>
+<script src="config.js"></script> … <script src="preguntas.js"></script>
+<script src="../../shared/presentation/deck.js"></script>
+<script src="../../shared/presentation/academic.js"></script>
+<script>
+  const deck = AcademicDeck.mount({ classLabel: 'Clase 01' });
+  AcademicPresentation.mount({ classId: '01', deck });
+</script>
+```
+
+Las simulaciones propias van en `clases/<n>/simulaciones.js` y se detienen al cambiar de diapositiva. La clase sintética `tests/fixtures/clase-99/` usa el mismo motor y no se publica.
+
+## Persistencia
+
+Solo `localStorage`, con claves versionadas `academic-progress:v1:<clase>` y `academic-timer:v1:<clase>:<temporizador>`. Si el almacenamiento falta o está corrupto, el motor usa memoria y avisa sin romper la página.
