@@ -1,32 +1,37 @@
-# Fase 2: matriz de trazabilidad
+# Fase 2 · Matriz de trazabilidad
 
-Baseline: `82e150c76d28f32536458b57d13fdfb74761252d` (origin/main). La evidencia parcial se detalla después de la tabla; ninguna fila se considera verificada por la existencia de archivos.
+Base: `82e150c` (origin/main). Estados: PENDIENTE, EN DESARROLLO, IMPLEMENTADO, VERIFICADO, BLOQUEADO, DIFERIDO CON AUTORIZACIÓN. IMPLEMENTADO no equivale a VERIFICADO: VERIFICADO exige prueba ejecutada y evidencia citada. El estado inicial corresponde a la auditoría del trabajo heredado (parches `v3*.js`, `expansions*.js`, 16 preguntas, rutas de fuentes de Windows, números de página codificados).
 
-| ID | Requisito | Prioridad | Criterio de aceptación | Implementación | Prueba | Evidencia | Estado |
-|---|---|---|---|---|---|---|---|
-| RF-201 | Motor académico reutilizable | P0 | Clase 01 y clase sintética comparten motor; estado aislado y simulaciones conservadas | shared/presentation/v3.js; clases/01/config.js | engine-synthetic-test; integración multiclase real | Prueba simulada aprobada; falta segunda clase real | EN DESARROLLO |
-| RF-202 | Modelo académico común | P0 | Estudio y ampliaciones comparten conceptos y referencias válidas | clases/01/config.js; clases/01/ampliaciones.js; clases/01/catalogo.js | Contratos y revisión conceptual | Persisten definiciones separadas y vínculos por índice | EN DESARROLLO |
-| RF-203 | Ampliaciones completas | P0 | Revisión y contenido específico de las 24 diapositivas | clases/01/ampliaciones.js; shared/presentation/expansions.js | Revisión académica individual; browser-smoke | 24 revisadas y ampliadas; profundidad y referencias requieren revisión adicional | EN DESARROLLO |
-| RF-204 | Calidad visual y accesibilidad | P0 | Lectura, controles, teclado y desplazamiento verificados en resoluciones requeridas | shared/presentation/expansions.css; expansions-a11y.js | Viewports y teclado en Chrome | Diapositiva 11 inspeccionada en viewports exactos; faltan estados y pulsaciones físicas | EN DESARROLLO |
-| RF-205 | Biblioteca académica | P0 | Conceptos reales, filtros y enlaces funcionales | biblioteca/; clases/01/catalogo.js | catalog-test; navegador | Pruebas parciales aprobadas; falta revisión integral | EN DESARROLLO |
-| RF-206 | Glosario interactivo | P1 | Catálogo compartido y relaciones navegables | biblioteca/; clases/01/catalogo.js | catalog-test; navegador | Catálogo común y filtros probados parcialmente | EN DESARROLLO |
-| RF-207 | Buscador académico | P0 | Búsqueda normalizada, filtros combinados y enlaces correctos | biblioteca/library.js | catalog-test; navegador | Consultas y filtros aprobados en perfil aislado | EN DESARROLLO |
-| RF-208 | Progreso local | P0 | Persistencia, aislamiento, visitas y estudio diferenciados; manejo de fallos | shared/progress/; shared/presentation/v3.js | progress-test; browser-navigation | Reinicio y recarga aislados probados; faltan casos de navegador | EN DESARROLLO |
-| RF-209 | Autoevaluación formativa | P0 | Dos preguntas pertinentes por bloque con retroalimentación e intentos | clases/01/config.js; shared/quiz/quiz.js | questions-contract-test; quiz-test; revisión independiente | 16 preguntas; referencias indirectas y cobertura adicional pendientes | EN DESARROLLO |
-| RF-210 | Generador PDF portable | P0 | Dos configuraciones, metadatos correctos y salida inspeccionada | scripts/build-guide-pdf.py | tests/test_guide_pdf.py; inspección visual | Dos pruebas pasan; inspección parcial, falta portabilidad real | EN DESARROLLO |
-| RF-211 | Portal integrado | P0 | Accesos funcionales y progreso real, con clases futuras planificadas | index.html; shared/progress/portal.js | browser-navigation; enlaces | Progreso y reinicio probados; falta integración integral | EN DESARROLLO |
-| RF-212 | Enlaces profundos | P1 | Destinos estables, recarga y manejo de identificadores desconocidos | shared/presentation/v3.js; biblioteca/ | engine-synthetic-test; browser-navigation | Tema y concepto probados; faltan otros destinos y casos límite | EN DESARROLLO |
+| ID | Requisito | Prioridad | Criterios | Estado inicial | Implementación | Prueba | Evidencia | Estado final |
+|---|---|---|---|---|---|---|---|---|
+| RF-201 | Motor académico reutilizable | P0 | Clase 01 y clase sintética montan con el mismo motor; `shared/` sin datos de clase; simulaciones conservadas | EN DESARROLLO | `shared/presentation/deck.js`, `blocks.js`, `academic.js`; `clases/01/simulaciones.js`; `tests/fixtures/clase-99/` | `static.test` (sin datos de clase en `shared/`), `content.test` (sintética válida), E2E 14, 99* (clase sintética), 10–11 (simulaciones) | `resultados-pruebas.md`; regresión visual de 24 diapositivas | VERIFICADO |
+| RF-202 | Modelo académico común | P0 | Un concepto se define una vez y lo usan ampliaciones, Estudio, biblioteca y glosario; referencias válidas | EN DESARROLLO | `shared/course/registry.js`; `clases/01/conocimiento.js` (57 conceptos); `docs/fases/02/contratos.md` | `validate-content`; `content.test` (ids únicos, conceptos requeridos, relaciones); E2E 18–19, 23 | Salida de `validate-content` | VERIFICADO |
+| RF-203 | Ampliaciones completas y profundas | P0 | 24 ampliaciones específicas; académicas con Fundamentos, Aplicación y Repaso; Batch/Streaming detallada | EN DESARROLLO | `clases/01/ampliaciones.js` | `content.test` (≥350 palabras, aplicación, ≥2 preguntas de repaso, sin párrafos repetidos); revisión académica | `revision-academica.md` (0 CRÍTICO; ALTO corregidos, §7) | VERIFICADO |
+| RF-204 | Calidad visual y accesibilidad de ampliaciones | P0 | Cabecera, pestañas ARIA, pie, teclado, trampa y retorno de foco, sin desbordes en 4 resoluciones | EN DESARROLLO | `academic.js`, `academic.css`, pila de diálogos en `deck.js` | E2E 03–05, 08–09, 34 (pestañas, teclado, foco, móvil) | `evidencia/*ampliacion*`; defectos D1, V1, R1 corregidos | VERIFICADO |
+| RF-205 | Biblioteca académica | P0 | Navegación por clase, tema, categoría y concepto; ficha con relaciones y contexto; ≥22 conceptos exigidos | EN DESARROLLO | `shared/library/library.js`, `biblioteca/index.html` | E2E 18, 21, 23; `content.test` (conceptos requeridos) | `evidencia/1280x720-busqueda.jpg`, `-concepto.jpg` | VERIFICADO |
+| RF-206 | Glosario interactivo | P1 | Mismo catálogo; A–Z; filtro ES/EN/alias; `?termino=` | EN DESARROLLO | `mountGlossary` en `library.js`, `biblioteca/glosario.html` | E2E 19, 23 | `evidencia/1280x720-glosario.jpg` | VERIFICADO |
+| RF-207 | Buscador académico | P0 | Mayúsculas, tildes, equivalencias ES-EN, filtros combinados, vacíos y limpiar | EN DESARROLLO | `shared/library/search.js` | `search.test`; E2E 20–22 | `resultados-pruebas.md` | VERIFICADO |
+| RF-208 | Progreso local | P0 | Visita, estudiado y resultado distintos; persistencia; aislamiento por clase; reinicio con alcance; almacenamiento corrupto o no disponible | EN DESARROLLO | `shared/progress/progress.js`, `progreso.html`, `shared/site/progress-page.js` | `progress.test`; E2E 26–29 | `evidencia/1280x720-progreso.jpg` | VERIFICADO |
+| RF-209 | Autoevaluación formativa | P0 | ≥2 preguntas por bloque sustantivo con id, tema, dificultad, enunciado, opciones, respuesta, justificación, retroalimentación y concepto | EN DESARROLLO (16) | `clases/01/preguntas.js` (54), `shared/quiz/quiz.js` | `content.test` (cobertura, sesgo de posición y longitud, tipos); E2E 24–25 | `revision-academica.md` | VERIFICADO |
+| RF-210 | Generador PDF portable | P0 | Cualquier clase por configuración; metadatos; alias; sin rutas solo-Windows; segunda configuración; inspección visual | EN DESARROLLO | `scripts/build-guide-pdf.py`, `clases/01/guia.config.json`, `guia-paginas.js` generado | `tests/test_guide_pdf.py` (4); E2E 30, 32 | `evidencia/pdf-guia-paginas.jpg`; PDF de 36 páginas | VERIFICADO |
+| RF-211 | Portal integrado | P0 | Accesos reales de Clase 01; clases 02–05 planificadas sin enlaces; progreso real | EN DESARROLLO | `index.html`, `shared/site/portal.js`, `curso.js` | E2E 01, 31, 33; `static.test` (enlaces locales existen) | `evidencia/*portal.jpg` | VERIFICADO |
+| RF-212 | Enlaces profundos | P1 | Diapositiva, ampliación, modo y tema, concepto, búsqueda con filtros, término; recarga; ids desconocidos | EN DESARROLLO | `academic.js` (sincronía de URL), `library.js` | E2E 07, 21, 23 | `contratos.md` (tabla de URL) | VERIFICADO |
 
-Pruebas iniciales: `node tests/static-check.mjs` y `node tests/timer-test.mjs` pasan. No sustituyen las pruebas de interfaz. Playwright no está instalado en el proyecto; no se instalaron dependencias.
+Requisito transversal de `AGENTS.md`: cronómetros por clase y tema con `AcademicTimer` (presupuesto 80 min de contenido + 10 de pausa, DA-09), cubiertos por `timer.test` y E2E 12–17 con relojes controlados.
 
-## Avance posterior a la auditoría
+## Quality gates
 
-Los estados de la tabla permanecen pendientes hasta completar cada criterio. Hay trabajo en desarrollo: configuración separada parcialmente y clase sintética (`tests/engine-synthetic-test.mjs`); catálogo, búsqueda y glosario (`tests/catalog-test.mjs`); progreso local (`tests/progress-test.mjs`); repetición de preguntas (`tests/quiz-test.mjs`); generador parametrizado con dos pruebas PDF (`tests/test_guide_pdf.py`). El portal incorpora enlaces y progreso local. Estos ensayos no sustituyen la verificación visual ni la integración real en navegador.
+| Gate | Condición | Evidencia | Estado |
+|---|---|---|---|
+| QG-01 | Arquitectura reutilizable | RF-201; `static.test` | CUMPLE |
+| QG-02 | Contratos válidos | `validate-content` ok | CUMPLE |
+| QG-03 | Unitarias y PDF | 5/5 y 4/4 | CUMPLE |
+| QG-04 | E2E | 108/108 | CUMPLE |
+| QG-05 | Evidencia visual | `evidencia/` en 4 resoluciones | CUMPLE |
+| QG-06 | Revisión académica sin CRÍTICO/ALTO abiertos | `revision-academica.md` §7 | CUMPLE (re-verificación en revisión adversarial) |
+| QG-07 | Revisión adversarial sin CRÍTICO/ALTO abiertos | `revision-adversarial.md` | PENDIENTE |
+| QG-08 | Documentación, matriz y seguridad | README, `CLAUDE.md`, `docs/`, `static.test` (secretos y telemetría) | CUMPLE |
 
-La revisión adversarial identificó como pendientes altos la unificación de ampliaciones con el catálogo, la cobertura y revisión académica completa de preguntas, los enlaces contextuales y la evidencia visual. Detectó además pérdida de sangría en código PDF, corregida mediante `XPreformatted` y cubierta por prueba de extracción; falta inspección visual integral y multiplataforma. Las observaciones iniciales de ausencia de progreso en portal y de temas en búsqueda se atendieron posteriormente, pero requieren nueva verificación independiente.
+## Documentos históricos
 
-Chrome headless, con perfil temporal aislado y servidor local, ejecutó `tests/browser-smoke.html`: PASS en navegación por 24 diapositivas, pestañas de ampliaciones y apertura, inicio y cierre del contador. Evidencia de ejecución local: `tmp/phase02-browser5-stdout.txt` (ignorada por Git). Esta prueba no cubre biblioteca, progreso, teclado, resoluciones ni inspección visual, y no aprueba por sí sola los Quality Gates.
-
-Comprobaciones posteriores en Chrome aislado: búsqueda sin tildes, filtros, vista de glosario y marcado de estudio pasaron (`tmp/phase02-functional-result.txt`). Se inspeccionaron biblioteca en escritorio y vista inicial de Estudio a 390 px efectivos; una primera captura recortada resultó ser un artefacto del tamaño mínimo de ventana de Chrome. La repetición de humo tras la extracción de ampliaciones pasó (`tmp/phase02-browser-current.txt`). Quedan pendientes recarga real, navegación de enlaces y estados visuales adicionales.
-
-Una prueba posterior en perfil aislado verificó recarga y reinicio del progreso por clase, y navegación desde búsqueda al tema y al concepto enlazado desde la retroalimentación (`tmp/phase02-navigation-result.txt`). El procedimiento quedó en `tests/browser-navigation.html` y debe ejecutarse exclusivamente con un perfil aislado porque reinicia progreso de prueba. Revisión independiente posterior: abrir Estudio desde una ampliación puede seleccionar el último tema en lugar del actual; faltan referencias y profundidad en ampliaciones, y el foco del modal requiere revisión. Hallazgos abiertos hasta su corrección y nueva prueba.
+`revision-independiente.md` y `revision-preguntas.md` describen la iteración anterior (Codex, 16 preguntas, parches `v3`) y se conservan solo como antecedente; sus hallazgos quedaron sustituidos por esta matriz.
