@@ -186,7 +186,11 @@ body > .dialog#notes > .modal.expansion-panel { display: flex; flex-direction: c
   .v3-timers { right: 20px; top: 16px; }
   .v3-timers button { font-size: 13px; }
   body > .dialog { padding: 0; }
-  body > .dialog#notes > .modal.expansion-panel { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  body > .dialog#notes > .modal.expansion-panel { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; overflow-y: auto; overscroll-behavior: contain; }
+  /* Móvil: el panel completo se desplaza; las pestañas quedan fijas y el pie va al final del contenido. */
+  .expansion-panel .expansion-tabs { position: sticky; top: 0; z-index: 1; background: var(--a-panel); }
+  .expansion-panel .expansion-body { flex: none; overflow: visible; }
+  .expansion-panel .expansion-foot { flex: none; }
   .expansion-head, .expansion-tabs, .expansion-body, .expansion-foot { padding-left: 16px; padding-right: 16px; }
   .expansion-body p, .expansion-body li { font-size: 16px; }
   .timer-row { grid-template-columns: 1fr; grid-template-areas: "title" "time" "actions" "config" "error" "hint"; }

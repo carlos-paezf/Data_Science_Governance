@@ -176,6 +176,12 @@
         panel.setAttribute('aria-labelledby', tabs[i].id);
         panel.replaceChildren(global.AcademicBlocks.render(exp.sections[available[i][0]]));
         panel.scrollTop = 0;
+        // En pantallas estrechas desplaza todo el panel: al cambiar de pestaña, vuelve al inicio del contenido.
+        const outer = panel.closest('.modal');
+        if (outer && outer.scrollHeight > outer.clientHeight) {
+          const offset = tablist.getBoundingClientRect().top - outer.getBoundingClientRect().top;
+          if (offset < 0) outer.scrollTop += offset;
+        }
       }
       const start = Math.max(0, available.findIndex(([key]) => key === initial));
       container.append(tablist, panel);
