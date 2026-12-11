@@ -1,0 +1,3 @@
+UNION ALL (apila todo)        : 15
+UNION con la factura          : 15
+UNION sin la factura (pierde filas): 12

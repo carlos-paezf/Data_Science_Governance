@@ -79,7 +79,14 @@
     const shortcuts = new Map();
     let current = -1;
 
-    const fit = () => stage.style.setProperty('--scale', Math.min(innerWidth / 1280, innerHeight / 720));
+    /* La escala se calcula con el bloque contenedor inicial (clientWidth/clientHeight), no con innerWidth:
+       en navegadores móviles innerWidth es el viewport de diseño, que crece cuando el contenido desborda;
+       como el escenario mide 1280 px antes de escalarse, usar innerWidth creaba un ciclo (más ancho → más
+       escala → más ancho) que dejaba la página a 502–613 px en un teléfono de 390 px. */
+    const fit = () => {
+      const root = document.documentElement;
+      stage.style.setProperty('--scale', Math.min(root.clientWidth / 1280, root.clientHeight / 720));
+    };
     addEventListener('resize', fit);
     fit();
 

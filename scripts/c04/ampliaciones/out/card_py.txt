@@ -1,0 +1,10 @@
+filas por plan en cada lado
+          facturas  promos
+plan_cod                  
+P1               1       1
+P2               1       0
+P3               2       2
+
+filas tras inner: 5 | suma de valor antes: 505600 | después: 805500
+
+validate='one_to_many' -> Merge keys are not unique in left dataset; not a one-to-many merge

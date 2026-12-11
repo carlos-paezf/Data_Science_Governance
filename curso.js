@@ -15,7 +15,9 @@ window.AcademicCourse = {
     { id: '03', title: 'Calidad e integridad', date: '2026-12-28', status: 'published',
       summary: 'Dimensiones de calidad, reglas e indicadores, Quality Gates, integridad, remediación y monitoreo.',
       base: 'clases/03/', data: ['config.js', 'temas.js', 'conocimiento.js', 'ampliaciones.js', 'preguntas.js', 'guia-paginas.js'] },
-    { id: '04', title: 'Integración y arquitectura', date: '2027-01-11', status: 'planned', summary: 'Federación, joins y almacenamiento analítico.' },
+    { id: '04', title: 'Integración y arquitectura', date: '2027-01-11', status: 'published',
+      summary: 'Integración y federación, joins y cardinalidad, arquitecturas analíticas, modelado dimensional, agregación, clasificación y clustering.',
+      base: 'clases/04/', data: ['config.js', 'temas.js', 'conocimiento.js', 'ampliaciones.js', 'preguntas.js', 'guia-paginas.js'] },
     { id: '05', title: 'Gobernanza avanzada e IA', date: '2027-01-18', status: 'planned', summary: 'Calidad para ML, tecnologías emergentes y auditoría.' }
   ],
   assessments: 'Actividad 1.1 · 27 dic. 2026 (40 %) | Actividad 2.1 · 19 ene. 2027 (50 %) | Cuestionario final · 20–22 ene. 2027 (10 %)'

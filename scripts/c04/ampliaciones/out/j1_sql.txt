@@ -1,0 +1,16 @@
+tipo  | filas | suma_valor
+------+-------+-----------
+inner | 5     | 551500
+left  | 6     | 551500
+right | 6     | 597400
+full  | 7     | 597400
+cross | 24    | 2389600
+
+cliente | segmento | factura | valor
+--------+----------+---------+-------
+C01     | Hogar    | F01     | 45900
+C01     | Hogar    | F02     | 45900
+C02     | Empresa  | F03     | 189900
+C02     | Empresa  | F04     | 189900
+C03     | Hogar    | F05     | 79900
+C09     | Hogar    | NULL    | NULL

@@ -1,0 +1,6 @@
+entrenamiento VP=16 FP=4 FN=0 VN=8 | accuracy=0.857 precision=0.800 recall=1.000
+prueba        VP=7 FP=2 FN=0 VN=3 | accuracy=0.833 precision=0.778 recall=1.000
+
+Accuracy  = (7+3)/12 = 0.833
+Precision = 7/(7+2) = 0.778
+Recall    = 7/(7+0) = 1.000

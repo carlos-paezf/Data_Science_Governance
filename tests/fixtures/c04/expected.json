@@ -1,0 +1,7905 @@
+{
+ "_generado_por": "tests/support/c04_reference.py",
+ "join": {
+  "uno_a_uno": {
+   "filas_izq": 4,
+   "filas_der": 4,
+   "cardinalidad": "1:1",
+   "resultados": {
+    "inner": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "left": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        null
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        null
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "right": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        null,
+        3
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        null,
+        3
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "full": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        null
+       ],
+       [
+        null,
+        3
+       ]
+      ],
+      "filas": 5,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        null
+       ],
+       [
+        null,
+        3
+       ]
+      ],
+      "filas": 5,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "cross": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "filas": 16,
+      "coincidentes": 16,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "filas": 16,
+      "coincidentes": 16,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    }
+   }
+  },
+  "uno_a_muchos": {
+   "filas_izq": 4,
+   "filas_der": 6,
+   "cardinalidad": "1:N",
+   "resultados": {
+    "inner": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "filas": 5,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": 597400,
+      "suma_despues": 551500
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "filas": 5,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": 597400,
+      "suma_despues": 551500
+     }
+    },
+    "left": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        null
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": 597400,
+      "suma_despues": 551500
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        null
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": 597400,
+      "suma_despues": 551500
+     }
+    },
+    "right": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        null,
+        5
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": 597400,
+      "suma_despues": 597400
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        null,
+        5
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": 597400,
+      "suma_despues": 597400
+     }
+    },
+    "full": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        null
+       ],
+       [
+        null,
+        5
+       ]
+      ],
+      "filas": 7,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": 597400,
+      "suma_despues": 597400
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        null
+       ],
+       [
+        null,
+        5
+       ]
+      ],
+      "filas": 7,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 1,
+      "suma_antes": 597400,
+      "suma_despues": 597400
+     }
+    },
+    "cross": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ],
+      "filas": 24,
+      "coincidentes": 24,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 597400,
+      "suma_despues": 2389600
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ],
+      "filas": 24,
+      "coincidentes": 24,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 597400,
+      "suma_despues": 2389600
+     }
+    }
+   }
+  },
+  "muchos_a_muchos": {
+   "filas_izq": 4,
+   "filas_der": 3,
+   "cardinalidad": "N:M",
+   "resultados": {
+    "inner": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "filas": 5,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 805500
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "filas": 5,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 805500
+     }
+    },
+    "left": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        null
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 885400
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        null
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 885400
+     }
+    },
+    "right": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "filas": 5,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 805500
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "filas": 5,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 805500
+     }
+    },
+    "full": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        null
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 885400
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        null
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 5,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 885400
+     }
+    },
+    "cross": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "filas": 12,
+      "coincidentes": 12,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 1516800
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "filas": 12,
+      "coincidentes": 12,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 505600,
+      "suma_despues": 1516800
+     }
+    }
+   }
+  },
+  "clave_duplicada": {
+   "filas_izq": 3,
+   "filas_der": 2,
+   "cardinalidad": "N:1",
+   "resultados": {
+    "inner": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 205700
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 205700
+     }
+    },
+    "left": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 205700
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 205700
+     }
+    },
+    "right": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 205700
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 205700
+     }
+    },
+    "full": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 205700
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 3,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 205700
+     }
+    },
+    "cross": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 6,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 377400
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 6,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": 125800,
+      "suma_despues": 377400
+     }
+    }
+   }
+  },
+  "claves_nulas": {
+   "filas_izq": 3,
+   "filas_der": 2,
+   "cardinalidad": "1:1",
+   "resultados": {
+    "inner": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ]
+      ],
+      "filas": 1,
+      "coincidentes": 1,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 2,
+      "coincidentes": 2,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "left": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        null
+       ],
+       [
+        2,
+        null
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 1,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        null
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 2,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "right": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        null,
+        1
+       ]
+      ],
+      "filas": 2,
+      "coincidentes": 1,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 2,
+      "coincidentes": 2,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "full": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        null
+       ],
+       [
+        2,
+        null
+       ],
+       [
+        null,
+        1
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 1,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 1,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        null
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 3,
+      "coincidentes": 2,
+      "izq_sin_coincidencia": 1,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "cross": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 6,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "filas": 6,
+      "coincidentes": 6,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    }
+   }
+  },
+  "sin_coincidencias": {
+   "filas_izq": 2,
+   "filas_der": 2,
+   "cardinalidad": "sin coincidencias",
+   "resultados": {
+    "inner": {
+     "sql": {
+      "pares": [],
+      "filas": 0,
+      "coincidentes": 0,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 2,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [],
+      "filas": 0,
+      "coincidentes": 0,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 2,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "left": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        null
+       ],
+       [
+        1,
+        null
+       ]
+      ],
+      "filas": 2,
+      "coincidentes": 0,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 2,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        null
+       ],
+       [
+        1,
+        null
+       ]
+      ],
+      "filas": 2,
+      "coincidentes": 0,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 2,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "right": {
+     "sql": {
+      "pares": [
+       [
+        null,
+        0
+       ],
+       [
+        null,
+        1
+       ]
+      ],
+      "filas": 2,
+      "coincidentes": 0,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 2,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        null,
+        0
+       ],
+       [
+        null,
+        1
+       ]
+      ],
+      "filas": 2,
+      "coincidentes": 0,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 2,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "full": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        null
+       ],
+       [
+        1,
+        null
+       ],
+       [
+        null,
+        0
+       ],
+       [
+        null,
+        1
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 0,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 2,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        null
+       ],
+       [
+        1,
+        null
+       ],
+       [
+        null,
+        0
+       ],
+       [
+        null,
+        1
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 0,
+      "izq_sin_coincidencia": 2,
+      "der_sin_coincidencia": 2,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    },
+    "cross": {
+     "sql": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 4,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     },
+     "pandas": {
+      "pares": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "filas": 4,
+      "coincidentes": 4,
+      "izq_sin_coincidencia": 0,
+      "der_sin_coincidencia": 0,
+      "suma_antes": null,
+      "suma_despues": null
+     }
+    }
+   }
+  }
+ },
+ "integracion": {
+  "cargar": {
+   "crm_clientes": {
+    "filas": 11,
+    "columnas": 6
+   },
+   "erp_facturas": {
+    "filas": 15,
+    "columnas": 6
+   },
+   "soporte_tickets": {
+    "filas": 8,
+    "columnas": 6
+   },
+   "planes": {
+    "filas": 3,
+    "columnas": 3
+   },
+   "promociones": {
+    "filas": 3,
+    "columnas": 3
+   }
+  },
+  "inspeccionar": {
+   "crm_clientes": {
+    "customer_id": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "nombre": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "email": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "ciudad": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "segmento": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "fecha_alta": {
+     "tipo": "texto",
+     "nulos": 0
+    }
+   },
+   "erp_facturas": {
+    "factura": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "id_cliente": {
+     "tipo": "entero",
+     "nulos": 1
+    },
+    "periodo": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "valor": {
+     "tipo": "texto",
+     "nulos": 1
+    },
+    "plan_cod": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "tipo": {
+     "tipo": "texto",
+     "nulos": 0
+    }
+   },
+   "soporte_tickets": {
+    "ticket": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "correo": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "cliente_ref": {
+     "tipo": "texto",
+     "nulos": 1
+    },
+    "fecha": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "categoria": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "minutos": {
+     "tipo": "entero",
+     "nulos": 0
+    }
+   },
+   "planes": {
+    "plan_cod": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "plan": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "precio_lista": {
+     "tipo": "entero",
+     "nulos": 0
+    }
+   },
+   "promociones": {
+    "promo": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "plan_cod": {
+     "tipo": "texto",
+     "nulos": 0
+    },
+    "descripcion": {
+     "tipo": "texto",
+     "nulos": 0
+    }
+   }
+  },
+  "granularidad": {
+   "crm_clientes": "cliente",
+   "erp_facturas": "factura (cliente × periodo)",
+   "soporte_tickets": "ticket",
+   "planes": "plan",
+   "promociones": "promoción"
+  },
+  "mapear": {
+   "erp": [
+    {
+     "factura": "F01",
+     "customer_id": "C01",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F02",
+     "customer_id": "C01",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F03",
+     "customer_id": "C02",
+     "segmento_erp": "Empresa"
+    },
+    {
+     "factura": "F04",
+     "customer_id": "C02",
+     "segmento_erp": "Empresa"
+    },
+    {
+     "factura": "F05",
+     "customer_id": "C03",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F06",
+     "customer_id": "C04",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F07",
+     "customer_id": "C04",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F08",
+     "customer_id": "C05",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F09",
+     "customer_id": "C06",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F10",
+     "customer_id": "C07",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F11",
+     "customer_id": "C08",
+     "segmento_erp": "Empresa"
+    },
+    {
+     "factura": "F12",
+     "customer_id": "C10",
+     "segmento_erp": "Empresa"
+    },
+    {
+     "factura": "F13",
+     "customer_id": "C11",
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F14",
+     "customer_id": null,
+     "segmento_erp": "Hogar"
+    },
+    {
+     "factura": "F15",
+     "customer_id": "C03",
+     "segmento_erp": "Hogar"
+    }
+   ],
+   "soporte": [
+    {
+     "ticket": "T01",
+     "correo": "ana.ruiz@correo.test"
+    },
+    {
+     "ticket": "T02",
+     "correo": "ana.ruiz@correo.test"
+    },
+    {
+     "ticket": "T03",
+     "correo": "ana.ruiz@correo.test"
+    },
+    {
+     "ticket": "T04",
+     "correo": "luis.pena@correo.test"
+    },
+    {
+     "ticket": "T05",
+     "correo": "jorge.diaz@correo.test"
+    },
+    {
+     "ticket": "T06",
+     "correo": "laura.vega@correo.test"
+    },
+    {
+     "ticket": "T07",
+     "correo": "acano@otra.test"
+    },
+    {
+     "ticket": "T08",
+     "correo": "nuevo@correo.test"
+    }
+   ]
+  },
+  "homogeneizar": {
+   "convertidos": 14,
+   "nulos": 1,
+   "erp": [
+    {
+     "factura": "F01",
+     "valor": 45900
+    },
+    {
+     "factura": "F02",
+     "valor": 45900
+    },
+    {
+     "factura": "F03",
+     "valor": 189900
+    },
+    {
+     "factura": "F04",
+     "valor": 189900
+    },
+    {
+     "factura": "F05",
+     "valor": 79900
+    },
+    {
+     "factura": "F06",
+     "valor": 79900
+    },
+    {
+     "factura": "F07",
+     "valor": 79900
+    },
+    {
+     "factura": "F08",
+     "valor": 189900
+    },
+    {
+     "factura": "F09",
+     "valor": 45900
+    },
+    {
+     "factura": "F10",
+     "valor": 79900
+    },
+    {
+     "factura": "F11",
+     "valor": 189900
+    },
+    {
+     "factura": "F12",
+     "valor": 189900
+    },
+    {
+     "factura": "F13",
+     "valor": 45900
+    },
+    {
+     "factura": "F14",
+     "valor": 45900
+    },
+    {
+     "factura": "F15",
+     "valor": null
+    }
+   ]
+  },
+  "validar_claves": {
+   "crm": {
+    "registros": 11,
+    "consolidados": 10,
+    "duplicados": [
+     {
+      "customer_id": "C07",
+      "filas": 2,
+      "canonico": {
+       "customer_id": "C07",
+       "nombre": "Laura Vega Ríos",
+       "email": "laura.vega@correo.test",
+       "ciudad": "Medellín",
+       "segmento": "Hogar",
+       "fecha_alta": "2024-09-30"
+      },
+      "descartados": [
+       {
+        "customer_id": "C07",
+        "nombre": "Laura Vega",
+        "email": "laura.vega@correo.test",
+        "ciudad": "Medellín",
+        "segmento": "Hogar",
+        "fecha_alta": "2024-09-30"
+       }
+      ]
+     }
+    ]
+   },
+   "erp": {
+    "facturas": [
+     {
+      "factura": "F01",
+      "customer_id": "C01",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F02",
+      "customer_id": "C01",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F03",
+      "customer_id": "C02",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F04",
+      "customer_id": "C02",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F05",
+      "customer_id": "C03",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F06",
+      "customer_id": "C04",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F07",
+      "customer_id": "C04",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F08",
+      "customer_id": "C05",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F09",
+      "customer_id": "C06",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F10",
+      "customer_id": "C07",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F11",
+      "customer_id": "C08",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F12",
+      "customer_id": "C10",
+      "estado": "valida",
+      "motivo": null
+     },
+     {
+      "factura": "F13",
+      "customer_id": "C11",
+      "estado": "pendiente",
+      "motivo": "cliente inexistente en CRM"
+     },
+     {
+      "factura": "F14",
+      "customer_id": null,
+      "estado": "rechazada",
+      "motivo": "id_cliente nulo"
+     },
+     {
+      "factura": "F15",
+      "customer_id": "C03",
+      "estado": "valida",
+      "motivo": null
+     }
+    ],
+    "validas": [
+     "F01",
+     "F02",
+     "F03",
+     "F04",
+     "F05",
+     "F06",
+     "F07",
+     "F08",
+     "F09",
+     "F10",
+     "F11",
+     "F12",
+     "F15"
+    ],
+    "rechazadas": [
+     "F14"
+    ],
+    "pendientes": [
+     "F13"
+    ]
+   },
+   "soporte": {
+    "tickets": [
+     {
+      "ticket": "T01",
+      "correo": "ana.ruiz@correo.test",
+      "cliente_ref": "C01",
+      "cliente_por_correo": "C01",
+      "customer_id": "C01",
+      "estado": "asignado",
+      "motivo": null
+     },
+     {
+      "ticket": "T02",
+      "correo": "ana.ruiz@correo.test",
+      "cliente_ref": "C01",
+      "cliente_por_correo": "C01",
+      "customer_id": "C01",
+      "estado": "asignado",
+      "motivo": null
+     },
+     {
+      "ticket": "T03",
+      "correo": "ana.ruiz@correo.test",
+      "cliente_ref": "C01",
+      "cliente_por_correo": "C01",
+      "customer_id": "C01",
+      "estado": "asignado",
+      "motivo": null
+     },
+     {
+      "ticket": "T04",
+      "correo": "luis.pena@correo.test",
+      "cliente_ref": "C02",
+      "cliente_por_correo": "C02",
+      "customer_id": "C02",
+      "estado": "asignado",
+      "motivo": null
+     },
+     {
+      "ticket": "T05",
+      "correo": "jorge.diaz@correo.test",
+      "cliente_ref": "C04",
+      "cliente_por_correo": "C04",
+      "customer_id": "C04",
+      "estado": "asignado",
+      "motivo": null
+     },
+     {
+      "ticket": "T06",
+      "correo": "laura.vega@correo.test",
+      "cliente_ref": "C07",
+      "cliente_por_correo": "C07",
+      "customer_id": "C07",
+      "estado": "asignado",
+      "motivo": null
+     },
+     {
+      "ticket": "T07",
+      "correo": "acano@otra.test",
+      "cliente_ref": "C08",
+      "cliente_por_correo": null,
+      "customer_id": null,
+      "estado": "pendiente",
+      "motivo": "conflicto de identidad"
+     },
+     {
+      "ticket": "T08",
+      "correo": "nuevo@correo.test",
+      "cliente_ref": null,
+      "cliente_por_correo": null,
+      "customer_id": null,
+      "estado": "pendiente",
+      "motivo": "sin coincidencia"
+     }
+    ],
+    "asignados": [
+     "T01",
+     "T02",
+     "T03",
+     "T04",
+     "T05",
+     "T06"
+    ],
+    "pendientes": [
+     "T07",
+     "T08"
+    ]
+   }
+  },
+  "resolver_conflictos": {
+   "conflictos": [
+    {
+     "cliente": "C05",
+     "valor_crm": "Empresa",
+     "valor_erp": "Hogar",
+     "decision": "se conserva CRM"
+    }
+   ]
+  },
+  "integrar": {
+   "facturas_validas": 13,
+   "agregado_erp": {
+    "C01": {
+     "n_facturas": 2,
+     "valor_total": 91800,
+     "facturas_sin_valor": 0
+    },
+    "C02": {
+     "n_facturas": 2,
+     "valor_total": 379800,
+     "facturas_sin_valor": 0
+    },
+    "C03": {
+     "n_facturas": 2,
+     "valor_total": 79900,
+     "facturas_sin_valor": 1
+    },
+    "C04": {
+     "n_facturas": 2,
+     "valor_total": 159800,
+     "facturas_sin_valor": 0
+    },
+    "C05": {
+     "n_facturas": 1,
+     "valor_total": 189900,
+     "facturas_sin_valor": 0
+    },
+    "C06": {
+     "n_facturas": 1,
+     "valor_total": 45900,
+     "facturas_sin_valor": 0
+    },
+    "C07": {
+     "n_facturas": 1,
+     "valor_total": 79900,
+     "facturas_sin_valor": 0
+    },
+    "C08": {
+     "n_facturas": 1,
+     "valor_total": 189900,
+     "facturas_sin_valor": 0
+    },
+    "C10": {
+     "n_facturas": 1,
+     "valor_total": 189900,
+     "facturas_sin_valor": 0
+    }
+   },
+   "agregado_soporte": {
+    "C01": {
+     "n_tickets": 3,
+     "minutos_total": 67
+    },
+    "C02": {
+     "n_tickets": 1,
+     "minutos_total": 8
+    },
+    "C04": {
+     "n_tickets": 1,
+     "minutos_total": 40
+    },
+    "C07": {
+     "n_tickets": 1,
+     "minutos_total": 15
+    }
+   },
+   "tabla": [
+    {
+     "customer_id": "C01",
+     "nombre": "Ana Ruiz",
+     "email": "ana.ruiz@correo.test",
+     "ciudad": "Bogotá",
+     "segmento": "Hogar",
+     "fecha_alta": "2025-01-15",
+     "n_facturas": 2,
+     "valor_total": 91800,
+     "facturas_sin_valor": 0,
+     "n_tickets": 3,
+     "minutos_total": 67
+    },
+    {
+     "customer_id": "C02",
+     "nombre": "Luis Peña",
+     "email": "luis.pena@correo.test",
+     "ciudad": "Medellín",
+     "segmento": "Empresa",
+     "fecha_alta": "2024-11-03",
+     "n_facturas": 2,
+     "valor_total": 379800,
+     "facturas_sin_valor": 0,
+     "n_tickets": 1,
+     "minutos_total": 8
+    },
+    {
+     "customer_id": "C03",
+     "nombre": "Marta Gil",
+     "email": "marta.gil@correo.test",
+     "ciudad": "Cali",
+     "segmento": "Hogar",
+     "fecha_alta": "2025-03-20",
+     "n_facturas": 2,
+     "valor_total": 79900,
+     "facturas_sin_valor": 1,
+     "n_tickets": 0,
+     "minutos_total": 0
+    },
+    {
+     "customer_id": "C04",
+     "nombre": "Jorge Díaz",
+     "email": "jorge.diaz@correo.test",
+     "ciudad": "Bogotá",
+     "segmento": "Hogar",
+     "fecha_alta": "2024-06-10",
+     "n_facturas": 2,
+     "valor_total": 159800,
+     "facturas_sin_valor": 0,
+     "n_tickets": 1,
+     "minutos_total": 40
+    },
+    {
+     "customer_id": "C05",
+     "nombre": "Sofía León",
+     "email": "sofia.leon@correo.test",
+     "ciudad": "Tunja",
+     "segmento": "Empresa",
+     "fecha_alta": "2025-02-01",
+     "n_facturas": 1,
+     "valor_total": 189900,
+     "facturas_sin_valor": 0,
+     "n_tickets": 0,
+     "minutos_total": 0
+    },
+    {
+     "customer_id": "C06",
+     "nombre": "Pedro Mora",
+     "email": "pedro.mora@correo.test",
+     "ciudad": "Bogotá",
+     "segmento": "Hogar",
+     "fecha_alta": "2025-05-12",
+     "n_facturas": 1,
+     "valor_total": 45900,
+     "facturas_sin_valor": 0,
+     "n_tickets": 0,
+     "minutos_total": 0
+    },
+    {
+     "customer_id": "C07",
+     "nombre": "Laura Vega Ríos",
+     "email": "laura.vega@correo.test",
+     "ciudad": "Medellín",
+     "segmento": "Hogar",
+     "fecha_alta": "2024-09-30",
+     "n_facturas": 1,
+     "valor_total": 79900,
+     "facturas_sin_valor": 0,
+     "n_tickets": 1,
+     "minutos_total": 15
+    },
+    {
+     "customer_id": "C08",
+     "nombre": "Andrés Cano",
+     "email": "andres.cano@correo.test",
+     "ciudad": "Cali",
+     "segmento": "Empresa",
+     "fecha_alta": "2025-04-18",
+     "n_facturas": 1,
+     "valor_total": 189900,
+     "facturas_sin_valor": 0,
+     "n_tickets": 0,
+     "minutos_total": 0
+    },
+    {
+     "customer_id": "C09",
+     "nombre": "Elena Ríos",
+     "email": "elena.rios@correo.test",
+     "ciudad": "Tunja",
+     "segmento": "Hogar",
+     "fecha_alta": "2025-06-25",
+     "n_facturas": 0,
+     "valor_total": 0,
+     "facturas_sin_valor": 0,
+     "n_tickets": 0,
+     "minutos_total": 0
+    },
+    {
+     "customer_id": "C10",
+     "nombre": "Raúl Soto",
+     "email": "raul.soto@correo.test",
+     "ciudad": "Bogotá",
+     "segmento": "Empresa",
+     "fecha_alta": "2025-07-01",
+     "n_facturas": 1,
+     "valor_total": 189900,
+     "facturas_sin_valor": 0,
+     "n_tickets": 0,
+     "minutos_total": 0
+    }
+   ]
+  },
+  "validar_resultado": {
+   "filas": 10,
+   "clientes_consolidados": 10,
+   "claves_unicas": true,
+   "suma_valor_total": 1406800,
+   "suma_valor_facturas_validas": 1406800,
+   "suma_coincide": true,
+   "suma_n_tickets": 6,
+   "tickets_asignados": 6,
+   "tickets_coinciden": true,
+   "clientes_sin_facturas": [
+    "C09"
+   ],
+   "clientes_sin_tickets": [
+    "C03",
+    "C05",
+    "C06",
+    "C08",
+    "C09",
+    "C10"
+   ],
+   "clientes_sin_facturas_ni_tickets": [
+    "C09"
+   ]
+  },
+  "evidencias": [
+   {
+    "fuente": "crm_clientes",
+    "registro": "C07",
+    "decision": "consolidado",
+    "motivo": "clave duplicada; se conserva el nombre más largo: Laura Vega Ríos"
+   },
+   {
+    "fuente": "erp_facturas",
+    "registro": "F13",
+    "decision": "pendiente",
+    "motivo": "cliente inexistente en CRM"
+   },
+   {
+    "fuente": "erp_facturas",
+    "registro": "F14",
+    "decision": "rechazado",
+    "motivo": "id_cliente nulo"
+   },
+   {
+    "fuente": "soporte_tickets",
+    "registro": "T07",
+    "decision": "pendiente",
+    "motivo": "conflicto de identidad"
+   },
+   {
+    "fuente": "soporte_tickets",
+    "registro": "T08",
+    "decision": "pendiente",
+    "motivo": "sin coincidencia"
+   },
+   {
+    "fuente": "crm_clientes",
+    "registro": "C05",
+    "decision": "conflicto",
+    "motivo": "segmento CRM Empresa vs ERP Hogar; se conserva CRM"
+   }
+  ]
+ },
+ "agregacion": {
+  "tabla_base": {
+   "columnas": [
+    "factura",
+    "customer_id",
+    "periodo",
+    "valor",
+    "valor_miles",
+    "plan_cod",
+    "plan",
+    "segmento",
+    "ciudad"
+   ],
+   "filas": [
+    {
+     "factura": "F01",
+     "customer_id": "C01",
+     "periodo": "2026-10",
+     "valor": 45900,
+     "valor_miles": 45.9,
+     "plan_cod": "P1",
+     "plan": "Básico",
+     "segmento": "Hogar",
+     "ciudad": "Bogotá"
+    },
+    {
+     "factura": "F02",
+     "customer_id": "C01",
+     "periodo": "2026-11",
+     "valor": 45900,
+     "valor_miles": 45.9,
+     "plan_cod": "P1",
+     "plan": "Básico",
+     "segmento": "Hogar",
+     "ciudad": "Bogotá"
+    },
+    {
+     "factura": "F03",
+     "customer_id": "C02",
+     "periodo": "2026-10",
+     "valor": 189900,
+     "valor_miles": 189.9,
+     "plan_cod": "P3",
+     "plan": "Empresa",
+     "segmento": "Empresa",
+     "ciudad": "Medellín"
+    },
+    {
+     "factura": "F04",
+     "customer_id": "C02",
+     "periodo": "2026-11",
+     "valor": 189900,
+     "valor_miles": 189.9,
+     "plan_cod": "P3",
+     "plan": "Empresa",
+     "segmento": "Empresa",
+     "ciudad": "Medellín"
+    },
+    {
+     "factura": "F05",
+     "customer_id": "C03",
+     "periodo": "2026-11",
+     "valor": 79900,
+     "valor_miles": 79.9,
+     "plan_cod": "P2",
+     "plan": "Plus",
+     "segmento": "Hogar",
+     "ciudad": "Cali"
+    },
+    {
+     "factura": "F06",
+     "customer_id": "C04",
+     "periodo": "2026-10",
+     "valor": 79900,
+     "valor_miles": 79.9,
+     "plan_cod": "P2",
+     "plan": "Plus",
+     "segmento": "Hogar",
+     "ciudad": "Bogotá"
+    },
+    {
+     "factura": "F07",
+     "customer_id": "C04",
+     "periodo": "2026-11",
+     "valor": 79900,
+     "valor_miles": 79.9,
+     "plan_cod": "P2",
+     "plan": "Plus",
+     "segmento": "Hogar",
+     "ciudad": "Bogotá"
+    },
+    {
+     "factura": "F08",
+     "customer_id": "C05",
+     "periodo": "2026-11",
+     "valor": 189900,
+     "valor_miles": 189.9,
+     "plan_cod": "P3",
+     "plan": "Empresa",
+     "segmento": "Empresa",
+     "ciudad": "Tunja"
+    },
+    {
+     "factura": "F09",
+     "customer_id": "C06",
+     "periodo": "2026-11",
+     "valor": 45900,
+     "valor_miles": 45.9,
+     "plan_cod": "P1",
+     "plan": "Básico",
+     "segmento": "Hogar",
+     "ciudad": "Bogotá"
+    },
+    {
+     "factura": "F10",
+     "customer_id": "C07",
+     "periodo": "2026-10",
+     "valor": 79900,
+     "valor_miles": 79.9,
+     "plan_cod": "P2",
+     "plan": "Plus",
+     "segmento": "Hogar",
+     "ciudad": "Medellín"
+    },
+    {
+     "factura": "F11",
+     "customer_id": "C08",
+     "periodo": "2026-11",
+     "valor": 189900,
+     "valor_miles": 189.9,
+     "plan_cod": "P3",
+     "plan": "Empresa",
+     "segmento": "Empresa",
+     "ciudad": "Cali"
+    },
+    {
+     "factura": "F12",
+     "customer_id": "C10",
+     "periodo": "2026-11",
+     "valor": 189900,
+     "valor_miles": 189.9,
+     "plan_cod": "P3",
+     "plan": "Empresa",
+     "segmento": "Empresa",
+     "ciudad": "Bogotá"
+    },
+    {
+     "factura": "F15",
+     "customer_id": "C03",
+     "periodo": "2026-10",
+     "valor": null,
+     "valor_miles": null,
+     "plan_cod": "P2",
+     "plan": "Plus",
+     "segmento": "Hogar",
+     "ciudad": "Cali"
+    }
+   ]
+  },
+  "sin_filtro": {
+   "total": {
+    "columnas": [],
+    "grupos": [
+     {
+      "clave": [],
+      "sum": 1406800,
+      "count_filas": 13,
+      "count_valor": 12,
+      "mean": 117233.33,
+      "min": 45900,
+      "max": 189900,
+      "clientes_distintos": 9
+     }
+    ]
+   },
+   "periodo": {
+    "columnas": [
+     "periodo"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "2026-10"
+      ],
+      "sum": 395600,
+      "count_filas": 5,
+      "count_valor": 4,
+      "mean": 98900.0,
+      "min": 45900,
+      "max": 189900,
+      "clientes_distintos": 5
+     },
+     {
+      "clave": [
+       "2026-11"
+      ],
+      "sum": 1011200,
+      "count_filas": 8,
+      "count_valor": 8,
+      "mean": 126400.0,
+      "min": 45900,
+      "max": 189900,
+      "clientes_distintos": 8
+     }
+    ]
+   },
+   "segmento": {
+    "columnas": [
+     "segmento"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "Empresa"
+      ],
+      "sum": 949500,
+      "count_filas": 5,
+      "count_valor": 5,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 4
+     },
+     {
+      "clave": [
+       "Hogar"
+      ],
+      "sum": 457300,
+      "count_filas": 8,
+      "count_valor": 7,
+      "mean": 65328.57,
+      "min": 45900,
+      "max": 79900,
+      "clientes_distintos": 5
+     }
+    ]
+   },
+   "plan": {
+    "columnas": [
+     "plan"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "Básico"
+      ],
+      "sum": 137700,
+      "count_filas": 3,
+      "count_valor": 3,
+      "mean": 45900.0,
+      "min": 45900,
+      "max": 45900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "Empresa"
+      ],
+      "sum": 949500,
+      "count_filas": 5,
+      "count_valor": 5,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 4
+     },
+     {
+      "clave": [
+       "Plus"
+      ],
+      "sum": 319600,
+      "count_filas": 5,
+      "count_valor": 4,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 3
+     }
+    ]
+   },
+   "ciudad": {
+    "columnas": [
+     "ciudad"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "Bogotá"
+      ],
+      "sum": 487400,
+      "count_filas": 6,
+      "count_valor": 6,
+      "mean": 81233.33,
+      "min": 45900,
+      "max": 189900,
+      "clientes_distintos": 4
+     },
+     {
+      "clave": [
+       "Cali"
+      ],
+      "sum": 269800,
+      "count_filas": 3,
+      "count_valor": 2,
+      "mean": 134900.0,
+      "min": 79900,
+      "max": 189900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "Medellín"
+      ],
+      "sum": 459700,
+      "count_filas": 3,
+      "count_valor": 3,
+      "mean": 153233.33,
+      "min": 79900,
+      "max": 189900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "Tunja"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     }
+    ]
+   },
+   "periodo+segmento": {
+    "columnas": [
+     "periodo",
+     "segmento"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "2026-10",
+       "Empresa"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "2026-10",
+       "Hogar"
+      ],
+      "sum": 205700,
+      "count_filas": 4,
+      "count_valor": 3,
+      "mean": 68566.67,
+      "min": 45900,
+      "max": 79900,
+      "clientes_distintos": 4
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Empresa"
+      ],
+      "sum": 759600,
+      "count_filas": 4,
+      "count_valor": 4,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 4
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Hogar"
+      ],
+      "sum": 251600,
+      "count_filas": 4,
+      "count_valor": 4,
+      "mean": 62900.0,
+      "min": 45900,
+      "max": 79900,
+      "clientes_distintos": 4
+     }
+    ]
+   },
+   "periodo+plan": {
+    "columnas": [
+     "periodo",
+     "plan"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "2026-10",
+       "Básico"
+      ],
+      "sum": 45900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 45900.0,
+      "min": 45900,
+      "max": 45900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "2026-10",
+       "Empresa"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "2026-10",
+       "Plus"
+      ],
+      "sum": 159800,
+      "count_filas": 3,
+      "count_valor": 2,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 3
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Básico"
+      ],
+      "sum": 91800,
+      "count_filas": 2,
+      "count_valor": 2,
+      "mean": 45900.0,
+      "min": 45900,
+      "max": 45900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Empresa"
+      ],
+      "sum": 759600,
+      "count_filas": 4,
+      "count_valor": 4,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 4
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Plus"
+      ],
+      "sum": 159800,
+      "count_filas": 2,
+      "count_valor": 2,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 2
+     }
+    ]
+   },
+   "periodo+ciudad": {
+    "columnas": [
+     "periodo",
+     "ciudad"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "2026-10",
+       "Bogotá"
+      ],
+      "sum": 125800,
+      "count_filas": 2,
+      "count_valor": 2,
+      "mean": 62900.0,
+      "min": 45900,
+      "max": 79900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "2026-10",
+       "Cali"
+      ],
+      "sum": 0,
+      "count_filas": 1,
+      "count_valor": 0,
+      "mean": null,
+      "min": null,
+      "max": null,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "2026-10",
+       "Medellín"
+      ],
+      "sum": 269800,
+      "count_filas": 2,
+      "count_valor": 2,
+      "mean": 134900.0,
+      "min": 79900,
+      "max": 189900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Bogotá"
+      ],
+      "sum": 361600,
+      "count_filas": 4,
+      "count_valor": 4,
+      "mean": 90400.0,
+      "min": 45900,
+      "max": 189900,
+      "clientes_distintos": 4
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Cali"
+      ],
+      "sum": 269800,
+      "count_filas": 2,
+      "count_valor": 2,
+      "mean": 134900.0,
+      "min": 79900,
+      "max": 189900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Medellín"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "2026-11",
+       "Tunja"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     }
+    ]
+   },
+   "segmento+plan": {
+    "columnas": [
+     "segmento",
+     "plan"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "Empresa",
+       "Empresa"
+      ],
+      "sum": 949500,
+      "count_filas": 5,
+      "count_valor": 5,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 4
+     },
+     {
+      "clave": [
+       "Hogar",
+       "Básico"
+      ],
+      "sum": 137700,
+      "count_filas": 3,
+      "count_valor": 3,
+      "mean": 45900.0,
+      "min": 45900,
+      "max": 45900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "Hogar",
+       "Plus"
+      ],
+      "sum": 319600,
+      "count_filas": 5,
+      "count_valor": 4,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 3
+     }
+    ]
+   },
+   "segmento+ciudad": {
+    "columnas": [
+     "segmento",
+     "ciudad"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "Empresa",
+       "Bogotá"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Empresa",
+       "Cali"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Empresa",
+       "Medellín"
+      ],
+      "sum": 379800,
+      "count_filas": 2,
+      "count_valor": 2,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Empresa",
+       "Tunja"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Hogar",
+       "Bogotá"
+      ],
+      "sum": 297500,
+      "count_filas": 5,
+      "count_valor": 5,
+      "mean": 59500.0,
+      "min": 45900,
+      "max": 79900,
+      "clientes_distintos": 3
+     },
+     {
+      "clave": [
+       "Hogar",
+       "Cali"
+      ],
+      "sum": 79900,
+      "count_filas": 2,
+      "count_valor": 1,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Hogar",
+       "Medellín"
+      ],
+      "sum": 79900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 1
+     }
+    ]
+   },
+   "plan+ciudad": {
+    "columnas": [
+     "plan",
+     "ciudad"
+    ],
+    "grupos": [
+     {
+      "clave": [
+       "Básico",
+       "Bogotá"
+      ],
+      "sum": 137700,
+      "count_filas": 3,
+      "count_valor": 3,
+      "mean": 45900.0,
+      "min": 45900,
+      "max": 45900,
+      "clientes_distintos": 2
+     },
+     {
+      "clave": [
+       "Empresa",
+       "Bogotá"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Empresa",
+       "Cali"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Empresa",
+       "Medellín"
+      ],
+      "sum": 379800,
+      "count_filas": 2,
+      "count_valor": 2,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Empresa",
+       "Tunja"
+      ],
+      "sum": 189900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 189900.0,
+      "min": 189900,
+      "max": 189900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Plus",
+       "Bogotá"
+      ],
+      "sum": 159800,
+      "count_filas": 2,
+      "count_valor": 2,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Plus",
+       "Cali"
+      ],
+      "sum": 79900,
+      "count_filas": 2,
+      "count_valor": 1,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 1
+     },
+     {
+      "clave": [
+       "Plus",
+       "Medellín"
+      ],
+      "sum": 79900,
+      "count_filas": 1,
+      "count_valor": 1,
+      "mean": 79900.0,
+      "min": 79900,
+      "max": 79900,
+      "clientes_distintos": 1
+     }
+    ]
+   }
+  },
+  "filtros": {
+   "periodo=2026-10": {
+    "total": {
+     "columnas": [],
+     "grupos": [
+      {
+       "clave": [],
+       "sum": 395600,
+       "count_filas": 5,
+       "count_valor": 4,
+       "mean": 98900.0,
+       "min": 45900,
+       "max": 189900,
+       "clientes_distintos": 5
+      }
+     ]
+    },
+    "periodo": {
+     "columnas": [
+      "periodo"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10"
+       ],
+       "sum": 395600,
+       "count_filas": 5,
+       "count_valor": 4,
+       "mean": 98900.0,
+       "min": 45900,
+       "max": 189900,
+       "clientes_distintos": 5
+      }
+     ]
+    },
+    "segmento": {
+     "columnas": [
+      "segmento"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Hogar"
+       ],
+       "sum": 205700,
+       "count_filas": 4,
+       "count_valor": 3,
+       "mean": 68566.67,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "plan": {
+     "columnas": [
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Básico"
+       ],
+       "sum": 45900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Plus"
+       ],
+       "sum": 159800,
+       "count_filas": 3,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 3
+      }
+     ]
+    },
+    "ciudad": {
+     "columnas": [
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Bogotá"
+       ],
+       "sum": 125800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 62900.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Cali"
+       ],
+       "sum": 0,
+       "count_filas": 1,
+       "count_valor": 0,
+       "mean": null,
+       "min": null,
+       "max": null,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Medellín"
+       ],
+       "sum": 269800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 134900.0,
+       "min": 79900,
+       "max": 189900,
+       "clientes_distintos": 2
+      }
+     ]
+    },
+    "periodo+segmento": {
+     "columnas": [
+      "periodo",
+      "segmento"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Empresa"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-10",
+        "Hogar"
+       ],
+       "sum": 205700,
+       "count_filas": 4,
+       "count_valor": 3,
+       "mean": 68566.67,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "periodo+plan": {
+     "columnas": [
+      "periodo",
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Básico"
+       ],
+       "sum": 45900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-10",
+        "Empresa"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-10",
+        "Plus"
+       ],
+       "sum": 159800,
+       "count_filas": 3,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 3
+      }
+     ]
+    },
+    "periodo+ciudad": {
+     "columnas": [
+      "periodo",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Bogotá"
+       ],
+       "sum": 125800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 62900.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "2026-10",
+        "Cali"
+       ],
+       "sum": 0,
+       "count_filas": 1,
+       "count_valor": 0,
+       "mean": null,
+       "min": null,
+       "max": null,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-10",
+        "Medellín"
+       ],
+       "sum": 269800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 134900.0,
+       "min": 79900,
+       "max": 189900,
+       "clientes_distintos": 2
+      }
+     ]
+    },
+    "segmento+plan": {
+     "columnas": [
+      "segmento",
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa",
+        "Empresa"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Básico"
+       ],
+       "sum": 45900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Plus"
+       ],
+       "sum": 159800,
+       "count_filas": 3,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 3
+      }
+     ]
+    },
+    "segmento+ciudad": {
+     "columnas": [
+      "segmento",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa",
+        "Medellín"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Bogotá"
+       ],
+       "sum": 125800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 62900.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Cali"
+       ],
+       "sum": 0,
+       "count_filas": 1,
+       "count_valor": 0,
+       "mean": null,
+       "min": null,
+       "max": null,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Medellín"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "plan+ciudad": {
+     "columnas": [
+      "plan",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Básico",
+        "Bogotá"
+       ],
+       "sum": 45900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Medellín"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Plus",
+        "Bogotá"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Plus",
+        "Cali"
+       ],
+       "sum": 0,
+       "count_filas": 1,
+       "count_valor": 0,
+       "mean": null,
+       "min": null,
+       "max": null,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Plus",
+        "Medellín"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      }
+     ]
+    }
+   },
+   "periodo=2026-11": {
+    "total": {
+     "columnas": [],
+     "grupos": [
+      {
+       "clave": [],
+       "sum": 1011200,
+       "count_filas": 8,
+       "count_valor": 8,
+       "mean": 126400.0,
+       "min": 45900,
+       "max": 189900,
+       "clientes_distintos": 8
+      }
+     ]
+    },
+    "periodo": {
+     "columnas": [
+      "periodo"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-11"
+       ],
+       "sum": 1011200,
+       "count_filas": 8,
+       "count_valor": 8,
+       "mean": 126400.0,
+       "min": 45900,
+       "max": 189900,
+       "clientes_distintos": 8
+      }
+     ]
+    },
+    "segmento": {
+     "columnas": [
+      "segmento"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa"
+       ],
+       "sum": 759600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "Hogar"
+       ],
+       "sum": 251600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 62900.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "plan": {
+     "columnas": [
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Básico"
+       ],
+       "sum": 91800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Empresa"
+       ],
+       "sum": 759600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "Plus"
+       ],
+       "sum": 159800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 2
+      }
+     ]
+    },
+    "ciudad": {
+     "columnas": [
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Bogotá"
+       ],
+       "sum": 361600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 90400.0,
+       "min": 45900,
+       "max": 189900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "Cali"
+       ],
+       "sum": 269800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 134900.0,
+       "min": 79900,
+       "max": 189900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Medellín"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Tunja"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "periodo+segmento": {
+     "columnas": [
+      "periodo",
+      "segmento"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-11",
+        "Empresa"
+       ],
+       "sum": 759600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Hogar"
+       ],
+       "sum": 251600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 62900.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "periodo+plan": {
+     "columnas": [
+      "periodo",
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-11",
+        "Básico"
+       ],
+       "sum": 91800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Empresa"
+       ],
+       "sum": 759600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Plus"
+       ],
+       "sum": 159800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 2
+      }
+     ]
+    },
+    "periodo+ciudad": {
+     "columnas": [
+      "periodo",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-11",
+        "Bogotá"
+       ],
+       "sum": 361600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 90400.0,
+       "min": 45900,
+       "max": 189900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Cali"
+       ],
+       "sum": 269800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 134900.0,
+       "min": 79900,
+       "max": 189900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Medellín"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Tunja"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "segmento+plan": {
+     "columnas": [
+      "segmento",
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa",
+        "Empresa"
+       ],
+       "sum": 759600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Básico"
+       ],
+       "sum": 91800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Plus"
+       ],
+       "sum": 159800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 2
+      }
+     ]
+    },
+    "segmento+ciudad": {
+     "columnas": [
+      "segmento",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa",
+        "Bogotá"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Cali"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Medellín"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Tunja"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Bogotá"
+       ],
+       "sum": 171700,
+       "count_filas": 3,
+       "count_valor": 3,
+       "mean": 57233.33,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 3
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Cali"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "plan+ciudad": {
+     "columnas": [
+      "plan",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Básico",
+        "Bogotá"
+       ],
+       "sum": 91800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Bogotá"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Cali"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Medellín"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Tunja"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Plus",
+        "Bogotá"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Plus",
+        "Cali"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      }
+     ]
+    }
+   },
+   "segmento=Hogar": {
+    "total": {
+     "columnas": [],
+     "grupos": [
+      {
+       "clave": [],
+       "sum": 457300,
+       "count_filas": 8,
+       "count_valor": 7,
+       "mean": 65328.57,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 5
+      }
+     ]
+    },
+    "periodo": {
+     "columnas": [
+      "periodo"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10"
+       ],
+       "sum": 205700,
+       "count_filas": 4,
+       "count_valor": 3,
+       "mean": 68566.67,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "2026-11"
+       ],
+       "sum": 251600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 62900.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "segmento": {
+     "columnas": [
+      "segmento"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Hogar"
+       ],
+       "sum": 457300,
+       "count_filas": 8,
+       "count_valor": 7,
+       "mean": 65328.57,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 5
+      }
+     ]
+    },
+    "plan": {
+     "columnas": [
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Básico"
+       ],
+       "sum": 137700,
+       "count_filas": 3,
+       "count_valor": 3,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Plus"
+       ],
+       "sum": 319600,
+       "count_filas": 5,
+       "count_valor": 4,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 3
+      }
+     ]
+    },
+    "ciudad": {
+     "columnas": [
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Bogotá"
+       ],
+       "sum": 297500,
+       "count_filas": 5,
+       "count_valor": 5,
+       "mean": 59500.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 3
+      },
+      {
+       "clave": [
+        "Cali"
+       ],
+       "sum": 79900,
+       "count_filas": 2,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Medellín"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "periodo+segmento": {
+     "columnas": [
+      "periodo",
+      "segmento"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Hogar"
+       ],
+       "sum": 205700,
+       "count_filas": 4,
+       "count_valor": 3,
+       "mean": 68566.67,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 4
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Hogar"
+       ],
+       "sum": 251600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 62900.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "periodo+plan": {
+     "columnas": [
+      "periodo",
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Básico"
+       ],
+       "sum": 45900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-10",
+        "Plus"
+       ],
+       "sum": 159800,
+       "count_filas": 3,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 3
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Básico"
+       ],
+       "sum": 91800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Plus"
+       ],
+       "sum": 159800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 2
+      }
+     ]
+    },
+    "periodo+ciudad": {
+     "columnas": [
+      "periodo",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Bogotá"
+       ],
+       "sum": 125800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 62900.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "2026-10",
+        "Cali"
+       ],
+       "sum": 0,
+       "count_filas": 1,
+       "count_valor": 0,
+       "mean": null,
+       "min": null,
+       "max": null,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-10",
+        "Medellín"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Bogotá"
+       ],
+       "sum": 171700,
+       "count_filas": 3,
+       "count_valor": 3,
+       "mean": 57233.33,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 3
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Cali"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "segmento+plan": {
+     "columnas": [
+      "segmento",
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Hogar",
+        "Básico"
+       ],
+       "sum": 137700,
+       "count_filas": 3,
+       "count_valor": 3,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Plus"
+       ],
+       "sum": 319600,
+       "count_filas": 5,
+       "count_valor": 4,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 3
+      }
+     ]
+    },
+    "segmento+ciudad": {
+     "columnas": [
+      "segmento",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Hogar",
+        "Bogotá"
+       ],
+       "sum": 297500,
+       "count_filas": 5,
+       "count_valor": 5,
+       "mean": 59500.0,
+       "min": 45900,
+       "max": 79900,
+       "clientes_distintos": 3
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Cali"
+       ],
+       "sum": 79900,
+       "count_filas": 2,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Hogar",
+        "Medellín"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "plan+ciudad": {
+     "columnas": [
+      "plan",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Básico",
+        "Bogotá"
+       ],
+       "sum": 137700,
+       "count_filas": 3,
+       "count_valor": 3,
+       "mean": 45900.0,
+       "min": 45900,
+       "max": 45900,
+       "clientes_distintos": 2
+      },
+      {
+       "clave": [
+        "Plus",
+        "Bogotá"
+       ],
+       "sum": 159800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Plus",
+        "Cali"
+       ],
+       "sum": 79900,
+       "count_filas": 2,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Plus",
+        "Medellín"
+       ],
+       "sum": 79900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 79900.0,
+       "min": 79900,
+       "max": 79900,
+       "clientes_distintos": 1
+      }
+     ]
+    }
+   },
+   "segmento=Empresa": {
+    "total": {
+     "columnas": [],
+     "grupos": [
+      {
+       "clave": [],
+       "sum": 949500,
+       "count_filas": 5,
+       "count_valor": 5,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "periodo": {
+     "columnas": [
+      "periodo"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11"
+       ],
+       "sum": 759600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "segmento": {
+     "columnas": [
+      "segmento"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa"
+       ],
+       "sum": 949500,
+       "count_filas": 5,
+       "count_valor": 5,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "plan": {
+     "columnas": [
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa"
+       ],
+       "sum": 949500,
+       "count_filas": 5,
+       "count_valor": 5,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "ciudad": {
+     "columnas": [
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Bogotá"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Cali"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Medellín"
+       ],
+       "sum": 379800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Tunja"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "periodo+segmento": {
+     "columnas": [
+      "periodo",
+      "segmento"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Empresa"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Empresa"
+       ],
+       "sum": 759600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "periodo+plan": {
+     "columnas": [
+      "periodo",
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Empresa"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Empresa"
+       ],
+       "sum": 759600,
+       "count_filas": 4,
+       "count_valor": 4,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "periodo+ciudad": {
+     "columnas": [
+      "periodo",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "2026-10",
+        "Medellín"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Bogotá"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Cali"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Medellín"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "2026-11",
+        "Tunja"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "segmento+plan": {
+     "columnas": [
+      "segmento",
+      "plan"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa",
+        "Empresa"
+       ],
+       "sum": 949500,
+       "count_filas": 5,
+       "count_valor": 5,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 4
+      }
+     ]
+    },
+    "segmento+ciudad": {
+     "columnas": [
+      "segmento",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa",
+        "Bogotá"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Cali"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Medellín"
+       ],
+       "sum": 379800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Tunja"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      }
+     ]
+    },
+    "plan+ciudad": {
+     "columnas": [
+      "plan",
+      "ciudad"
+     ],
+     "grupos": [
+      {
+       "clave": [
+        "Empresa",
+        "Bogotá"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Cali"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Medellín"
+       ],
+       "sum": 379800,
+       "count_filas": 2,
+       "count_valor": 2,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      },
+      {
+       "clave": [
+        "Empresa",
+        "Tunja"
+       ],
+       "sum": 189900,
+       "count_filas": 1,
+       "count_valor": 1,
+       "mean": 189900.0,
+       "min": 189900,
+       "max": 189900,
+       "clientes_distintos": 1
+      }
+     ]
+    }
+   }
+  },
+  "duplicada_por_promociones": {
+   "filas_antes": 13,
+   "filas_despues": 13,
+   "por_segmento": {
+    "Empresa": {
+     "correcta": 949500,
+     "con_join": 1899000,
+     "diferencia": 949500
+    },
+    "Hogar": {
+     "correcta": 457300,
+     "con_join": 137700,
+     "diferencia": -319600
+    }
+   }
+  }
+ },
+ "estrella": {
+  "fact_facturacion": {
+   "columnas": [
+    "factura",
+    "customer_id",
+    "periodo",
+    "plan_cod",
+    "valor",
+    "precio_lista"
+   ],
+   "filas": [
+    {
+     "factura": "F01",
+     "customer_id": "C01",
+     "periodo": "2026-10",
+     "plan_cod": "P1",
+     "valor": 45900,
+     "precio_lista": 45900
+    },
+    {
+     "factura": "F02",
+     "customer_id": "C01",
+     "periodo": "2026-11",
+     "plan_cod": "P1",
+     "valor": 45900,
+     "precio_lista": 45900
+    },
+    {
+     "factura": "F03",
+     "customer_id": "C02",
+     "periodo": "2026-10",
+     "plan_cod": "P3",
+     "valor": 189900,
+     "precio_lista": 189900
+    },
+    {
+     "factura": "F04",
+     "customer_id": "C02",
+     "periodo": "2026-11",
+     "plan_cod": "P3",
+     "valor": 189900,
+     "precio_lista": 189900
+    },
+    {
+     "factura": "F05",
+     "customer_id": "C03",
+     "periodo": "2026-11",
+     "plan_cod": "P2",
+     "valor": 79900,
+     "precio_lista": 79900
+    },
+    {
+     "factura": "F06",
+     "customer_id": "C04",
+     "periodo": "2026-10",
+     "plan_cod": "P2",
+     "valor": 79900,
+     "precio_lista": 79900
+    },
+    {
+     "factura": "F07",
+     "customer_id": "C04",
+     "periodo": "2026-11",
+     "plan_cod": "P2",
+     "valor": 79900,
+     "precio_lista": 79900
+    },
+    {
+     "factura": "F08",
+     "customer_id": "C05",
+     "periodo": "2026-11",
+     "plan_cod": "P3",
+     "valor": 189900,
+     "precio_lista": 189900
+    },
+    {
+     "factura": "F09",
+     "customer_id": "C06",
+     "periodo": "2026-11",
+     "plan_cod": "P1",
+     "valor": 45900,
+     "precio_lista": 45900
+    },
+    {
+     "factura": "F10",
+     "customer_id": "C07",
+     "periodo": "2026-10",
+     "plan_cod": "P2",
+     "valor": 79900,
+     "precio_lista": 79900
+    },
+    {
+     "factura": "F11",
+     "customer_id": "C08",
+     "periodo": "2026-11",
+     "plan_cod": "P3",
+     "valor": 189900,
+     "precio_lista": 189900
+    },
+    {
+     "factura": "F12",
+     "customer_id": "C10",
+     "periodo": "2026-11",
+     "plan_cod": "P3",
+     "valor": 189900,
+     "precio_lista": 189900
+    },
+    {
+     "factura": "F15",
+     "customer_id": "C03",
+     "periodo": "2026-10",
+     "plan_cod": "P2",
+     "valor": null,
+     "precio_lista": 79900
+    }
+   ]
+  },
+  "dim_cliente": [
+   {
+    "customer_id": "C01",
+    "segmento": "Hogar",
+    "ciudad": "Bogotá"
+   },
+   {
+    "customer_id": "C02",
+    "segmento": "Empresa",
+    "ciudad": "Medellín"
+   },
+   {
+    "customer_id": "C03",
+    "segmento": "Hogar",
+    "ciudad": "Cali"
+   },
+   {
+    "customer_id": "C04",
+    "segmento": "Hogar",
+    "ciudad": "Bogotá"
+   },
+   {
+    "customer_id": "C05",
+    "segmento": "Empresa",
+    "ciudad": "Tunja"
+   },
+   {
+    "customer_id": "C06",
+    "segmento": "Hogar",
+    "ciudad": "Bogotá"
+   },
+   {
+    "customer_id": "C07",
+    "segmento": "Hogar",
+    "ciudad": "Medellín"
+   },
+   {
+    "customer_id": "C08",
+    "segmento": "Empresa",
+    "ciudad": "Cali"
+   },
+   {
+    "customer_id": "C09",
+    "segmento": "Hogar",
+    "ciudad": "Tunja"
+   },
+   {
+    "customer_id": "C10",
+    "segmento": "Empresa",
+    "ciudad": "Bogotá"
+   }
+  ],
+  "dim_tiempo": [
+   {
+    "periodo": "2026-10"
+   },
+   {
+    "periodo": "2026-11"
+   }
+  ],
+  "dim_plan": [
+   {
+    "plan_cod": "P1",
+    "plan": "Básico",
+    "precio_lista": 45900
+   },
+   {
+    "plan_cod": "P2",
+    "plan": "Plus",
+    "precio_lista": 79900
+   },
+   {
+    "plan_cod": "P3",
+    "plan": "Empresa",
+    "precio_lista": 189900
+   }
+  ],
+  "consultas": {
+   "segmento": [
+    {
+     "valor": "Empresa",
+     "suma": 949500,
+     "count_filas": 5,
+     "count_valor": 5,
+     "clientes_distintos": 4
+    },
+    {
+     "valor": "Hogar",
+     "suma": 457300,
+     "count_filas": 8,
+     "count_valor": 7,
+     "clientes_distintos": 5
+    }
+   ],
+   "ciudad": [
+    {
+     "valor": "Bogotá",
+     "suma": 487400,
+     "count_filas": 6,
+     "count_valor": 6,
+     "clientes_distintos": 4
+    },
+    {
+     "valor": "Cali",
+     "suma": 269800,
+     "count_filas": 3,
+     "count_valor": 2,
+     "clientes_distintos": 2
+    },
+    {
+     "valor": "Medellín",
+     "suma": 459700,
+     "count_filas": 3,
+     "count_valor": 3,
+     "clientes_distintos": 2
+    },
+    {
+     "valor": "Tunja",
+     "suma": 189900,
+     "count_filas": 1,
+     "count_valor": 1,
+     "clientes_distintos": 1
+    }
+   ],
+   "periodo": [
+    {
+     "valor": "2026-10",
+     "suma": 395600,
+     "count_filas": 5,
+     "count_valor": 4,
+     "clientes_distintos": 5
+    },
+    {
+     "valor": "2026-11",
+     "suma": 1011200,
+     "count_filas": 8,
+     "count_valor": 8,
+     "clientes_distintos": 8
+    }
+   ],
+   "plan": [
+    {
+     "valor": "Básico",
+     "suma": 137700,
+     "count_filas": 3,
+     "count_valor": 3,
+     "clientes_distintos": 2,
+     "precio_lista": 45900
+    },
+    {
+     "valor": "Empresa",
+     "suma": 949500,
+     "count_filas": 5,
+     "count_valor": 5,
+     "clientes_distintos": 4,
+     "precio_lista": 189900
+    },
+    {
+     "valor": "Plus",
+     "suma": 319600,
+     "count_filas": 5,
+     "count_valor": 4,
+     "clientes_distintos": 3,
+     "precio_lista": 79900
+    }
+   ]
+  },
+  "total": {
+   "suma": 1406800,
+   "count_filas": 13,
+   "count_valor": 12,
+   "clientes_distintos": 9
+  },
+  "error_granularidad": {
+   "tickets_asignados": 6,
+   "correcta_por_segmento": {
+    "Empresa": 949500,
+    "Hogar": 457300
+   },
+   "left": {
+    "filas": 17,
+    "por_segmento": {
+     "Empresa": {
+      "suma": 949500,
+      "diferencia": 0
+     },
+     "Hogar": {
+      "suma": 640900,
+      "diferencia": 183600
+     }
+    }
+   },
+   "inner": {
+    "filas": 11,
+    "por_segmento": {
+     "Empresa": {
+      "suma": 379800,
+      "diferencia": -569700
+     },
+     "Hogar": {
+      "suma": 515100,
+      "diferencia": 57800
+     }
+    }
+   }
+  }
+ },
+ "kmeans": {
+  "variables": [
+   "consumo_mensual",
+   "tickets_6m"
+  ],
+  "min": {
+   "consumo_mensual": 42,
+   "tickets_6m": 0
+  },
+  "max": {
+   "consumo_mensual": 217,
+   "tickets_6m": 9
+  },
+  "puntos_escalados": [
+   [
+    0.005714,
+    0.111111
+   ],
+   [
+    0.131429,
+    0.111111
+   ],
+   [
+    0.051429,
+    0.222222
+   ],
+   [
+    0.097143,
+    0.0
+   ],
+   [
+    0.034286,
+    0.222222
+   ],
+   [
+    0.017143,
+    0.222222
+   ],
+   [
+    0.057143,
+    0.111111
+   ],
+   [
+    0.068571,
+    0.111111
+   ],
+   [
+    0.148571,
+    0.0
+   ],
+   [
+    0.08,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.102857,
+    0.222222
+   ],
+   [
+    0.028571,
+    0.0
+   ],
+   [
+    0.102857,
+    0.222222
+   ],
+   [
+    0.702857,
+    0.111111
+   ],
+   [
+    0.634286,
+    0.0
+   ],
+   [
+    0.988571,
+    0.222222
+   ],
+   [
+    0.954286,
+    0.111111
+   ],
+   [
+    0.965714,
+    0.222222
+   ],
+   [
+    0.805714,
+    0.111111
+   ],
+   [
+    0.782857,
+    0.0
+   ],
+   [
+    0.714286,
+    0.222222
+   ],
+   [
+    0.925714,
+    0.222222
+   ],
+   [
+    1.0,
+    0.333333
+   ],
+   [
+    0.954286,
+    0.111111
+   ],
+   [
+    0.725714,
+    0.333333
+   ],
+   [
+    0.314286,
+    1.0
+   ],
+   [
+    0.291429,
+    0.777778
+   ],
+   [
+    0.28,
+    0.888889
+   ],
+   [
+    0.234286,
+    0.555556
+   ],
+   [
+    0.285714,
+    1.0
+   ],
+   [
+    0.382857,
+    0.888889
+   ],
+   [
+    0.325714,
+    1.0
+   ],
+   [
+    0.24,
+    0.555556
+   ],
+   [
+    0.308571,
+    0.888889
+   ],
+   [
+    0.251429,
+    0.555556
+   ],
+   [
+    0.371429,
+    0.777778
+   ],
+   [
+    0.222857,
+    0.666667
+   ],
+   [
+    0.211429,
+    0.777778
+   ],
+   [
+    0.394286,
+    0.666667
+   ]
+  ],
+  "casos": {
+   "K2_primeros": {
+    "k": 2,
+    "inicio": "primeros",
+    "indices_iniciales": [
+     0,
+     1
+    ],
+    "historia": [
+     {
+      "iteracion": 1,
+      "centroides_antes": [
+       [
+        0.005714,
+        0.111111
+       ],
+       [
+        0.131429,
+        0.111111
+       ]
+      ],
+      "asignaciones": [
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "inercia": 13.777638,
+      "vacios": []
+     },
+     {
+      "iteracion": 2,
+      "centroides_antes": [
+       [
+        0.032857,
+        0.125
+       ],
+       [
+        0.466607,
+        0.423611
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "inercia": 5.674206,
+      "vacios": []
+     },
+     {
+      "iteracion": 3,
+      "centroides_antes": [
+       [
+        0.066122,
+        0.111111
+       ],
+       [
+        0.548791,
+        0.5
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "inercia": 5.328687,
+      "vacios": []
+     }
+    ],
+    "iteraciones": 3,
+    "convergio": true,
+    "inercia_final": 5.328687,
+    "tamanos": [
+     14,
+     26
+    ],
+    "centroides_finales": [
+     [
+      0.066122,
+      0.111111
+     ],
+     [
+      0.548791,
+      0.5
+     ]
+    ]
+   },
+   "K2_dispersos": {
+    "k": 2,
+    "inicio": "dispersos",
+    "indices_iniciales": [
+     0,
+     23
+    ],
+    "historia": [
+     {
+      "iteracion": 1,
+      "centroides_antes": [
+       [
+        0.005714,
+        0.111111
+       ],
+       [
+        1.0,
+        0.333333
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "inercia": 9.025834,
+      "vacios": []
+     },
+     {
+      "iteracion": 2,
+      "centroides_antes": [
+       [
+        0.172487,
+        0.432099
+       ],
+       [
+        0.810549,
+        0.222222
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "inercia": 4.491453,
+      "vacios": []
+     },
+     {
+      "iteracion": 3,
+      "centroides_antes": [
+       [
+        0.18,
+        0.448413
+       ],
+       [
+        0.84619,
+        0.166667
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "inercia": 4.43014,
+      "vacios": []
+     }
+    ],
+    "iteraciones": 3,
+    "convergio": true,
+    "inercia_final": 4.43014,
+    "tamanos": [
+     28,
+     12
+    ],
+    "centroides_finales": [
+     [
+      0.18,
+      0.448413
+     ],
+     [
+      0.84619,
+      0.166667
+     ]
+    ]
+   },
+   "K3_primeros": {
+    "k": 3,
+    "inicio": "primeros",
+    "indices_iniciales": [
+     0,
+     1,
+     2
+    ],
+    "historia": [
+     {
+      "iteracion": 1,
+      "centroides_antes": [
+       [
+        0.005714,
+        0.111111
+       ],
+       [
+        0.131429,
+        0.111111
+       ],
+       [
+        0.051429,
+        0.222222
+       ]
+      ],
+      "asignaciones": [
+       0,
+       1,
+       2,
+       1,
+       2,
+       2,
+       0,
+       0,
+       1,
+       1,
+       0,
+       2,
+       0,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 12.245559,
+      "vacios": []
+     },
+     {
+      "iteracion": 2,
+      "centroides_antes": [
+       [
+        0.032,
+        0.066667
+       ],
+       [
+        0.663214,
+        0.131944
+       ],
+       [
+        0.232782,
+        0.637427
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 1.701699,
+      "vacios": []
+     },
+     {
+      "iteracion": 3,
+      "centroides_antes": [
+       [
+        0.066122,
+        0.111111
+       ],
+       [
+        0.84619,
+        0.166667
+       ],
+       [
+        0.293878,
+        0.785714
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 0.881407,
+      "vacios": []
+     }
+    ],
+    "iteraciones": 3,
+    "convergio": true,
+    "inercia_final": 0.881407,
+    "tamanos": [
+     14,
+     12,
+     14
+    ],
+    "centroides_finales": [
+     [
+      0.066122,
+      0.111111
+     ],
+     [
+      0.84619,
+      0.166667
+     ],
+     [
+      0.293878,
+      0.785714
+     ]
+    ]
+   },
+   "K3_dispersos": {
+    "k": 3,
+    "inicio": "dispersos",
+    "indices_iniciales": [
+     0,
+     23,
+     32
+    ],
+    "historia": [
+     {
+      "iteracion": 1,
+      "centroides_antes": [
+       [
+        0.005714,
+        0.111111
+       ],
+       [
+        1.0,
+        0.333333
+       ],
+       [
+        0.325714,
+        1.0
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 2.206764,
+      "vacios": []
+     },
+     {
+      "iteracion": 2,
+      "centroides_antes": [
+       [
+        0.066122,
+        0.111111
+       ],
+       [
+        0.84619,
+        0.166667
+       ],
+       [
+        0.293878,
+        0.785714
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 0.881407,
+      "vacios": []
+     }
+    ],
+    "iteraciones": 2,
+    "convergio": true,
+    "inercia_final": 0.881407,
+    "tamanos": [
+     14,
+     12,
+     14
+    ],
+    "centroides_finales": [
+     [
+      0.066122,
+      0.111111
+     ],
+     [
+      0.84619,
+      0.166667
+     ],
+     [
+      0.293878,
+      0.785714
+     ]
+    ]
+   },
+   "K4_primeros": {
+    "k": 4,
+    "inicio": "primeros",
+    "indices_iniciales": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "historia": [
+     {
+      "iteracion": 1,
+      "centroides_antes": [
+       [
+        0.005714,
+        0.111111
+       ],
+       [
+        0.131429,
+        0.111111
+       ],
+       [
+        0.051429,
+        0.222222
+       ],
+       [
+        0.097143,
+        0.0
+       ]
+      ],
+      "asignaciones": [
+       0,
+       1,
+       2,
+       3,
+       2,
+       2,
+       0,
+       0,
+       3,
+       3,
+       3,
+       2,
+       3,
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 12.196239,
+      "vacios": []
+     },
+     {
+      "iteracion": 2,
+      "centroides_antes": [
+       [
+        0.04381,
+        0.111111
+       ],
+       [
+        0.791209,
+        0.162393
+       ],
+       [
+        0.232782,
+        0.637427
+       ],
+       [
+        0.070857,
+        0.0
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 1.219591,
+      "vacios": []
+     },
+     {
+      "iteracion": 3,
+      "centroides_antes": [
+       [
+        0.063492,
+        0.17284
+       ],
+       [
+        0.84619,
+        0.166667
+       ],
+       [
+        0.293878,
+        0.785714
+       ],
+       [
+        0.070857,
+        0.0
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       3,
+       0,
+       3,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 0.785211,
+      "vacios": []
+     }
+    ],
+    "iteraciones": 3,
+    "convergio": true,
+    "inercia_final": 0.785211,
+    "tamanos": [
+     9,
+     12,
+     14,
+     5
+    ],
+    "centroides_finales": [
+     [
+      0.063492,
+      0.17284
+     ],
+     [
+      0.84619,
+      0.166667
+     ],
+     [
+      0.293878,
+      0.785714
+     ],
+     [
+      0.070857,
+      0.0
+     ]
+    ]
+   },
+   "K4_dispersos": {
+    "k": 4,
+    "inicio": "dispersos",
+    "indices_iniciales": [
+     0,
+     23,
+     32,
+     15
+    ],
+    "historia": [
+     {
+      "iteracion": 1,
+      "centroides_antes": [
+       [
+        0.005714,
+        0.111111
+       ],
+       [
+        1.0,
+        0.333333
+       ],
+       [
+        0.325714,
+        1.0
+       ],
+       [
+        0.634286,
+        0.0
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       1,
+       1,
+       1,
+       3,
+       3,
+       3,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 1.621497,
+      "vacios": []
+     },
+     {
+      "iteracion": 2,
+      "centroides_antes": [
+       [
+        0.066122,
+        0.111111
+       ],
+       [
+        0.930612,
+        0.222222
+       ],
+       [
+        0.293878,
+        0.785714
+       ],
+       [
+        0.728,
+        0.088889
+       ]
+      ],
+      "asignaciones": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       3,
+       1,
+       1,
+       1,
+       3,
+       3,
+       3,
+       1,
+       1,
+       1,
+       1,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "inercia": 0.709821,
+      "vacios": []
+     }
+    ],
+    "iteraciones": 2,
+    "convergio": true,
+    "inercia_final": 0.709821,
+    "tamanos": [
+     14,
+     7,
+     14,
+     5
+    ],
+    "centroides_finales": [
+     [
+      0.066122,
+      0.111111
+     ],
+     [
+      0.930612,
+      0.222222
+     ],
+     [
+      0.293878,
+      0.785714
+     ],
+     [
+      0.728,
+      0.088889
+     ]
+    ]
+   }
+  },
+  "casos_especiales": {
+   "grupo_vacio": {
+    "descripcion": "Puntos 0 y 1 idénticos usados como centroides 0 y 1: el empate favorece al 0 y el 1 queda vacío.",
+    "puntos": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.8
+     ]
+    ],
+    "k": 3,
+    "indices_iniciales": [
+     0,
+     1,
+     2
+    ],
+    "resultado": {
+     "k": 3,
+     "inicio": "manual",
+     "indices_iniciales": [
+      0,
+      1,
+      2
+     ],
+     "historia": [
+      {
+       "iteracion": 1,
+       "centroides_antes": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         1.0
+        ]
+       ],
+       "asignaciones": [
+        0,
+        0,
+        2,
+        2
+       ],
+       "inercia": 0.04,
+       "vacios": [
+        1
+       ]
+      },
+      {
+       "iteracion": 2,
+       "centroides_antes": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.9
+        ]
+       ],
+       "asignaciones": [
+        0,
+        0,
+        2,
+        2
+       ],
+       "inercia": 0.02,
+       "vacios": [
+        1
+       ]
+      }
+     ],
+     "iteraciones": 2,
+     "convergio": true,
+     "inercia_final": 0.02,
+     "tamanos": [
+      2,
+      0,
+      2
+     ],
+     "centroides_finales": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ],
+      [
+       1.0,
+       0.9
+      ]
+     ]
+    },
+    "empates": [
+     {
+      "iteracion": 1,
+      "punto": 0,
+      "centroides": [
+       0,
+       1
+      ]
+     },
+     {
+      "iteracion": 1,
+      "punto": 1,
+      "centroides": [
+       0,
+       1
+      ]
+     },
+     {
+      "iteracion": 2,
+      "punto": 0,
+      "centroides": [
+       0,
+       1
+      ]
+     },
+     {
+      "iteracion": 2,
+      "punto": 1,
+      "centroides": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "empate": {
+    "descripcion": "Los puntos 2 y 3 equidistan de los centroides 0 y 1 (x = 0,5): se asignan al de menor índice.",
+    "puntos": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    "k": 2,
+    "indices_iniciales": [
+     0,
+     1
+    ],
+    "resultado": {
+     "k": 2,
+     "inicio": "manual",
+     "indices_iniciales": [
+      0,
+      1
+     ],
+     "historia": [
+      {
+       "iteracion": 1,
+       "centroides_antes": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0
+        ]
+       ],
+       "asignaciones": [
+        0,
+        1,
+        0,
+        0
+       ],
+       "inercia": 1.75,
+       "vacios": []
+      },
+      {
+       "iteracion": 2,
+       "centroides_antes": [
+        [
+         0.333333,
+         0.5
+        ],
+        [
+         1.0,
+         0.0
+        ]
+       ],
+       "asignaciones": [
+        0,
+        1,
+        0,
+        0
+       ],
+       "inercia": 0.666667,
+       "vacios": []
+      }
+     ],
+     "iteraciones": 2,
+     "convergio": true,
+     "inercia_final": 0.666667,
+     "tamanos": [
+      3,
+      1
+     ],
+     "centroides_finales": [
+      [
+       0.333333,
+       0.5
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ]
+    },
+    "empates": [
+     {
+      "iteracion": 1,
+      "punto": 2,
+      "centroides": [
+       0,
+       1
+      ]
+     },
+     {
+      "iteracion": 1,
+      "punto": 3,
+      "centroides": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "k_invalidos": [
+    {
+     "k": 0,
+     "error": "K_INVALIDO"
+    },
+    {
+     "k": 41,
+     "error": "K_INVALIDO"
+    },
+    {
+     "k": 2.5,
+     "error": "K_INVALIDO"
+    }
+   ],
+   "inicio_invalido": [
+    {
+     "indices": [
+      0,
+      0
+     ],
+     "error": "INICIO_INVALIDO"
+    },
+    {
+     "indices": [
+      0,
+      40
+     ],
+     "error": "INICIO_INVALIDO"
+    },
+    {
+     "indices": [
+      -1,
+      3
+     ],
+     "error": "INICIO_INVALIDO"
+    }
+   ]
+  }
+ },
+ "arbol": {
+  "entrenamiento": 28,
+  "prueba": 12,
+  "variables": [
+   "tickets_6m",
+   "meses_antiguedad",
+   "pagos_tardios"
+  ],
+  "arbol": {
+   "ruta": "raiz",
+   "profundidad": 0,
+   "muestras": 28,
+   "clases": [
+    12,
+    16
+   ],
+   "gini": 0.489796,
+   "prediccion": 1,
+   "hoja": false,
+   "variable": "tickets_6m",
+   "umbral": 4.0,
+   "izquierda": {
+    "ruta": "raiz.izq",
+    "profundidad": 1,
+    "muestras": 18,
+    "clases": [
+     12,
+     6
+    ],
+    "gini": 0.444444,
+    "prediccion": 0,
+    "hoja": false,
+    "variable": "pagos_tardios",
+    "umbral": 1.5,
+    "izquierda": {
+     "ruta": "raiz.izq.izq",
+     "profundidad": 2,
+     "muestras": 8,
+     "clases": [
+      8,
+      0
+     ],
+     "gini": 0.0,
+     "prediccion": 0,
+     "hoja": true,
+     "variable": null,
+     "umbral": null,
+     "izquierda": null,
+     "derecha": null
+    },
+    "derecha": {
+     "ruta": "raiz.izq.der",
+     "profundidad": 2,
+     "muestras": 10,
+     "clases": [
+      4,
+      6
+     ],
+     "gini": 0.48,
+     "prediccion": 1,
+     "hoja": true,
+     "variable": null,
+     "umbral": null,
+     "izquierda": null,
+     "derecha": null
+    }
+   },
+   "derecha": {
+    "ruta": "raiz.der",
+    "profundidad": 1,
+    "muestras": 10,
+    "clases": [
+     0,
+     10
+    ],
+    "gini": 0.0,
+    "prediccion": 1,
+    "hoja": true,
+    "variable": null,
+    "umbral": null,
+    "izquierda": null,
+    "derecha": null
+   }
+  },
+  "predicciones": [
+   {
+    "cliente": "A01",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A02",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A03",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A04",
+    "conjunto": "prueba",
+    "real": 0,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A05",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A06",
+    "conjunto": "prueba",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A07",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A08",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A09",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A10",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A11",
+    "conjunto": "prueba",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A12",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A13",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A14",
+    "conjunto": "prueba",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A15",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A16",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A17",
+    "conjunto": "prueba",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A18",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A19",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A20",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A21",
+    "conjunto": "prueba",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A22",
+    "conjunto": "prueba",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A23",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A24",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 0,
+    "hoja": "raiz.izq.izq"
+   },
+   {
+    "cliente": "A25",
+    "conjunto": "prueba",
+    "real": 0,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A26",
+    "conjunto": "entrenamiento",
+    "real": 0,
+    "prediccion": 1,
+    "hoja": "raiz.izq.der"
+   },
+   {
+    "cliente": "A27",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A28",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A29",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A30",
+    "conjunto": "prueba",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A31",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A32",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A33",
+    "conjunto": "prueba",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A34",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A35",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A36",
+    "conjunto": "prueba",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A37",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A38",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A39",
+    "conjunto": "entrenamiento",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   },
+   {
+    "cliente": "A40",
+    "conjunto": "prueba",
+    "real": 1,
+    "prediccion": 1,
+    "hoja": "raiz.der"
+   }
+  ],
+  "metricas": {
+   "entrenamiento": {
+    "n": 28,
+    "vp": 16,
+    "fp": 4,
+    "fn": 0,
+    "vn": 8,
+    "accuracy": 0.857143,
+    "precision": 0.8,
+    "recall": 1.0,
+    "accuracy_pct": 85.7,
+    "precision_pct": 80.0,
+    "recall_pct": 100.0
+   },
+   "prueba": {
+    "n": 12,
+    "vp": 7,
+    "fp": 2,
+    "fn": 0,
+    "vn": 3,
+    "accuracy": 0.833333,
+    "precision": 0.777778,
+    "recall": 1.0,
+    "accuracy_pct": 83.3,
+    "precision_pct": 77.8,
+    "recall_pct": 100.0
+   }
+  }
+ }
+}

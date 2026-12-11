@@ -11,7 +11,7 @@ vm.runInContext(readFileSync(new URL('curso.js', ROOT), 'utf8'), ctx);
 const PUBLISHED = ctx.AcademicCourse.classes.filter(c => c.status === 'published');
 // EXCEPCIÓN DOCUMENTADA (defecto conocido de contenido, no de la prueba): clases/01/recursos/index.html no enlaza
 // la presentación. Se acepta solo para la clase 01 mientras no se corrija; ninguna clase nueva puede estar aquí.
-const RECURSOS_SIN_PRESENTACION = new Set(['01']);
+const RECURSOS_SIN_PRESENTACION = new Set(); // La Clase 01 enlaza la presentación desde la Fase 3C (RT-C04-05).
 const deckPath = c => `${c.base}presentacion.html`;
 
 async function open(page, c, query = '') {

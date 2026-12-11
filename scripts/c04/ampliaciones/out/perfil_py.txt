@@ -1,0 +1,4 @@
+CRM  claves duplicadas: ['C07']
+ERP  id_cliente nulos : 1 | valor vacío: 1
+ERP  clientes huérfanos: ['C11']
+SOP  correos sin cliente: ['acano@otra.test', 'nuevo@correo.test']

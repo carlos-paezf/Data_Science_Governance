@@ -1,0 +1,10 @@
+{'entrenamiento': 28, 'prueba': 12} | abandono por conjunto:
+               count  sum
+conjunto                 
+entrenamiento     28   16
+prueba            12    7
+
+min/max de entrenamiento: {'consumo_mensual': 43, 'tickets_6m': 0} {'consumo_mensual': 217, 'tickets_6m': 9}
+prueba escalada con parámetros de entrenamiento: mín {'consumo_mensual': -0.006, 'tickets_6m': 0.0} máx {'consumo_mensual': 0.989, 'tickets_6m': 1.0}
+min/max de las 40 filas: {'consumo_mensual': 42, 'tickets_6m': 0} {'consumo_mensual': 217, 'tickets_6m': 9}
+columnas que NO deben ser variables del modelo: ['abandono (objetivo)', 'conjunto', 'cliente (identificador)']

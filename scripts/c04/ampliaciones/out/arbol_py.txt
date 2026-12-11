@@ -1,0 +1,11 @@
+Gini de la raíz: n=28, clases=[12, 16], Gini=0.489796
+tickets_6m         mejor umbral 4.0   impureza ponderada 0.285714
+meses_antiguedad   mejor umbral 20.5  impureza ponderada 0.397959
+pagos_tardios      mejor umbral 0.5   impureza ponderada 0.347826
+|--- tickets_6m <= 4.00
+|   |--- pagos_tardios <= 1.50
+|   |   |--- weights: [8.00, 0.00] class: 0
+|   |--- pagos_tardios >  1.50
+|   |   |--- weights: [4.00, 6.00] class: 1
+|--- tickets_6m >  4.00
+|   |--- weights: [0.00, 10.00] class: 1

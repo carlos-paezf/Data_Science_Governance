@@ -1,6 +1,8 @@
 # Fase 3B · Informe de cierre · Clase 03 «Calidad e integridad de datos»
 
-**Veredicto: GO.** La clase está completa y verificada localmente y en GitHub Actions. La CI de la rama publicada ([ejecución 48854354244](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48854354244), commit `17ffc7d`) terminó en verde en sus cuatro jobs: contratos y unitarias, generador de guías en Linux, notebooks con ejecución real y Playwright bajo el subdirectorio de Pages. Falta solo la decisión de abrir el PR y fusionar en `main`; hasta entonces la Clase 03 no es visible en GitHub Pages.
+**Veredicto: GO.** La clase está completa y verificada localmente y en GitHub Actions. La CI de la rama publicada ([ejecución 48854354244](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48854354244), commit `17ffc7d`) terminó en verde en sus cuatro jobs: contratos y unitarias, generador de guías en Linux, notebooks con ejecución real y Playwright bajo el subdirectorio de Pages. 
+
+**Integración (actualizado en la Fase 3C):** el PR #4 se fusionó en `main` el 11-dic-2026 (commit de fusión `7659947`). En ese commit, «Comprobaciones académicas» ([48857042932](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48857042932)) y el despliegue de Pages ([48857040204](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48857040204)) terminaron en verde; `clases/03/presentacion.html` y `clases/03/guia-repaso.pdf` responden con HTTP 200 en el sitio publicado.
 
 ## Base y rama
 
@@ -51,7 +53,7 @@ Detalle en `resultados-pruebas.md`.
 
 ## Riesgos y pendientes reales
 
-1. **Publicación**: la Clase 03 solo aparecerá en GitHub Pages tras abrir y fusionar el PR, que requiere autorización.
+1. **Publicación**: cerrado. PR #4 fusionado y Pages desplegado (ver arriba).
 2. **Defecto previo del motor compartido**: con emulación de dispositivo móvil, la presentación y el modo Estudio de las tres clases ensanchan la página (613 y 502 px en lugar de 390). En un teléfono real la página aparecería reducida. No lo introdujo esta fase. Se recomienda una corrección propia en `shared/` con prueba E2E móvil.
 3. pandas 3 real y Google Colab no se probaron directamente (`docs/compatibilidad.md`).
 4. Los recursos de la Clase 01 no enlazan su presentación; quedó como excepción documentada en `labs.spec.js`.

@@ -1,0 +1,10 @@
+consulta     | filas
+-------------+------
+inner con =  | 1
+left con =   | 3
+inner con IS | 2
+
+factura | ticket
+--------+-------
+F12     | T04
+F14     | T08

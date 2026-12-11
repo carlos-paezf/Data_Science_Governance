@@ -81,7 +81,9 @@ for (const c of PUBLISHED) {
     test(`MC-04 · clase ${c.id}: enlaces profundos de diapositiva, ampliación y tema`, async ({ page }) => {
       await open(page, c);
       const data = await registry(page, c.id);
-      const target = data.slides[Math.floor(data.slides.length / 2)];
+      // Diapositiva académica central (las ampliaciones administrativas, como la del descanso, no tienen pestaña de repaso).
+      const academic = data.slides.filter(s => (data.expansions[s.id] || {}).kind === 'academic');
+      const target = academic[Math.floor(academic.length / 2)];
       await open(page, c, `?diapositiva=${target.id}&ampliacion=1`);
       await expect(page.locator('#notes')).toBeVisible();
       await expect(page.locator('#notes .expansion-head h2')).toHaveText(new RegExp(norm(target.title).slice(0, 12).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));      // La pestaña pedida con ?seccion= se abre y se conserva en la URL; al cambiar de pestaña, la URL la sigue.

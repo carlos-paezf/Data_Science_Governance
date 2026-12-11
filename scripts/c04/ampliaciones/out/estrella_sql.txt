@@ -1,0 +1,15 @@
+segmento | facturas | suma_valor
+---------+----------+-----------
+Empresa  | 5        | 949500
+Hogar    | 8        | 457300
+
+plan    | facturas | suma_valor | precio_lista
+--------+----------+------------+-------------
+Básico  | 3        | 137700     | 45900
+Empresa | 5        | 949500     | 189900
+Plus    | 5        | 319600     | 79900
+
+segmento | filas | suma_valor
+---------+-------+-----------
+Empresa  | 5     | 949500
+Hogar    | 12    | 640900

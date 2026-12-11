@@ -1,0 +1,11 @@
+plan_cod | facturas | promos
+---------+----------+-------
+P1       | 1        | 1
+P2       | 1        | 0
+P3       | 2        | 2
+
+momento | filas | suma_valor
+--------+-------+-----------
+antes   | 4     | 505600
+inner   | 5     | 805500
+left    | 6     | 885400

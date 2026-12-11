@@ -17,6 +17,7 @@ EXPECTED_TEXT = {
     "01": ["Cómo utilizar esta guía", "Glosario esencial", "λ", "μ", 'perfil = pd.DataFrame({\n    "tipo":'],
     "02": ["ETL y ELT", "Data Owner", "drop_duplicates", "to_numeric"],
     "03": ["Completeness", "Consistency", "ISO/IEC 25012", "PRAGMA foreign_keys", "FOREIGN KEY"],
+    "04": ["Joins, cardinalidad y conflictos", "Clustering con K-Means", "indicator=True", "DecisionTreeClassifier", "LEFT JOIN"],
 }
 
 

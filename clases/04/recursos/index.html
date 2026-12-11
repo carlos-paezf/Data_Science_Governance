@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recursos · Clase 04</title>
+  <link rel="icon" href="data:,"><style>body{margin:0;background:#000;color:#f5f7fa;font:17px/1.55 Inter,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere}main{max-width:850px;margin:auto;padding:52px 24px}h1{font-size:42px;line-height:1.15}h2{margin-top:38px;color:#66d9ef}h3{margin-top:26px;color:#f5f7fa}a{color:#66d9ef}a:focus-visible{outline:3px solid #66d9ef;outline-offset:3px;border-radius:2px}li{margin:14px 0}.muted{color:#a8b2bf}.note{border-left:3px solid #66d9ef;padding:2px 14px;color:#d5dbe3}.tag{display:inline-block;border:1px solid #66d9ef;border-radius:4px;padding:0 8px;margin-right:6px;font-size:14px;color:#66d9ef;white-space:nowrap}@media (max-width:480px){main{padding:32px 16px}h1{font-size:32px}}</style><main><a href="../../../index.html">← Portal académico</a><h1>Recursos · Clase 04</h1><p class="muted">Integración de datos y arquitecturas analíticas. Verifica siempre la vigencia y los términos de cada sitio externo.</p>
+
+<h2>Material de la clase</h2><ul>
+<li><a href="../guia-repaso.pdf">Guía de repaso y apoyo · PDF</a>: integración y federación, joins y cardinalidad, arquitecturas analíticas, modelado dimensional, datos maestros, agregación, preparación de variables, clasificación y clustering, con código verificado, ejercicios y preguntas con respuesta explicada.</li>
+<li><a href="../laboratorios/integracion_analitica_colab.ipynb">Notebook de integración y analítica</a>: se ejecuta en Google Colab (requiere una cuenta de Google) o en Jupyter local con pandas y scikit-learn. Construye en el propio notebook tres fuentes sintéticas, las integra con evidencias, compara joins, agrega sin duplicar métricas y entrena K-Means y un árbol de decisión con semilla fija y sin fuga de información.</li>
+<li><a href="../presentacion.html">Presentación de la clase</a> y <a href="../presentacion.html?modo=estudio">modo Estudio</a>: la misma secuencia ampliada para lectura autónoma, con las siete simulaciones.</li>
+<li><a href="../../../biblioteca/index.html?clase=04">Biblioteca filtrada por la Clase 04</a>: conceptos, glosario y ampliaciones de esta clase.</li></ul>
+
+<h2>Orientaciones para los pasos 6 a 8 de la Actividad 2.1</h2>
+<p class="note">Estas orientaciones sitúan lo que esta clase aporta a los pasos 6 (integración), 7 (estrategia de gestión e integración) y 8 (agregación y una técnica de clustering o de clasificación supervisada) de la actividad (Actividad 2.1, p. 4). No resuelven la actividad, no añaden criterios a la rúbrica, no son una plantilla calificable y no sustituyen el documento oficial ni las indicaciones del aula. Si el documento oficial y esta página difieren, prevalece el documento oficial.</p>
+
+<h3>Qué cubre esta clase</h3><ul>
+<li>Paso 6: integrar el dataset con una fuente adicional mediante fusión (joins), transformación y agregación, y explicar el procedimiento y sus beneficios (Libro institucional, pp. 64–67). El diagnóstico y la preparación de los pasos 4 y 5 (Clase 03) son el requisito previo: integrar datos sin validar arrastra los problemas a la tabla integrada.</li>
+<li>Paso 7: comparar Data Warehouse, Data Lake y virtualización, y los mecanismos de federación, sincronización o data sharing (Libro institucional, pp. 60–62 y 67–69).</li>
+<li>Paso 8: agregar con criterio, preparar variables y aplicar una técnica de clustering o de clasificación supervisada (a elección), interpretando cómo la calidad y la integración influyen en los resultados (Libro institucional, pp. 34–39 y 65).</li>
+<li>La actividad pondera 50 % del curso (Actividad 2.1, p. 2; ruta de aprendizaje general, pp. 8–9). La fecha de entrega remite al cronograma académico del aula: el calendario del curso publicado en el portal indica el 19 de enero de 2027, pero confírmala en el aula virtual.</li></ul>
+
+<h3>Preguntas para orientar tu propio trabajo</h3>
+<p class="muted">No son criterios de evaluación: son preguntas que ayudan a razonar y a explicar cada decisión.</p><ul>
+<li>¿Cuál es el grano de cada fuente y cuál el de la tabla integrada? ¿Agregaste antes de unir cuando los granos eran distintos?</li>
+<li>¿Qué cardinalidad esperabas en cada unión y cuál observaste? ¿Cambió el número de filas o la suma de alguna métrica después del join?</li>
+<li>¿Qué registros quedaron sin correspondencia, rechazados o pendientes, y dónde lo documentaste? ¿Evitaste emparejar entidades solo porque comparten un identificador?</li>
+<li>¿Qué escenario justifica tu arquitectura (consolidar, federar o virtualizar) y qué controles de gobierno exige?</li>
+<li>¿Ajustaste el escalado y la codificación solo con datos de entrenamiento? ¿Alguna variable usa información posterior al evento que quieres predecir?</li>
+<li>¿Qué dicen tus métricas sobre datos no vistos y qué no pueden decir? ¿Distinguiste la Accuracy del modelo de la exactitud como dimensión de calidad?</li></ul>
+
+<h3>Evidencias que conviene conservar</h3><ul>
+<li>El mapeo de columnas y las reglas de homogeneización, con las filas afectadas.</li>
+<li>El registro de rechazos, pendientes y conflictos de la integración, y las validaciones de la tabla integrada (filas, claves únicas, sumas que cuadran).</li>
+<li>La semilla, la partición y las métricas de entrenamiento y de prueba por separado.</li>
+<li>Una declaración transparente del uso de herramientas de IA: la ruta de aprendizaje establece que debe declararse y no sustituir el trabajo propio.</li></ul>
+
+<h2>Puente hacia la Clase 05 · <span class="tag">introductoria</span><span class="tag">no obligatoria</span></h2>
+<p class="note">Vista previa para orientarte. <strong>Nada de lo que sigue es requisito de la Clase 04.</strong></p><ul>
+<li><strong>Clase 05 · Gobernanza avanzada e IA.</strong> Uso de inteligencia artificial o Blockchain para automatizar controles de calidad, trazabilidad, auditoría y monitoreo (paso 9 de la actividad; Libro institucional, apartado 2.6.3, pp. 83–85). La partición sin fuga, las métricas por conjunto y el linaje de la integración de esta clase son la base de ese trabajo.</li></ul>
+
+<h2>Documentación externa</h2><ul>
+<li><a href="https://pandas.pydata.org/docs/user_guide/merging.html" target="_blank" rel="noopener">pandas · merge, join y concat</a>: uniones por clave, apilado y los parámetros <code>how</code>, <code>validate</code> e <code>indicator</code>.</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/groupby.html" target="_blank" rel="noopener">pandas · Group by</a>: agregaciones por grupo.</li>
+<li><a href="https://www.sqlite.org/lang_select.html" target="_blank" rel="noopener">SQLite · SELECT</a>: JOIN, GROUP BY y funciones de agregación.</li>
+<li><a href="https://scikit-learn.org/stable/modules/clustering.html#k-means" target="_blank" rel="noopener">scikit-learn · K-Means</a>: algoritmo de Lloyd, inercia e inicialización.</li>
+<li><a href="https://scikit-learn.org/stable/modules/tree.html" target="_blank" rel="noopener">scikit-learn · Árboles de decisión</a>: CART, criterio de Gini y profundidad máxima.</li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener">scikit-learn · Errores comunes</a>: preprocesamiento inconsistente y fuga de información.</li></ul>
+</main></html>

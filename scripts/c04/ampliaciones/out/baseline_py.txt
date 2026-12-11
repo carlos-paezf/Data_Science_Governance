@@ -1,0 +1,3 @@
+proporción de abandono  entrenamiento: 0.571 | prueba: 0.583
+most_frequent  accuracy=0.583 precision=0.583 recall=1.000
+constant       accuracy=0.583 precision=0.583 recall=1.000
