@@ -17,4 +17,6 @@ Pruebas añadidas o generalizadas:
 - `tests/test_notebooks.py`: ejecuta los notebooks con nbconvert (se omite si faltan pandas/nbconvert).
 - Pruebas de la Clase 01 ajustadas a dos clases publicadas sin retirar comprobaciones (portal, biblioteca, glosario, búsqueda, progreso).
 
-Evidencia visual: `evidencia/` (1280×720, 1366×768, 1920×1080, 390×844); 29 diapositivas, 11 temas de Estudio y 7 páginas por resolución sin desbordes. Único error de consola: 404 de `favicon.ico`, también presente en la Clase 01.
+Tras cerrar los BAJO (B9, B14, N1) se repitió la regresión con el mismo resultado: validación ok, unitarias 5/5, PDF y notebooks 6/6, E2E 139/139, consola sin errores.
+
+Evidencia visual: `evidencia/` (1280×720, 1366×768, 1920×1080, 390×844); 29 diapositivas, 11 temas de Estudio y 7 páginas por resolución sin desbordes. El 404 de `favicon.ico` inicial quedó resuelto.

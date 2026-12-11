@@ -57,7 +57,7 @@ AcademicRegistry.define('02', {
   resources: [
     { id: 'guia-02', name: 'Guía de repaso y apoyo · Clase 02', category: 'Guía', href: 'guia-repaso.pdf', description: 'Profundización de la clase en PDF: transformación, ETL y ELT, limpieza, consultas y gobernanza, con código, ejercicios y preguntas explicadas.' },
     { id: 'notebook-02', name: 'Notebook de transformación y consultas', category: 'Laboratorio', href: 'laboratorios/transformacion_consultas_colab.ipynb', description: 'Laboratorio en Python y Pandas para Google Colab: diagnóstico, limpieza, validación, comparación antes y después y consultas sobre datos sintéticos, con carga opcional del CSV de Telco Customer Churn.' },
-    { id: 'recursos-02', name: 'Recursos complementarios de la Clase 02', category: 'Recursos', href: 'recursos/', description: 'Orientaciones para la Actividad 1.1, lecturas de gobernanza y documentación de Pandas y SQL.' },
+    { id: 'recursos-02', name: 'Recursos complementarios de la Clase 02', category: 'Recursos', href: 'recursos/index.html', description: 'Orientaciones para la Actividad 1.1, lecturas de gobernanza y documentación de Pandas y SQL.' },
     { id: 'pandas-cleaning', name: 'Pandas · Trabajo con datos faltantes', category: 'Documentación', href: 'https://pandas.pydata.org/docs/user_guide/missing_data.html', external: true, description: 'Guía oficial sobre representación y tratamiento de valores faltantes en Pandas.' },
     { id: 'pandas-sql', name: 'Pandas · Comparación con SQL', category: 'Documentación', href: 'https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html', external: true, description: 'Equivalencias oficiales entre operaciones SQL (SELECT, WHERE, GROUP BY, ORDER BY) y Pandas.' }
   ]

@@ -148,6 +148,7 @@
     /* ---------------- Ampliaciones ---------------- */
     const expansionDialog = deck.createDialog({ id: 'notes', label: 'Ampliación conceptual', className: 'expansion-panel' });
     let expansionIndex = 0;
+    let expansionSection = null; // pestaña visible de la ampliación abierta; se refleja en ?seccion=
     function renderTabs(exp, container, initial) {
       const available = SECTIONS.filter(([key]) => (exp.sections[key] || []).length);
       const tablist = el('div', null, 'expansion-tabs');
@@ -182,6 +183,8 @@
           tab.tabIndex = i === j ? 0 : -1;
         });
         panel.setAttribute('aria-labelledby', tabs[i].id);
+        expansionSection = available[i][0];
+        syncUrl();
         panel.replaceChildren(global.AcademicBlocks.render(exp.sections[available[i][0]]));
         panel.scrollTop = 0;
         // En pantallas estrechas desplaza todo el panel: al cambiar de pestaña, vuelve al inicio del contenido.
@@ -210,6 +213,7 @@
     }
     function showExpansion(index = deck.current(), section) {
       expansionIndex = index;
+      expansionSection = null;
       const slide = slides[index];
       const exp = expansions[slide.id];
       const topic = topics.get(slide.topic);
@@ -478,7 +482,10 @@
         url.searchParams.set('tema', studyTopic);
       } else {
         url.searchParams.set('diapositiva', slides[deck.current()].id);
-        if (top === expansionDialog.dialog) url.searchParams.set('ampliacion', '1');
+        if (top === expansionDialog.dialog) {
+          url.searchParams.set('ampliacion', '1');
+          if (expansionSection && expansionSection !== 'fundamentos') url.searchParams.set('seccion', expansionSection);
+        }
       }
       history.replaceState(null, '', url);
     }

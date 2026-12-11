@@ -50,12 +50,17 @@ Documentos inventariados: Ruta general (12 pp.), Ruta S1 (6 pp.), Libro instituc
 | QG-07 | Revisión adversarial con re-verificación | CUMPLE (re-verificación §5: A1 y M1–M9 cerrados; abiertos solo BAJO) |
 | QG-08 | Matriz, documentación y seguridad | CUMPLE |
 
-## Riesgos residuales (BAJO, abiertos)
+## Riesgos residuales
 
-- B6: cortes de antigüedad distintos entre la ampliación `interpretar-resultados` (0–12 / 13+) y guía/simulación/notebook (0–11 / 12–35 / 36+), declarados como decisión propia.
-- B9: 404 de `favicon.ico` en consola (también Clase 01); el enlace `recursos/` no abre `index.html` bajo `file://` (heredado).
+Cerrados tras la re-verificación (commit posterior a `8655a82`):
+
+- B6: ampliación y guía declaran que los cortes de antigüedad son decisión propia y no comparables.
+- B9: las páginas declaran un icono vacío (sin 404 de `favicon.ico`); portal, configuración y diapositiva enlazan `recursos/index.html`, que abre bajo `file://` (E2E MC-20).
+- B14: `?seccion=` se conserva y sigue a la pestaña activa (E2E MC-04 en ambas clases).
+- N1: la prueba de simulaciones comprueba términos clave, no la redacción exacta.
+
+Abiertos (BAJO, aceptados):
+
 - B10: la guía salta de §11 a §13 (la §12 es el descanso).
 - B13: indicadores de monitoreo sencillos rozan el tema de la Clase 03; sin umbrales.
-- B14: `?seccion=` de la ampliación no se conserva en la URL (motor compartido, fuera del alcance).
-- N1: `c02-simulaciones.spec.js` fija frases de retroalimentación; un cambio editorial exigirá actualizar la prueba.
-- E2E solo en Chromium; el notebook se probó con pandas 2.3 (aviso incluido para pandas ≥ 3); en CI la prueba de notebooks se omite si faltan pandas/nbconvert.
+- E2E solo en Chromium; notebook probado con pandas 2.3 (aviso para pandas ≥ 3); en CI la prueba de notebooks se omite si faltan pandas/nbconvert.

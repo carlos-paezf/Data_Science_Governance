@@ -84,7 +84,14 @@ for (const c of PUBLISHED) {
       const target = data.slides[Math.floor(data.slides.length / 2)];
       await open(page, c, `?diapositiva=${target.id}&ampliacion=1`);
       await expect(page.locator('#notes')).toBeVisible();
-      await expect(page.locator('#notes .expansion-head h2')).toHaveText(new RegExp(norm(target.title).slice(0, 12).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      await expect(page.locator('#notes .expansion-head h2')).toHaveText(new RegExp(norm(target.title).slice(0, 12).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));      // La pestaña pedida con ?seccion= se abre y se conserva en la URL; al cambiar de pestaña, la URL la sigue.
+      await open(page, c, `?diapositiva=${target.id}&ampliacion=1&seccion=repaso`);
+      await expect(page.locator('#notes [role="tab"][data-section="repaso"]')).toHaveAttribute('aria-selected', 'true');
+      await expect.poll(() => new URL(page.url()).searchParams.get('seccion')).toBe('repaso');
+      await page.locator('#notes [role="tab"][data-section="aplicacion"]').click();
+      await expect.poll(() => new URL(page.url()).searchParams.get('seccion')).toBe('aplicacion');
+      await page.keyboard.press('Escape');
+      await expect.poll(() => new URL(page.url()).searchParams.get('seccion')).toBeNull();
     });
 
     test(`MC-05 · clase ${c.id}: la guía PDF y el laboratorio existen`, async ({ page, request }) => {
@@ -171,6 +178,14 @@ test.describe('file://', () => {
     await page.goto(pathToFileURL(new URL('index.html', ROOT).pathname.replace(/^\/([A-Za-z]:)/, '$1')).href);
     await expect(page.locator('body[data-ready="true"]')).toBeAttached();
     for (const c of PUBLISHED) await expect(page.locator(`#clase-${c.id}`)).toHaveClass(/published/);
+    // Bajo file:// un directorio no abre su index.html: los enlaces a recursos apuntan al archivo.
+    for (const c of PUBLISHED) {
+      const href = await page.locator(`#clase-${c.id}`).getByRole('link', { name: 'Recursos' }).getAttribute('href');
+      expect(href).toBe(`${c.base}recursos/index.html`);
+    }
+    await page.locator(`#clase-${PUBLISHED[PUBLISHED.length - 1].id}`).getByRole('link', { name: 'Recursos' }).click();
+    await expect(page.locator('h1').first()).toBeVisible();
+    expect(page.url()).toMatch(/recursos\/index\.html$/);
     for (const c of PUBLISHED) {
       await page.goto(new URL(deckPath(c), ROOT).href);
       await page.waitForFunction(() => Boolean(window.AcademicPresentation && window.AcademicPresentation.current));

@@ -201,7 +201,9 @@ test.describe('Clase 02 · caso de gobernanza', () => {
     await page.locator('#gCheck').click();
     await expect(page.locator('#gFeed .fb.ok')).toHaveCount(3);
     await expect(page.locator('#gFeed .fb.no')).toHaveCount(0);
-    await expect(page.locator('#gFeed')).toContainText('el Steward coordina y gestiona la implementación con el equipo técnico; en el modelo externo, ese equipo se nombra Data Custodian');
+    // Se comprueban términos clave, no la redacción exacta, para tolerar cambios editoriales.
+    await expect(page.locator('#gFeed')).toContainText(/Steward/);
+    await expect(page.locator('#gFeed')).toContainText(/Custodian/);
     // Respuesta errónea.
     await pick(page, 'decide', 'steward');
     await pick(page, 'impl', 'owner');

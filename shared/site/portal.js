@@ -38,7 +38,7 @@
         link(resume ? `Modo Estudio · retomar «${resume.name}»` : 'Modo Estudio', `${c.base}presentacion.html?modo=estudio${resume ? `&tema=${encodeURIComponent(resume.id)}` : ''}`),
         link(`${data.guide.label} · PDF`, `${c.base}${data.guide.pdf}`),
         link('Laboratorio', `${c.base}${data.lab.href}`),
-        link('Recursos', `${c.base}recursos/`),
+        link('Recursos', `${c.base}recursos/index.html`),
         link('Biblioteca de la clase', `biblioteca/index.html?clase=${encodeURIComponent(c.id)}`)
       );
       body.append(links);
