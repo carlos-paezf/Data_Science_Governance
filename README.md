@@ -4,7 +4,7 @@ Plataforma académica estática para la Especialización en Ciencia de Datos.
 
 ## Uso
 
-Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el portal, las Clases 01 y 02 ofrecen Modo Presentación, Modo Estudio, Guía de repaso y apoyo, laboratorio y biblioteca de recursos. Para GitHub Pages se publica la raíz del repositorio.
+Abre `index.html` en Chrome o Edge. No requiere instalación ni servidor. En el portal, las Clases 01, 02 y 03 ofrecen Modo Presentación, Modo Estudio, Guía de repaso y apoyo, laboratorio y biblioteca de recursos. Para GitHub Pages se publica la raíz del repositorio.
 
 La biblioteca permite buscar conceptos, temas y recursos y consultar el glosario. El progreso es anónimo y permanece en el almacenamiento local del navegador: visitar un tema y marcarlo como estudiado son acciones distintas. El reinicio del portal afecta únicamente la clase indicada; no mide aprendizaje por tiempo de navegación.
 
@@ -18,7 +18,7 @@ Flechas, Re Pág/Av Pág, Inicio y Fin: navegar · `O`: índice · `N`: ampliaci
 
 ## Desarrollo y pruebas
 
-Requiere Node 20+ y Python 3.10+ con `reportlab` y `pypdf` solo para desarrollo; el sitio publicado no tiene dependencias.
+Requiere Node 20+ y Python 3.10+ con `reportlab` y `pypdf` solo para desarrollo; para ejecutar los notebooks, las versiones de `requirements-notebooks.txt` (compatibilidad en `docs/compatibilidad.md`). El sitio publicado no tiene dependencias.
 
 ```powershell
 npm ci
@@ -30,7 +30,7 @@ npm run test:unit
 node tests/support/validate-content.mjs
 ```
 ```powershell
-python -m unittest tests/test_guide_pdf.py
+python -m unittest tests/test_guide_pdf.py tests/test_notebooks.py
 ```
 ```powershell
 npx playwright test
@@ -41,11 +41,11 @@ Para regenerar todas las guías: `python scripts/build-guide-pdf.py` (o `--confi
 ## Estructura
 
 - `curso.js`: manifiesto de clases publicadas y planificadas.
-- `clases/01/`: presentación, datos académicos (`config.js`, `temas.js`, `conocimiento.js`, `ampliaciones.js`, `preguntas.js`), simulaciones, Guía de repaso y apoyo (`guia-repaso.md` como fuente, `guia.config.json`, PDF y alias `guion.pdf`) y laboratorio.
+- `clases/01/`, `clases/02/`, `clases/03/`: presentación, datos académicos (`config.js`, `temas.js`, `conocimiento.js`, `ampliaciones.js`, `preguntas.js`), simulaciones, Guía de repaso y apoyo (`guia-repaso.md` como fuente, `guia.config.json`, PDF y alias `guion.pdf`) y laboratorio.
 - `shared/`: motor de presentación, temporizador, autoevaluación, progreso, biblioteca y estilos del sitio; no contiene contenido de clases.
 - `biblioteca/`: búsqueda, catálogo por clase/tema y glosario.
 - `progreso.html`: progreso local por clase y tema, con reinicio por clase.
 - `tests/`: unitarias (`tests/unit`), E2E (`tests/e2e`), PDF y clase sintética (`tests/fixtures/clase-99`).
-- `docs/`: arquitectura, estándares, criterios, roadmap y evidencia de fases (`docs/fases/02`, `docs/fases/03a`).
+- `docs/`: arquitectura, estándares, criterios, roadmap y evidencia de fases (`docs/fases/02`, `docs/fases/03a`, `docs/fases/03b`).
 
-No se incluyen credenciales, datos personales, calificaciones ni documentos institucionales restringidos. Las clases 03–05 están planificadas; no existen aún enlaces a material no publicado.
+No se incluyen credenciales, datos personales, calificaciones ni documentos institucionales restringidos. Las clases 04 y 05 están planificadas; no existen aún enlaces a material no publicado.
