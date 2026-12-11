@@ -10,7 +10,7 @@ Regresión final local, sin ediciones concurrentes de código, rama `feat/class-
 | `python -m unittest tests/test_guide_pdf.py tests/test_notebooks.py` | 8/8 OK (guías de las tres clases; tres notebooks, cada uno con pandas por defecto y con cadenas de pandas 3) |
 | `npx playwright test` | 170/170 (Chromium/Chrome; incluye `c03-simulaciones.spec.js` 16 y `labs.spec.js` 10) |
 
-CI remota: **no ejecutada**. La rama no se ha publicado (requiere autorización). El job nuevo `notebooks` y los cambios de pruebas se verificarán en GitHub Actions al publicarla.
+CI remota: [ejecución 48854354244](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48854354244) sobre `17ffc7d` (push de la rama), completada con éxito. Jobs: «Contratos y pruebas unitarias», «Generador de guías (portabilidad Linux)», «Notebooks de laboratorio (ejecución real)» y «Navegador (Playwright, subdirectorio de GitHub Pages)», todos `success`.
 
 ## Pruebas añadidas o generalizadas
 

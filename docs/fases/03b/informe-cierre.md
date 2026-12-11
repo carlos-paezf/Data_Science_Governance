@@ -1,6 +1,6 @@
 # Fase 3B · Informe de cierre · Clase 03 «Calidad e integridad de datos»
 
-**Veredicto: CONDITIONAL GO.** La clase está completa y verificada localmente, y lista para revisión y commit. La condición es la CI remota: el job `notebooks` (RT-C03-01) y el resto de las comprobaciones deben pasar en GitHub Actions al publicar la rama, antes de fusionar en `main`. No se pudo ejecutar porque publicar la rama requiere autorización.
+**Veredicto: GO.** La clase está completa y verificada localmente y en GitHub Actions. La CI de la rama publicada ([ejecución 48854354244](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48854354244), commit `17ffc7d`) terminó en verde en sus cuatro jobs: contratos y unitarias, generador de guías en Linux, notebooks con ejecución real y Playwright bajo el subdirectorio de Pages. Falta solo la decisión de abrir el PR y fusionar en `main`; hasta entonces la Clase 03 no es visible en GitHub Pages.
 
 ## Base y rama
 
@@ -26,7 +26,7 @@
 ## Requisitos y gates
 
 - RF-C03-01…12: VERIFICADO localmente. RT-C03-02 y RT-C03-04: VERIFICADO.
-- RT-C03-01: IMPLEMENTADO; verificado localmente, ejecución remota pendiente.
+- RT-C03-01: VERIFICADO localmente y en GitHub Actions (job «Notebooks de laboratorio» en verde con `REQUIRE_NOTEBOOKS=1`).
 - RT-C03-03: verificado con pandas 2.3.3 y con cadenas de pandas 3. pandas 3 real no verificado.
 - QG-01 a QG-08 cumplen; QG-05 con una observación (ver riesgos). Detalle en `matriz-trazabilidad.md`.
 
@@ -51,7 +51,7 @@ Detalle en `resultados-pruebas.md`.
 
 ## Riesgos y pendientes reales
 
-1. **CI remota sin ejecutar**: condición del veredicto.
+1. **Publicación**: la Clase 03 solo aparecerá en GitHub Pages tras abrir y fusionar el PR, que requiere autorización.
 2. **Defecto previo del motor compartido**: con emulación de dispositivo móvil, la presentación y el modo Estudio de las tres clases ensanchan la página (613 y 502 px en lugar de 390). En un teléfono real la página aparecería reducida. No lo introdujo esta fase. Se recomienda una corrección propia en `shared/` con prueba E2E móvil.
 3. pandas 3 real y Google Colab no se probaron directamente (`docs/compatibilidad.md`).
 4. Los recursos de la Clase 01 no enlazan su presentación; quedó como excepción documentada en `labs.spec.js`.
