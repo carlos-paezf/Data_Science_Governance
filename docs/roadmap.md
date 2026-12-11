@@ -4,9 +4,9 @@
 
 Motor académico reutilizable, modelo de conocimiento común, ampliaciones de las 24 diapositivas de la Clase 01, biblioteca, glosario, búsqueda local, progreso anónimo, autoevaluación ampliada, generador PDF portable y portal integrado. Evidencia en `docs/fases/02/`. Integrada en `main` mediante el PR #2 (`58424e9`), con GitHub Actions y despliegue de Pages en verde.
 
-## Fase 3A · Clase 02 (preparada para revisión)
+## Fase 3A · Clase 02 (cerrada)
 
-Transformación y gobernanza de datos sobre el motor de la Fase 2, sin cambios en `shared/`: presentación de 29 diapositivas, 29 ampliaciones, 26 conceptos nuevos, 45 preguntas, cuatro simulaciones (ETL/ELT, laboratorio de transformación, consultas, caso de roles), guía PDF y notebook. Evidencia en `docs/fases/03a/`. Pendiente de autorización: commit, push y PR.
+Transformación y gobernanza de datos sobre el motor de la Fase 2, sin cambios en `shared/`: presentación de 29 diapositivas, 29 ampliaciones, 26 conceptos nuevos, 45 preguntas, cuatro simulaciones (ETL/ELT, laboratorio de transformación, consultas, caso de roles), guía PDF y notebook. Evidencia en `docs/fases/03a/`. Integrada en `main` mediante el PR #3 (`9e3a386`, 11-dic-2026); la ejecución de «Comprobaciones académicas» y el despliegue de GitHub Pages de ese commit terminaron en verde y el sitio publicado responde bajo `/Data_Science_Governance/`. Los ajustes posteriores a la fusión (portada centrada, flechas centradas, fecha del cuestionario y código con estilo de editor en el PDF) no llegaron a ese PR y se incorporan con la Fase 3B.
 
 ## Fase 3 · Laboratorios e integración
 
