@@ -1,0 +1,67 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recursos · Clase 02</title><style>body{margin:0;background:#000;color:#f5f7fa;font:17px/1.55 Inter,Segoe UI,Arial,sans-serif}main{max-width:850px;margin:auto;padding:52px 24px}h1{font-size:42px}h2{margin-top:38px;color:#66d9ef}h3{margin-top:26px;color:#f5f7fa}a{color:#66d9ef}li{margin:14px 0}.muted{color:#a8b2bf}table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid #2b3440;padding:8px 10px;text-align:left;vertical-align:top}th{color:#66d9ef}.note{border-left:3px solid #66d9ef;padding:2px 14px;color:#d5dbe3}</style><main><a href="../../../index.html">← Portal académico</a><h1>Recursos · Clase 02</h1><p class="muted">Transformación y gobernanza de datos. Verifica siempre la vigencia y los términos de cada sitio externo.</p>
+
+<h2>Material de la clase</h2><ul>
+<li><a href="../guia-repaso.pdf">Guía de repaso y apoyo · PDF</a> — fundamentación, código verificado, ejercicios y preguntas con respuesta explicada.</li>
+<li><a href="../laboratorios/transformacion_consultas_colab.ipynb">Notebook de transformación y consultas</a> — ejecutable en Google Colab con datos sintéticos; permite subir manualmente el CSV real de Telco para el perfilamiento.</li>
+<li><a href="../presentacion.html">Presentación de la clase</a> y <a href="../presentacion.html?modo=estudio">modo Estudio</a> — la misma secuencia ampliada para lectura autónoma.</li>
+<li><a href="../../../biblioteca/index.html?clase=02">Biblioteca filtrada por la Clase 02</a> — conceptos, glosario y ampliaciones de esta clase.</li>
+<li><a href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn" target="_blank" rel="noopener">Telco Customer Churn · Kaggle</a> — descarga manual para la actividad.</li></ul>
+
+<h2>Orientaciones para la Actividad 1.1</h2>
+<p class="note">Estas orientaciones resumen lo publicado en la descripción de la actividad (Ruta S1). No resuelven la actividad, no añaden criterios y no sustituyen el documento oficial ni las indicaciones del aula. Si el documento oficial y esta página difieren, prevalece el documento oficial.</p>
+
+<h3>Entregables</h3><ul>
+<li>Notebook ejecutado con el análisis final (perfilamiento, limpieza y estandarización, consultas e interpretación).</li>
+<li>Dataset ajustado.</li>
+<li>Texto breve de gobernanza de 5 a 6 líneas: estándar de datos (formatos y codificación), política de acceso y uso, procedimiento de gestión con frecuencia de actualización y validaciones mínimas, y roles de Data Owner y Data Steward.</li>
+<li>Carpeta compartida (Drive o SharePoint) con los materiales y un documento Word con portada en formato APA, nombre de la actividad y enlace de acceso libre, entregado en el apartado «Actuar». Fecha según el calendario del curso publicado en el portal: 27 de diciembre de 2026 (no figura en la ruta; confírmala en el aula virtual).</li></ul>
+
+<h3>Procedimiento</h3><ul>
+<li>Descarga el conjunto Telco Customer Churn (cuenta gratuita de Kaggle) y cárgalo en un notebook.</li>
+<li>Haz el perfilamiento: columnas críticas, nulos, duplicados y variables categóricas y numéricas.</li>
+<li>Aplica limpieza y estandarización mínima sobre una copia, explicando por qué y con qué impacto, y guarda la versión ajustada.</li>
+<li>Formula al menos cinco consultas relevantes y redacta el texto de gobernanza.</li>
+<li>Reúne los materiales y entrégalos. La descripción oficial remite a un «punto 8» que no existe: sigue los puntos 1 a 5 de la actividad y la rúbrica.</li></ul>
+
+<h3>Interpretación</h3><ul>
+<li>Cada cifra debe llevar numerador, denominador, tratamiento aplicado y una limitación.</li>
+<li>Una salida de código sin explicación no demuestra comprensión; evita afirmar causas o extrapolar a una población.</li></ul>
+
+<h3>Evidencias que conviene conservar</h3><ul>
+<li>Perfil antes y después, y bitácora de decisiones (qué, por qué, cuántas filas y qué impacto).</li>
+<li>Validaciones de que el ajustado cumple lo declarado y consultas reproducibles con su interpretación.</li>
+<li>Un texto de gobernanza que vincule los cuatro elementos con las características de tu conjunto.</li></ul>
+
+<h3>Criterios de calidad y ponderaciones (Ruta S1)</h3>
+<p>La actividad vale 40 % del curso. Peso interno de cada criterio, según la rúbrica publicada:</p>
+<table><thead><tr><th>Criterio</th><th>Peso interno</th></tr></thead><tbody>
+<tr><td>Data Profiling</td><td>25 %</td></tr>
+<tr><td>Data Cleansing y estandarización</td><td>30 %</td></tr>
+<tr><td>Consultas y análisis descriptivo</td><td>25 %</td></tr>
+<tr><td>Gobernanza</td><td>20 %</td></tr></tbody></table>
+<p>Antes de entregar, pregúntate: ¿otra persona puede reproducir mi proceso desde el crudo?, ¿conservé el original?, ¿justifiqué cada tratamiento?, ¿mis consultas indican su denominador?, ¿el texto de gobernanza dice quién, para qué, cada cuánto y con qué comprobaciones?, ¿evité datos sensibles?, ¿el enlace abre sin permisos especiales?</p>
+
+<h3>Recomendaciones</h3><ul>
+<li>Comienza por el diagnóstico y no elimines filas sin entender por qué están así.</li>
+<li>Escribe la bitácora mientras transformas, no al final, y comprueba que el notebook se ejecuta de principio a fin en una sesión limpia.</li>
+<li>No subas datos personales ni sensibles a servicios externos.</li>
+<li>El foro formativo «Gestión de datos» de la acción formativa 1 no califica, pero ayuda a razonar el texto de gobernanza.</li></ul>
+
+<h3>Declaración de uso de IA</h3>
+<p>La ruta de aprendizaje establece que el uso de herramientas de inteligencia artificial debe declararse con transparencia y no sustituir el trabajo propio; un uso indebido afecta la calificación. Declara qué herramienta usaste y para qué.</p>
+
+<h2>Documentación de Pandas</h2><ul>
+<li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html" target="_blank" rel="noopener">Trabajo con datos faltantes</a> — representación y tratamiento de nulos.</li>
+<li><a href="https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html" target="_blank" rel="noopener">Comparación con SQL</a> — equivalencias de SELECT, WHERE, GROUP BY y ORDER BY.</li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html" target="_blank" rel="noopener">DataFrame.duplicated</a>, <a href="https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html" target="_blank" rel="noopener">to_numeric</a> y <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html" target="_blank" rel="noopener">fillna</a>.</li></ul>
+
+<h2>Lecturas</h2>
+<p class="muted">Ampliaciones de literatura externa: no son requisito institucional ni forman parte de la rúbrica. Los conceptos de ELT, Data Custodian y matriz RACI pertenecen a esta categoría.</p><ul>
+<li>DAMA International (2017). <em>DAMA-DMBOK: Data Management Body of Knowledge</em> (2.ª ed.). Technics Publications. Cap. 3 (gobierno de datos), cap. 8 (integración e interoperabilidad) y cap. 13 (calidad).</li>
+<li>Reis, J. y Housley, M. (2022). <em>Fundamentals of Data Engineering</em>. O'Reilly.</li>
+<li>Kleppmann, M. (2017). <em>Designing Data-Intensive Applications</em>. O'Reilly.</li>
+<li>Khatri, V. y Brown, C. V. (2010). Designing data governance. <em>Communications of the ACM</em>, 53(1), 148-152.</li>
+<li>Abraham, R., Schneider, J. y vom Brocke, J. (2019). Data governance: A conceptual framework, structured review, and research agenda. <em>International Journal of Information Management</em>, 49, 424-438.</li>
+<li>Wilkinson, M. D. et al. (2016). <a href="https://doi.org/10.1038/sdata.2016.18" target="_blank" rel="noopener">The FAIR Guiding Principles for scientific data management and stewardship</a>. <em>Scientific Data</em>, 3, 160018.</li>
+<li>Wickham, H. (2014). <a href="https://www.jstatsoft.org/v59/i10/" target="_blank" rel="noopener">Tidy Data</a>. <em>Journal of Statistical Software</em>, 59(10).</li>
+<li>Ley 1581 de 2012 (Colombia), protección de datos personales: mención general, sin asesoría legal.</li></ul></main></html>
