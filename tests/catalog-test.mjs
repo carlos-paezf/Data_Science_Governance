@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import vm from 'node:vm';
+const window = {};
+const context = vm.createContext({window});
+vm.runInContext(readFileSync(new URL('../clases/01/catalogo.js', import.meta.url), 'utf8'), context);
+vm.runInContext(readFileSync(new URL('../biblioteca/library.js', import.meta.url), 'utf8'), context);
+const { concepts } = window.AcademicCatalog;
+const { resources } = window.AcademicCatalog;
+const { topics } = window.AcademicCatalog;
+const { search } = window.AcademicSearch;
+assert.equal(new Set(concepts.map(item => item.id)).size, concepts.length);
+for (const item of concepts) {
+  assert.ok(item.name && item.definition && item.explanation && item.example && item.context);
+  for (const id of item.related) assert.ok(concepts.some(concept => concept.id === id), id);
+  assert.ok(topics.some(topic => topic.id === item.topicId && topic.classId === item.classId), item.id);
+}
+assert.equal(search(concepts, 'PROCESAMIENTO por LOTES', '01', 'Procesamiento')[0].id, 'batch');
+assert.equal(search(concepts, 'lineage', '01', 'Adquisición')[0].id, 'trazabilidad');
+assert.ok(search(concepts, 'nulos', '01', 'Calidad').some(item => item.id === 'faltantes'));
+assert.equal(search(concepts, 'batch', '01', 'Calidad').length, 0);
+assert.equal(search(concepts, 'batch', '02', '').length, 0);
+assert.equal(search(concepts, 'palabra inexistente', '', '').length, 0);
+assert.equal(search(resources, 'NOTEBOOK', '01', 'Recursos')[0].id, 'notebook');
+assert.equal(search(topics, 'PROCESAMIENTO de flujos', '01', 'Temas')[0].id, 'stream');
+assert.equal(search(concepts, 'batch', '01', '', 'stream')[0].id, 'batch');
+assert.equal(search(concepts, 'batch', '01', '', 'profile').length, 0);
+assert.ok(search(topics, 'perfilamiento', '01', 'Temas').some(item => item.id === 'profile'));
+assert.equal(new Set(topics.map(item => item.id)).size, topics.length);
+for (const item of [...concepts, ...topics, ...resources]) assert.ok(existsSync(new URL(item.context, new URL('../biblioteca/', import.meta.url))), item.context);
+console.log('catalog-test: ok');

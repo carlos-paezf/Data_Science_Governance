@@ -1,0 +1,46 @@
+<!doctype html><html><meta charset="utf-8"><title>Navegación aislada</title>
+<body><p>Prueba destructiva del progreso local: ejecutar únicamente con un perfil de navegador aislado.</p><pre id="result">RUNNING</pre><iframe id="app"></iframe>
+<script>
+const frame = document.querySelector('#app');
+const failures = [];
+const check = (value, name) => { if (!value) failures.push(name); };
+const load = url => new Promise(resolve => { frame.onload = resolve; frame.src = url; });
+const reload = () => new Promise(resolve => { frame.onload = resolve; frame.contentWindow.location.reload(); });
+const clickLoad = element => new Promise(resolve => { frame.onload = resolve; element.click(); });
+async function run() {
+ try {
+  await load('../clases/01/presentacion.html?modo=estudio&tema=fund');
+  let d=frame.contentDocument, w=frame.contentWindow;
+  const mark=[...d.querySelectorAll('.study-content button')].find(x=>x.textContent==='Marcar como estudiado');
+  check(!!mark,'control marcar estudiado'); mark.click();
+  w.localStorage.setItem('academic-progress:v1:02',JSON.stringify({visited:['otro'],studied:['otro'],lastTopic:'otro',attempts:[]}));
+  await reload(); d=frame.contentDocument;
+  check([...d.querySelectorAll('.study-content button')].some(x=>x.textContent==='Marcar como no estudiado'),'estado tras recarga real');
+  await load('../index.html'); d=frame.contentDocument; w=frame.contentWindow;
+  check(!d.querySelector('#class-progress').textContent.includes('0 de '),'portal refleja estudio');
+  w.confirm=()=>true;
+  [...d.querySelectorAll('button')].find(x=>x.textContent.includes('Reiniciar progreso')).click();
+  check(JSON.parse(w.localStorage.getItem('academic-progress:v1:01')).studied.length===0,'reinicio clase 01');
+  check(JSON.parse(w.localStorage.getItem('academic-progress:v1:02')).studied[0]==='otro','reinicio no afecta clase 02');
+  await reload(); d=frame.contentDocument;
+  check(d.querySelector('#class-progress').textContent.includes('0 de '),'reinicio persiste al recargar');
+  await load('../biblioteca/index.html'); d=frame.contentDocument;
+  const query=d.querySelector('#query'); query.value='batch'; query.dispatchEvent(new Event('input',{bubbles:true}));
+  const topic=[...d.querySelectorAll('#results a')].find(x=>x.textContent.includes('Estudiar el tema'));
+  check(!!topic,'resultado tiene enlace temático'); if (!topic) throw Error('Sin enlace al tema');
+  await clickLoad(topic); d=frame.contentDocument;
+  check(frame.contentWindow.location.search.includes('tema=stream'),'destino temático correcto');
+  check(d.querySelector('.study-content h2')?.textContent.includes('Batch'),'tema correcto renderizado');
+  const question=d.querySelector('.quiz-card .quiz-options button'); check(!!question,'pregunta del tema'); question.click();
+  const concept=d.querySelector('.quiz-feedback a'); check(!!concept,'retroalimentación enlaza concepto'); if (!concept) throw Error('Sin enlace a concepto');
+  const expected=new URL(concept.href).hash.slice(1);
+  await clickLoad(concept); d=frame.contentDocument;
+  check(!!d.getElementById(expected),'concepto de retroalimentación existente');
+  check(d.getElementById(expected)?.getBoundingClientRect().top < frame.clientHeight,'concepto visible tras navegar');
+  await load('../biblioteca/index.html?concepto=desconocido'); d=frame.contentDocument;
+  check(d.querySelector('#result-count').textContent.includes('No se encontró el concepto'), 'concepto desconocido comunica el problema');
+ } catch(error) { failures.push(error.stack || String(error)); }
+ document.querySelector('#result').textContent=failures.length?'FAIL\n'+failures.join('\n'):'PASS: recarga, reinicio aislado, tema y concepto';
+}
+run();
+</script></body></html>

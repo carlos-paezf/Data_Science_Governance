@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca académica · Gobernanza de datos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><a href="../index.html">← Portal académico</a><h1>Biblioteca académica</h1><p>Consulta conceptos, ejemplos y relaciones de la Clase 01.</p></header>
+  <main>
+    <nav aria-label="Vista de consulta"><a href="#biblioteca" id="library-view">Biblioteca</a><a href="#glosario" id="glossary-view">Glosario</a></nav>
+    <form id="filters" role="search">
+      <label>Buscar conceptos y ejemplos<input id="query" type="search" placeholder="Ej. adquisición, batch o calidad"></label>
+      <label>Clase<select id="class-filter"><option value="">Todas las clases</option></select></label>
+      <label>Tema<select id="topic-filter"><option value="">Todos los temas</option></select></label>
+      <label>Categoría<select id="category"><option value="">Todas las categorías</option></select></label>
+      <button type="reset">Limpiar filtros</button>
+    </form>
+    <p id="result-count" aria-live="polite"></p>
+    <section id="results" aria-label="Resultados"></section>
+  </main>
+  <script src="../clases/01/catalogo.js"></script><script src="library.js"></script>
+</body>
+</html>

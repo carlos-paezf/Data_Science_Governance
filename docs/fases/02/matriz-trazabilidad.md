@@ -1,0 +1,32 @@
+# Fase 2: matriz de trazabilidad
+
+Baseline: `82e150c76d28f32536458b57d13fdfb74761252d` (origin/main). La evidencia parcial se detalla después de la tabla; ninguna fila se considera verificada por la existencia de archivos.
+
+| ID | Requisito | Prioridad | Criterio de aceptación | Implementación | Prueba | Evidencia | Estado |
+|---|---|---|---|---|---|---|---|
+| RF-201 | Motor académico reutilizable | P0 | Clase 01 y clase sintética comparten motor; estado aislado y simulaciones conservadas | shared/presentation/v3.js; clases/01/config.js | engine-synthetic-test; integración multiclase real | Prueba simulada aprobada; falta segunda clase real | EN DESARROLLO |
+| RF-202 | Modelo académico común | P0 | Estudio y ampliaciones comparten conceptos y referencias válidas | clases/01/config.js; clases/01/ampliaciones.js; clases/01/catalogo.js | Contratos y revisión conceptual | Persisten definiciones separadas y vínculos por índice | EN DESARROLLO |
+| RF-203 | Ampliaciones completas | P0 | Revisión y contenido específico de las 24 diapositivas | clases/01/ampliaciones.js; shared/presentation/expansions.js | Revisión académica individual; browser-smoke | 24 revisadas y ampliadas; profundidad y referencias requieren revisión adicional | EN DESARROLLO |
+| RF-204 | Calidad visual y accesibilidad | P0 | Lectura, controles, teclado y desplazamiento verificados en resoluciones requeridas | shared/presentation/expansions.css; expansions-a11y.js | Viewports y teclado en Chrome | Diapositiva 11 inspeccionada en viewports exactos; faltan estados y pulsaciones físicas | EN DESARROLLO |
+| RF-205 | Biblioteca académica | P0 | Conceptos reales, filtros y enlaces funcionales | biblioteca/; clases/01/catalogo.js | catalog-test; navegador | Pruebas parciales aprobadas; falta revisión integral | EN DESARROLLO |
+| RF-206 | Glosario interactivo | P1 | Catálogo compartido y relaciones navegables | biblioteca/; clases/01/catalogo.js | catalog-test; navegador | Catálogo común y filtros probados parcialmente | EN DESARROLLO |
+| RF-207 | Buscador académico | P0 | Búsqueda normalizada, filtros combinados y enlaces correctos | biblioteca/library.js | catalog-test; navegador | Consultas y filtros aprobados en perfil aislado | EN DESARROLLO |
+| RF-208 | Progreso local | P0 | Persistencia, aislamiento, visitas y estudio diferenciados; manejo de fallos | shared/progress/; shared/presentation/v3.js | progress-test; browser-navigation | Reinicio y recarga aislados probados; faltan casos de navegador | EN DESARROLLO |
+| RF-209 | Autoevaluación formativa | P0 | Dos preguntas pertinentes por bloque con retroalimentación e intentos | clases/01/config.js; shared/quiz/quiz.js | questions-contract-test; quiz-test; revisión independiente | 16 preguntas; referencias indirectas y cobertura adicional pendientes | EN DESARROLLO |
+| RF-210 | Generador PDF portable | P0 | Dos configuraciones, metadatos correctos y salida inspeccionada | scripts/build-guide-pdf.py | tests/test_guide_pdf.py; inspección visual | Dos pruebas pasan; inspección parcial, falta portabilidad real | EN DESARROLLO |
+| RF-211 | Portal integrado | P0 | Accesos funcionales y progreso real, con clases futuras planificadas | index.html; shared/progress/portal.js | browser-navigation; enlaces | Progreso y reinicio probados; falta integración integral | EN DESARROLLO |
+| RF-212 | Enlaces profundos | P1 | Destinos estables, recarga y manejo de identificadores desconocidos | shared/presentation/v3.js; biblioteca/ | engine-synthetic-test; browser-navigation | Tema y concepto probados; faltan otros destinos y casos límite | EN DESARROLLO |
+
+Pruebas iniciales: `node tests/static-check.mjs` y `node tests/timer-test.mjs` pasan. No sustituyen las pruebas de interfaz. Playwright no está instalado en el proyecto; no se instalaron dependencias.
+
+## Avance posterior a la auditoría
+
+Los estados de la tabla permanecen pendientes hasta completar cada criterio. Hay trabajo en desarrollo: configuración separada parcialmente y clase sintética (`tests/engine-synthetic-test.mjs`); catálogo, búsqueda y glosario (`tests/catalog-test.mjs`); progreso local (`tests/progress-test.mjs`); repetición de preguntas (`tests/quiz-test.mjs`); generador parametrizado con dos pruebas PDF (`tests/test_guide_pdf.py`). El portal incorpora enlaces y progreso local. Estos ensayos no sustituyen la verificación visual ni la integración real en navegador.
+
+La revisión adversarial identificó como pendientes altos la unificación de ampliaciones con el catálogo, la cobertura y revisión académica completa de preguntas, los enlaces contextuales y la evidencia visual. Detectó además pérdida de sangría en código PDF, corregida mediante `XPreformatted` y cubierta por prueba de extracción; falta inspección visual integral y multiplataforma. Las observaciones iniciales de ausencia de progreso en portal y de temas en búsqueda se atendieron posteriormente, pero requieren nueva verificación independiente.
+
+Chrome headless, con perfil temporal aislado y servidor local, ejecutó `tests/browser-smoke.html`: PASS en navegación por 24 diapositivas, pestañas de ampliaciones y apertura, inicio y cierre del contador. Evidencia de ejecución local: `tmp/phase02-browser5-stdout.txt` (ignorada por Git). Esta prueba no cubre biblioteca, progreso, teclado, resoluciones ni inspección visual, y no aprueba por sí sola los Quality Gates.
+
+Comprobaciones posteriores en Chrome aislado: búsqueda sin tildes, filtros, vista de glosario y marcado de estudio pasaron (`tmp/phase02-functional-result.txt`). Se inspeccionaron biblioteca en escritorio y vista inicial de Estudio a 390 px efectivos; una primera captura recortada resultó ser un artefacto del tamaño mínimo de ventana de Chrome. La repetición de humo tras la extracción de ampliaciones pasó (`tmp/phase02-browser-current.txt`). Quedan pendientes recarga real, navegación de enlaces y estados visuales adicionales.
+
+Una prueba posterior en perfil aislado verificó recarga y reinicio del progreso por clase, y navegación desde búsqueda al tema y al concepto enlazado desde la retroalimentación (`tmp/phase02-navigation-result.txt`). El procedimiento quedó en `tests/browser-navigation.html` y debe ejecutarse exclusivamente con un perfil aislado porque reinicia progreso de prueba. Revisión independiente posterior: abrir Estudio desde una ampliación puede seleccionar el último tema en lugar del actual; faltan referencias y profundidad en ampliaciones, y el foco del modal requiere revisión. Hallazgos abiertos hasta su corrección y nueva prueba.

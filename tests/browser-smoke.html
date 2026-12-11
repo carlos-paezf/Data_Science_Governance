@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Pruebas de presentación</title>
+<body><pre id="result">RUNNING</pre><iframe id="app" src="../clases/01/presentacion.html" width="1280" height="720"></iframe>
+<script>
+const result = document.querySelector('#result');
+const frame = document.querySelector('#app');
+frame.onload = () => {
+  const failures = [];
+  const check = (condition, message) => { if (!condition) failures.push(message); };
+  try {
+    const doc = frame.contentDocument;
+    const slides = [...doc.querySelectorAll('.slide')];
+    check(slides.length === 24, 'Se requieren 24 diapositivas');
+    for (let i = 0; i < slides.length; i++) {
+      frame.contentWindow.go(i);
+      check(slides[i].classList.contains('active'), `Diapositiva ${i + 1} activa`);
+      doc.querySelector('#noteBtn').click();
+      const notes = doc.querySelector('#notes');
+      check(!notes.hidden && !!notes.querySelector('.expansion-body h3'), `Ampliación ${i + 1} abierta`);
+      const tabs = notes.querySelectorAll('.expansion-tabs button');
+      for (const tab of tabs) { tab.click(); check(tab.getAttribute('aria-selected') === 'true', `Pestaña ${i + 1}`); }
+      notes.querySelector('.expansion-v4-head button').click();
+      check(notes.hidden, `Ampliación ${i + 1} cerrada`);
+    }
+    const timerButton = doc.querySelector('.v3-timers button');
+    timerButton.click();
+    const dialog = doc.querySelector('#timerV3Dialog');
+    check(dialog && !dialog.hidden, 'Diálogo de contadores abierto');
+    const start = dialog.querySelector('.timer-v3-actions button');
+    start.click();
+    check(start.textContent === 'Pausar', 'Inicio del contador');
+    dialog.querySelector('.timer-v3-panel > button').click();
+    check(dialog.hidden && frame.contentWindow.getV3Timers().presentation.snapshot().running, 'Cerrar conserva contador activo');
+    timerButton.focus(); timerButton.click();
+    doc.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    check(dialog.hidden && doc.activeElement === timerButton, 'Escape cierra contador y restaura foco');
+    check(frame.contentWindow.getV3Timers().presentation.snapshot().running, 'Escape no pausa el contador');
+    frame.contentWindow.getV3Timers().presentation.pause();
+    check(frame.contentWindow.getV3Timers().presentation.snapshot().running === false, 'Pausa del contador');
+  } catch (error) { failures.push(error.stack || String(error)); }
+  result.textContent = failures.length ? 'FAIL\n' + failures.join('\n') : 'PASS: 24 diapositivas, ampliaciones y contador';
+};
+</script></body></html>

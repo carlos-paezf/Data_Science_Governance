@@ -1,0 +1,25 @@
+name: Comprobaciones académicas
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas de comportamiento y contratos
+        run: |
+          node tests/static-check.mjs
+          node tests/timer-test.mjs
+          node tests/progress-test.mjs
+          node tests/quiz-test.mjs
+          node tests/catalog-test.mjs
+          node tests/engine-synthetic-test.mjs
+          node tests/questions-contract-test.mjs
+          node tests/expansion-focus-test.mjs
+          node tests/expansion-behavior-test.mjs

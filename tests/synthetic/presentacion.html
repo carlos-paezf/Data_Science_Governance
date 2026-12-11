@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clase sintética de prueba</title></head>
+<body>
+<main id="stage">
+  <section class="slide active" data-section="Tema alfa"><h1>Clase sintética: alfa</h1></section>
+  <section class="slide" data-section="Tema beta" hidden><h1>Clase sintética: beta</h1></section>
+  <button id="prev" type="button">Anterior</button><button id="next" type="button">Siguiente</button>
+  <button id="noteBtn" type="button">Ampliar</button><button id="full" type="button">Pantalla completa</button>
+  <div id="noteText"></div>
+</main>
+<script>
+// Adaptador mínimo de presentación para ejercitar el motor compartido; no publica contenido académico.
+const slides = [...document.querySelectorAll('.slide')];
+let current = 0;
+function go(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  slides.forEach((slide, i) => { slide.hidden = i !== current; slide.classList.toggle('active', i === current); });
+}
+function showNotes() {}
+function closeModal() {}
+document.getElementById('prev').onclick = () => go(current - 1);
+document.getElementById('next').onclick = () => go(current + 1);
+window.AcademicClassConfig = {
+  id:'synthetic-test', title:'Clase sintética de prueba', map:['alpha','beta'],
+  topics:{alpha:['Tema alfa',2],beta:['Tema beta',4]},
+  text:{alpha:['Tema alfa','Introducción alfa','Fundamento alfa','Aplicación alfa'],beta:['Tema beta','Introducción beta','Fundamento beta','Aplicación beta']},
+  questions:[{id:'test-alpha',topic:'alpha',prompt:'¿Cuál es la opción de prueba?',options:['A','B'],answer:0,explanation:'Ejemplo sintético.',related:'Tema alfa'}],
+  presentationMinutes:3, guide:'../../clases/01/guia-repaso.pdf', lab:'../../clases/01/laboratorios/data_profiling_colab.ipynb'
+};
+</script>
+<script src="../../shared/timer/timer.js"></script>
+<script src="../../shared/progress/progress.js"></script>
+<script src="../../shared/quiz/quiz.js"></script>
+<script src="../../shared/presentation/v3.js"></script>
+</body></html>

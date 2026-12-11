@@ -95,6 +95,7 @@
   function openTimers() {
     const timers = window.getV3Timers?.();
     if (!timers) return;
+    const previousFocus = document.activeElement;
 
     let dialog = document.getElementById('timerV3Dialog');
     if (!dialog) {
@@ -117,11 +118,25 @@
     close.type = 'button';
     close.textContent = 'Cerrar';
     close.onclick = () => {
+      drawers.clear();
       dialog.hidden = true;
+      previousFocus?.focus();
     };
     panel.append(close);
     dialog.append(panel);
     dialog.hidden = false;
+    dialog.onkeydown = event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        close.click();
+      } else if (event.key === 'Tab') {
+        const nodes = [...panel.querySelectorAll('button,input')].filter(node => !node.disabled);
+        const first = nodes[0], last = nodes.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
     close.focus();
   }
 
@@ -130,6 +145,13 @@
   });
   window.showClock = openTimers;
   document.addEventListener('keydown', event => {
+    const timerDialog = document.getElementById('timerV3Dialog');
+    if (event.key === 'Escape' && timerDialog && !timerDialog.hidden) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      timerDialog.querySelector('.timer-v3-panel > button').click();
+      return;
+    }
     if (event.key === 'Escape' && !view.hidden) {
       event.preventDefault();
       closeStudy.click();
@@ -142,7 +164,7 @@
   }, true);
   view.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const nodes = [...view.querySelectorAll('button,a,input')].filter(node => !node.disabled);
+    const nodes = [...view.querySelectorAll('button,a,input')].filter(node => !node.disabled && node.getClientRects().length > 0 && node.tabIndex >= 0);
     const first = nodes[0];
     const last = nodes.at(-1);
     if (event.shiftKey && document.activeElement === first) {
