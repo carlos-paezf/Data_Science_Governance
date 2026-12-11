@@ -36,7 +36,9 @@ jobs:
           python-version: '3.13'
       - run: pip install -r requirements-notebooks.txt
       - run: python tests/support/c03_reference.py --check
-      - run: python -m unittest -v tests/test_notebooks.py
+      - run: python tests/support/c04_build_fixture.py --check
+      - run: python tests/support/c04_reference.py --check
+      - run: python -m unittest -v tests/test_notebooks.py tests/test_c04_notebook_data.py
         env:
           REQUIRE_NOTEBOOKS: '1'
   e2e:
