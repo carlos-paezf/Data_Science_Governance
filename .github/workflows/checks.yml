@@ -5,21 +5,37 @@ on:
 permissions:
   contents: read
 jobs:
-  javascript:
+  unit:
+    name: Contratos y pruebas unitarias
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Pruebas de comportamiento y contratos
-        run: |
-          node tests/static-check.mjs
-          node tests/timer-test.mjs
-          node tests/progress-test.mjs
-          node tests/quiz-test.mjs
-          node tests/catalog-test.mjs
-          node tests/engine-synthetic-test.mjs
-          node tests/questions-contract-test.mjs
-          node tests/expansion-focus-test.mjs
-          node tests/expansion-behavior-test.mjs
+      - run: node tests/run-unit.mjs
+      - run: node tests/support/validate-content.mjs
+  guide-pdf:
+    name: Generador de guías (portabilidad Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get install -y fonts-dejavu-core
+      - run: pip install 'reportlab>=4' pypdf
+      - run: python -m unittest tests/test_guide_pdf.py
+  e2e:
+    name: Navegador (Playwright, subdirectorio de GitHub Pages)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env:
+          CI: 'true'

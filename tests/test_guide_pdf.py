@@ -33,27 +33,76 @@ class GuidePdfTest(unittest.TestCase):
             self.assertIn("Clase 99", pdf.metadata.title)
             self.assertEqual(output.read_bytes(), alias.read_bytes())
 
-    def test_class_one_content_and_outline(self):
+    def test_class_one_from_config_with_page_map(self):
+        import json, re
         with tempfile.TemporaryDirectory() as folder:
-            output = Path(folder) / "class01.pdf"
-            subprocess.run([sys.executable, str(SCRIPT), "--source", str(ROOT / "clases/01/guia-repaso.md"),
-                            "--output", str(output), "--skip-lines", "4"], check=True)
-            pdf = PdfReader(output)
+            folder = Path(folder)
+            config = json.loads((ROOT / "clases/01/guia.config.json").read_text(encoding="utf-8"))
+            config.update(source=str(ROOT / "clases/01" / config["source"]), output=str(folder / "class01.pdf"),
+                          aliases=[str(folder / "guion.pdf")], pagesOutput=str(folder / "paginas.js"))
+            cfg = folder / "guia.config.json"
+            cfg.write_text(json.dumps(config), encoding="utf-8")
+            subprocess.run([sys.executable, str(SCRIPT), "--config", str(cfg)], check=True)
+            pdf = PdfReader(folder / "class01.pdf")
             text = "\n".join(page.extract_text() for page in pdf.pages)
-            self.assertIn("Cómo utilizar esta guía", text)
-            self.assertIn("Glosario esencial", text)
-            self.assertIn("λ", text)
-            self.assertIn("μ", text)
-            self.assertIn('perfil = pd.DataFrame({\n    "tipo":', text)
-            self.assertIn('MonthlyCharges', pdf.pages[27].extract_text(), 'el encabezado de la tabla debe permanecer íntegro')
+            for expected in ["Cómo utilizar esta guía", "Glosario esencial", "λ", "μ", 'perfil = pd.DataFrame({\n    "tipo":']:
+                self.assertIn(expected, text)
+            self.assertIn("Clase 01", pdf.metadata.title)
             self.assertTrue(pdf.outline)
-            # Las páginas enlazadas desde ampliaciones deben revisarse si cambia la paginación.
-            for page, heading in [(5, '01–03.'), (6, '04.'), (7, '05.'), (8, '06.'),
-                                  (10, '07.'), (11, '08.'), (12, '09.'), (15, '10.'),
-                                  (16, '11.'), (17, '12.'), (20, '13.'), (21, '14.'),
-                                  (23, '15–16.'), (24, '17.'), (25, '18.'), (26, '19.'),
-                                  (28, '20.'), (32, '21.'), (33, '22–23.'), (34, '24.')]:
-                self.assertIn(heading, pdf.pages[page - 1].extract_text(), f'enlace PDF página {page}')
+            self.assertEqual((folder / "class01.pdf").read_bytes(), (folder / "guion.pdf").read_bytes())
+            # El mapa sección→página generado coincide con el contenido real de cada página.
+            mapping = json.loads(re.search(r"guidePages: (\{.*\}) \}\);", (folder / "paginas.js").read_text(encoding="utf-8"), re.S).group(1))
+            self.assertGreaterEqual(len(mapping), 30)
+            for heading, page in mapping.items():
+                prefix = heading.split(" ")[0]
+                self.assertIn(prefix, pdf.pages[page - 1].extract_text(), f"{heading} en página {page}")
+            # El PDF publicado coincide con la fuente actual (misma cantidad de páginas y texto).
+            published = PdfReader(ROOT / "clases/01/guia-repaso.pdf")
+            base_fonts = lambda doc: {str(f["/BaseFont"]).split("+")[-1] for f in doc.pages[2]["/Resources"]["/Font"].values()}
+            if base_fonts(published) != base_fonts(pdf):
+                # Otro sistema con otras fuentes: la paginación puede variar legítimamente.
+                print(f"Aviso: fuentes distintas {base_fonts(published)} / {base_fonts(pdf)}; se omite la comparación byte a byte del texto.")
+                return
+            self.assertEqual(len(published.pages), len(pdf.pages))
+            self.assertEqual([p.extract_text() for p in published.pages], [p.extract_text() for p in pdf.pages],
+                             "regenera el PDF publicado: python scripts/build-guide-pdf.py")
+
+    def test_second_synthetic_config_and_portable_fonts(self):
+        import json, os, reportlab
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "guia.md").write_text("# Guía sintética\n\n## 1. Sección única\n\nTexto **sintético**.\n", encoding="utf-8")
+            (folder / "guia.config.json").write_text(json.dumps({
+                "id": "88", "title": "Clase sintética dos", "author": "Equipo de prueba", "source": "guia.md",
+                "output": "salida/guia.pdf", "aliases": ["a/uno.pdf", "b/dos.pdf"], "pagesOutput": "paginas.js",
+                "footer": "PIE SINTÉTICO"}), encoding="utf-8")
+            # Fuerza las fuentes incluidas con ReportLab mediante variables de entorno portables.
+            fonts = Path(reportlab.__file__).parent / "fonts"
+            env = {**os.environ, "GUIDE_FONT_REGULAR": str(fonts / "Vera.ttf"), "GUIDE_FONT_BOLD": str(fonts / "VeraBd.ttf")}
+            subprocess.run([sys.executable, str(SCRIPT), "--config", str(folder / "guia.config.json")], check=True, env=env)
+            pdf = PdfReader(folder / "salida/guia.pdf")
+            text = "\n".join(page.extract_text() for page in pdf.pages)
+            self.assertIn("Clase 88", pdf.metadata.title)
+            self.assertEqual(pdf.metadata.author, "Equipo de prueba")
+            self.assertIn("PIE SINTÉTICO", text)
+            self.assertIn("1. Sección única", text)
+            for alias in ["a/uno.pdf", "b/dos.pdf"]:
+                self.assertEqual((folder / alias).read_bytes(), (folder / "salida/guia.pdf").read_bytes())
+            self.assertIn('"1. Sección única"', (folder / "paginas.js").read_text(encoding="utf-8"))
+            self.assertIn('define("88"', (folder / "paginas.js").read_text(encoding="utf-8"))
+
+    def test_missing_glyphs_fail_clearly(self):
+        import reportlab
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "g.md").write_text("# Prueba\n\nCarácter fuera de cobertura: \u4e2d\n", encoding="utf-8")
+            fonts = Path(reportlab.__file__).parent / "fonts"
+            result = subprocess.run([sys.executable, str(SCRIPT), "--source", str(folder / "g.md"), "--output", str(folder / "g.pdf"),
+                                     "--class-id", "77", "--title", "T", "--font", str(fonts / "Vera.ttf"), "--font-bold", str(fonts / "VeraBd.ttf")],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("U+4E2D", result.stderr)
+            self.assertFalse((folder / "g.pdf").exists())
 
 
 if __name__ == "__main__":

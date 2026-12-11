@@ -7,7 +7,7 @@ globalThis.localStorage = { getItem: (key) => values.get(key) ?? null, setItem: 
 let clock = 1_000;
 const realNow = Date.now;
 Date.now = () => clock;
-eval(readFileSync(new URL('../shared/timer/timer.js', import.meta.url), 'utf8'));
+eval(readFileSync(new URL('../../shared/timer/timer.js', import.meta.url), 'utf8'));
 
 const first = new AcademicTimer({ classId: '01', topicId: 'profiling', durationMs: 60_000 });
 assert.equal(first.remaining(), 60_000);
