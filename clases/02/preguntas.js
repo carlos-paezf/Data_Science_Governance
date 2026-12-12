@@ -520,19 +520,19 @@ AcademicRegistry.define('02', { questions: [
     },
     "options": [
       {
-        "text": "`to_numeric(errors=\"coerce\")` elimina del DataFrame las filas con celdas que no son numéricas",
+        "text": "`to_numeric(errors=\"coerce\")` elimina del DataFrame las filas con celdas que no son numéricas, sin dejar rastro de ellas",
         "feedback": "Coerce no elimina filas: las celdas inválidas pasan a NaN y la fila permanece."
       },
       {
-        "text": "`astype(float)` devuelve NaN para las celdas vacías, igual que lo hace `to_numeric` con coerce",
+        "text": "`astype(float)` devuelve NaN para las celdas vacías, igual que lo hace `to_numeric` con coerce, sin lanzar ningún error",
         "feedback": "La conversión estricta no tolera cadenas vacías; el comportamiento tolerante es el de `errors=\"coerce\"`."
       },
       {
-        "text": "`astype(float)` convierte las celdas vacías a 0 y continúa sin avisar de ningún problema al usuario",
+        "text": "`astype(float)` convierte las celdas vacías a 0 y continúa sin avisar de ningún problema al usuario del análisis",
         "feedback": "Pandas no convierte «» a 0: lanza un error."
       },
       {
-        "text": "`astype(float)` lanza ValueError por la cadena vacía; `pd.to_numeric(errors=\"coerce\")` produce NaN y permite contar cuántas celdas fallaron",
+        "text": "`astype(float)` lanza ValueError por la cadena vacía; `pd.to_numeric(errors=\"coerce\")` produce NaN y permite contar los fallos",
         "feedback": "Correcto: la conversión estricta se detiene y la tolerante convierte a NaN, lo que permite cuantificar y decidir."
       }
     ],
@@ -582,7 +582,7 @@ AcademicRegistry.define('02', { questions: [
     "prompt": "En el sintético, el cliente C09 tiene `tenure` 0 y `TotalCharges` en blanco; el cliente C05, con `tenure` 8, también lo tiene vacío. ¿Qué decisión es más defendible para C09?",
     "options": [
       {
-        "text": "Reemplazar por el valor máximo de la columna para no subestimar los cargos de los clientes nuevos",
+        "text": "Reemplazar por el valor máximo de la columna para no subestimar los cargos de los clientes nuevos y evitar promedios bajos",
         "feedback": "Usar el máximo distorsiona los totales y no tiene justificación de contexto."
       },
       {
@@ -590,11 +590,11 @@ AcademicRegistry.define('02', { questions: [
         "feedback": "La media asignaría cargos que el cliente no tiene; imputar sin entender la causa introduce un dato inventado."
       },
       {
-        "text": "Revisar el contexto: un cliente con `tenure` 0 aún no acumula cargos; fijar 0 con una regla de negocio documentada, y dejar C05 como NaN sin imputar",
+        "text": "Revisar el contexto: con `tenure` 0 aún no hay cargos; fijar 0 con una regla de negocio documentada y dejar C05 como NaN sin imputar",
         "feedback": "Correcto: la causa del faltante guía el tratamiento; C09 tiene explicación de negocio y C05 no, y el relleno se registra."
       },
       {
-        "text": "Eliminar todos los clientes con `tenure` 0 sin revisarlos, para evitar casos raros en el análisis",
+        "text": "Eliminar todos los clientes con `tenure` 0 sin revisarlos, para evitar casos raros en el análisis posterior y en los informes",
         "feedback": "Eliminar sin revisar cambia la población y puede borrar clientes legítimos."
       }
     ],
@@ -615,11 +615,11 @@ AcademicRegistry.define('02', { questions: [
     },
     "options": [
       {
-        "text": "La diferencia se debe a un error de redondeo del cálculo al obtener la media de la columna",
+        "text": "La diferencia se debe a un error de redondeo del cálculo al obtener la media de la columna de abandono del conjunto",
         "feedback": "No es redondeo: se pasó de 3 de 9 a 1 de 7 por quitar dos filas concretas."
       },
       {
-        "text": "Nada puede concluirse, porque una tasa solo puede calcularse con la tabla completa original",
+        "text": "Nada puede concluirse, porque una tasa solo puede calcularse con la tabla completa original sin ninguna modificación",
         "feedback": "Sí puede concluirse algo: que la eliminación sesgó la tasa y que hay que documentarlo."
       },
       {
@@ -805,19 +805,19 @@ AcademicRegistry.define('02', { questions: [
     },
     "options": [
       {
-        "text": "Que conviene rehacer la consulta con otros filtros hasta lograr una proporción más favorable al argumento",
+        "text": "Que conviene rehacer la consulta con otros filtros hasta lograr una proporción más favorable al argumento que se defiende",
         "feedback": "Ajustar hasta obtener un resultado deseado es manipular la evidencia, no depurarla."
       },
       {
-        "text": "Que `tenure` = -3 prueba que el cliente canceló antes de registrarse en la empresa de telefonía",
+        "text": "Que `tenure` = -3 prueba que el cliente canceló antes de registrarse en la empresa de telefonía y debe contarse aparte",
         "feedback": "Un valor negativo es un error de captura; no se interpreta como un hecho del negocio."
       },
       {
-        "text": "La cifra correcta es 3 de 6 (50 %), porque el filtro siempre cuenta a todos los clientes de la tabla",
+        "text": "La cifra correcta es 3 de 6 (50 %), porque el filtro siempre cuenta a todos los clientes de la tabla, incluidos los nulos",
         "feedback": "El filtro solo selecciona filas donde la condición es verdadera; con NaN es falsa y C07 no entra."
       },
       {
-        "text": "C07 queda fuera del filtro sin aviso, porque comparar NaN con 12 da falso; el denominador es 5 y conviene declarar el criterio y cuántas filas quedaron fuera",
+        "text": "C07 queda fuera del filtro sin aviso, porque comparar NaN con 12 da falso; el denominador es 5; conviene declarar el criterio y cuántas filas quedaron fuera",
         "feedback": "Correcto: un NaN no cumple ninguna comparación, así que cambia el denominador de forma silenciosa si no se documenta."
       }
     ],
@@ -950,19 +950,19 @@ AcademicRegistry.define('02', { questions: [
     "prompt": "En la institución ficticia con datos de matrícula, ¿cuál enunciado corresponde a un procedimiento de gestión con frecuencia de actualización y validaciones mínimas?",
     "options": [
       {
-        "text": "«Cada semana se actualiza la tabla de matrícula y, antes de publicarla, se verifica que el ID sea único y que las notas estén entre 0 y 5»",
+        "text": "«Cada semana se actualiza la matrícula y, antes de publicarla, se verifica que el ID sea único y las notas estén entre 0 y 5»",
         "feedback": "Correcto: incluye frecuencia y validaciones concretas antes de publicar."
       },
       {
-        "text": "«La vicerrectoría académica es la propietaria de los datos de matrícula de la institución»",
+        "text": "«La vicerrectoría académica es la propietaria de los datos de matrícula y de las notas de la institución, y responde por ellos»",
         "feedback": "Es la asignación de un rol, no un procedimiento."
       },
       {
-        "text": "«Solo coordinación académica puede consultar las notas, con fines de acompañamiento estudiantil»",
+        "text": "«Solo coordinación académica puede consultar las notas, con fines de acompañamiento estudiantil y de seguimiento de casos»",
         "feedback": "Es una política de acceso y uso (quién y para qué), no un procedimiento."
       },
       {
-        "text": "«El código de programa tiene cuatro dígitos, es texto y no contiene espacios intermedios ni finales»",
+        "text": "«El código de programa tiene cuatro dígitos, es texto, es obligatorio y no contiene espacios intermedios ni finales»",
         "feedback": "Es un estándar de datos: formato y codificación."
       }
     ],
@@ -1008,19 +1008,19 @@ AcademicRegistry.define('02', { questions: [
     "prompt": "En el piloto de deserción de la institución ficticia, un analista pide acceso a nombres, documentos de identidad y notas de todos los estudiantes. ¿Qué decisión de política de acceso es más defendible?",
     "options": [
       {
-        "text": "Conceder el mínimo necesario para el propósito declarado, con identificadores seudonimizados, aprobación del Data Owner y registro de accesos, y consultar la normativa aplicable (Ley 1581 de 2012, mención general)",
+        "text": "Conceder el mínimo necesario para el propósito declarado, con identificadores seudonimizados, aprobación del Data Owner, registro de accesos y consulta de la normativa (Ley 1581 de 2012, mención general)",
         "feedback": "Correcto: acceso mínimo, propósito declarado, aprobación y registro; sin asesoría legal."
       },
       {
-        "text": "Concederlo todo, porque el analista pertenece a la institución, es de confianza y necesita agilidad",
+        "text": "Concederlo todo, porque el analista pertenece a la institución, es de confianza y necesita agilidad para cumplir con los plazos del proyecto",
         "feedback": "La confianza no sustituye al principio de mínimo acceso ni a la aprobación del propietario."
       },
       {
-        "text": "Enviar el archivo completo por correo para que el trabajo avance sin demora y sin trámites previos",
+        "text": "Enviar el archivo completo por correo para que el trabajo avance sin demora y sin trámites previos de aprobación ni revisión del contenido",
         "feedback": "Enviarlo por correo multiplica copias sin control y viola el acceso mínimo."
       },
       {
-        "text": "Negar para siempre cualquier acceso a datos personales, aunque exista un propósito legítimo y declarado",
+        "text": "Negar para siempre cualquier acceso a datos personales, aunque exista un propósito legítimo y declarado y haya salvaguardas suficientes",
         "feedback": "Una negativa absoluta bloquea usos legítimos; la política regula cómo y con qué condiciones."
       }
     ],
@@ -1153,19 +1153,19 @@ AcademicRegistry.define('02', { questions: [
     "prompt": "Una docente propone ampliar el caso con un Data Custodian y una matriz RACI. ¿Cómo debe tratarse esa propuesta en el curso?",
     "options": [
       {
-        "text": "Como un error conceptual, porque RACI no existe como herramienta en la gestión de datos ni en proyectos",
+        "text": "Como un error conceptual, porque RACI no existe como herramienta en la gestión de datos ni en proyectos de ningún tipo",
         "feedback": "RACI es una herramienta conocida; simplemente no es parte de la fuente institucional."
       },
       {
-        "text": "Como norma universal que toda organización debe adoptar tal cual, sin adaptarla a su estructura propia",
+        "text": "Como norma universal que toda organización debe adoptar tal cual, sin adaptarla a su estructura propia ni a su tamaño",
         "feedback": "Los roles varían entre organizaciones; no hay norma universal."
       },
       {
-        "text": "Como requisito de la Actividad 1.1, porque la rúbrica exige presentar siempre una matriz RACI completa",
+        "text": "Como requisito de la Actividad 1.1, porque la rúbrica exige presentar siempre una matriz RACI completa y detallada",
         "feedback": "La ruta pide roles Owner y Steward; no menciona RACI."
       },
       {
-        "text": "Como ampliación de literatura externa (por ejemplo, DAMA-DMBOK), útil para detallar responsabilidades, pero no exigida por la fuente institucional",
+        "text": "Como ampliación de literatura externa (por ejemplo, DAMA-DMBOK), útil para detallar responsabilidades, pero no exigida por la fuente",
         "feedback": "Correcto: se rotula como ampliación externa y no como requisito."
       }
     ],
@@ -1182,19 +1182,19 @@ AcademicRegistry.define('02', { questions: [
     "prompt": "¿Qué elementos de gobernanza pide la Actividad 1.1 según la ruta (Ruta S1, p. 3)?",
     "options": [
       {
-        "text": "Solo un diagrama del proceso ETL y un modelo predictivo sobre el conjunto de datos analizado",
+        "text": "Solo un diagrama del proceso ETL y un modelo predictivo sobre el conjunto de datos analizado, sin documentar reglas ni responsables",
         "feedback": "No son elementos de gobernanza ni los pide la ruta."
       },
       {
-        "text": "Estándar de datos, política de acceso y uso, procedimiento con frecuencia de actualización y validaciones mínimas, y roles Owner y Steward",
+        "text": "Estándar de datos, política de acceso y uso, procedimiento con frecuencia y validaciones mínimas, y roles Owner y Steward",
         "feedback": "Correcto: son los cuatro elementos que la ruta exige para el criterio de gobernanza."
       },
       {
-        "text": "Únicamente una lista de consultas escritas en SQL con sus resultados para cada columna del conjunto",
+        "text": "Únicamente una lista de consultas escritas en SQL con sus resultados para cada columna del conjunto, sin más documentos",
         "feedback": "Las consultas pertenecen a otro criterio de la rúbrica."
       },
       {
-        "text": "Un plan de infraestructura con servidores, costos de licencias y calendario de adquisiciones técnicas",
+        "text": "Un plan de infraestructura con servidores, costos de licencias y calendario de adquisiciones técnicas para el proyecto",
         "feedback": "La actividad no pide plan de infraestructura."
       }
     ],
@@ -1298,19 +1298,19 @@ AcademicRegistry.define('02', { questions: [
     "prompt": "Telco muestra un tablero con una tasa de cancelación del 33,3 % y un directivo pregunta si es confiable. ¿Qué respuesta es más sólida?",
     "options": [
       {
-        "text": "Pedir que no se mencione el duplicado eliminado para evitar que el directivo tenga más dudas del dato",
+        "text": "Pedir que no se mencione el duplicado eliminado para evitar que el directivo tenga más dudas sobre el dato y el tablero",
         "feedback": "Ocultar un paso viola la trazabilidad."
       },
       {
-        "text": "Responder que es confiable porque Pandas hizo el cálculo y las herramientas no suelen equivocarse",
+        "text": "Responder que es confiable porque Pandas hizo el cálculo y las herramientas no suelen equivocarse en operaciones tan simples",
         "feedback": "Una herramienta no garantiza que la regla aplicada sea correcta."
       },
       {
-        "text": "Mostrar el registro: fuente, transformaciones aplicadas (duplicado eliminado, etiquetas unificadas), denominador de 9 clientes y límites del conjunto sintético",
+        "text": "Mostrar el registro: fuente, transformaciones (duplicado eliminado, etiquetas unificadas), denominador de 9 clientes y límites del conjunto sintético",
         "feedback": "Correcto: la confianza se apoya en evidencia verificable."
       },
       {
-        "text": "Pedir que se recalcule con otra herramienta hasta obtener un valor más alto que el actual del tablero",
+        "text": "Pedir que se recalcule con otra herramienta hasta obtener un valor más alto que el actual del tablero para presentarlo",
         "feedback": "Buscar un valor deseado es manipulación, no verificación."
       }
     ],

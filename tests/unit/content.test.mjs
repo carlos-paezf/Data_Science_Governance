@@ -81,14 +81,22 @@ for (const entry of published) {
   data.topics.filter(t => !nonAssessable.has(t.id)).forEach(t =>
     assert.ok(data.questions.filter(q => q.topic === t.id).length >= 2, `tema ${t.id}: al menos dos preguntas`));
   const positions = new Map();
-  let longest = 0;
+  let longest = 0, shortest = 0, ratioSum = 0;
   data.questions.forEach(q => {
     positions.set(q.answer, (positions.get(q.answer) || 0) + 1);
     const lengths = q.options.map(o => o.text.length);
-    if (lengths[q.answer] === Math.max(...lengths) && lengths.filter(l => l === Math.max(...lengths)).length === 1) longest++;
+    const max = Math.max(...lengths), min = Math.min(...lengths), correct = lengths[q.answer];
+    if (correct === max && lengths.filter(l => l === max).length === 1) longest++;
+    if (correct === min && lengths.filter(l => l === min).length === 1) shortest++;
+    const wrong = lengths.filter((_, i) => i !== q.answer);
+    ratioSum += correct / (wrong.reduce((s, l) => s + l, 0) / wrong.length);
   });
   [...positions.values()].forEach(n => assert.ok(n / data.questions.length <= 0.5, 'posición de la respuesta equilibrada'));
-  assert.ok(longest / data.questions.length <= 0.35, `la correcta es la más larga en ${longest} preguntas`);
+  // La longitud de la opción no debe delatar la respuesta: con cuatro opciones el azar da ≈25 % en cada extremo.
+  assert.ok(longest / data.questions.length <= 0.30, `clase ${entry.id}: la correcta es la única más larga en ${longest} de ${data.questions.length} preguntas (máx. 30 %)`);
+  assert.ok(shortest / data.questions.length <= 0.30, `clase ${entry.id}: la correcta es la única más corta en ${shortest} de ${data.questions.length} preguntas (máx. 30 %)`);
+  const meanRatio = ratioSum / data.questions.length;
+  assert.ok(meanRatio >= 0.90 && meanRatio <= 1.10, `clase ${entry.id}: razón media long(correcta)/media(distractores) = ${meanRatio.toFixed(3)}, fuera de [0,90; 1,10]`);
   assert.ok(new Set(data.questions.map(q => q.type)).size >= 5, 'combina tipos de pregunta');
   assert.ok(data.questions.every(q => !/todas las anteriores|ninguna de las anteriores/i.test(q.options.map(o => o.text).join(' '))));
 
