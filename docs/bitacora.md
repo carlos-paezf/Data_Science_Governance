@@ -58,4 +58,5 @@ Se preservaron las 24 diapositivas y simulaciones de Clase 01. Se añadieron tem
 - Carga selectiva por página, cargador concurrente y deduplicado, ciclo de vida de simulaciones, temporizadores sin refresco en reposo, observadores compartidos, búsqueda sin antirrebote fijo con resultados por páginas, repaso por lotes, PDF reproducibles, CI con caché, concurrencia y 4 workers, sitio publicado sin herramientas ni evidencias.
 - Auditoría académica: equilibrio de longitud de opciones en los cinco bancos con umbrales en las pruebas; la revisión adversarial detectó seis opciones con pérdida de matiz, corregidas. Sin fuga de memoria reproducible (no se declara corregida ninguna).
 - Revisión adversarial: 0 CRÍTICO, 0 ALTO, 4 MEDIO, 9 BAJO; corregidos M1, M2, M4, B1–B4 y B9; M3 (calidad de los distractores alargados) queda para revisión académica humana.
+- Integración: 12 commits por bloque en la rama y PR #7 hacia `main`; CI remota en verde en sus 4 jobs (ejecución 49017566701, E2E 332 passed en 3,3 min, `c05_reference --check` byte a byte en Linux). Pendiente: fusión y verificación de Pages.
 
