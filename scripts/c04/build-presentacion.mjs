@@ -185,17 +185,22 @@ add('Clustering · interactivo', 'Elige K y el inicio, avanza una iteración a l
   const k3 = EXP.kmeans.casos.K3_dispersos, asg = k3.historia[k3.historia.length - 1].asignaciones, pts = EXP.kmeans.puntos_escalados, cen = k3.centroides_finales;
   const col = ['#66d9ef', '#57e3a0', '#fbbf60'];
   const X = v => 52 + v * 440, Y = v => 290 - v * 262;
-  let svg = `<svg class="scatter" viewBox="0 0 520 330" role="img" aria-label="Dispersión de 40 clientes en tres grupos: consumo mensual escalado (horizontal) y tickets de seis meses escalado (vertical)"><g stroke="#26333b" stroke-width="1"><path d="M52 290H492M52 290V28"/></g><g fill="#a5b1bd" font-family="Segoe UI,Arial,sans-serif" font-size="13"><text x="272" y="322" text-anchor="middle">consumo_mensual (escalado 0–1)</text><text x="14" y="160" transform="rotate(-90 14 160)" text-anchor="middle">tickets_6m (escalado 0–1)</text><text x="52" y="306" text-anchor="middle">0</text><text x="492" y="306" text-anchor="middle">1</text><text x="44" y="294" text-anchor="end">0</text><text x="44" y="32" text-anchor="end">1</text></g>`;
-  pts.forEach((p, i) => { svg += `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="5.5" fill="${col[asg[i]]}" fill-opacity=".75" stroke="${col[asg[i]]}"/>`; });
-  cen.forEach(c => { svg += `<path d="M${(X(c[0]) - 9).toFixed(1)} ${(Y(c[1]) - 9).toFixed(1)}l18 18M${(X(c[0]) + 9).toFixed(1)} ${(Y(c[1]) - 9).toFixed(1)}l-18 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`; });
+  let svg = `<svg class="scatter" viewBox="0 0 520 330" role="img" aria-label="Dispersión de 40 clientes en tres grupos (c0 círculos, c1 cuadrados, c2 triángulos): consumo mensual escalado (horizontal) y tickets de seis meses escalado (vertical)"><g stroke="#26333b" stroke-width="1"><path d="M52 290H492M52 290V28"/></g><g fill="#a5b1bd" font-family="Segoe UI,Arial,sans-serif" font-size="13"><text x="272" y="322" text-anchor="middle">consumo_mensual (escalado 0–1)</text><text x="14" y="160" transform="rotate(-90 14 160)" text-anchor="middle">tickets_6m (escalado 0–1)</text><text x="52" y="306" text-anchor="middle">0</text><text x="492" y="306" text-anchor="middle">1</text><text x="44" y="294" text-anchor="end">0</text><text x="44" y="32" text-anchor="end">1</text></g>`;
+  // Cada grupo tiene color y forma propios (círculo, cuadrado, triángulo), como en la simulación: el grupo no depende solo del color.
+  const SHAPE = ['círculo', 'cuadrado', 'triángulo'];
+  const mark = (g, x, y, r) => g === 0 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col[g]}" fill-opacity=".75" stroke="${col[g]}"/>`
+    : g === 1 ? `<rect x="${(x - r).toFixed(1)}" y="${(y - r).toFixed(1)}" width="${2 * r}" height="${2 * r}" fill="${col[g]}" fill-opacity=".75" stroke="${col[g]}"/>`
+    : `<path d="M${x.toFixed(1)} ${(y - r * 1.2).toFixed(1)}L${(x + r * 1.1).toFixed(1)} ${(y + r * 0.9).toFixed(1)}H${(x - r * 1.1).toFixed(1)}Z" fill="${col[g]}" fill-opacity=".75" stroke="${col[g]}"/>`;
+  pts.forEach((p, i) => { svg += mark(asg[i], X(p[0]), Y(p[1]), 5.5); });
+  cen.forEach((c, j) => { svg += `<path d="M${(X(c[0]) - 9).toFixed(1)} ${(Y(c[1]) - 9).toFixed(1)}l18 18M${(X(c[0]) + 9).toFixed(1)} ${(Y(c[1]) - 9).toFixed(1)}l-18 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="${(X(c[0]) + 12).toFixed(1)}" y="${(Y(c[1]) - 10).toFixed(1)}" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">c${j}</text>`; });
   svg += '</svg>';
   const names = ['Bajo consumo, pocos tickets', 'Alto consumo, pocos tickets', 'Consumo bajo a medio, muchos tickets'];
-  const grp = k3.tamanos.map((t, i) => `<div class="g" style="--c:${col[i]}"><b>${names[i]}</b><i>${t} clientes</i> · centroide (${D(cen[i][0], 3)}; ${D(cen[i][1], 3)})</div>`).join('');
+  const grp = k3.tamanos.map((t, i) => `<div class="g" style="--c:${col[i]}"><b><svg class="g-shape" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${mark(i, 8, 8, 5.5)}</svg>c${i} · ${names[i]}</b><i>${t} clientes</i> · ${SHAPE[i]} · centroide (${D(cen[i][0], 3)}; ${D(cen[i][1], 3)})</div>`).join('');
   const kc = EXP.kmeans.casos;
   const tb = `<table class="mini inert-table"><thead><tr><th>K</th><th>Inicio</th><th class="num">Inercia</th></tr></thead><tbody><tr><td>2</td><td>primeros</td><td class="num">${D(kc.K2_primeros.inercia_final, 6)}</td></tr><tr><td>3</td><td>ambos</td><td class="num">${D(kc.K3_dispersos.inercia_final, 6)}</td></tr><tr><td>4</td><td>dispersos</td><td class="num">${D(kc.K4_dispersos.inercia_final, 6)}</td></tr><tr><td>4</td><td>primeros</td><td class="num">${D(kc.K4_primeros.inercia_final, 6)}</td></tr></tbody></table>`;
   add('Clustering', 'La inercia baja al subir K y depende del inicio: no decide sola cuántos grupos hay.',
     `<div class="row2" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center"><div>${svg}</div><div class="grp">${grp}${tb}</div></div>` +
-    src('Elaboración didáctica sobre el caso sintético (K = 3; X marca el centroide). Nombrar un grupo es interpretación humana, no resultado del algoritmo. K-Means: Libro institucional, pp. 34 y 38; escalado, p. 59.'));
+    src('Elaboración didáctica sobre el caso sintético (K = 3; X marca el centroide; cada grupo tiene color y forma propios). Nombrar un grupo es interpretación humana, no resultado del algoritmo. K-Means: Libro institucional, pp. 34 y 38; escalado, p. 59.'));
 }
 
 // 23 actividad

@@ -16,6 +16,50 @@
   const plain = html => String(html || '').replace(/<[^>]*>/g, ' ').replace(/&lt;br&gt;/g, ' ').replace(/\s+/g, ' ').trim();
   const FOCUSABLE = 'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
+  /* ---------- Indicador de contenido desplazable ----------
+     Marca con data-more="top bottom left right" los contenedores que realmente se pueden desplazar en
+     esa dirección (bloques de código, tablas y regiones con desplazamiento propio). El estado se recalcula
+     al desplazar, al cambiar el tamaño y al cambiar el contenido, de modo que el indicador refleja siempre
+     el estado real del contenedor; el desplazamiento con teclado sigue a cargo de su tabindex. */
+  const SCROLLABLE = '.editor-code, [role="region"][tabindex], [data-scroll-hint]';
+  const tracked = new Set();
+  function updateScrollHint(node) {
+    if (!node.isConnected) { tracked.delete(node); return; }
+    const cs = getComputedStyle(node);
+    const canY = /(auto|scroll)/.test(cs.overflowY), canX = /(auto|scroll)/.test(cs.overflowX);
+    const more = [];
+    if (canY && node.scrollTop > 1) more.push('top');
+    if (canY && node.scrollHeight - node.clientHeight - node.scrollTop > 1) more.push('bottom');
+    if (canX && node.scrollLeft > 1) more.push('left');
+    if (canX && node.scrollWidth - node.clientWidth - node.scrollLeft > 1) more.push('right');
+    const value = more.join(' ');
+    if (value) { if (node.getAttribute('data-more') !== value) node.setAttribute('data-more', value); }
+    else if (node.hasAttribute('data-more')) node.removeAttribute('data-more');
+  }
+  let hintFrame = 0;
+  function refreshScrollHints() {
+    if (hintFrame) return;
+    hintFrame = requestAnimationFrame(() => {
+      hintFrame = 0;
+      document.querySelectorAll(SCROLLABLE).forEach(node => {
+        if (!tracked.has(node)) {
+          tracked.add(node);
+          node.addEventListener('scroll', () => updateScrollHint(node), { passive: true });
+          if (global.ResizeObserver) new ResizeObserver(() => updateScrollHint(node)).observe(node);
+        }
+      });
+      tracked.forEach(updateScrollHint);
+    });
+  }
+  function watchScrollHints() {
+    refreshScrollHints();
+    // Los cambios de diapositiva, diálogos y simulaciones alteran clases, atributos o hijos.
+    new MutationObserver(records => {
+      if (records.some(r => r.type === 'childList' || r.attributeName !== 'data-more')) refreshScrollHints();
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'data-more'] });
+    addEventListener('resize', refreshScrollHints);
+  }
+
   /* ---------- Diálogos: pila con foco atrapado y restauración ---------- */
   const stack = [];
   function visibleFocusables(root) {
@@ -212,6 +256,7 @@
       topDialog
     };
     go(0);
+    watchScrollHints();
     return api;
   }
 

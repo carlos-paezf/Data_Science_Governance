@@ -1,6 +1,6 @@
 # Fase 3C · Resultados de pruebas · Clase 04
 
-Entorno local: Windows 11, Node 22.15.0, Python 3.13.3, pandas 2.3.3, scikit-learn 1.8.0, PyMuPDF, Playwright con Chrome del sistema. Regresión final ejecutada tras las correcciones de la revisión independiente, sin ediciones concurrentes. GitHub Actions no se ha ejecutado para esta rama (no hay push autorizado).
+Entorno local: Windows 11, Node 22.15.0, Python 3.13.3, pandas 2.3.3, scikit-learn 1.8.0, PyMuPDF, Playwright con Chrome del sistema. Regresión final ejecutada tras las correcciones de la revisión independiente, sin ediciones concurrentes. La verificación remota posterior se registra en «Omisiones y límites».
 
 ## Línea base (origin/main `7659947`, antes de cambios)
 
@@ -39,5 +39,5 @@ Pruebas nuevas: `tests/e2e/mobile.spec.js` (MOV-01..04), `tests/e2e/editor.spec.
 ## Omisiones y límites
 
 - Ninguna suite se omitió localmente.
-- CI remota (incluido el job `notebooks` con `REQUIRE_NOTEBOOKS=1`, scikit-learn y `scipy==1.17.1` instalados desde el índice) no verificada.
+- CI remota: en verde en la rama ([ejecución 48884977147](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48884977147)) y en main tras la fusión ([ejecución 48885712506](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48885712506)), incluido el job `notebooks` con `REQUIRE_NOTEBOOKS=1` y scikit-learn instalado desde el índice.
 - pandas 3 real no verificado: solo `future.infer_string` sobre pandas 2.3.3.

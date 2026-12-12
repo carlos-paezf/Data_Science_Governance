@@ -17,7 +17,7 @@ test.describe('Portal', () => {
     expect(labels).toEqual(expect.arrayContaining(['Modo Presentación', 'Modo Estudio', 'Guía de repaso y apoyo · PDF', 'Laboratorio', 'Recursos', 'Biblioteca de la clase']));
     await expect(c01.getByRole('link', { name: 'Modo Presentación' })).toHaveAttribute('href', 'clases/01/presentacion.html');
     const classes = await page.evaluate(() => window.AcademicCourse.classes.map(c => ({ id: c.id, status: c.status })));
-    expect(classes.filter(c => c.status === 'published').map(c => c.id)).toEqual(['01', '02', '03', '04']);
+    expect(classes.filter(c => c.status === 'published').map(c => c.id)).toEqual(['01', '02', '03', '04', '05']);
     for (const { id, status } of classes) {
       const c = page.locator(`#clase-${id}`);
       if (status === 'published') {
@@ -34,7 +34,7 @@ test.describe('Portal', () => {
     await expect(page.locator('#clase-99')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText(/Clase 99|Clase sintética|Tema alfa/);
     // Accesos de aprendizaje autónomo
-    for (const name of ['Biblioteca y buscador', 'Glosario', 'Mi progreso']) await expect(page.locator('nav.hub').getByRole('link', { name })).toBeVisible();
+    for (const name of ['Biblioteca y buscador', 'Glosario', 'Mi progreso', 'Repaso global']) await expect(page.locator('nav.hub').getByRole('link', { name })).toBeVisible();
     // Los enlaces de la clase 01 funcionan
     await c01.getByRole('link', { name: 'Modo Presentación' }).click();
     await expect(page.locator('#count')).toHaveText('01 / 24');
@@ -176,7 +176,7 @@ test.describe('Compatibilidad de rutas antiguas (punto 32)', () => {
 });
 
 test.describe('Subdirectorio (punto 33)', () => {
-  const pages = ['index.html', 'biblioteca/index.html', 'biblioteca/glosario.html', 'progreso.html', 'clases/01/recursos/', P01, `${P01}?modo=estudio&tema=stream`, P99];
+  const pages = ['index.html', 'repaso.html', 'biblioteca/index.html', 'biblioteca/glosario.html', 'progreso.html', 'clases/01/recursos/', P01, `${P01}?modo=estudio&tema=stream`, P99];
 
   test('33a · ninguna petición sale de /Data_Science_Governance/ (salvo favicon) en todas las páginas', async ({ page }) => {
     const outside = [];
@@ -214,7 +214,7 @@ test.describe('Subdirectorio (punto 33)', () => {
       }
     };
     const collect = () => page.locator('a[href]').evaluateAll(as => as.map(a => ({ raw: a.getAttribute('href'), abs: a.href })));
-    for (const p of ['index.html', 'biblioteca/index.html', 'biblioteca/glosario.html', 'progreso.html', 'clases/01/recursos/']) {
+    for (const p of ['index.html', 'repaso.html', 'biblioteca/index.html', 'biblioteca/glosario.html', 'progreso.html', 'clases/01/recursos/']) {
       await page.goto(p);
       if (p !== 'clases/01/recursos/') await ready(page);
       await check(p, await collect());
@@ -247,7 +247,7 @@ test.describe('Subdirectorio (punto 33)', () => {
 
 test.describe('Consola limpia (punto 35)', () => {
   test('35b · sin errores en portal, biblioteca, glosario, progreso, recursos y clase sintética', async ({ page, problems }) => {
-    for (const p of ['index.html', 'biblioteca/index.html', 'biblioteca/index.html?q=latencia&clase=01&tema=stream&tipo=concept', 'biblioteca/index.html?concepto=backpressure', 'biblioteca/index.html?concepto=inexistente', 'biblioteca/glosario.html', 'biblioteca/glosario.html?termino=latencia', 'biblioteca/glosario.html?termino=zzz', 'progreso.html', 'clases/01/recursos/', P99, `${P99}?modo=estudio&tema=alfa`, `${P99}?diapositiva=inicio-sintetico&ampliacion=1`]) {
+    for (const p of ['index.html', 'repaso.html', 'repaso.html?clase=03', 'biblioteca/index.html', 'biblioteca/index.html?q=latencia&clase=01&tema=stream&tipo=concept', 'biblioteca/index.html?concepto=backpressure', 'biblioteca/index.html?concepto=inexistente', 'biblioteca/glosario.html', 'biblioteca/glosario.html?termino=latencia', 'biblioteca/glosario.html?termino=zzz', 'progreso.html', 'clases/01/recursos/', P99, `${P99}?modo=estudio&tema=alfa`, `${P99}?diapositiva=inicio-sintetico&ampliacion=1`]) {
       await page.goto(p);
       await page.waitForLoadState('networkidle');
     }

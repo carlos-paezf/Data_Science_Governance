@@ -1,0 +1,6 @@
+cruda: 24 lecturas | procesada: 20 | lista para análisis: 4 ventanas
+  ventana 0: n=5  temperatura media=22.10 °C
+  ventana 1: n=5  temperatura media=23.88 °C
+  ventana 2: n=6  temperatura media=25.33 °C
+  ventana 3: n=4  temperatura media=26.27 °C
+las 4 lecturas descartadas siguen en la capa cruda: se puede reprocesar con otra regla

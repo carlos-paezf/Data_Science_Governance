@@ -1,0 +1,7 @@
+abc                 -> ba7816bf8f01cfea ...
+abd (cambia 1 letra) -> a52d159f262b2c6d ...
+
+original                       -> (None, 'válida internamente') | anclaje coincide: True
+A modifica el evento           -> (4, 'contenido_alterado') | anclaje coincide: True
+D reencadena todo desde el 4   -> (None, 'válida internamente') | anclaje coincide: False
+se truncan los registros 7 y 8 -> (None, 'válida internamente') | anclaje coincide: False

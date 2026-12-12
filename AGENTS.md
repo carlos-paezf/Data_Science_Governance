@@ -18,4 +18,6 @@ Portal estático para la asignatura. La Clase 01 vive en `clases/01`; los compon
 - Probar navegación, modos, temporizadores, simulaciones, accesibilidad y rutas bajo subdirectorio.
 - Mantener cambios pequeños, documentar decisiones en `docs/` y trabajar fuera de `main`.
 - Los datos de cada clase viven en `clases/<n>/` y se registran con `AcademicRegistry`; `shared/` no contiene contenido de clases.
+- El repaso global (`repaso.html`) toma sus datos de `curso-repaso.js`, de nivel curso, y reutiliza el banco de preguntas de cada clase; no define preguntas propias.
+- Ninguna distinción solo por color; los contenedores desplazables usan los marcadores que reconoce el indicador de desplazamiento de `deck.js`.
 - Consultar `CLAUDE.md`, `docs/arquitectura.md`, `docs/estandar-visual.md`, `docs/estandar-pedagogico.md`, `docs/criterios-aceptacion.md` y `docs/roadmap.md`.

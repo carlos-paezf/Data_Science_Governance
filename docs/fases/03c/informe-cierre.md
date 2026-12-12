@@ -1,11 +1,11 @@
 # Fase 3C · Informe de cierre · Clase 04 «Integración de datos y arquitecturas analíticas»
 
-Rama: `feat/class-04-data-integration-architecture` (desde `7659947`). Cambios sin commit, preparados para revisión.
+Rama: `feat/class-04-data-integration-architecture` (desde `7659947`). Seis commits (`4f57d7b`…`0473cc6`) integrados en main por el PR #5 (`32c6619`).
 
 ## Veredicto
 
-- **Local: GO.** 14 RF y 4 RT verificados localmente; RT-C04-04 implementado y verificado en local. Revisión independiente sin CRÍTICO ni ALTO; los cuatro MEDIO están corregidos y re-verificados. Regresión completa en verde (`resultados-pruebas.md`).
-- **Global: CONDITIONAL GO**, condicionado a la CI remota (GitHub Actions, en especial el job `notebooks` con scikit-learn) y a la publicación en Pages, que requieren commit, push, PR y fusión autorizados.
+- **Local: GO.** 14 RF y 4 RT verificados localmente; RT-C04-04 verificado en local y en CI. Revisión independiente sin CRÍTICO ni ALTO; los cuatro MEDIO están corregidos y re-verificados. Regresión completa en verde (`resultados-pruebas.md`).
+- **Global: GO.** Rama con CI en verde en sus cuatro jobs ([ejecución 48884977147](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48884977147), commit `0473cc6`); PR #5 fusionado (commit de integración `32c6619`, 11 dic. 2026); CI de main en verde ([ejecución 48885712506](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48885712506)); Pages desplegado ([despliegue 48885710466](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48885710466)); presentación, guía, notebook y recursos de la Clase 04 publicados con HTTP 200. scikit-learn y sus dependencias fijadas quedaron verificados en remoto por el job de notebooks.
 
 ## Entregado
 
@@ -15,12 +15,12 @@ Rama: `feat/class-04-data-integration-architecture` (desde `7659947`). Cambios s
 
 ## Riesgos y pendientes reales
 
-1. CI remota no ejecutada: `scipy==1.17.1` y el resto de fijaciones se confirman en la primera ejecución.
+1. Cerrado: la CI remota instaló y ejecutó las fijaciones (scikit-learn 1.8.0, scipy 1.17.1, joblib 1.5.2, threadpoolctl 3.6.0).
 2. pandas 3 real no verificado (solo `future.infer_string`); `docs/compatibilidad.md` lo declara así.
 3. Riesgos bajos aceptados de la revisión: casos límite del motor fuera del dataset cerrado (H-08), diapositiva 22 que distingue grupos solo por color (H-09), código desplazable sin indicador visual (H-11), presentación diminuta en teléfono sin aviso de modo Estudio (H-13).
 4. La fecha de la Actividad 2.1 (19 de enero de 2027) procede del calendario del curso; los materiales piden confirmarla en el aula.
 
-## Commits propuestos (no creados)
+## Commits (creados y fusionados)
 
 1. `fix(deck): calcular la escala con el bloque contenedor y mejorar el contraste del editor`: `shared/presentation/deck.js`, `deck.css`, `tests/e2e/mobile.spec.js`, `tests/e2e/editor.spec.js`.
 2. `test(c04): dataset sintético, referencia independiente y especificación de cálculos`: `tests/support/c04_*.py`, `tests/fixtures/c04/`, `docs/fases/03c/especificacion-calculos.md`.

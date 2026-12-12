@@ -1,0 +1,8 @@
+E0 sin la variable              acc=0.7150 recall=0.3281 F1=0.4242 AUC=0.7532
+E7 con llamadas_retencion_30d   acc=0.8925 recall=0.7109 F1=0.8089 AUC=0.9300
+coeficientes de E7 (variables escaladas): {'consumo_mensual': -0.006, 'tickets_6m': 0.131, 'meses_antiguedad': -0.58, 'pagos_tardios': 0.385, 'llamadas_retencion_30d': 3.315}
+
+llamadas_retencion_30d promedio según abandono (entrenamiento):
+abandono
+0    0.19
+1    2.61

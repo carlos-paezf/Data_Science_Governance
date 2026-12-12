@@ -1,0 +1,4 @@
+registro con el dato original  filas_afectadas=387  hash_contenido=a49ec8a9b0c4...  verificación válida: True
+registro con un dato falso     filas_afectadas=  0  hash_contenido=9044350c07d2...  verificación válida: True
+
+Ambos pasan la verificación: el hash prueba que el contenido no cambió desde que se selló, no que sea cierto.

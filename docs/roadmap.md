@@ -12,9 +12,17 @@ Transformación y gobernanza de datos sobre el motor de la Fase 2, sin cambios e
 
 Calidad e integridad de datos sobre el mismo motor: 31 diapositivas, 31 ampliaciones, 39 conceptos nuevos, 52 preguntas, cinco simulaciones (dimensiones, Quality Gate, integridad, pipeline de validación, monitoreo) con un motor de cálculo verificado contra una referencia independiente, guía PDF de 62 páginas y notebook ejecutado. CI ejecuta los notebooks y falla si faltan dependencias. Evidencia en `docs/fases/03b/`. Integrada en `main` mediante el PR #4 (`7659947`, 11-dic-2026); la ejecución de «Comprobaciones académicas» ([48857042932](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48857042932)) y el despliegue de GitHub Pages ([48857040204](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/48857040204)) de ese commit terminaron en verde, y la presentación y la guía de la Clase 03 responden con HTTP 200 en el sitio publicado.
 
-## Fase 3C · Clase 04 (lista para revisión; sin fusionar)
+## Fase 3C · Clase 04 (cerrada: PR #5, `32c6619`)
 
 Integración de datos y arquitecturas analíticas sobre el mismo motor: 27 diapositivas, 27 ampliaciones, 53 conceptos nuevos, 54 preguntas, siete simulaciones (JOIN y cardinalidad, laboratorio de integración, comparador de arquitecturas, laboratorio dimensional, agregación, K-Means y árbol de decisión) con un motor verificado contra una referencia independiente, guía PDF y notebook con scikit-learn. Corrige en `shared/` el ensanchamiento de la página en teléfonos (escala calculada con el viewport de diseño) y el contraste de los números de línea del editor. Evidencia en `docs/fases/03c/`.
+
+## Fase 3D · Clase 05 (cierre local; pendiente de commit, PR y CI autorizados)
+
+Gobernanza avanzada e inteligencia artificial: 25 diapositivas, 25 ampliaciones, 57 conceptos nuevos, 65 preguntas (10 integradoras de las cinco clases), seis simulaciones (adquisición avanzada, laboratorio de calidad para ML con resultados precalculados de scikit-learn, detector de anomalías con decisión humana, cadena SHA-256 con anclaje, monitor de deriva y comité de gobernanza), guía PDF, notebook y repaso global de la asignatura (`repaso.html`). Transversales en `shared/`: indicador de contenido desplazable y sugerencia de modo Estudio en pantallas pequeñas; la diapositiva 22 de la Clase 04 ya no distingue grupos solo por color. Evidencia en `docs/fases/03d/`.
+
+## Cierre general (propuesto)
+
+Revisión integral de las cinco clases publicadas: coherencia terminológica entre clases, enlaces cruzados, accesibilidad con lector de pantalla real, verificación manual en Google Colab, pandas 3.x real (requiere autorización de dependencias), equilibrio de longitud de opciones en los bancos de preguntas y limpieza de documentación histórica.
 
 ## Fase 3 · Laboratorios e integración
 
@@ -22,11 +30,11 @@ Notebooks Python y SQL, datasets sintéticos, ejercicios interactivos, exportaci
 
 ## Fase 4 · Clases restantes
 
-Clase 02: transformación y gobernanza; 03: calidad e integridad; 04: integración y arquitectura; 05: gobernanza avanzada e IA. Cada clase se añade con sus archivos de datos en `clases/<n>/`, su entrada en `curso.js` y su `guia.config.json`, sin modificar `shared/`.
+Clases 02 a 05 publicadas en las fases 3A–3D. Cada clase nueva se añade con sus archivos de datos en `clases/<n>/`, su entrada en `curso.js` y su `guia.config.json`, sin modificar `shared/`.
 
 ## Fase 5 · Empresa agéntica
 
-Casos, roles, comités, incidentes, decisiones y escenarios de auditoría.
+Casos, roles, comités, incidentes, decisiones y escenarios de auditoría. La Clase 05 solo introduce un comité formativo sin infraestructura agéntica; la integración con Data Visual Lab también queda para fases futuras.
 
 ## Fase 6 · Evaluación asistida
 

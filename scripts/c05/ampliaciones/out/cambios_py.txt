@@ -1,0 +1,7 @@
+entrenamiento: 600 clientes, 191 abandonan (31.8%)
+E1 tickets nulos: 108 | de los que abandonan: 67/191 | de los que no: 41/409
+E2 pagos_tardios con ruido: 339 filas
+E3 etiquetas 1 -> 0: 57 de 191 positivos (30%); prevalencia 0.318 -> 0.223
+E4 120 clientes con 3 copias adicionales: 600 -> 960 filas
+E5 se excluyen 413: quedan 187 filas; prevalencia 0.235
+E6 meses_antiguedad en días para 246 filas de crm_b (ej. M0005: 39 meses -> 1170)
