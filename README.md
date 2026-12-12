@@ -43,11 +43,12 @@ Datos de referencia de las simulaciones (Clases 03 y 04): `python tests/support/
 ## Estructura
 
 - `curso.js`: manifiesto de clases publicadas y planificadas.
-- `clases/01/` a `clases/04/`: presentación, datos académicos (`config.js`, `temas.js`, `conocimiento.js`, `ampliaciones.js`, `preguntas.js`), simulaciones, Guía de repaso y apoyo (`guia-repaso.md` como fuente, `guia.config.json`, PDF y alias `guion.pdf`) y laboratorio.
+- `clases/01/` a `clases/05/`: presentación, datos académicos (`config.js`, `temas.js`, `conocimiento.js`, `ampliaciones.js`, `preguntas.js`), simulaciones, Guía de repaso y apoyo (`guia-repaso.md` como fuente, `guia.config.json`, PDF y alias `guion.pdf`) y laboratorio.
 - `shared/`: motor de presentación, temporizador, autoevaluación, progreso, biblioteca y estilos del sitio; no contiene contenido de clases.
 - `biblioteca/`: búsqueda, catálogo por clase/tema y glosario.
 - `progreso.html`: progreso local por clase y tema, con reinicio por clase.
+- `repaso.html` y `curso-repaso.js`: repaso global de la asignatura (mapa de clases, resultados de aprendizaje, conceptos esenciales, accesos y preguntas formativas filtrables por clase y tema).
 - `tests/`: unitarias (`tests/unit`), E2E (`tests/e2e`), PDF y clase sintética (`tests/fixtures/clase-99`).
-- `docs/`: arquitectura, estándares, criterios, roadmap y evidencia de fases (`docs/fases/02`, `docs/fases/03a`, `docs/fases/03b`).
+- `docs/`: arquitectura, estándares, criterios, roadmap y evidencia de fases (`docs/fases/02`, `docs/fases/03a` a `docs/fases/03d`).
 
-No se incluyen credenciales, datos personales, calificaciones ni documentos institucionales restringidos. La Clase 05 está planificada; no existen aún enlaces a material no publicado.
+No se incluyen credenciales, datos personales, calificaciones ni documentos institucionales restringidos.

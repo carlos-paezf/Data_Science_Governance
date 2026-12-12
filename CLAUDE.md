@@ -22,7 +22,7 @@ Portal estático para la asignatura *Adquisición, Gestión y Gobernanza de Dato
 | Registro y contratos | `shared/course/registry.js`, `docs/fases/02/contratos.md` | Fusión de partes, `validate()` de temas, diapositivas, conceptos, ampliaciones y preguntas. |
 | Motor de presentación | `shared/presentation/deck.js`, `deck.css`, `blocks.js`, `academic.js`, `academic.css` | Navegación, diálogos con trampa y retorno de foco, ampliaciones, modo Estudio, temporizadores, enlaces profundos. Sin datos de clase. |
 | Componentes | `shared/timer/`, `shared/quiz/`, `shared/progress/`, `shared/code-editor/` | `AcademicTimer`, `AcademicQuiz`, `AcademicProgress`, `AcademicCode`. |
-| Biblioteca y portal | `shared/library/`, `shared/site/`, `biblioteca/`, `index.html`, `progreso.html` | Índice y búsqueda local, glosario, portal y página de progreso. |
+| Biblioteca y portal | `shared/library/`, `shared/site/`, `biblioteca/`, `index.html`, `progreso.html`, `repaso.html`, `curso-repaso.js` | Índice y búsqueda local, glosario, portal, progreso y repaso global (datos de nivel curso en `curso-repaso.js`; reutiliza el banco de preguntas de cada clase). |
 | Simulaciones | `clases/<n>/simulaciones.js` | Propias de cada clase; exponen `AcademicSimulations.stop()`. |
 | Guía PDF | `clases/<n>/guia-repaso.md`, `guia.config.json`, `scripts/build-guide-pdf.py` | Fuente única Markdown → PDF, alias y mapa sección→página. |
 
@@ -44,6 +44,8 @@ Portal estático para la asignatura *Adquisición, Gestión y Gobernanza de Dato
 - Tras editar `guia-repaso.md`: `python scripts/build-guide-pdf.py` (regenera PDF, alias y `guia-paginas.js`).
 - Las cifras de simulaciones salen de una fuente canónica (`tests/fixtures/<cNN>/dataset.json`) y de una referencia independiente (`tests/support/<cNN>_reference.py --check` → `expected.json`); el contenido no escribe cifras a mano. Los generadores de una clase se versionan en `scripts/` (nunca solo en `tmp/`); el código de las guías se comprueba con `python scripts/verify-guide-code.py <NN>`.
 - La escala del escenario usa el bloque contenedor inicial (`clientWidth`), no `innerWidth`; los cambios de maquetación se prueban con emulación móvil real (`tests/e2e/mobile.spec.js`).
+- Contenedores desplazables (código, tablas): usar `.editor-code`, `[role="region"][tabindex="0"]` o `[data-scroll-hint]` para que `deck.js` muestre el indicador de contenido restante. Ninguna distinción solo por color (forma, etiqueta o patrón).
+- Resultados de modelos (scikit-learn) se precalculan con un script versionado (`scripts/<cNN>/experimentos.py --check`) y la interfaz lo declara; el navegador no entrena. Las cifras del contenido las insertan los generadores desde `expected.json` (Clase 05: `scripts/c05/`).
 
 ## Git
 
