@@ -875,7 +875,7 @@
     // anomalías
     cuantil, detectarZ, detectarIQR, aplicarReglas, metricasDeteccion, idsInestables, PARAMETROS_REGLAS,
     // monitoreo
-    bordesDeciles, psi, ks, tasaNulos, lecturaVentana, evaluarVentana, UMBRALES_MONITOREO,
+    bordesDeciles, intervalo, proporciones, psi, ks, tasaNulos, lecturaVentana, evaluarVentana, UMBRALES_MONITOREO,
     // hash y cadena
     utf8, utf8Propio, sha256, sha256Bytes, canon, hashContenido, hashBloque, verificarCadena, reencadenar, construirCadena, hashLote, CEROS,
     // adquisición

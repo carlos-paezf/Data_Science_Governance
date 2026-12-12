@@ -759,7 +759,8 @@ function buildMonitorSim(root) {
   function histograma(variable, r) {
     const ref = r.referencia[variable], obs = r.observada[variable];
     const bordes = E.bordesDeciles(ref);
-    const bin = vals => { const x = vals.filter(v => v !== null && v !== undefined); const c = new Array(bordes.length + 1).fill(0); x.forEach(v => { let j = 0; while (j < bordes.length && v > bordes[j]) j++; c[j]++; }); return x.length ? c.map(t => t / x.length) : c.map(() => 0); };
+    // Función canónica del motor (intervalos (e_{j−1}, e_j], nulos excluidos); sin valores se dibuja vacío.
+    const bin = vals => E.proporciones(vals, bordes) || new Array(bordes.length + 1).fill(0);
     const pr = bin(ref), po = bin(obs);
     const W = 330, H = 108, X0 = 6, Y0 = 8, BH = 78, n = pr.length;
     const max = Math.max.apply(null, pr.concat(po), 0.0001);
@@ -788,7 +789,7 @@ function buildMonitorSim(root) {
     const lg = el('div', 'c5-legend');
     lg.append(el('span', 'c5-lg ref', 'Referencia (rayado)'), el('span', 'c5-lg win', 'Ventana ' + S.w + ' (relleno)'));
     colA.append(lg);
-    VARS.forEach(v => { const p = panel(`${v} · ${histograma(v, r).n} intervalos (deciles de la referencia)`); p.append(histograma(v, r).svg); colA.append(p); });
+    VARS.forEach(v => { const h = histograma(v, r); const p = panel(`${v} · ${h.n} intervalos (deciles de la referencia)`); p.append(h.svg); colA.append(p); });
 
     // B · indicadores por variable
     clear(colB);
