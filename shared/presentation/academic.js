@@ -515,6 +515,27 @@
     syncUrl();
     drawHud();
 
+    /* Sugerencia discreta en pantallas pequeñas: la presentación 16:9 se reduce mucho en un teléfono.
+       Solo se ofrece el modo Estudio; nunca se cambia de modo sin que la persona lo pida. */
+    const HINT_KEY = 'academic:sugerencia-estudio';
+    let hintDismissed = false;
+    try { hintDismissed = global.sessionStorage.getItem(HINT_KEY) === '1'; } catch (e) { hintDismissed = false; }
+    if (!hintDismissed && document.documentElement.clientWidth < 700 && params.get('modo') !== 'estudio') {
+      const hint = el('aside', null, 'study-hint');
+      hint.setAttribute('aria-label', 'Sugerencia de lectura en pantalla pequeña');
+      const goStudy = el('button', 'Abrir modo Estudio');
+      const stay = el('button', 'Seguir en la presentación');
+      goStudy.type = 'button'; stay.type = 'button';
+      const dismiss = () => {
+        hint.remove();
+        try { global.sessionStorage.setItem(HINT_KEY, '1'); } catch (e) { /* sin almacenamiento: solo se oculta */ }
+      };
+      goStudy.onclick = () => { dismiss(); openStudy(activeTopic); };
+      stay.onclick = dismiss;
+      hint.append(el('p', 'En una pantalla pequeña, el modo Estudio muestra este contenido en texto legible y con las mismas ampliaciones.'), goStudy, stay);
+      document.body.append(hint);
+    }
+
     const api = { openStudy, showExpansion, openTimers, timers: { presentation: presentationTimer, topics: topicTimers }, progress, activeTopic: () => activeTopic };
     global.AcademicPresentation.current = api;
     return api;
