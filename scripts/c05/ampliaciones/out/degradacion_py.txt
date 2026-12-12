@@ -1,0 +1,8 @@
+F1 de E0 en la prueba: 0.4242  (degradación observada si la caída supera 0,10)
+
+ventana  +pred precisión recall     F1 caída F1    AUC  alerta datos  degradación
+W1       0.185    0.6486 0.3871 0.4848  -0.0606 0.7966  no            no
+W2       0.287    0.6261 0.4932 0.5517  -0.1275 0.7547  sí            no
+W3       0.352    0.5177 0.5615 0.5387  -0.1145 0.7087  sí            no
+W4       0.185    0.3919 0.2266 0.2871   0.1371 0.6000  no            sí
+W5       0.290  rendimiento no calculable sin etiquetas              sí            null

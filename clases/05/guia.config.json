@@ -1,0 +1,12 @@
+{
+  "id": "05",
+  "title": "Gobernanza avanzada e inteligencia artificial",
+  "author": "Data Science Governance",
+  "guideName": "Guía de repaso y apoyo",
+  "subtitle": "Material público para aprendizaje autónomo",
+  "source": "guia-repaso.md",
+  "output": "guia-repaso.pdf",
+  "aliases": [],
+  "skipLines": 4,
+  "pagesOutput": "guia-paginas.js"
+}

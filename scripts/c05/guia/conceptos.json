@@ -1,0 +1,344 @@
+[
+ {
+  "id": "web-scraping",
+  "name": "Extracción de datos web (Web Scraping)",
+  "definition": "Extracción automatizada de información de páginas web mediante herramientas o scripts, para reunir datos públicos de portales, medios o instituciones.",
+  "rot": "El libro institucional (p. 72) la presenta como una técnica "
+ },
+ {
+  "id": "integracion-api",
+  "name": "Integración de API",
+  "definition": "Obtención de datos estructurados directamente de otra aplicación mediante una interfaz de programación (API), con un contrato de petición y respuesta.",
+  "rot": "El libro (p. 73) la contrasta con el scraping: ofrece acceso"
+ },
+ {
+  "id": "data-streaming",
+  "name": "Transmisión de datos (Data Streaming)",
+  "definition": "Técnica de adquisición que procesa de forma continua flujos de información a medida que se generan, en lugar de esperar a juntar un lote.",
+  "rot": "El libro (p. 73 y Tabla 7) la presenta como la solución prin"
+ },
+ {
+  "id": "big-data",
+  "name": "Big Data (volumen, variedad y velocidad)",
+  "definition": "Conjunto de técnicas y tecnologías para gestionar volúmenes de información, estructurada, semiestructurada y no estructurada, que superan el alcance de los sistemas clásicos.",
+  "rot": "El libro (pp. 79–80) parte de tres desafíos centrales de la "
+ },
+ {
+  "id": "computacion-nube",
+  "name": "Computación en la nube",
+  "definition": "Uso de almacenamiento, procesamiento y software como servicio sobre infraestructura remota, flexible y escalable, sin depender de servidores locales.",
+  "rot": "El libro (pp. 79–80) la presenta como una forma de gestión q"
+ },
+ {
+  "id": "capas-data-lake",
+  "name": "Capas lógicas del Data Lake",
+  "definition": "Organización lógica de un Data Lake en zonas según el grado de preparación del dato: crudo, procesado y listo para análisis.",
+  "rot": "El libro establece que el Data Lake guarda los datos en su f"
+ },
+ {
+  "id": "automatizacion-adquisicion",
+  "name": "Automatización de la adquisición",
+  "definition": "Ejecución programada y repetible de la captura de datos, sin intervención manual en cada corrida, con controles que dejan evidencia de lo que entró.",
+  "rot": "El libro (pp. 71–72) destaca que las técnicas avanzadas perm"
+ },
+ {
+  "id": "captura-cambios-cdc",
+  "name": "Captura de cambios de datos (CDC)",
+  "definition": "Técnica que detecta y propaga solo las inserciones, actualizaciones y borrados ocurridos en una fuente, en lugar de copiarla completa en cada ejecución.",
+  "rot": "Es profundización: el libro institucional no la desarrolla. "
+ },
+ {
+  "id": "versionado-datos",
+  "name": "Versionado de datos",
+  "definition": "Práctica de identificar cada estado de un conjunto de datos con una versión (fecha, identificador o huella) para poder reproducir un análisis y explicar qué cambió.",
+  "rot": "Elaboración didáctica que une la trazabilidad y el linaje (C"
+ },
+ {
+  "id": "calidad-datos-ml",
+  "name": "Calidad de datos para Machine Learning",
+  "definition": "Conjunto de condiciones que deben cumplir los datos de entrenamiento, evaluación e inferencia para que un modelo aprenda y se evalúe de forma fiable.",
+  "rot": "El libro asocia la mala calidad con sesgos en modelos de ML "
+ },
+ {
+  "id": "ruido-datos",
+  "name": "Ruido en los datos",
+  "definition": "Variación o error en los valores que no corresponde a la señal que se quiere modelar y que dificulta que el modelo encuentre la relación real.",
+  "rot": "El libro (p. 57) relaciona la incompletitud con ruido y erro"
+ },
+ {
+  "id": "error-medicion",
+  "name": "Error de medición",
+  "definition": "Diferencia entre el valor registrado de una variable y su valor real, causada por el instrumento, la captura o la conversión.",
+  "rot": "Elaboración didáctica. Se distingue del error de etiquetado,"
+ },
+ {
+  "id": "error-etiquetado",
+  "name": "Error de etiquetado",
+  "definition": "Etiqueta de la variable objetivo que no corresponde a la realidad del caso, por registro tardío, criterios distintos entre quienes etiquetan o fallos de captura.",
+  "rot": "Es profundización (Northcutt et al., 2021). El modelo aprend"
+ },
+ {
+  "id": "sesgo-seleccion",
+  "name": "Sesgo de selección",
+  "definition": "Distorsión que aparece cuando el proceso con el que se eligen o conservan las filas excluye casos de forma no aleatoria.",
+  "rot": "El libro asocia la mala calidad de los datos con sesgos en m"
+ },
+ {
+  "id": "sesgo-representacion",
+  "name": "Sesgo de representación",
+  "definition": "Distorsión que aparece cuando el conjunto de datos no refleja la diversidad de la población donde se usará el modelo: algunos grupos o rangos tienen muy poca presencia.",
+  "rot": "Profundización (Mehrabi et al., 2021). Difiere del sesgo de "
+ },
+ {
+  "id": "degradacion-entrenamiento",
+  "name": "Degradación de los datos de entrenamiento",
+  "definition": "Deterioro de la calidad de los datos con los que se ajusta un modelo (faltantes, ruido, etiquetas erróneas, duplicados, sesgo, integración defectuosa), que lo lleva a aprender un patrón distinto del real.",
+  "rot": "Elaboración didáctica del laboratorio de la clase: se degrad"
+ },
+ {
+  "id": "degradacion-inferencia",
+  "name": "Degradación de los datos de inferencia",
+  "definition": "Deterioro de los datos que recibe un modelo ya entrenado para predecir (faltantes, cambios de unidad, errores de integración), sin que el modelo se haya reentrenado.",
+  "rot": "Elaboración didáctica. El modelo no cambió, pero la entrada "
+ },
+ {
+  "id": "regresion-logistica",
+  "name": "Regresión logística",
+  "definition": "Modelo de clasificación supervisada que estima la probabilidad de pertenecer a la clase positiva a partir de una combinación lineal de las variables.",
+  "rot": "Elaboración didáctica: es el modelo del laboratorio por ser "
+ },
+ {
+  "id": "umbral-decision",
+  "name": "Umbral de decisión",
+  "definition": "Valor de probabilidad a partir del cual un modelo de clasificación asigna la clase positiva.",
+  "rot": "En la clase se usa 0,5 con la regla «probabilidad mayor o ig"
+ },
+ {
+  "id": "f1-score",
+  "name": "F1-score",
+  "definition": "Media armónica de la precisión y el recall de la clase positiva: F1 = 2·P·R / (P + R).",
+  "rot": "Resume en un solo número el equilibrio entre acertar cuando "
+ },
+ {
+  "id": "conjunto-prueba-referencia",
+  "name": "Conjunto de prueba de referencia",
+  "definition": "Conjunto de prueba que no se modifica entre experimentos, de modo que las diferencias de rendimiento se atribuyen a lo que cambió en el entrenamiento y no a la prueba.",
+  "rot": "Elaboración didáctica del laboratorio. Si al comparar dos mo"
+ },
+ {
+  "id": "deteccion-anomalias",
+  "name": "Detección de anomalías",
+  "definition": "Conjunto de técnicas para encontrar observaciones que se desvían del comportamiento esperado de los datos.",
+  "rot": "El libro la menciona como técnica de la minería de datos (pp"
+ },
+ {
+  "id": "anomalia",
+  "name": "Anomalía",
+  "definition": "Observación que se aparta del comportamiento esperado según una regla, una distribución o un modelo.",
+  "rot": "Es una propiedad respecto de una referencia, no un juicio so"
+ },
+ {
+  "id": "error-confirmado",
+  "name": "Error confirmado",
+  "definition": "Dato incorrecto cuya falla se verificó contra una regla del dominio, una fuente de referencia o la revisión de una persona responsable.",
+  "rot": "Elaboración didáctica. Marca la diferencia con la anomalía: "
+ },
+ {
+  "id": "regla-determinista",
+  "name": "Regla determinista de dominio",
+  "definition": "Condición explícita y fija, definida por una persona del dominio, que siempre produce el mismo resultado para el mismo dato.",
+  "rot": "Elaboración didáctica. Es la base de las reglas de calidad ("
+ },
+ {
+  "id": "z-score",
+  "name": "Puntuación z (z-score)",
+  "definition": "Número de desviaciones estándar que un valor se aleja de la media del lote: z = (x − media) / desviación.",
+  "rot": "Profundización: método estadístico simple de detección de an"
+ },
+ {
+  "id": "rango-intercuartilico",
+  "name": "Rango intercuartílico (IQR)",
+  "definition": "Diferencia entre el tercer y el primer cuartil (Q3 − Q1); sirve para fijar límites de normalidad: [Q1 − k·IQR, Q3 + k·IQR].",
+  "rot": "Profundización estadística. Con k = 1,5 se obtienen los lími"
+ },
+ {
+  "id": "isolation-forest",
+  "name": "Isolation Forest",
+  "definition": "Método no supervisado que aísla cada observación con particiones aleatorias de las variables: las anomalías se aíslan con menos particiones que los casos comunes.",
+  "rot": "Profundización (Liu, Ting y Zhou, 2008). Construye muchos ár"
+ },
+ {
+  "id": "falso-positivo",
+  "name": "Falso positivo",
+  "definition": "Caso que el método señala como positivo (por ejemplo, alerta de error) y que en la referencia verificada no lo es.",
+  "rot": "Es el contador fp de la matriz de confusión. En un detector,"
+ },
+ {
+  "id": "falso-negativo",
+  "name": "Falso negativo",
+  "definition": "Caso positivo en la referencia verificada que el método no señaló.",
+  "rot": "Es el contador fn de la matriz de confusión y reduce el reca"
+ },
+ {
+  "id": "automatizacion-determinista",
+  "name": "Automatización determinista",
+  "definition": "Ejecución automática de reglas fijas escritas por personas: ante la misma entrada produce siempre la misma salida y no aprende de los datos.",
+  "rot": "Elaboración didáctica que se separa de la IA (modelos que ap"
+ },
+ {
+  "id": "ia-gobernanza",
+  "name": "Inteligencia artificial aplicada a la gobernanza",
+  "definition": "Uso de modelos de aprendizaje automático para apoyar la validación, la clasificación y la detección de inconsistencias o patrones anormales en los datos.",
+  "rot": "El libro (p. 83) presenta la IA como tendencia emergente de "
+ },
+ {
+  "id": "clasificacion-incidencias",
+  "name": "Clasificación de incidencias de calidad",
+  "definition": "Asignación de una categoría y una prioridad a cada alerta o incidencia (tipo de defecto, severidad, responsable) para ordenar su atención.",
+  "rot": "El libro (p. 83) cita la clasificación entre los procesos qu"
+ },
+ {
+  "id": "supervision-humana",
+  "name": "Supervisión humana",
+  "definition": "Participación de una persona responsable que revisa, confirma o rechaza lo que propone un sistema automático, y deja registro de su decisión.",
+  "rot": "Criterio didáctico de la clase; el libro dice que la IA auto"
+ },
+ {
+  "id": "uso-transparente-ia",
+  "name": "Uso transparente de la IA en los trabajos",
+  "definition": "Obligación de indicar de forma transparente qué herramientas de IA se usaron en un trabajo y con qué grado, sin sustituir el análisis propio.",
+  "rot": "La Ruta de aprendizaje general (p. 11) exige indicar el grad"
+ },
+ {
+  "id": "funcion-hash",
+  "name": "Función hash criptográfica",
+  "definition": "Función que transforma cualquier dato en una huella de longitud fija, de modo que un cambio mínimo en el dato cambia la huella por completo.",
+  "rot": "Profundización (FIPS 180-4). Una buena función hash es deter"
+ },
+ {
+  "id": "sha-256",
+  "name": "SHA-256",
+  "definition": "Función hash de la familia SHA-2 que produce una huella de 256 bits, que se escribe como 64 caracteres hexadecimales.",
+  "rot": "Profundización: la define el estándar FIPS 180-4. Con la mis"
+ },
+ {
+  "id": "cadena-hashes",
+  "name": "Cadena de hashes",
+  "definition": "Secuencia de registros en que cada uno incluye el hash del anterior, de modo que modificar uno rompe el enlace con los siguientes.",
+  "rot": "La idea de ligar registros por hash se remonta al sellado de"
+ },
+ {
+  "id": "firma-digital",
+  "name": "Firma digital",
+  "definition": "Mecanismo criptográfico con un par de claves que permite verificar que un mensaje o registro fue emitido por quien posee la clave privada y que no cambió después de firmarse.",
+  "rot": "Profundización (Narayanan et al., 2016). Añade lo que un has"
+ },
+ {
+  "id": "blockchain",
+  "name": "Blockchain (cadena de bloques)",
+  "definition": "Registro distribuido de datos organizado en bloques encadenados por hash y mantenido por una red de participantes que acuerdan su contenido mediante un mecanismo de consenso.",
+  "rot": "El libro la presenta como tendencia emergente (p. 83): una f"
+ },
+ {
+  "id": "consenso-distribuido",
+  "name": "Consenso distribuido",
+  "definition": "Procedimiento por el cual varios participantes independientes acuerdan cuál es el estado válido del registro compartido, sin una autoridad central.",
+  "rot": "Profundización (Nakamoto, 2008; Narayanan et al., 2016). En "
+ },
+ {
+  "id": "inmutabilidad",
+  "name": "Inmutabilidad práctica",
+  "definition": "Propiedad de un registro cuyo contenido pasado no puede modificarse sin que se note o sin un costo prohibitivo, bajo ciertos supuestos.",
+  "rot": "El libro afirma que Blockchain es un registro que «nunca pue"
+ },
+ {
+  "id": "anclaje-externo",
+  "name": "Anclaje externo de un hash",
+  "definition": "Práctica de guardar el hash de un registro en un lugar independiente (publicado, firmado o sellado en el tiempo) para poder detectar que la cadena se reescribió.",
+  "rot": "Se apoya en la idea de sellado de tiempo de Haber y Stornett"
+ },
+ {
+  "id": "registro-auditoria",
+  "name": "Registro de auditoría (audit trail)",
+  "definition": "Registro cronológico de quién hizo qué, cuándo y sobre qué objeto, que permite reconstruir lo ocurrido y revisar responsabilidades.",
+  "rot": "El libro asocia la auditoría continua con políticas éticas d"
+ },
+ {
+  "id": "reencadenamiento",
+  "name": "Reencadenamiento",
+  "definition": "Ataque que modifica un registro y recalcula todos los hashes siguientes, de modo que la cadena resultante es internamente válida.",
+  "rot": "Elaboración didáctica. Muestra el límite de una cadena local"
+ },
+ {
+  "id": "monitoreo-modelos",
+  "name": "Monitoreo de modelos y de datos",
+  "definition": "Seguimiento continuo de las distribuciones de los datos de entrada y del rendimiento de un modelo en producción, con alertas cuando algo se desvía.",
+  "rot": "Profundización (Breck et al., 2017; Sculley et al., 2015). A"
+ },
+ {
+  "id": "data-drift",
+  "name": "Cambio en la distribución de los datos (data drift)",
+  "definition": "Cambio en la distribución de las variables de entrada de un modelo respecto de los datos con que se entrenó.",
+  "rot": "Profundización (Rabanser et al., 2019; Gama et al., 2014). S"
+ },
+ {
+  "id": "concept-drift",
+  "name": "Cambio en la relación entre variables y resultado (concept drift)",
+  "definition": "Cambio en la relación entre las variables de entrada y la variable objetivo, de modo que lo que el modelo aprendió deja de describir la realidad.",
+  "rot": "Profundización (Gama et al., 2014). Puede ocurrir sin cambio"
+ },
+ {
+  "id": "degradacion-modelo",
+  "name": "Degradación del modelo",
+  "definition": "Caída medida del rendimiento de un modelo en producción respecto de su referencia, calculada con etiquetas.",
+  "rot": "Es una observación sobre métricas, no una suposición a parti"
+ },
+ {
+  "id": "psi",
+  "name": "Índice de estabilidad de la población (PSI)",
+  "definition": "Medida de cuánto cambió la distribución de una variable entre una referencia y una ventana nueva: PSI = Σ (o − r)·ln(o / r) sobre intervalos.",
+  "rot": "Profundización: proviene de la analítica de riesgo creditici"
+ },
+ {
+  "id": "estadistico-ks",
+  "name": "Estadístico de Kolmogórov-Smirnov (KS)",
+  "definition": "Máxima diferencia absoluta entre las funciones de distribución acumulada de dos muestras: D = máx |F_ref(x) − F_obs(x)|.",
+  "rot": "Profundización (usada en la detección de dataset shift, Raba"
+ },
+ {
+  "id": "alerta-monitoreo",
+  "name": "Alerta de monitoreo",
+  "definition": "Aviso generado cuando un indicador supera un criterio operativo (nulos, PSI, caída de rendimiento) y que da inicio a una revisión.",
+  "rot": "Elaboración didáctica. Una alerta es una señal, no un diagnó"
+ },
+ {
+  "id": "auditoria-datos",
+  "name": "Auditoría de datos",
+  "definition": "Revisión sistemática e independiente de si los datos y los procesos que los gestionan cumplen las políticas, las reglas y las evidencias esperadas.",
+  "rot": "El libro la vincula con la gobernanza: la auditoría continua"
+ },
+ {
+  "id": "comite-gobernanza",
+  "name": "Comité de gobernanza de datos",
+  "definition": "Instancia con autoridad que decide sobre políticas, excepciones, prioridades y riesgos de los datos, con roles definidos y decisiones registradas.",
+  "rot": "Elaboración didáctica sobre los roles del libro (propietario"
+ },
+ {
+  "id": "registro-decisiones",
+  "name": "Registro de decisiones",
+  "definition": "Registro de qué se decidió, quién lo decidió, con qué evidencia, cuándo y con qué acciones asociadas.",
+  "rot": "Elaboración didáctica. Hace que una decisión sea explicable "
+ },
+ {
+  "id": "decision-autorizada",
+  "name": "Decisión autorizada",
+  "definition": "Decisión tomada por quien tiene la autoridad definida para ello (según roles y política), con la evidencia requerida y registrada.",
+  "rot": "Elaboración didáctica. Responde a «¿quién puede decidir esto"
+ },
+ {
+  "id": "riesgo-datos",
+  "name": "Riesgo de datos",
+  "definition": "Posibilidad de que un problema de datos (calidad, seguridad, trazabilidad, sesgo o uso indebido) cause un perjuicio, valorada por su probabilidad y su impacto.",
+  "rot": "Elaboración didáctica. Permite priorizar: no todos los defec"
+ }
+]

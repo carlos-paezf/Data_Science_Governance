@@ -1,0 +1,6 @@
+    c semilla señalados errores legítimas normales  coincide con el artefacto
+ 0.02       0         6       5         1        0  True
+ 0.05       0        13       6         7        0  True
+ 0.08       0        21       8        10        3  True
+ 0.08       1        21       8        10        3  True
+ 0.08       2        21       8        10        3  True
