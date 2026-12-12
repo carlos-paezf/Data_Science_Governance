@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repaso global · Gobernanza de datos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="shared/presentation/academic.css">
+  <link rel="stylesheet" href="shared/site/site.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-head">
+    <nav class="crumbs" aria-label="Navegación principal">
+      <a href="index.html">Portal</a>
+      <a href="repaso.html" aria-current="page">Repaso global</a>
+      <a href="biblioteca/index.html">Biblioteca y buscador</a>
+      <a href="biblioteca/glosario.html">Glosario</a>
+      <a href="progreso.html">Progreso</a>
+    </nav>
+    <h1>Repaso global de la asignatura</h1>
+    <p class="lead">Las cinco clases en un recorrido: de la adquisición a la gobernanza avanzada. Conceptos esenciales, accesos directos a ampliaciones, guías y laboratorios, y preguntas formativas filtrables por clase y tema.</p>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section aria-labelledby="t-mapa">
+      <h2 id="t-mapa">Mapa del curso</h2>
+      <div id="mapa"></div>
+    </section>
+    <section aria-labelledby="t-resultados">
+      <h2 id="t-resultados">Resultados de aprendizaje</h2>
+      <div id="resultados"></div>
+    </section>
+    <section aria-labelledby="t-relaciones">
+      <h2 id="t-relaciones">Relaciones entre clases</h2>
+      <p class="muted">Elaboración didáctica: hilos que atraviesan adquisición, transformación, calidad, integración y gobernanza.</p>
+      <div id="relaciones" class="review-relations"></div>
+    </section>
+    <section aria-labelledby="t-clases">
+      <h2 id="t-clases">Conceptos esenciales y accesos por clase</h2>
+      <div id="clases" class="review-classes"></div>
+    </section>
+    <section aria-labelledby="t-preguntas">
+      <h2 id="t-preguntas">Preguntas formativas</h2>
+      <p class="notice">Autoevaluación formativa, sin calificación: reutiliza las preguntas de práctica de cada clase. No reproduce ni anticipa el cuestionario final oficial. Cada intento se guarda solo en este navegador, en el progreso de su clase.</p>
+      <form id="filtros" class="filters" aria-label="Filtrar preguntas formativas">
+        <label class="field">Clase <select id="f-clase"><option value="">Todas las clases</option></select></label>
+        <label class="field grow">Tema <select id="f-tema"><option value="">Todos los temas</option></select></label>
+        <label class="field">Cantidad <select id="f-cantidad"><option value="10">10</option><option value="20">20</option><option value="0">Todas</option></select></label>
+        <button type="button" id="integradoras">Preguntas integradoras</button>
+      </form>
+      <p id="preguntas-estado" class="status" role="status" aria-live="polite"></p>
+      <div id="preguntas" class="review-quiz"></div>
+    </section>
+  </main>
+  <footer class="site-foot" id="evaluaciones"></footer>
+  <script src="curso.js"></script>
+  <script src="curso-repaso.js"></script>
+  <script src="shared/course/registry.js"></script>
+  <script src="shared/course/loader.js"></script>
+  <script src="shared/progress/progress.js"></script>
+  <script src="shared/code-editor/code-editor.js"></script>
+  <script src="shared/presentation/blocks.js"></script>
+  <script src="shared/quiz/quiz.js"></script>
+  <script src="shared/site/repaso.js"></script>
+</body>
+</html>
