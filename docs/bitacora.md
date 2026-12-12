@@ -50,3 +50,12 @@ Se preservaron las 24 diapositivas y simulaciones de Clase 01. Se añadieron tem
 - Lecturas honestas impuestas por el generador del contenido: E1 sin efecto, E1r no mejora, E3/E5/I2 con daño que la accuracy no revela, I3 con F1 que sube, E7 como fuga, W3 sin degradación por F1 pero con caída de precisión y AUC, W4 concept drift invisible sin etiquetas.
 - Transversales: indicador de contenido desplazable y sugerencia de modo Estudio en pantallas pequeñas (`shared/presentation/`); diapositiva 22 de la Clase 04 con formas. Repaso global de la asignatura (`repaso.html`).
 - Revisión independiente: 0 CRÍTICO, 0 ALTO, 1 MEDIO, 5 BAJO; corregidos el MEDIO y tres BAJO y re-verificados. Regresión final: unitarias 9/9, Python 13/13, E2E 281/281.
+
+## Fase 4 · Estabilización, rendimiento y consolidación
+
+- P0: reproducibilidad de la referencia de la Clase 05 entre Windows y Linux (exp/ln en `decimal`, contrato de 0 ULP) y desbordamiento móvil de código y opciones de autoevaluación (`break-spaces`, `minmax(0,1fr)`), reproducido en el contenedor Linux de Playwright antes de corregirlo.
+- Línea base de rendimiento instrumentada (`scripts/performance/`) antes de optimizar; resultados en `docs/fases/04/performance-results.md`, incluidos los desfavorables (navegación con CPU ×4 en la Clase 04, duración total del repaso «Todas»).
+- Carga selectiva por página, cargador concurrente y deduplicado, ciclo de vida de simulaciones, temporizadores sin refresco en reposo, observadores compartidos, búsqueda sin antirrebote fijo con resultados por páginas, repaso por lotes, PDF reproducibles, CI con caché, concurrencia y 4 workers, sitio publicado sin herramientas ni evidencias.
+- Auditoría académica: equilibrio de longitud de opciones en los cinco bancos con umbrales en las pruebas; la revisión adversarial detectó seis opciones con pérdida de matiz, corregidas. Sin fuga de memoria reproducible (no se declara corregida ninguna).
+- Revisión adversarial: 0 CRÍTICO, 0 ALTO, 4 MEDIO, 9 BAJO; corregidos M1, M2, M4, B1–B4 y B9; M3 (calidad de los distractores alargados) queda para revisión académica humana.
+
