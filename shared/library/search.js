@@ -54,6 +54,7 @@
     });
     docs.forEach(d => {
       d.norm = Object.fromEntries(Object.entries(d.fields).map(([k, v]) => [k, ` ${normalize(v)} `]));
+      d.normWeighted = Object.entries(d.norm).map(([field, text]) => [text, WEIGHTS[field] || 1]); // precalculado (OPT-08)
       d.normTopic = normalize(topicLabel(classes, d));
     });
     return docs;
@@ -82,8 +83,7 @@
       let score = 0;
       for (const word of words) {
         let best = 0;
-        for (const [field, text] of Object.entries(d.norm)) {
-          const weight = WEIGHTS[field] || 1;
+        for (const [text, weight] of d.normWeighted || Object.entries(d.norm).map(([f, t]) => [t, WEIGHTS[f] || 1])) {
           if (text.includes(` ${word} `)) best = Math.max(best, weight * 1.5);
           else if (text.includes(` ${word}`)) best = Math.max(best, weight * 1.2);
           else if (word.length >= 3 && text.includes(word)) best = Math.max(best, weight);

@@ -21,9 +21,17 @@
    * @param {{ onAttempt?: Function, conceptLink?: Function, history?: Function }} options
    *   conceptLink(conceptId) → { href, label } | null ; history(questionId) → { attempts, correct }
    */
+  const BATCH = 20;
+  const pending = new WeakMap();
+
   function render(target, questions, { onAttempt = () => {}, conceptLink = () => null, history = () => null } = {}) {
     target.replaceChildren();
-    questions.forEach((question, index) => {
+    // Fase 4 · OPT-09: los conjuntos grandes se pintan por lotes (BATCH tarjetas por frame) para no bloquear el
+    // hilo principal; un nuevo render del mismo contenedor cancela los lotes pendientes. Orden, numeración y
+    // comportamiento de cada tarjeta no cambian; target.dataset.quizPending indica que faltan tarjetas.
+    const token = {};
+    pending.set(target, token);
+    const renderCard = (question, index) => {
       const card = el('section', null, 'quiz-card');
       card.dataset.questionId = question.id;
       const legendId = `quiz-${question.id}-prompt`;
@@ -93,8 +101,19 @@
       };
       drawHistory();
       card.append(options, feedback, retry, record);
-      target.append(card);
-    });
+      return card;
+    };
+    let next = 0;
+    const appendBatch = () => {
+      if (pending.get(target) !== token) return;
+      const frag = document.createDocumentFragment();
+      const end = Math.min(questions.length, next + BATCH);
+      for (; next < end; next++) frag.append(renderCard(questions[next], next));
+      target.append(frag);
+      if (next < questions.length) { target.dataset.quizPending = 'true'; requestAnimationFrame(appendBatch); }
+      else { delete target.dataset.quizPending; pending.delete(target); }
+    };
+    appendBatch();
   }
 
   global.AcademicQuiz = { render };

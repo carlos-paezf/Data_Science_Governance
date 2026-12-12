@@ -337,3 +337,25 @@ test('18z · la biblioteca no usa almacenamiento local ni crea claves', async ({
   await openLib(page, '?concepto=latencia');
   expect(await storageKeys(page)).toEqual([]);
 });
+
+test.describe('Rendimiento sin pérdida de resultados (OPT-08)', () => {
+  test('22c · una consulta con muchos resultados se muestra por páginas y «Mostrar más» llega a todos', async ({ page }) => {
+    await openLib(page);
+    const total = await page.evaluate(() => {
+      const docs = AcademicSearch.buildIndex(AcademicRegistry.all().map(d => ({ ...AcademicCourse.classes.find(c => c.id === d.id), data: d })), { rootPath: '../' });
+      return AcademicSearch.search(docs, 'datos').length;
+    });
+    expect(total).toBeGreaterThan(40);
+    await page.locator('#q').fill('datos');
+    await expect(page.locator('#status')).toContainText(`${total} resultados`);
+    await expect(page.locator('#results article')).toHaveCount(40);
+    const more = page.locator('#results .more-results');
+    while (await more.count()) {
+      const before = await page.locator('#results article').count();
+      await more.click();
+      await expect(page.locator('#results article')).toHaveCount(Math.min(before + 40, total));
+      await expect(page.locator('#results article').nth(before).locator('a, button').first()).toBeFocused();
+    }
+    await expect(page.locator('#results article')).toHaveCount(total);
+  });
+});
