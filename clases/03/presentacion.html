@@ -419,11 +419,13 @@ facturas.customerID.isin(clientes.customerID
 <script>
 const deck = AcademicDeck.mount({ classLabel: 'Clase 03' });
 </script>
+<script src="../../shared/presentation/simulations.js"></script>
 <script src="calidad-motor.js"></script>
 <script src="simulaciones.js"></script>
 <script src="simulaciones-laboratorio.js"></script>
 <script>
 deck.onChange(() => AcademicSimulations.stop());
+AcademicSimulationHost.connect(deck);
 AcademicPresentation.mount({ classId: '03', deck });
 </script>
 </body></html>

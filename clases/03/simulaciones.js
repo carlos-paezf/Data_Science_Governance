@@ -616,10 +616,12 @@ function bindTimer() {
 /* ───────────────────────── Montaje ───────────────────────── */
 
 function bind() {
+  // Montaje perezoso (Fase 4, OPT-05): AcademicSimulationHost construye cada simulación al visitar su diapositiva.
+  // Estas tres no tienen animación propia: no necesitan suspend.
   if (Q) {
-    if ($('dimLab')) buildDimLab($('dimLab'));
-    if ($('gateSim')) buildGateSim($('gateSim'));
-    if ($('integritySim')) buildIntegritySim($('integritySim'));
+    window.AcademicSimulationHost.register('dimLab', { init: buildDimLab });
+    window.AcademicSimulationHost.register('gateSim', { init: buildGateSim });
+    window.AcademicSimulationHost.register('integritySim', { init: buildIntegritySim });
   }
   if ($('timerStart') && $('timerReset') && $('timerDisplay') && $('timerFill')) bindTimer();
 }

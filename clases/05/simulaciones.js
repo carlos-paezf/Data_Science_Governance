@@ -983,17 +983,17 @@ function stopAll() { STOPS.forEach(f => f()); }
 
 function bind() {
   const falta = r => { r.textContent = 'No se pudo cargar el motor o los datos de la Clase 05 (gobernanza-motor.js, datos.js o experimentos-datos.js).'; r.className = 'c5s c5-err'; };
-  [['acqSim', buildAcqSim], ['mlQualityLab', buildMlLab], ['anomalySim', buildAnomalySim], ['chainSim', buildChainSim], ['monitorSim', buildMonitorSim], ['caseSim', buildCaseSim]].forEach(([id, fn]) => {
-    const r = $(id);
-    if (!r) return;
-    if (!E || !D || !XP) { falta(r); return; }
-    try { fn(r); } catch (e) { r.textContent = 'La simulación no se pudo montar: ' + e.message; r.className = 'c5s c5-err'; if (window.console) console.warn('Clase 05 · ' + id, e); }
+  // Montaje perezoso (Fase 4, OPT-05): AcademicSimulationHost construye cada simulación al visitar su
+  // diapositiva y llama a suspend al salir o al ocultar la pestaña (se detiene la reproducción; el estado se conserva).
+  const Host = window.AcademicSimulationHost;
+  // Solo el flujo de adquisición reproduce automáticamente; las demás no tienen animación propia.
+  [['acqSim', buildAcqSim, stopAll], ['mlQualityLab', buildMlLab], ['anomalySim', buildAnomalySim], ['chainSim', buildChainSim], ['monitorSim', buildMonitorSim], ['caseSim', buildCaseSim]].forEach(([id, fn, suspend]) => {
+    Host.register(id, {
+      init(r) { if (!E || !D || !XP) { falta(r); return; } fn(r); },
+      suspend: suspend ? () => suspend() : undefined
+    });
   });
   if ($('timerStart') && $('timerReset') && $('timerDisplay') && $('timerFill')) bindTimer();
-  const lab = $('acqSim');
-  const slide = lab && lab.closest ? lab.closest('.slide') : null;
-  if (slide && window.MutationObserver) new MutationObserver(() => { if (slide.getAttribute('aria-hidden') === 'true' || !slide.classList.contains('active')) stopAll(); }).observe(slide, { attributes: true, attributeFilter: ['aria-hidden', 'class'] });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
 }
 bind();
 

@@ -1168,18 +1168,17 @@ function stopAll() { STOPS.forEach(f => f()); }
 
 function bind() {
   const mensajeFalta = r => { r.textContent = 'No se pudo cargar el motor de cálculo de la Clase 04 (integracion-motor.js o datos.js).'; r.className = 'c4s c4-err'; };
-  [['joinSim', buildJoinSim], ['integrationLab', buildIntegrationLab], ['archSim', buildArchSim], ['starSim', buildStarSim], ['aggLab', buildAggLab], ['kmeansSim', buildKmeansSim], ['treeSim', buildTreeSim]].forEach(([id, fn]) => {
-    const r = $(id);
-    if (!r) return;
-    if (!C || !D) { mensajeFalta(r); return; }
-    try { fn(r); } catch (e) { r.textContent = 'La simulación no se pudo montar: ' + e.message; r.className = 'c4s c4-err'; if (window.console) console.warn('Clase 04 · ' + id, e); }
+  // Montaje perezoso (Fase 4, OPT-05): AcademicSimulationHost construye cada simulación al visitar su
+  // diapositiva y llama a suspend al salir o al ocultar la pestaña (se detiene la reproducción; el estado se conserva).
+  const Host = window.AcademicSimulationHost;
+  // Solo el laboratorio de integración reproduce automáticamente; las demás no tienen animación propia.
+  [['joinSim', buildJoinSim], ['integrationLab', buildIntegrationLab, stopAll], ['archSim', buildArchSim], ['starSim', buildStarSim], ['aggLab', buildAggLab], ['kmeansSim', buildKmeansSim], ['treeSim', buildTreeSim]].forEach(([id, fn, suspend]) => {
+    Host.register(id, {
+      init(r) { if (!C || !D) { mensajeFalta(r); return; } fn(r); },
+      suspend: suspend ? () => suspend() : undefined
+    });
   });
   if ($('timerStart') && $('timerReset') && $('timerDisplay') && $('timerFill')) bindTimer();
-  // La reproducción automática se detiene al ocultarse la diapositiva o la pestaña.
-  const lab = $('integrationLab');
-  const slide = lab && lab.closest ? lab.closest('.slide') : null;
-  if (slide && window.MutationObserver) new MutationObserver(() => { if (slide.getAttribute('aria-hidden') === 'true' || !slide.classList.contains('active')) stopAll(); }).observe(slide, { attributes: true, attributeFilter: ['aria-hidden', 'class'] });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
 }
 bind();
 

@@ -205,3 +205,6 @@ body > .dialog#notes > .modal.expansion-panel { display: flex; flex-direction: c
 .study-hint button:first-of-type { border-color: #66d9ef; }
 .study-hint button:focus-visible { outline: 3px solid #66d9ef; outline-offset: 2px; }
 .study-open .study-hint { display: none; }
+/* Error visible de una simulación (ciclo de vida, OPT-05): forma (borde y rótulo) además de color. */
+.sim-error{margin:12px;padding:12px 16px;border:2px solid var(--red,#ff8088);border-left-width:8px;border-radius:8px;background:#1f0d10;color:var(--white,#f5f7fa);font-size:16px;line-height:1.4}
+.sim-error::before{content:'Error · ';font-weight:700;color:var(--red,#ff8088)}
