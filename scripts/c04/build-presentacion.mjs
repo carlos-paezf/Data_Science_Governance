@@ -289,11 +289,13 @@ ${out}
 <script>
 const deck = AcademicDeck.mount({ classLabel: 'Clase 04' });
 </script>
+<script src="../../shared/presentation/simulations.js"></script>
 <script src="datos.js"></script>
 <script src="integracion-motor.js"></script>
 <script src="simulaciones.js"></script>
 <script>
 deck.onChange(() => { if (window.AcademicSimulations && AcademicSimulations.stop) AcademicSimulations.stop(); });
+AcademicSimulationHost.connect(deck);
 AcademicPresentation.mount({ classId: '04', deck });
 </script>
 </body></html>

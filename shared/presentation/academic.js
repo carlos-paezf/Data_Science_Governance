@@ -16,6 +16,15 @@
   const pad = n => String(n).padStart(2, '0');
   const SECTIONS = [['fundamentos', 'Fundamentos'], ['aplicacion', 'Aplicación'], ['repaso', 'Repaso']];
 
+  /** Milisegundos hasta que cambie el valor mostrado por formatTime (segundos truncados hacia cero).
+   *  En un múltiplo exacto de 1000 (p. ej. al iniciar en 90:00) el texto cambia 1 ms después (89:59), y en 0 pasa
+   *  a «−00:00»: se devuelve 1 para no saltarse ese segundo (revisión adversarial M1). */
+  function msToNextChange(ms) {
+    if (ms > 0) return ms % 1000 || 1;
+    if (ms === 0) return 1;
+    return 1000 - (Math.abs(ms) % 1000);
+  }
+
   function formatTime(ms) {
     const negative = ms < 0;
     const seconds = Math.floor(Math.abs(ms) / 1000);
@@ -65,17 +74,45 @@
     hudTopic.setAttribute('aria-label', 'Contadores de clase (T)');
     hud.append(hudPresentation, hudTopic);
     deck.stage.append(hud);
+    // Nodos persistentes del HUD: se reescriben solo cuando cambia el texto mostrado (OPT-06).
+    const hudParts = [hudPresentation, hudTopic].map(button => {
+      const small = el('small');
+      const text = document.createTextNode('');
+      button.append(small, text);
+      return { button, small, text };
+    });
+    const setText = (node, value) => { if (node.textContent !== value) node.textContent = value; };
     const drawers = new Set();
+    const visibleTimers = new Set(); // contadores mostrados en el diálogo, además de los del HUD
+    let refreshHandle = null;
     function drawHud() {
-      [[presentationTimer, hudPresentation, 'PRESENTACIÓN'], [topicTimers.get(activeTopic), hudTopic, topics.get(activeTopic).name.toUpperCase()]].forEach(([timer, button, label]) => {
+      [[presentationTimer, 'PRESENTACIÓN'], [topicTimers.get(activeTopic), topics.get(activeTopic).name.toUpperCase()]].forEach(([timer, label], i) => {
         const ms = timer.remaining();
-        button.replaceChildren(el('small', label), document.createTextNode(formatTime(ms)));
-        button.classList.toggle('overtime', ms < 0);
+        const part = hudParts[i];
+        setText(part.small, label);
+        setText(part.text, formatTime(ms));
+        part.button.classList.toggle('overtime', ms < 0);
       });
       drawers.forEach(draw => draw());
     }
-    setInterval(drawHud, 250);
-    document.addEventListener('visibilitychange', drawHud);
+    /*
+     * Representación eficiente: sin refresco periódico. Si algún contador visible está en marcha y la pestaña
+     * está visible, se programa un único temporizador hasta el siguiente cambio de segundo. Ocultar la
+     * pestaña solo suspende la representación: el tiempo académico sigue calculándose desde el reloj real
+     * (AcademicTimer) y se reconcilia al volver.
+     */
+    function refresh() {
+      drawHud();
+      clearTimeout(refreshHandle);
+      refreshHandle = null;
+      if (document.hidden) return;
+      const shown = [presentationTimer, topicTimers.get(activeTopic), ...visibleTimers];
+      const running = shown.filter(t => t.snapshot().running);
+      if (!running.length) return;
+      const delay = Math.min(...running.map(t => msToNextChange(t.remaining())));
+      refreshHandle = setTimeout(refresh, delay + 5);
+    }
+    document.addEventListener('visibilitychange', refresh);
 
     const timerDialog = deck.createDialog({ id: 'timerDialog', label: 'Contadores de clase', className: 'timer-panel' });
     function timerRow(label, timer, hint) {
@@ -101,16 +138,17 @@
         display.classList.toggle('overtime', ms < 0);
         start.textContent = timer.snapshot().running ? 'Pausar' : (timer.remaining() === timer.state.durationMs ? 'Iniciar' : 'Continuar');
       };
-      start.onclick = () => { timer.snapshot().running ? timer.pause() : timer.start(); drawHud(); };
-      reset.onclick = () => { timer.reset(); drawHud(); };
+      start.onclick = () => { timer.snapshot().running ? timer.pause() : timer.start(); refresh(); };
+      reset.onclick = () => { timer.reset(); refresh(); };
       apply.onclick = () => {
         const minutes = Number(input.value);
         if (!Number.isInteger(minutes) || minutes < 1 || minutes > 240) { error.textContent = 'Introduce un número entero entre 1 y 240.'; return; }
         error.textContent = '';
         timer.reset(minutes * 60000);
-        drawHud();
+        refresh();
       };
       drawers.add(draw);
+      visibleTimers.add(timer);
       draw();
       actions.append(start, reset);
       config.append(label2, input, apply);
@@ -120,6 +158,7 @@
     }
     function openTimers() {
       drawers.clear();
+      visibleTimers.clear();
       const head = el('div', null, 'modal-head');
       const close = el('button', 'Cerrar ✕');
       close.type = 'button';
@@ -130,7 +169,8 @@
         timerRow('Presentación', presentationTimer, `Presupuesto total de ${data.presentationMinutes} min.${data.session ? ` Sesión de ${Object.values(data.session).reduce((a, b) => a + b, 0)} min: ${data.session.ingreso} de ingreso, ${data.session.contenido} de contenido, ${data.session.pausa} de pausa, ${data.session.contingencia} de contingencia y ${data.session.cierre} de cierre.` : ''} El valor negativo indica tiempo excedido.`),
         timerRow(`Tema: ${topics.get(activeTopic).name}`, topicTimers.get(activeTopic), 'Cada tema conserva su propio contador; se pausa al pasar a otro tema.')
       );
-      deck.openDialog(timerDialog.dialog, { initialFocus: close, returnFocus: hudPresentation, onClose: () => drawers.clear() });
+      deck.openDialog(timerDialog.dialog, { initialFocus: close, returnFocus: hudPresentation, onClose: () => { drawers.clear(); visibleTimers.clear(); refresh(); } });
+      refresh();
     }
     hudPresentation.onclick = hudTopic.onclick = openTimers;
     deck.shortcut('t', openTimers);
@@ -141,7 +181,7 @@
         topicTimers.get(activeTopic).pause();
         activeTopic = next;
       }
-      drawHud();
+      refresh();
       syncUrl();
     });
 
@@ -513,7 +553,7 @@
     if (progress.recovered()) deck.toast('Se descartó un registro de progreso dañado; se inicia un progreso nuevo.');
     restoring = false;
     syncUrl();
-    drawHud();
+    refresh();
 
     /* Sugerencia discreta en pantallas pequeñas: la presentación 16:9 se reduce mucho en un teléfono.
        Solo se ofrece el modo Estudio; nunca se cambia de modo sin que la persona lo pida. */

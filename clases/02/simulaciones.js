@@ -632,7 +632,10 @@ function fillStatic() {
 
 /* ───────────────────────── Montaje ───────────────────────── */
 
-function bind() {
+/* Montaje perezoso (Fase 4, OPT-05): cada simulación se construye al visitar su diapositiva
+   (AcademicSimulationHost) y se suspende al salir; el estado (paso, operación, respuestas) se conserva. */
+
+function bindEE() {
   // ETL vs. ELT
   $('eeRun').onclick = () => {
     if (eeTimer !== null) { eeStop(); return; }
@@ -645,12 +648,16 @@ function bind() {
   $('eeBack').onclick = () => { eeStop(); eeGo(eeStep - 1); };
   $('eeReset').onclick = () => { eeStop(); eeGo(0); };
   renderEE();
+}
+function bindLab() {
   // Laboratorio
   $('labNext').onclick = () => labGo(labStep + 1);
   $('labPrev').onclick = () => labGo(labStep - 1);
   $('labAll').onclick = () => labGo(LAST);
   $('labReset').onclick = () => labGo(0);
   renderLab();
+}
+function bindQuery() {
   // Consultas
   Q_OPS.forEach(([id, name]) => {
     const b = document.createElement('button');
@@ -659,6 +666,8 @@ function bind() {
     $('qOps').append(b);
   });
   setOp('select');
+}
+function bindGov() {
   // Gobernanza
   CASES.forEach((c, i) => {
     const b = document.createElement('button');
@@ -669,7 +678,14 @@ function bind() {
   $('gCheck').onclick = checkGov;
   $('gReset').onclick = () => { gAnswers[gIdx] = { decide: '', coord: '', impl: '' }; gChecked.delete(gIdx); renderGov(); };
   renderGov();
-  // Descanso
+}
+function bind() {
+  const Host = window.AcademicSimulationHost;
+  Host.register('eeSim', { init: bindEE, suspend: eeStop });
+  Host.register('labSim', { init: bindLab });
+  Host.register('querySim', { init: bindQuery });
+  Host.register('govSim', { init: bindGov });
+  // Descanso (no es una simulación costosa y sigue corriendo al cambiar de diapositiva)
   $('timerStart').onclick = () => {
     if (breakInterval !== null) { syncBreak(); stopBreak(); return; }
     if (remaining === 0) remaining = 600;

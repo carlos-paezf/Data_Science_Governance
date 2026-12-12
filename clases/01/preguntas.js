@@ -69,7 +69,7 @@ AcademicRegistry.define('01', { questions: [
     "prompt": "Un indicador de ventas resulta inexplicable porque el sistema de origen omite ciertas operaciones. Según la retroalimentación del ciclo de vida del dato, ¿qué acción es más coherente?",
     "options": [
       {
-        "text": "Volver a la adquisición para revisar fuente o contrato",
+        "text": "Volver a la adquisición para revisar la fuente o el contrato",
         "feedback": "Correcto: si el defecto nace en el origen, se gestiona allí o en el acuerdo de adquisición, y el ciclo retroalimenta esa etapa."
       },
       {
@@ -127,15 +127,15 @@ AcademicRegistry.define('01', { questions: [
     "prompt": "La tabla `facturas` tiene una fila por factura y un cliente puede tener tres. Para medir la tasa de clientes que abandonan en un periodo, ¿cuál es la unidad de análisis adecuada?",
     "options": [
       {
-        "text": "Cada factura, porque es la fila disponible",
+        "text": "Cada factura emitida, porque es la fila disponible",
         "feedback": "Contar facturas produciría una tasa de facturas y un cliente con tres facturas pesaría tres veces."
       },
       {
-        "text": "Cada transacción de pago registrada",
+        "text": "Cada transacción de pago registrada en el sistema",
         "feedback": "Es una granularidad aún más fina; mezcla eventos de pago con una pregunta sobre clientes."
       },
       {
-        "text": "El cliente observado en el periodo",
+        "text": "El cliente observado durante el periodo de análisis",
         "feedback": "Correcto: la unidad debe corresponder a la pregunta y las facturas deben agregarse al cliente y al periodo."
       }
     ],
@@ -276,11 +276,11 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "La primera página no garantiza que las demás cumplan el esquema ni que la cobertura sea completa."
       },
       {
-        "text": "Seguir el cursor hasta que el contrato indique el fin",
+        "text": "Seguir el cursor hasta que el contrato indique el fin de datos",
         "feedback": "Correcto: el cursor es opaco y el contrato indica cuándo termina; registrar el avance permite reanudar y auditar."
       },
       {
-        "text": "Construir las siguientes URL incrementando un número de página",
+        "text": "Construir las siguientes URL incrementando el número de página en cada llamada",
         "feedback": "Un cursor no es un número secuencial; inventar la página siguiente puede omitir o repetir registros."
       },
       {
@@ -313,7 +313,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "El operador `>=` conserva fechas iguales o posteriores; las anteriores quedan fuera."
       },
       {
-        "text": "Solo `id` e `importe` de las ventas desde 2026-12-01",
+        "text": "Solo `id` e `importe` de las ventas desde 2026-12-01 inclusive",
         "feedback": "Correcto: `SELECT` proyecta columnas, `FROM` indica la tabla y `WHERE` filtra filas con fecha igual o posterior."
       },
       {
@@ -338,11 +338,11 @@ AcademicRegistry.define('01', { questions: [
     },
     "options": [
       {
-        "text": "Imprime `123 00123`: A infiere entero y pierde los ceros",
+        "text": "Imprime `123 00123`: A infiere entero y pierde los ceros iniciales",
         "feedback": "Correcto: sin `dtype` pandas infiere un entero; declarar `string` preserva el identificador tal como viene."
       },
       {
-        "text": "Imprime `00123 00123`: pandas conserva el texto original al leer",
+        "text": "Imprime `00123 00123`: pandas conserva el texto original al leer el archivo",
         "feedback": "Pandas infiere tipos al leer; un valor con apariencia numérica se convierte en entero y pierde los ceros iniciales."
       },
       {
@@ -454,19 +454,19 @@ AcademicRegistry.define('01', { questions: [
     "prompt": "Un lote se dispara cuando acumula seis eventos. ¿Qué le ocurre al primer evento que llega?",
     "options": [
       {
-        "text": "Se publica de inmediato, porque ya está disponible",
+        "text": "Se publica de inmediato, porque ya está disponible en el lote",
         "feedback": "Eso describe un procesamiento por evento; en un lote la publicación se retrasa hasta el disparador."
       },
       {
-        "text": "Se descarta al llegar el segundo, que lo reemplaza",
+        "text": "Se descarta al llegar el segundo, que lo reemplaza en el lote",
         "feedback": "Un lote acumula eventos; no los reemplaza ni los descarta."
       },
       {
-        "text": "Se procesa solo tras seis segundos de espera fija",
+        "text": "Se procesa solo tras seis segundos de espera fija en el búfer",
         "feedback": "El disparador es por cantidad y no por tiempo fijo; la espera real depende de cuándo llegue el sexto evento."
       },
       {
-        "text": "Espera hasta que llegue el sexto evento",
+        "text": "Espera en el búfer hasta que llegue el sexto evento del lote",
         "feedback": "Correcto: el disparador por tamaño introduce una espera antes de publicar el primer evento."
       }
     ],
@@ -789,7 +789,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "Es la participación en el total de abandonos, no la tasa; la tasa usa el total de registros del grupo."
       },
       {
-        "text": "El grupo mensual tiene la mayor tasa: 30 % frente a 10 %",
+        "text": "El grupo mensual tiene la mayor tasa: 30 % frente a 10 % del anual",
         "feedback": "Correcto: 60 / 200 = 30 % y 90 / 900 = 10 %; el denominador cambia la comparación."
       }
     ],
@@ -810,7 +810,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "La longitud no indica unidad ni unicidad; es una propiedad de formato irrelevante para el denominador."
       },
       {
-        "text": "Su unicidad y qué entidad representa cada fila",
+        "text": "Su unicidad y qué entidad representa cada fila de la tabla",
         "feedback": "Correcto: la unidad representada define el denominador y evita contar varias filas como clientes distintos."
       },
       {
@@ -872,7 +872,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "`isna()` no interpreta espacios; ese 1 es el conteo de `tenure`, no de esta columna."
       },
       {
-        "text": "Imprime 0: el espacio y `abc` son cadenas no nulas",
+        "text": "Imprime 0: el espacio y `abc` son cadenas no nulas para pandas",
         "feedback": "Correcto: `isna()` solo reconoce NaN o None; un espacio o un texto inesperado requieren reglas adicionales."
       },
       {
@@ -1120,7 +1120,7 @@ AcademicRegistry.define('01', { questions: [
     "prompt": "Antes de modificar el CSV de la Actividad 1.1, ¿qué secuencia de trabajo es más defendible?",
     "options": [
       {
-        "text": "Conservar la entrada, diagnosticar, tratar una copia y revalidar",
+        "text": "Conservar la entrada, diagnosticar, tratar una copia y revalidar el resultado",
         "feedback": "Correcto: separa el diagnóstico de la limpieza y deja evidencia del impacto de cada tratamiento."
       },
       {
@@ -1190,7 +1190,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "Concluir sobre la fiabilidad sin evidencia salta del síntoma a una decisión de fuente."
       },
       {
-        "text": "Filtros, corte temporal y permisos de la extracción",
+        "text": "Filtros, corte temporal y permisos aplicados en la extracción",
         "feedback": "Correcto: el defecto puede estar en la extracción, y la evidencia de adquisición permite localizarlo."
       }
     ],
@@ -1207,7 +1207,7 @@ AcademicRegistry.define('01', { questions: [
     "prompt": "En el proyecto de abandono de clientes, el equipo debe definir quién autoriza el uso del cargo mensual y por cuánto tiempo. ¿Qué perspectiva responde esa pregunta?",
     "options": [
       {
-        "text": "Gobernanza de datos: quién decide y con qué reglas",
+        "text": "Gobernanza de datos: quién decide y con qué reglas se usan",
         "feedback": "Correcto: autorizar el uso y fijar plazos y responsabilidades es una decisión de gobernanza."
       },
       {
@@ -1236,7 +1236,7 @@ AcademicRegistry.define('01', { questions: [
     "prompt": "Se recibe un archivo de clientes donde cada registro trae `id`, `cargo` y una lista variable de `servicios`, y solo algunos incluyen un objeto `contrato`. ¿Cómo se clasifican estos datos?",
     "options": [
       {
-        "text": "Estructurados, porque todos los registros comparten un campo `id`",
+        "text": "Estructurados, porque todos los registros comparten un campo `id` común",
         "feedback": "Un campo común no basta: las listas y los objetos opcionales no encajan en columnas fijas con tipos propios de una tabla."
       },
       {
@@ -1244,7 +1244,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "No estar en una tabla no implica ausencia de estructura: las claves y la jerarquía son explícitas y se pueden validar."
       },
       {
-        "text": "Semiestructurados: claves y jerarquía explícitas",
+        "text": "Semiestructurados: claves y jerarquía explícitas, campos opcionales",
         "feedback": "Correcto: la organización está dada por claves y anidamiento, y admite campos que no aparecen en todos los registros."
       },
       {
@@ -1306,7 +1306,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "El formato no dice de qué sistema proviene el dato ni si las fuentes son independientes."
       },
       {
-        "text": "Revisar linaje y trazabilidad y contrastar con otra fuente",
+        "text": "Revisar el linaje y la trazabilidad y contrastar con otra fuente",
         "feedback": "Correcto: el linaje muestra las dependencias y la trazabilidad deja evidencia de la extracción; la confirmación exige una fuente distinta."
       }
     ],
@@ -1443,7 +1443,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "Invierte el orden: la revisión de tipos y columnas es estructural y la de claves entre tablas es de relaciones."
       },
       {
-        "text": "Estructural, de contenido y de relaciones",
+        "text": "Estructural, de contenido y de relaciones entre tablas",
         "feedback": "Correcto: primero la forma, luego los valores de cada columna y al final los vínculos entre tablas."
       },
       {
@@ -1468,7 +1468,7 @@ AcademicRegistry.define('01', { questions: [
     "prompt": "Con ventanas fijas de 5 s, E03 ocurre en el segundo 6 y es el mayor tiempo de evento visto. E04 ocurrió en el 4 y llega en el 8. Con retraso permitido de 1 s, ¿qué ocurre con E04?",
     "options": [
       {
-        "text": "La marca vale 5, la ventana [0, 5) ya cerró y E04 es tardío",
+        "text": "La marca vale 5, la ventana [0, 5) ya cerró y E04 se considera tardío",
         "feedback": "Correcto: 6 − 1 = 5 alcanza el límite superior de la ventana, así que E04 llega después del cierre."
       },
       {
@@ -1555,7 +1555,7 @@ AcademicRegistry.define('01', { questions: [
     "prompt": "Se quiere agrupar las interacciones de un cliente en la app hasta que pasen 15 minutos sin actividad. ¿Qué tipo de ventana corresponde?",
     "options": [
       {
-        "text": "Fija, porque agrupa en bloques consecutivos de 15 minutos",
+        "text": "Fija, porque agrupa en bloques consecutivos de 15 minutos de duración",
         "feedback": "La ventana fija usa intervalos regulares sin solapamiento; no se cierra por inactividad."
       },
       {
@@ -1563,11 +1563,11 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "La deslizante se define por duración y paso, no por periodos sin actividad."
       },
       {
-        "text": "Ninguna, porque un flujo no admite agregaciones por tiempo",
+        "text": "Ninguna, porque un flujo no admite agregaciones por tiempo de ningún tipo",
         "feedback": "Las ventanas existen justamente para agregar en un flujo sin total final."
       },
       {
-        "text": "De sesión: se cierra tras un periodo de inactividad",
+        "text": "De sesión: se cierra tras un periodo de inactividad del cliente",
         "feedback": "Correcto: agrupa actividad separada por inactividad, y cada sesión puede durar distinto."
       }
     ],

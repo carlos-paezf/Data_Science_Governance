@@ -11,7 +11,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "Un reporte afirma «la calidad del lote es 87 %». ¿Qué falta para que esa cifra permita decidir?",
     "options": [
       {
-        "text": "Un gráfico de barras que compare la cifra con el mes anterior y con la meta anual",
+        "text": "Un gráfico de barras que compare la cifra con el mes anterior y con la meta anual de la institución",
         "feedback": "Comparar en el tiempo ayuda, pero sigue sin decir qué regla se midió ni sobre cuántos registros."
       },
       {
@@ -52,7 +52,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Imputar cambia el indicador sin aportar información real."
       },
       {
-        "text": "Aislar filas cambió el denominador; se informa con conteos 98/104 y 75/80",
+        "text": "Aislar filas cambió el denominador, por lo que se informa con conteos 98/104 y 75/80",
         "feedback": "Correcto: el reporte antes/después debe mostrar conteos y explicar el cambio de población."
       }
     ],
@@ -164,7 +164,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Según el libro (p. 56), la calidad depende del uso para un propósito específico."
       },
       {
-        "text": "Que la calidad depende del uso: sirve para contar clientes, pero no para contactarlos",
+        "text": "Que la calidad depende del uso del dato: sirve para contar clientes, pero no para contactarlos",
         "feedback": "Correcto: el propósito determina qué atributos importan y cuánto defecto se tolera."
       }
     ],
@@ -181,19 +181,19 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "¿Qué describe mejor la integridad de datos, según el glosario del libro y la elaboración de la clase?",
     "options": [
       {
-        "text": "Que cada valor coincida con la realidad que describe, comprobado contra una fuente verificable",
+        "text": "Que cada valor coincida con la realidad que describe, comprobado contra una fuente verificable y externa al lote",
         "feedback": "Eso describe la exactitud, no la integridad."
       },
       {
-        "text": "Datos no alterados indebidamente, completos y confiables en el tiempo (glosario); la clase añade su coherencia con las restricciones",
+        "text": "Datos no alterados indebidamente, completos y confiables en el tiempo (glosario); la clase añade coherencia con las restricciones",
         "feedback": "Correcto: lo primero es la definición del glosario (p. 95); «coherencia con las restricciones» es la elaboración de la clase."
       },
       {
-        "text": "Que los datos estén disponibles en el momento en que la decisión los necesita para actuar",
+        "text": "Que los datos estén disponibles en el momento en que la decisión los necesita para actuar, sin demoras de acceso",
         "feedback": "Eso se acerca a la oportunidad, otra dimensión."
       },
       {
-        "text": "Que los datos ocupen poco espacio y se consulten con rapidez en cualquier herramienta",
+        "text": "Que los datos ocupen poco espacio y se consulten con rapidez en cualquier herramienta o sistema de la organización",
         "feedback": "El almacenamiento y el rendimiento son otra cuestión."
       }
     ],
@@ -243,7 +243,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Limpiar cambia valores; esta regla solo marca."
       },
       {
-        "text": "Validar: comprueba el dato contra una regla y marca lo que incumple sin modificarlo",
+        "text": "Validar: comprueba cada dato contra una regla definida y marca lo que incumple sin modificarlo",
         "feedback": "Correcto: la validación detecta y clasifica; no corrige ni calcula indicadores."
       },
       {
@@ -276,7 +276,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Con el reemplazo previo, la cadena vacía pasa a ser faltante; sin él se obtendría 99."
       },
       {
-        "text": "104 / 104: todas las columnas obligatorias existen en el DataFrame y tienen celda",
+        "text": "104 / 104: todas las columnas obligatorias existen en el DataFrame y tienen celda en cada fila",
         "feedback": "Existir la celda no equivale a tener valor; los nulos no se cuentan como presentes."
       },
       {
@@ -301,7 +301,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "En el lote, el correo de C03 llega como cadena vacía y el de C06 como nulo; los demás 11 de 13 correos tienen texto. ¿Cuál es la completitud de la columna email?",
     "options": [
       {
-        "text": "11/13 = 84,6 %: la cadena vacía cuenta como faltante igual que el nulo",
+        "text": "11/13 = 84,6 %: la cadena vacía cuenta como faltante igual que el nulo en email",
         "feedback": "Correcto: los dos casos son datos ausentes para efectos de la regla."
       },
       {
@@ -338,7 +338,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Es un faltante: defecto de completitud."
       },
       {
-        "text": "C11: tenure 24 y TotalCharges 45.00, menor que su MonthlyCharges de 80.00",
+        "text": "C11: tenure 24 y TotalCharges 45.00, que resulta menor que su MonthlyCharges de 80.00",
         "feedback": "Correcto: con 24 meses de antigüedad el total acumulado no puede ser menor que un solo cargo mensual."
       },
       {
@@ -446,7 +446,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "Según el libro, exactitud, completitud y consistencia son las dimensiones más comúnmente aceptadas. ¿Qué papel tienen la validez, la unicidad y la oportunidad en la clase?",
     "options": [
       {
-        "text": "Son ampliación de literatura externa: dimensiones adicionales que se rotulan como tales",
+        "text": "Son ampliación de literatura externa: dimensiones adicionales que se presentan rotuladas como tales",
         "feedback": "Correcto: el libro aclara que las tres no son las únicas y la clase añade esas como complemento."
       },
       {
@@ -479,7 +479,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "No es verificable: no dice qué comprobar ni cómo decidir."
       },
       {
-        "text": "El correo electrónico debería estar bien escrito casi siempre, según el criterio de cada analista",
+        "text": "El correo electrónico debería estar bien escrito casi siempre, según el criterio de cada analista del equipo",
         "feedback": "Depende de una apreciación; no define cuándo se incumple."
       },
       {
@@ -504,7 +504,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "En el lote hay 98 celdas obligatorias presentes y 95 de ellas son válidas. ¿Cuál es el indicador de validez y su denominador?",
     "options": [
       {
-        "text": "96,9 %: 95 válidas entre las 98 celdas presentes",
+        "text": "96,9 %: 95 válidas entre las 98 celdas presentes, sin contar las 6 ausentes",
         "feedback": "Correcto: los faltantes ya se penalizan en completitud y no entran en el denominador de validez."
       },
       {
@@ -562,7 +562,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "Tras la remediación, la consistencia pasa de 8/9 = 88,9 % a 7/8 = 87,5 %. C11 sigue incumpliendo y no se tocó. ¿Por qué baja el indicador?",
     "options": [
       {
-        "text": "Porque las correcciones de C04, C06 y C10 introdujeron nuevas contradicciones entre atributos",
+        "text": "Porque las correcciones de C04, C06 y C10 introdujeron nuevas contradicciones entre atributos del lote",
         "feedback": "Esas correcciones no afectan tenure ni TotalCharges."
       },
       {
@@ -657,7 +657,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Correcto: la unicidad mide repetición, y el conflicto de datos impide elegir sin evidencia."
       },
       {
-        "text": "84,6 %, porque ambas filas de C07 se cuentan como repetidas aunque sea una sola entidad",
+        "text": "84,6 %, porque ambas filas de C07 se cuentan como repetidas aunque sea una sola entidad en el lote",
         "feedback": "Hay 12 claves distintas, no 11; la entidad C07 cuenta una vez en el numerador."
       },
       {
@@ -686,7 +686,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Son faltantes; la validez solo evalúa las celdas presentes."
       },
       {
-        "text": "C09 email sin @, C10 Contract «Three year» y C12 TotalCharges «1O5.20»",
+        "text": "C09 email sin @, C10 Contract «Three year» y C12 TotalCharges «1O5.20», que incumplen la regla",
         "feedback": "Correcto: formato de correo, catálogo de contrato y tipo numérico."
       },
       {
@@ -765,7 +765,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "Al diseñar un Quality Gate, una regla recibe un lote sin registros evaluables (0 evaluados, 0 conformes). ¿Qué estado debe devolver?",
     "options": [
       {
-        "text": "SIN_DATOS: el indicador no se puede calcular (0/0) y debe informarse como tal",
+        "text": "SIN_DATOS: el indicador no se puede calcular (0/0) y así debe informarse en el reporte",
         "feedback": "Correcto: ni aprueba ni falla; señala que no hay base para decidir."
       },
       {
@@ -864,7 +864,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Renombrar para esquivar la restricción oculta el conflicto de datos sin resolverlo."
       },
       {
-        "text": "No puede declararse hasta resolver el conflicto de C07, pues la clave no admite repetidos",
+        "text": "No puede declararse hasta resolver el conflicto de C07, pues la clave primaria no admite valores repetidos",
         "feedback": "Correcto: primero se resuelve con evidencia y luego se declara la restricción."
       }
     ],
@@ -897,7 +897,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Las restricciones se hacen cumplir al insertar o modificar."
       },
       {
-        "text": "F007, F008 y F009",
+        "text": "F007, F008 y F009, porque violan la clave foránea, la restricción NOT NULL y el CHECK del monto",
         "feedback": "Correcto: F007 viola la clave foránea, F008 viola NOT NULL y F009 viola el CHECK."
       }
     ],
@@ -951,7 +951,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Mezcla la clave obligatoria vacía con la referencia; se informa aparte."
       },
       {
-        "text": "7/8 = 87,5 %: se evalúan las 8 facturas con clave no nula y F008 queda fuera",
+        "text": "7/8 = 87,5 %: se evalúan las 8 facturas con clave no nula y F008 queda fuera del indicador",
         "feedback": "Correcto: la clave nula no es evaluable para la referencia."
       },
       {
@@ -976,7 +976,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "F002 factura 59,95 al cliente C02, cuyo cargo mensual es 56,95. La factura tiene clave primaria única, cliente existente y monto positivo. ¿Qué tipo de integridad se viola y cómo se trata?",
     "options": [
       {
-        "text": "Referencial: F002 apunta a un cliente inexistente, por lo que debe aislarse como huérfana",
+        "text": "Referencial: F002 apunta a un cliente inexistente, por lo que debe aislarse como huérfana de la tabla",
         "feedback": "C02 existe: F002 no es huérfana."
       },
       {
@@ -1009,7 +1009,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "No hay una clave foránea involucrada."
       },
       {
-        "text": "De dominio: el valor está fuera del rango o del catálogo permitido para su columna",
+        "text": "De dominio: el valor está fuera del rango o del catálogo permitido para su columna en la tabla",
         "feedback": "Correcto: se resuelve con una restricción CHECK o un catálogo."
       },
       {
@@ -1067,7 +1067,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Existe el valor verdadero; imputar la media sería peor."
       },
       {
-        "text": "Corregir a 45.30 y registrar el cambio con la evidencia del contrato",
+        "text": "Corregir a 45.30 y registrar el cambio, la regla aplicada y la evidencia del contrato",
         "feedback": "Correcto: hay una fuente verificada que respalda el valor correcto."
       },
       {
@@ -1162,7 +1162,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Esa unifica fechas; aquí se unifican etiquetas de estado."
       },
       {
-        "text": "Normalización de valores: unifica formas distintas de escribir lo mismo",
+        "text": "Normalización de valores: unifica formas distintas de escribir un mismo valor en la columna",
         "feedback": "Correcto: es la que menciona el libro (p. 58)."
       }
     ],
@@ -1187,7 +1187,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Eso es dividir por el máximo, no un escalado min-max."
       },
       {
-        "text": "0,16: queda en una escala de 0 a 1, pero el dato no ha mejorado su calidad",
+        "text": "0,16: queda en una escala de 0 a 1, pero el dato no ha mejorado su calidad por escalarse",
         "feedback": "Correcto: (29,85 − 20,25) / (80,00 − 20,25) ≈ 0,16; es un cambio de escala."
       },
       {
@@ -1212,7 +1212,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "En un pipeline de validación, una regla marca a C09 por su correo sin @. ¿Qué debe quedar en el registro de excepciones?",
     "options": [
       {
-        "text": "Identificador, regla, valor observado, decisión y responsable, sin alterar el original",
+        "text": "Identificador, regla, valor observado, decisión y responsable, sin alterar el dato original",
         "feedback": "Correcto: permite auditar y repetir el proceso."
       },
       {
@@ -1270,7 +1270,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "En el reporte, la completitud pasa de 98/104 = 94,2 % antes a 75/80 = 93,8 % después, y no se imputó ningún dato. ¿Cómo se explica el cambio?",
     "options": [
       {
-        "text": "Se borraron correos válidos durante la remediación, por lo que bajaron las celdas presentes",
+        "text": "Se borraron correos válidos durante la remediación, por lo que bajaron las celdas presentes del lote",
         "feedback": "No se borraron correos: las celdas presentes bajan porque salen filas completas."
       },
       {
@@ -1299,7 +1299,7 @@ AcademicRegistry.define('03', { questions: [
     "prompt": "En el lote S5 llegaron 172 correos presentes entre 215 registros, con umbral de completitud de 95 %. ¿Cuál es el indicador y el estado?",
     "options": [
       {
-        "text": "80,0 %: está por debajo del umbral de 95 %, por lo que el lote incumple",
+        "text": "80,0 %: está por debajo del umbral de 95 %, por lo que el lote incumple el indicador",
         "feedback": "Correcto: 172/215 = 0,80."
       },
       {
@@ -1336,7 +1336,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "El promedio no sustituye la comparación de cada regla."
       },
       {
-        "text": "Solo la integridad referencial, porque cualquier valor distinto de 100 % es un incumplimiento",
+        "text": "Solo la integridad referencial, porque cualquier valor distinto de 100 % es un incumplimiento del lote",
         "feedback": "El umbral de la regla en el monitoreo es 99,0 %, no 100 %."
       },
       {
@@ -1365,7 +1365,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Correcto: la coincidencia temporal por sí sola no prueba la causa."
       },
       {
-        "text": "Atribuirla a que los clientes dejaron de dar su correo, porque es la explicación más simple",
+        "text": "Atribuirla a que los clientes dejaron de dar su correo, porque es la explicación más simple de las posibles",
         "feedback": "Es otra hipótesis sin evidencia."
       },
       {
@@ -1419,7 +1419,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Un monitoreo continuo no se detiene tras dos lotes."
       },
       {
-        "text": "Que la acción fue inútil, porque el indicador no volvió al 100 % que tenía antes de la incidencia",
+        "text": "Que la acción fue inútil, porque el indicador no volvió al 100 % que tenía antes de la incidencia inicial",
         "feedback": "El valor previo era 98 %; el umbral es 95 %, no 100 %."
       },
       {
@@ -1452,7 +1452,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Correcto: es una orientación sobre cómo plantear el diagnóstico, no una solución."
       },
       {
-        "text": "Agrega un criterio nuevo de umbrales a la rúbrica que se aplica en la entrega de la actividad",
+        "text": "Agrega un criterio nuevo de umbrales a la rúbrica que se aplica en la entrega final de la actividad",
         "feedback": "La clase no modifica la rúbrica."
       },
       {
@@ -1506,7 +1506,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Sin referencia, la ausencia de discrepancias no demuestra nada."
       },
       {
-        "text": "Nada, porque sin una fuente de referencia toda mención a la exactitud debe omitirse del diagnóstico",
+        "text": "Nada, porque sin una fuente de referencia toda mención a la exactitud debe omitirse del diagnóstico de calidad",
         "feedback": "Se puede informar la limitación y usar métodos estadísticos como señal."
       },
       {

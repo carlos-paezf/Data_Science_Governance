@@ -12,7 +12,7 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "La Clase 03 midió la calidad de un lote. En la Clase 04 se combinan varias fuentes. ¿Qué pregunta nueva aparece al combinarlas?",
     "options": [
       {
-        "text": "¿Cuál es el color de gráfico más adecuado para presentar la tabla final a la dirección?",
+        "text": "¿Cuál es el color de gráfico más adecuado para presentar la tabla final a la dirección del área comercial?",
         "feedback": "La presentación visual llega después; antes hay que decidir si las filas se pueden combinar."
       },
       {
@@ -24,7 +24,7 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Las reglas de calidad no se eliminan: se aplican a cada fuente y a la tabla integrada."
       },
       {
-        "text": "¿Qué lenguaje de programación debe usarse, si la integración depende solo de la herramienta?",
+        "text": "¿Qué lenguaje de programación debe usarse, si la integración depende solo de la herramienta que ya conoce el equipo?",
         "feedback": "La herramienta no resuelve por sí sola la identidad de la entidad ni el grano."
       }
     ],
@@ -74,7 +74,7 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Correcto: validar cada fuente no garantiza que las claves sean compatibles entre ellas."
       },
       {
-        "text": "Nada: dos fuentes validadas siempre producen una tabla integrada válida y completa",
+        "text": "Nada: dos fuentes validadas siempre producen una tabla integrada válida, completa y sin duplicados",
         "feedback": "La validez de cada fuente no implica compatibilidad entre ellas."
       },
       {
@@ -343,7 +343,7 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Eso no corresponde al CROSS JOIN."
       },
       {
-        "text": "7 filas, porque agrega las filas sin pareja de ambos lados de la unión",
+        "text": "7 filas, porque agrega las filas sin pareja de ambos lados y las cuenta una sola vez en la unión",
         "feedback": "Esa cifra corresponde a un FULL OUTER JOIN."
       }
     ],
@@ -389,19 +389,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Se unen 4 facturas con 3 promociones por plan (P3 tiene dos promociones). La suma de valor pasa de 505 600 a 805 500 tras el INNER JOIN. ¿Qué ocurrió y cómo se previene?",
     "options": [
       {
-        "text": "Aumentaron los precios de lista; se previene congelando la tabla de planes",
+        "text": "Aumentaron los precios de lista del plan P3; se previene congelando la tabla de planes antes de cada corte",
         "feedback": "Los precios no cambiaron: aumentaron las filas."
       },
       {
-        "text": "El motor sumó las promociones al valor; se previene usando LEFT JOIN siempre",
+        "text": "El motor sumó las promociones al valor de cada factura; se previene usando LEFT JOIN en todas las uniones",
         "feedback": "LEFT JOIN no evita la expansión de filas en una relación N:M."
       },
       {
-        "text": "Cada factura de P3 se repitió una vez por promoción; se previene verificando la cardinalidad y el grano antes de sumar",
+        "text": "Cada factura de P3 se repitió por promoción; se previene verificando la cardinalidad y el grano antes de sumar",
         "feedback": "Correcto: en una relación N:M las filas se expanden y las métricas se duplican."
       },
       {
-        "text": "Es un error de redondeo; se previene exportando los datos a una hoja de cálculo",
+        "text": "Es un error de redondeo en la suma; se previene exportando los datos a una hoja de cálculo para revisarlos",
         "feedback": "No es redondeo: es una repetición de filas."
       }
     ],
@@ -509,19 +509,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "¿Por qué conviene separar el sistema transaccional (OLTP) del analítico (OLAP) al consultar históricos pesados?",
     "options": [
       {
-        "text": "Porque OLTP no admite SQL y solo OLAP lo permite",
+        "text": "Porque OLTP no admite SQL y solo OLAP lo permite, por lo que las consultas deben moverse a otro sistema",
         "feedback": "Ambos pueden usar SQL; la diferencia es la carga de trabajo."
       },
       {
-        "text": "Porque OLAP almacena menos datos y por eso resulta más barato",
+        "text": "Porque OLAP almacena menos datos que el sistema transaccional y por eso resulta más barato de operar",
         "feedback": "OLAP suele conservar más historia, no menos."
       },
       {
-        "text": "Porque OLTP elimina el historial automáticamente cada noche",
+        "text": "Porque OLTP elimina el historial automáticamente cada noche y deja sin datos a las consultas analíticas",
         "feedback": "No es una propiedad de OLTP: depende del diseño."
       },
       {
-        "text": "Las consultas analíticas recorren muchas filas y pueden degradar las operaciones diarias del sistema transaccional",
+        "text": "Las consultas analíticas recorren muchas filas y pueden degradar la operación diaria del sistema transaccional",
         "feedback": "Correcto: cargas distintas, con requisitos de desempeño y de modelado distintos."
       }
     ],
@@ -654,11 +654,11 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Para elegir una arquitectura analítica en un escenario real, ¿qué criterio es más defendible?",
     "options": [
       {
-        "text": "Elegir siempre la arquitectura más reciente, porque reemplaza a las anteriores",
+        "text": "Elegir siempre la arquitectura más reciente del mercado, porque reemplaza a las anteriores en todo uso",
         "feedback": "Ninguna arquitectura es universalmente superior."
       },
       {
-        "text": "Elegir siempre el data warehouse, porque ya es conocido y estable en la empresa",
+        "text": "Elegir siempre el data warehouse, porque ya es conocido y estable en la empresa desde hace años",
         "feedback": "La familiaridad no sustituye el análisis del escenario."
       },
       {
@@ -683,19 +683,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Un tablero consulta en vivo tres sistemas mediante virtualización y se vuelve lento cuando un sistema de origen se carga. ¿Cuál es la explicación más razonable?",
     "options": [
       {
-        "text": "Los datos virtualizados se duplican en un lake que termina saturándose",
+        "text": "Los datos virtualizados se duplican en un lake propio que termina saturándose con el uso del tablero",
         "feedback": "La virtualización no duplica los datos por definición."
       },
       {
-        "text": "La virtualización no copia los datos: el tiempo de respuesta depende de la disponibilidad y la carga de cada origen",
+        "text": "La virtualización no copia los datos: la respuesta depende de la disponibilidad y la carga de cada origen",
         "feedback": "Correcto: es el compromiso de la federación frente a la consolidación."
       },
       {
-        "text": "El tablero emplea un JOIN cruzado que siempre degrada cualquier servicio",
+        "text": "El tablero emplea un JOIN cruzado entre orígenes que siempre degrada cualquier servicio de la empresa",
         "feedback": "No hay evidencia de un producto cartesiano; el síntoma depende del origen."
       },
       {
-        "text": "La virtualización exige un esquema estrella previo que no se llegó a definir",
+        "text": "La virtualización exige un esquema estrella previo que no se llegó a definir en el proyecto de datos",
         "feedback": "No lo exige: el esquema estrella es una decisión de modelado."
       }
     ],
@@ -770,19 +770,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Un analista suma los promedios mensuales de cada cliente para obtener el promedio total. ¿Por qué es incorrecto y qué propiedad falta?",
     "options": [
       {
-        "text": "Es correcto: el promedio total siempre es la suma de los promedios parciales",
+        "text": "Es correcto: el promedio total siempre es la suma de los promedios parciales de cada cliente",
         "feedback": "Sumar promedios no da el promedio total."
       },
       {
-        "text": "Es incorrecto porque el promedio solo existe en pandas y no en SQL",
+        "text": "Es incorrecto porque el promedio solo existe en pandas y no en SQL ni en las herramientas de reporte",
         "feedback": "El promedio existe en ambos."
       },
       {
-        "text": "El promedio no es una medida aditiva: no se suma entre clientes; se suman medidas aditivas y se divide al final",
+        "text": "El promedio no es aditivo: no se suma entre clientes; se suman medidas aditivas y se divide al final",
         "feedback": "Correcto: se agregan sumas y conteos y luego se calcula la razón."
       },
       {
-        "text": "Es incorrecto porque la tabla de hechos no admite medidas numéricas de ningún tipo",
+        "text": "Es incorrecto porque la tabla de hechos no admite medidas numéricas ni agregaciones de ningún tipo",
         "feedback": "Las medidas numéricas son precisamente lo que guarda un hecho."
       }
     ],
@@ -799,19 +799,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "C05 figura como Empresa en el CRM y como Hogar en el ERP. En el laboratorio se conserva el valor del CRM y se documenta el conflicto. ¿Por qué es más defendible que escoger «el más probable»?",
     "options": [
       {
-        "text": "Porque se aplica una regla declarada de fuente de verdad, queda trazada y no se infiere arbitrariamente",
+        "text": "Porque se aplica una regla declarada de fuente de verdad, queda trazada y no se infiere al azar",
         "feedback": "Correcto: la regla es explícita y auditable; la inferencia arbitraria no."
       },
       {
-        "text": "Porque el CRM siempre es más exacto que cualquier otro sistema de la empresa",
+        "text": "Porque el CRM siempre es más exacto que cualquier otro sistema de la empresa y no requiere revisión",
         "feedback": "No hay una fuente universalmente más exacta: la regla es del caso."
       },
       {
-        "text": "Porque así se evita registrar el conflicto y el resultado queda más limpio",
+        "text": "Porque así se evita registrar el conflicto y el resultado queda más limpio para quien lo consulta",
         "feedback": "Ocultar el conflicto reduce la trazabilidad."
       },
       {
-        "text": "Porque el valor más largo suele ser el correcto en los segmentos de clientes",
+        "text": "Porque el valor más largo suele ser el correcto en los segmentos de clientes de cada sistema fuente",
         "feedback": "No existe esa regla; sería una invención sin evidencia."
       }
     ],
@@ -857,19 +857,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Se une cada factura con los tickets del cliente (LEFT JOIN). El total de Hogar pasa de 457 300 a 640 900 y el de Empresa no cambia. ¿Qué explica el aumento?",
     "options": [
       {
-        "text": "Los clientes de Hogar pagaron más de lo informado en el ERP durante el periodo",
+        "text": "Los clientes de Hogar pagaron más de lo informado en el ERP durante el periodo analizado en el cierre",
         "feedback": "Los pagos no cambiaron: aumentaron las filas."
       },
       {
-        "text": "El LEFT JOIN suma por sí mismo los valores de los tickets a cada factura",
+        "text": "El LEFT JOIN suma por sí mismo los valores de los tickets a cada factura de cada cliente involucrado",
         "feedback": "Los tickets no tienen valor monetario en esta suma; solo repiten filas."
       },
       {
-        "text": "Las facturas de clientes con varios tickets se repiten una vez por ticket: ya no se está al grano de factura",
+        "text": "Las facturas de clientes con varios tickets se repiten una vez por ticket: la tabla ya no está al grano de factura",
         "feedback": "Correcto: la medida valor se repite en cada ticket y se suma de más."
       },
       {
-        "text": "Es un error del promedio: bastaría con usar la mediana para corregirlo",
+        "text": "Es un error del promedio: bastaría con usar la mediana para corregirlo en todos los segmentos",
         "feedback": "No es una cuestión de estadístico sino de grano."
       }
     ],
@@ -886,19 +886,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "En el laboratorio, la validación de claves ocurre antes de integrar y no después. ¿Qué ventaja concreta tiene ese orden?",
     "options": [
       {
-        "text": "Reduce el tiempo de ejecución a cero, porque las claves ya validadas no se vuelven a leer",
+        "text": "Reduce el tiempo de ejecución a cero, porque las claves ya validadas no se vuelven a leer en ninguna etapa",
         "feedback": "El orden no se justifica por tiempo de ejecución sino por control."
       },
       {
-        "text": "Permite separar rechazados (F14, sin cliente) y pendientes (F13, cliente inexistente) antes de que contaminen la tabla integrada",
+        "text": "Separa rechazados (F14, sin cliente) y pendientes (F13, cliente inexistente) antes de contaminar la tabla integrada",
         "feedback": "Correcto: detectar huérfanos antes evita arrastrarlos y explica cada pérdida."
       },
       {
-        "text": "Garantiza que todas las facturas sean válidas, porque se corrigen sus clientes por inferencia",
+        "text": "Garantiza que todas las facturas sean válidas, porque se corrigen sus clientes por inferencia automática",
         "feedback": "Validar no corrige por inferencia: clasifica y registra."
       },
       {
-        "text": "Evita escribir el mapeo de columnas, porque se unifican los nombres de manera automática",
+        "text": "Evita escribir el mapeo de columnas, porque se unifican los nombres de manera automática en cada fuente",
         "feedback": "El mapeo de columnas sigue siendo necesario y explícito."
       }
     ],
@@ -1006,19 +1006,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Al unir las facturas con las promociones (N:M, INNER JOIN) el total pasa de 1 406 800 a 2 036 700, y Hogar baja de 457 300 a 137 700. ¿Qué diagnóstico es correcto?",
     "options": [
       {
-        "text": "Empresa se infla porque sus facturas se repiten por promoción; Hogar baja porque el plan P2 no tiene promociones y esas facturas desaparecen",
+        "text": "Empresa se infla porque sus facturas se repiten por promoción; Hogar baja porque P2 no tiene promociones y esas facturas se pierden",
         "feedback": "Correcto: coexisten duplicación de métricas y pérdida de filas por el INNER JOIN."
       },
       {
-        "text": "El total aumentó porque las promociones suman valor; Hogar baja por el descuento aplicado",
+        "text": "El total aumentó porque las promociones suman valor a cada factura; Hogar baja por el descuento aplicado en el plan",
         "feedback": "Las promociones no tienen valor en este escenario: solo repiten filas."
       },
       {
-        "text": "Todo es un error de redondeo que se corrige con más decimales",
+        "text": "Todo es un error de redondeo de la suma, que se corrige simplemente informando más decimales en el reporte",
         "feedback": "No es redondeo: cambian las filas."
       },
       {
-        "text": "La unión es correcta: un total más alto indica un mejor desempeño comercial",
+        "text": "La unión es correcta: un total más alto indica un mejor desempeño comercial en los segmentos que crecieron",
         "feedback": "Un total mayor sin causa de negocio es señal de duplicación."
       }
     ],
@@ -1064,19 +1064,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Para predecir abandono se propone usar como variable de entrada «fecha_de_baja», que solo se registra cuando el cliente ya abandonó. ¿Qué problema tiene?",
     "options": [
       {
-        "text": "Ninguno: cuanto más informativa sea una variable, mejor para el modelo",
+        "text": "Ninguno: cuanto más informativa sea una variable, mejor resulta para el modelo en cualquier etapa",
         "feedback": "Una variable posterior al evento no estaría disponible al predecir."
       },
       {
-        "text": "Solo un problema de formato: basta convertir la fecha a texto para usarla",
+        "text": "Solo un problema de formato: basta convertir la fecha a texto para poder usarla sin otros cambios",
         "feedback": "No es un problema de formato sino de disponibilidad en el momento de predecir."
       },
       {
-        "text": "Es una fuga: contiene información posterior al evento y daría un desempeño engañoso, inalcanzable en producción",
+        "text": "Es una fuga: contiene información posterior al evento y da un desempeño engañoso, inalcanzable en producción",
         "feedback": "Correcto: se usaría para predecir algo que ya ocurrió."
       },
       {
-        "text": "Es un problema de escala: se resuelve normalizando la fecha entre 0 y 1",
+        "text": "Es un problema de escala: se resuelve normalizando la fecha entre 0 y 1 antes de entrenar el modelo",
         "feedback": "Normalizar no corrige una fuga."
       }
     ],
@@ -1126,11 +1126,11 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Si se entrena con la prueba, deja de ser una evaluación independiente."
       },
       {
-        "text": "Para eliminar clientes con valores extremos antes de entrenar con los demás",
+        "text": "Para eliminar clientes con valores extremos antes de entrenar con los demás clientes de la cartera",
         "feedback": "La partición no es una limpieza de extremos."
       },
       {
-        "text": "Porque 12 clientes bastan para que el modelo alcance una exactitud del 100 %",
+        "text": "Porque 12 clientes bastan para que el modelo alcance una exactitud del 100 % en los datos nuevos",
         "feedback": "No hay tal garantía: el tamaño pequeño genera incertidumbre."
       },
       {
@@ -1238,11 +1238,11 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "El modelo tiene recall de 100 % y accuracy de 83,3 % en prueba. ¿Qué lectura es más completa?",
     "options": [
       {
-        "text": "Falla en todos los abandonos, porque la accuracy no llega al 100 %",
+        "text": "Falla en todos los abandonos, porque la accuracy no llega al 100 % en la matriz de confusión del modelo",
         "feedback": "El recall de 100 % indica que no hay falsos negativos."
       },
       {
-        "text": "Es perfecto, porque un recall alto implica que no hay ningún error",
+        "text": "Es perfecto, porque un recall alto implica que no hay ningún error de otro tipo en el modelo",
         "feedback": "Hay 2 falsos positivos."
       },
       {
@@ -1250,7 +1250,7 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Correcto: el recall alto convive con falsos positivos que bajan la precision."
       },
       {
-        "text": "Los resultados no sirven, porque 12 clientes jamás permiten calcular métricas",
+        "text": "Los resultados no sirven, porque 12 clientes jamás permiten calcular métricas de clasificación válidas",
         "feedback": "Se pueden calcular, aunque con poca confianza estadística."
       }
     ],
@@ -1267,19 +1267,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Un informe dice «Accuracy = 83,3 %» para el modelo de abandono y el equipo de calidad lo lee como «el 83,3 % de los datos es exacto». ¿Qué confusión hay?",
     "options": [
       {
-        "text": "Mezclan la accuracy de clasificación (aciertos del modelo) con la Accuracy como dimensión de calidad (qué tan cerca está el dato de la realidad)",
+        "text": "Confunden la accuracy de clasificación (aciertos del modelo) con la Accuracy de calidad (cercanía del dato a la realidad)",
         "feedback": "Correcto: son conceptos distintos que comparten el nombre."
       },
       {
-        "text": "Ninguna: ambos conceptos miden exactamente lo mismo con distinto nombre",
+        "text": "Ninguna: ambos conceptos miden exactamente lo mismo, solo que con distinto nombre según la disciplina",
         "feedback": "Miden cosas distintas: aciertos del modelo frente a fidelidad del dato."
       },
       {
-        "text": "La Accuracy de calidad solo existe en el aprendizaje supervisado",
+        "text": "La Accuracy de calidad solo existe en el aprendizaje supervisado y no se usa en la gobernanza de datos",
         "feedback": "La dimensión de calidad no depende del tipo de aprendizaje."
       },
       {
-        "text": "La accuracy de clasificación mide la calidad del dato de entrada del modelo",
+        "text": "La accuracy de clasificación mide la calidad del dato de entrada del modelo antes de su entrenamiento",
         "feedback": "Mide las predicciones del modelo, no la calidad de los datos."
       }
     ],
@@ -1296,19 +1296,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "consumo_mensual varía de 42 a 217 y tickets_6m de 0 a 9. ¿Qué pasa si se aplica K-Means sin escalar y por qué se escala?",
     "options": [
       {
-        "text": "La distancia la dominaría el consumo, por su rango mayor; escalar a [0, 1] da peso comparable a ambas variables",
+        "text": "El consumo dominaría la distancia por su mayor rango; escalar a [0, 1] da peso comparable a ambas variables",
         "feedback": "Correcto: K-Means usa distancias y es sensible a las escalas."
       },
       {
-        "text": "Nada: K-Means siempre normaliza las variables por sí mismo antes de agrupar",
+        "text": "Nada: K-Means siempre normaliza las variables por sí mismo antes de agrupar los datos de los clientes",
         "feedback": "K-Means no escala por sí solo."
       },
       {
-        "text": "Los tickets dominarían, porque tienen menos valores distintos y más peso",
+        "text": "Los tickets dominarían, porque tienen menos valores distintos y más peso en el cálculo de la distancia",
         "feedback": "Con rango 9 frente a 175, pesarían mucho menos."
       },
       {
-        "text": "Escalar cambia las etiquetas de las clases, por lo que debe evitarse siempre",
+        "text": "Escalar cambia las etiquetas de las clases, por lo que debe evitarse siempre en problemas de agrupación",
         "feedback": "En clustering no hay etiquetas y el escalado solo iguala los rangos."
       }
     ],
@@ -1329,7 +1329,7 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Los 40 puntos permanecen en todas las iteraciones."
       },
       {
-        "text": "Porque K aumenta en cada iteración y hay más grupos para repartir",
+        "text": "Porque K aumenta en cada iteración y hay más grupos entre los cuales repartir los puntos",
         "feedback": "K se mantiene fijo en 3."
       },
       {
@@ -1337,7 +1337,7 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Correcto: ambos pasos del algoritmo reducen o mantienen la inercia."
       },
       {
-        "text": "Porque la inercia se divide entre el número de iteraciones transcurridas",
+        "text": "Porque la inercia se divide entre el número de iteraciones transcurridas hasta el momento",
         "feedback": "No se divide: se recalcula con los nuevos centroides."
       }
     ],
@@ -1362,11 +1362,11 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Correcto: es la regla declarada para evitar divisiones por cero y resultados inestables."
       },
       {
-        "text": "El centroide vacío se recalcula como el promedio de todos los puntos",
+        "text": "El centroide vacío se recalcula como el promedio de todos los puntos del conjunto de datos",
         "feedback": "No se redefine con el promedio global."
       },
       {
-        "text": "El empate se reparte al azar y el vacío se llena con un punto aleatorio",
+        "text": "El empate se reparte al azar y el vacío se llena con un punto aleatorio del conjunto",
         "feedback": "La regla es determinista, no aleatoria."
       }
     ],
@@ -1383,19 +1383,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Con arranque disperso, la inercia final fue 4,43014 para K = 2, 0,881407 para K = 3 y 0,709821 para K = 4. ¿Cómo se interpreta?",
     "options": [
       {
-        "text": "Debe elegirse K = 4, porque tiene la menor inercia y por eso es siempre el mejor",
+        "text": "Debe elegirse K = 4, porque tiene la menor inercia y por eso es siempre el mejor de todos los valores probados",
         "feedback": "La inercia baja al aumentar K sin que eso signifique que los grupos sean mejores."
       },
       {
-        "text": "Debe elegirse K = 2, porque una inercia más alta indica un grupo más claro",
+        "text": "Debe elegirse K = 2, porque una inercia más alta indica un grupo más claro y más fácil de interpretar",
         "feedback": "Una inercia más alta indica menos cohesión."
       },
       {
-        "text": "La inercia no sirve para comparar valores de K en ningún caso",
+        "text": "La inercia no sirve para comparar valores de K en ningún caso, ni siquiera sobre los mismos datos escalados",
         "feedback": "Sirve como apoyo, junto con el criterio de negocio."
       },
       {
-        "text": "La caída fuerte llega hasta K = 3 y la mejora posterior es pequeña; la inercia siempre baja con K, así que se decide con interpretación de negocio",
+        "text": "La inercia cae mucho hasta K = 3 y poco después; siempre baja con K, así que se decide también con interpretación de negocio",
         "feedback": "Correcto: se busca el codo y se valida que los grupos tengan sentido."
       }
     ],
@@ -1412,19 +1412,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Con K = 4, iniciar con los primeros puntos dio inercia 0,785211 y con puntos dispersos 0,709821. ¿Qué enseñanza se deriva?",
     "options": [
       {
-        "text": "Hubo un error de cálculo, porque el algoritmo siempre devuelve el mismo resultado",
+        "text": "Hubo un error de cálculo en el segundo experimento, porque el algoritmo siempre devuelve el mismo resultado",
         "feedback": "No hay error: el resultado depende del arranque."
       },
       {
-        "text": "K-Means es sensible a la inicialización: puede converger a soluciones distintas, por lo que se repite con varios arranques y se compara",
+        "text": "K-Means es sensible a la inicialización: puede converger a soluciones distintas, así que se repite con varios arranques y se compara",
         "feedback": "Correcto: ambos resultados son óptimos locales posibles."
       },
       {
-        "text": "El arranque disperso garantiza siempre el mejor resultado global posible",
+        "text": "El arranque disperso garantiza siempre el mejor resultado global posible, sin importar el conjunto de datos",
         "feedback": "No existe esa garantía."
       },
       {
-        "text": "La diferencia indica que los datos tenían valores faltantes sin atender",
+        "text": "La diferencia indica que los datos tenían valores faltantes sin atender en alguno de los dos experimentos",
         "feedback": "No hay relación con valores faltantes."
       }
     ],
@@ -1499,11 +1499,11 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Tras integrar tres fuentes, ¿qué conjunto de controles da más confianza en que la tabla resultante es utilizable?",
     "options": [
       {
-        "text": "Ejecutar el JOIN y confirmar que no hubo errores de sintaxis en el motor",
+        "text": "Ejecutar el JOIN y confirmar que no hubo errores de sintaxis en el motor de la base de datos",
         "feedback": "Un JOIN sin errores de sintaxis puede duplicar o perder filas sin avisar."
       },
       {
-        "text": "Confiar en el tipo de JOIN usado, porque el LEFT JOIN nunca altera el total",
+        "text": "Confiar en el tipo de JOIN usado, porque el LEFT JOIN nunca altera el total de filas ni de importes",
         "feedback": "El LEFT JOIN también puede duplicar filas en relaciones 1:N o N:M."
       },
       {
@@ -1511,7 +1511,7 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Correcto: son controles verificables que explican cada diferencia."
       },
       {
-        "text": "Eliminar las filas con nulos para que las métricas sean siempre comparables",
+        "text": "Eliminar las filas con nulos para que las métricas sean siempre comparables entre las dos versiones",
         "feedback": "Eliminar filas cambia la población y oculta los problemas."
       }
     ],
@@ -1528,19 +1528,19 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Un modelo con accuracy de 83,3 % se entrenó sobre una tabla donde un JOIN por cliente duplicó facturas. ¿Qué conclusión es más prudente?",
     "options": [
       {
-        "text": "El 83,3 % se mantiene válido, porque los modelos corrigen los duplicados por sí mismos",
+        "text": "El 83,3 % se mantiene válido, porque los modelos corrigen los duplicados por sí mismos durante el entrenamiento",
         "feedback": "Los modelos no corrigen duplicados."
       },
       {
-        "text": "Basta con aumentar la profundidad del árbol para compensar los duplicados",
+        "text": "Basta con aumentar la profundidad del árbol para compensar los duplicados y recuperar la métrica real",
         "feedback": "Más profundidad suele aumentar el sobreajuste, no corregir el grano."
       },
       {
-        "text": "Las métricas no son confiables hasta corregir el grano de la tabla: los duplicados distorsionan los datos y pueden contaminar la prueba",
+        "text": "Las métricas no son confiables hasta corregir el grano: los duplicados distorsionan los datos y pueden contaminar la prueba",
         "feedback": "Correcto: la calidad de la integración condiciona el desempeño del modelo."
       },
       {
-        "text": "Los duplicados mejoran el modelo, porque así hay más datos de entrenamiento",
+        "text": "Los duplicados mejoran el modelo, porque así hay más datos de entrenamiento disponibles para aprender",
         "feedback": "Las copias del mismo cliente no son información nueva."
       }
     ],

@@ -206,3 +206,73 @@ test.describe('Contadores', () => {
     await expect(hud(page).nth(1)).toContainText('03:00');
   });
 });
+
+// Fase 4 · OPT-06: representación sin refresco periódico. Se cuentan las mutaciones del HUD con un
+// MutationObserver y el reloj controlado; la precisión se comprueba con los valores mostrados.
+const watchHud = page => page.evaluate(() => {
+  window.__hudMut = 0;
+  window.__hudSeen = new Set();
+  const box = document.querySelector('.v3-timers');
+  new MutationObserver(list => { window.__hudMut += list.length; (box.textContent.match(/−?\d\d:\d\d/g) || []).forEach(t => window.__hudSeen.add(t)); }).observe(document.querySelector('.v3-timers'), { subtree: true, childList: true, characterData: true });
+});
+const hudMutations = page => page.evaluate(() => window.__hudMut);
+const setHidden = (page, hidden) => page.evaluate(h => {
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (h ? 'hidden' : 'visible') });
+  document.dispatchEvent(new Event('visibilitychange'));
+}, hidden);
+
+test.describe('Contadores · representación eficiente (OPT-06)', () => {
+  test('18a · con todos los contadores detenidos no hay refresco periódico', async ({ page }) => {
+    await setup(page);
+    await watchHud(page);
+    for (let i = 0; i < 6; i++) await page.clock.runFor(10_000); // sesión simulada de un minuto en reposo
+    expect(await hudMutations(page)).toBe(0);
+    await expect(hud(page).nth(0)).toContainText('90:00');
+  });
+
+  test('18b · en marcha, el HUD cambia una vez por segundo mostrado y conserva la precisión', async ({ page }) => {
+    await setup(page);
+    await startFirst(page);
+    await page.keyboard.press('Escape');
+    await watchHud(page);
+    await page.clock.runFor(30_000);
+    await expect(hud(page).nth(0)).toContainText('89:30');
+    const m = await hudMutations(page);
+    // Con el refresco antiguo (setInterval de 250 ms que reconstruía los nodos) eran más de 200 registros.
+    expect(m).toBeGreaterThanOrEqual(25);
+    expect(m).toBeLessThanOrEqual(31 * 2); // un nodo de texto por segundo mostrado
+    // Ningún segundo se salta (revisión adversarial M1: al iniciar en 90:00 se pasaba directamente a 89:58).
+    const seen = await page.evaluate(() => [...window.__hudSeen]);
+    for (let s = 59; s >= 30; s--) expect(seen, `falta 89:${s}`).toContain(`89:${s}`);
+  });
+
+  test('18c · pestaña oculta: se suspende la representación, no el tiempo; al volver se reconcilia', async ({ page }) => {
+    await setup(page);
+    await startFirst(page);
+    await page.keyboard.press('Escape');
+    await setHidden(page, true);
+    await watchHud(page);
+    await page.clock.runFor(120_000);
+    expect(await hudMutations(page)).toBe(0);
+    await setHidden(page, false);
+    await expect(hud(page).nth(0)).toContainText('88:00');
+  });
+
+  test('18d · tiempo negativo y pausa: el refresco se detiene al pausar y el valor queda exacto', async ({ page }) => {
+    await setup(page);
+    await page.keyboard.press('t');
+    const row = page.locator('#timerDialog .timer-row').nth(0);
+    await row.locator('input[type="number"]').fill('1');
+    await row.getByRole('button', { name: 'Aplicar y reiniciar' }).click();
+    await row.locator('.timer-actions .primary').click();
+    await page.clock.runFor(65_010); // la pantalla se actualiza ≤ 5 ms después del cambio de segundo
+    await expect(row.getByRole('timer')).toHaveText('−00:05');
+    await expect(hud(page).nth(0)).toContainText('−00:05');
+    await row.locator('.timer-actions .primary').click(); // pausar
+    await watchHud(page);
+    await page.clock.runFor(30_000);
+    expect(await hudMutations(page)).toBe(0);
+    await expect(row.getByRole('timer')).toHaveText('−00:05');
+  });
+});

@@ -13,7 +13,7 @@
   course.classes.forEach(c => { const s = el('span'); s.append(el('b', date(c.date)), document.createTextNode(`Clase ${c.id}`)); schedule.append(s); });
   document.getElementById('assessments').textContent = course.assessments;
 
-  const loaded = await AcademicLoader.loadPublished('').catch(() => ({ classes: [] }));
+  const loaded = await AcademicLoader.loadPublished('', { profile: 'portal' }).catch(() => ({ classes: [] }));
   const container = document.getElementById('classes');
   course.classes.forEach(c => {
     const article = el('article', null, `class ${c.status}`);

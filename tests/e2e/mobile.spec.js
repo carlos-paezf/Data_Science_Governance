@@ -88,6 +88,61 @@ test.describe('móvil real 390×844', () => {
   }
 });
 
+// Fase 4 · OPT-02: el mismo criterio de MOV-02 en teléfonos más estrechos. Defecto original: en Linux
+// (Liberation Mono) un literal con espacios seguidos dejaba espacios «colgando» fuera de la línea (pre-wrap).
+for (const W of [320, 360]) {
+  test.describe(`móvil real ${W}×800 · modo Estudio`, () => {
+    test.use({ viewport: { width: W, height: 800 }, isMobile: true, hasTouch: true });
+    for (const c of PUBLISHED) {
+      test(`MOV-05 · ${W} px · clase ${c.id}: cada tema del modo Estudio sin desbordamiento`, async ({ page }) => {
+        await open(page, c, '?modo=estudio');
+        const topics = (await registry(page, c.id)).topics.map(t => t.id);
+        for (const t of topics) {
+          await page.goto(`${c.base}presentacion.html?modo=estudio&tema=${t}`);
+          await expect(page.locator('.study-view')).toBeVisible();
+          const r = await page.evaluate(() => {
+            const view = document.querySelector('.study-view');
+            const content = view.querySelector('.study-content');
+            const W = document.documentElement.clientWidth;
+            const scrolls = el => { for (let p = el.parentElement; p && p !== view; p = p.parentElement) { const s = getComputedStyle(p); if (/(auto|scroll)/.test(s.overflowX) && p.scrollWidth > p.clientWidth) return true; } return false; };
+            const fuera = [...content.querySelectorAll('*')].filter(el => { const b = el.getBoundingClientRect(); return b.width && b.right > W + 1 && !scrolls(el); }).map(el => el.tagName + '.' + el.className).slice(0, 5);
+            return { inner: innerWidth, doc: document.documentElement.scrollWidth, view: view.scrollWidth, viewClient: view.clientWidth, contentW: content.getBoundingClientRect().width, fuera };
+          });
+          expect(r.inner, `tema ${t}`).toBe(W);
+          expect(r.doc, `tema ${t}`).toBeLessThanOrEqual(W);
+          expect(r.view, `tema ${t}`).toBeLessThanOrEqual(r.viewClient);
+          expect(r.contentW, `tema ${t}: el texto usa el ancho disponible`).toBeGreaterThan(W - 70);
+          expect(r.fuera, `tema ${t}`).toEqual([]);
+        }
+      });
+    }
+  });
+}
+
+test.describe('código con espacios seguidos (OPT-02)', () => {
+  test.use({ viewport: { width: 320, height: 800 }, isMobile: true, hasTouch: true });
+  test('MOV-06 · los espacios de un literal no cuelgan fuera de la línea y el texto se conserva', async ({ page }) => {
+    await open(page, PUBLISHED[0], '?modo=estudio');
+    const r = await page.evaluate(() => {
+      const literal = 'print("\\noriginal' + ' '.repeat(80) + '->", h)';
+      const host = document.createElement('figure');
+      host.className = 'block-code';
+      host.style.width = '300px';
+      host.innerHTML = '<div class="codebox"><pre class="editor-code"></pre></div>';
+      document.querySelector('.study-content').append(host);
+      const pre = host.querySelector('pre');
+      pre.innerHTML = window.AcademicCode.rows(literal, 'python');
+      const line = pre.querySelector('.line-content');
+      const lim = line.getBoundingClientRect().right + 0.5;
+      const fuera = [...line.querySelectorAll('*')].filter(el => el.getBoundingClientRect().right > lim).length;
+      return { fuera, texto: line.textContent === literal, ws: getComputedStyle(line).whiteSpace };
+    });
+    expect(r.fuera, 'elementos del literal fuera de la línea').toBe(0);
+    expect(r.texto, 'el texto del código (copia y selección) no cambia').toBe(true);
+    expect(r.ws).toBe('break-spaces');
+  });
+});
+
 test.describe('escritorio', () => {
   for (const [w, h] of [[1280, 720], [1366, 768], [1920, 1080]]) {
     test(`MOV-04 · ${w}×${h}: la escala del escenario no cambia`, async ({ page }) => {
