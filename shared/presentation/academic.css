@@ -161,8 +161,8 @@ body > .dialog#notes > .modal.expansion-panel { display: flex; flex-direction: c
 .quiz-prompt { margin: 0 0 12px; font-size: 17px; line-height: 1.45; color: #fff; }
 .quiz-card .codebox { margin-bottom: 12px; }
 .quiz-card .editor-code { margin: 0; padding: 10px 0; font: 14px/1.5 Consolas, monospace !important; white-space: pre; overflow-x: auto; }
-.quiz-options { display: grid; gap: 8px; }
-.quiz-option { min-height: 0; text-align: left; padding: 10px 14px; font-size: 15.5px; line-height: 1.4; }
+.quiz-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.quiz-option { min-height: 0; min-width: 0; text-align: left; padding: 10px 14px; font-size: 15.5px; line-height: 1.4; overflow-wrap: anywhere; }
 .quiz-option.correct { border-color: var(--a-green); color: var(--a-green); }
 .quiz-option.incorrect { border-color: var(--a-red); color: var(--a-red); }
 .quiz-option:disabled { opacity: 1; cursor: default; }
