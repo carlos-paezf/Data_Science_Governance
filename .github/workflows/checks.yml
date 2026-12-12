@@ -38,7 +38,11 @@ jobs:
       - run: python tests/support/c03_reference.py --check
       - run: python tests/support/c04_build_fixture.py --check
       - run: python tests/support/c04_reference.py --check
-      - run: python -m unittest -v tests/test_notebooks.py tests/test_c04_notebook_data.py
+      - run: python tests/support/c05_build_fixture.py --check
+      - run: python tests/support/c05_reference.py --check
+      # Reentrena con scikit-learn fijado en requirements-notebooks.txt: predicciones exactas, probabilidades ±1e-5.
+      - run: python scripts/c05/experimentos.py --check
+      - run: python -m unittest -v tests/test_notebooks.py tests/test_c04_notebook_data.py tests/test_c05_notebook_data.py
         env:
           REQUIRE_NOTEBOOKS: '1'
   e2e:

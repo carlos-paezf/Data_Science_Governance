@@ -41,7 +41,8 @@ const streamConcepts = search(index, '', { classId: '01', topic: 'stream', type:
 assert.ok(streamConcepts.length >= 5);
 assert.ok(streamConcepts.every(r => r.doc.topic === 'stream' && r.doc.type === 'concept' && r.doc.category === 'Procesamiento'));
 assert.equal(search(index, 'latencia', { type: 'resource' }).length, 0);
-assert.equal(search(index, 'latencia', { classId: '05' }).length, 0, 'clase planificada sin contenido');
+assert.ok(search(index, 'latencia', { classId: '05' }).every(r => r.doc.classId === '05'), 'el filtro de clase restringe los resultados');
+assert.ok(search(index, 'deriva', { classId: '05' }).length > 0, 'la Clase 05 publicada está indexada');
 
 // No indexa contenido no publicado (clase sintética ni clases planificadas).
 assert.ok(index.every(d => published.some(c => c.id === d.classId)));

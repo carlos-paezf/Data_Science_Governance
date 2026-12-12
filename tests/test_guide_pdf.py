@@ -18,6 +18,7 @@ EXPECTED_TEXT = {
     "02": ["ETL y ELT", "Data Owner", "drop_duplicates", "to_numeric"],
     "03": ["Completeness", "Consistency", "ISO/IEC 25012", "PRAGMA foreign_keys", "FOREIGN KEY"],
     "04": ["Joins, cardinalidad y conflictos", "Clustering con K-Means", "indicator=True", "DecisionTreeClassifier", "LEFT JOIN"],
+    "05": ["Hashes, cadenas y Blockchain", "Monitoreo y auditoría", "hashlib.sha256", "Isolation Forest", "repaso de las cinco clases"],
 }
 
 
