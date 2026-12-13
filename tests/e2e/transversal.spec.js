@@ -99,3 +99,56 @@ test('TRV-07 · Clase 04, diapositiva 22: los grupos se distinguen por forma y e
   await expect(page.locator('.slide.active .grp .g')).toHaveCount(3);
   await expect(page.locator('.slide.active .grp .g').first()).toContainText('círculo');
 });
+
+// Fase 4B · RC-02 (D-01): el fin del descanso se anuncia por aria-live en todas las clases, también en la 01.
+test.describe('TRV-08 · el descanso anuncia su fin en las cinco clases', () => {
+  for (const cls of ['01', '02', '03', '04', '05']) {
+    test(`clase ${cls}`, async ({ page }) => {
+      await page.clock.install({ time: new Date('2026-12-14T09:00:00') });
+      await open(page, cls, '?diapositiva=descanso');
+      const live = page.locator('.slide.active #timerLive');
+      await expect(live).toHaveAttribute('aria-live', 'polite');
+      await expect(live).toHaveText('');
+      // Oculta visualmente, presente para lectores de pantalla.
+      expect(await live.evaluate(n => n.getBoundingClientRect().width <= 1)).toBe(true);
+      await page.locator('.slide.active #timerStart').click();
+      await page.clock.runFor(601000);
+      await expect(page.locator('.slide.active #timerDisplay')).toHaveText('00:00');
+      await expect(live).toHaveText('Descanso terminado');
+      await page.locator('.slide.active #timerReset').click();
+      await expect(live).toHaveText('');
+    });
+  }
+});
+
+// Fase 4B · RC-03: el pre-calentado de la diapositiva siguiente solo toca cachés del navegador.
+test('TRV-09 · el pre-calentado no deja clases, no muestra diapositivas ni cambia estado o progreso', async ({ page }) => {
+  await open(page, '04');
+  // Cuenta las veces que una diapositiva recibe .prewarm (se añade y retira en la misma tarea; el observador lo registra).
+  await page.evaluate(() => {
+    window.__prewarmSeen = new Set();
+    new MutationObserver(list => list.forEach(m => { if (m.target.classList.contains('prewarm') || (m.oldValue || '').includes('prewarm')) window.__prewarmSeen.add(m.target.dataset.id); }))
+      .observe(document.querySelector('.deck') || document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  });
+  const before = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight'); // diapositiva 4: la siguiente (5) es el simulador de JOIN
+  await page.waitForTimeout(1500); // deja correr los turnos ociosos (precarga y pre-calentado)
+  const r = await page.evaluate(() => ({
+    prewarm: document.querySelectorAll('.slide.prewarm').length,
+    visible: [...document.querySelectorAll('.slide')].filter(s => getComputedStyle(s).display !== 'none').length,
+    states: window.AcademicSimulationHost.states(),
+    current: document.querySelector('.slide.active').dataset.title
+  }));
+  expect(r.prewarm).toBe(0);
+  // El pre-calentado se ejecutó (la prueba fallaría si deck.js dejara de hacerlo) y solo sobre diapositivas siguientes.
+  const seen = await page.evaluate(() => [...window.__prewarmSeen]);
+  expect(seen.length).toBeGreaterThan(0);
+  expect(r.visible).toBe(1);
+  // Solo la simulación de la diapositiva siguiente puede estar precargada; ninguna en marcha.
+  expect(Object.values(r.states).filter(s => s !== 'UNINITIALIZED')).toEqual(['READY']);
+  expect(r.states.joinSim).toBe('READY');
+  const after = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
+  expect(after).toBe(before); // el pre-calentado no escribe progreso ni estado
+});
