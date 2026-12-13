@@ -654,11 +654,11 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Para elegir una arquitectura analítica en un escenario real, ¿qué criterio es más defendible?",
     "options": [
       {
-        "text": "Elegir siempre la arquitectura más reciente del mercado, porque reemplaza a las anteriores en todo uso",
+        "text": "Elegir la arquitectura más reciente del mercado, porque ya incorpora las ventajas de las anteriores",
         "feedback": "Ninguna arquitectura es universalmente superior."
       },
       {
-        "text": "Elegir siempre el data warehouse, porque ya es conocido y estable en la empresa desde hace años",
+        "text": "Elegir el data warehouse, porque ya es conocido y estable en la empresa y evita evaluar otras opciones",
         "feedback": "La familiaridad no sustituye el análisis del escenario."
       },
       {
@@ -811,7 +811,7 @@ AcademicRegistry.define('04', { questions: [
         "feedback": "Ocultar el conflicto reduce la trazabilidad."
       },
       {
-        "text": "Porque el valor más largo suele ser el correcto en los segmentos de clientes de cada sistema fuente",
+        "text": "Porque el valor más largo suele ser el correcto, ya que trae más información que el valor corto",
         "feedback": "No existe esa regla; sería una invención sin evidencia."
       }
     ],
@@ -857,11 +857,11 @@ AcademicRegistry.define('04', { questions: [
     "prompt": "Se une cada factura con los tickets del cliente (LEFT JOIN). El total de Hogar pasa de 457 300 a 640 900 y el de Empresa no cambia. ¿Qué explica el aumento?",
     "options": [
       {
-        "text": "Los clientes de Hogar pagaron más de lo informado en el ERP durante el periodo analizado en el cierre",
+        "text": "Los clientes de Hogar pagaron más de lo informado en el ERP, y el aumento corresponde a pagos sin conciliar",
         "feedback": "Los pagos no cambiaron: aumentaron las filas."
       },
       {
-        "text": "El LEFT JOIN suma por sí mismo los valores de los tickets a cada factura de cada cliente involucrado",
+        "text": "El LEFT JOIN suma por sí mismo los valores de los tickets a cada factura, como si fueran cargos adicionales",
         "feedback": "Los tickets no tienen valor monetario en esta suma; solo repiten filas."
       },
       {

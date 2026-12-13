@@ -164,7 +164,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "Según el libro (p. 56), la calidad depende del uso para un propósito específico."
       },
       {
-        "text": "Que la calidad depende del uso del dato: sirve para contar clientes, pero no para contactarlos",
+        "text": "Que la calidad depende del uso previsto: sirve para un conteo por grupos, pero no para escribirle a cada cliente",
         "feedback": "Correcto: el propósito determina qué atributos importan y cuánto defecto se tolera."
       }
     ],
@@ -1340,7 +1340,7 @@ AcademicRegistry.define('03', { questions: [
         "feedback": "El umbral de la regla en el monitoreo es 99,0 %, no 100 %."
       },
       {
-        "text": "Solo la completitud del correo; la integridad referencial de 99,5 % supera su umbral de 99,0 %",
+        "text": "Solo la completitud del correo; la integridad referencial queda sobre su umbral, aunque no llegue a 100 %",
         "feedback": "Correcto: 99,5 ≥ 99,0."
       }
     ],

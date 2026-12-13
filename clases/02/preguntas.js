@@ -594,7 +594,7 @@ AcademicRegistry.define('02', { questions: [
         "feedback": "Correcto: la causa del faltante guía el tratamiento; C09 tiene explicación de negocio y C05 no, y el relleno se registra."
       },
       {
-        "text": "Eliminar todos los clientes con `tenure` 0 sin revisarlos, para evitar casos raros en el análisis posterior y en los informes",
+        "text": "Eliminar todos los clientes con `tenure` 0 sin revisarlos, porque un cliente sin cargos acumulados no aporta al análisis",
         "feedback": "Eliminar sin revisar cambia la población y puede borrar clientes legítimos."
       }
     ],
@@ -1165,7 +1165,7 @@ AcademicRegistry.define('02', { questions: [
         "feedback": "La ruta pide roles Owner y Steward; no menciona RACI."
       },
       {
-        "text": "Como ampliación de literatura externa (por ejemplo, DAMA-DMBOK), útil para detallar responsabilidades, pero no exigida por la fuente",
+        "text": "Como ampliación externa (p. ej., DAMA-DMBOK), útil para detallar responsabilidades, no exigida por la fuente institucional",
         "feedback": "Correcto: se rotula como ampliación externa y no como requisito."
       }
     ],
@@ -1298,7 +1298,7 @@ AcademicRegistry.define('02', { questions: [
     "prompt": "Telco muestra un tablero con una tasa de cancelación del 33,3 % y un directivo pregunta si es confiable. ¿Qué respuesta es más sólida?",
     "options": [
       {
-        "text": "Pedir que no se mencione el duplicado eliminado para evitar que el directivo tenga más dudas sobre el dato y el tablero",
+        "text": "Pedir que no se mencione el duplicado eliminado, porque los detalles del tratamiento confunden más de lo que ayudan",
         "feedback": "Ocultar un paso viola la trazabilidad."
       },
       {
