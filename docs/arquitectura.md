@@ -33,6 +33,8 @@ La plataforma usa HTML, CSS y JavaScript nativos en scripts clásicos (IIFE): fu
 
 Las simulaciones propias van en `clases/<n>/simulaciones.js` y se registran en `AcademicSimulationHost` (`shared/presentation/simulations.js`, Fase 4 OPT-05): cada una se inicializa la primera vez que se visita su diapositiva (la siguiente se prepara en tiempo ocioso; `?precargar=todas` las monta todas), se suspende al salir o al ocultar la pestaña conservando su estado, y un fallo de inicialización se muestra en su recuadro (`.sim-error`, `role=alert`). La página carga `simulations.js` antes de `simulaciones.js` y llama `AcademicSimulationHost.connect(deck)` antes de `AcademicPresentation.mount`. El temporizador de descanso no es una simulación y sigue corriendo al cambiar de diapositiva. La clase sintética `tests/fixtures/clase-99/` usa el mismo motor y no se publica.
 
+Fase 4B (RC-03): tras cada cambio de diapositiva, `deck.js` precalienta en un segundo turno ocioso el layout de la diapositiva **siguiente** (clase `.slide.prewarm`, que se retira en la misma tarea y nunca se pinta), porque el coste de la primera visita es el *shaping* de texto del primer layout. No monta simulaciones ni toca el progreso (TRV-09). Herramientas de operación fuera de la CI: `scripts/smoke/pages-smoke.mjs` (producción), `scripts/smoke/rehearsal.mjs` (ensayo de clase), `scripts/smoke/contrast-audit.mjs` (contraste) y `scripts/performance/profile-nav.mjs` (traza de una pulsación).
+
 ## Persistencia
 
 Solo `localStorage`, con claves versionadas `academic-progress:v1:<clase>` y `academic-timer:v1:<clase>:<temporizador>`. Si el almacenamiento falta o está corrupto, el motor usa memoria y avisa sin romper la página.
