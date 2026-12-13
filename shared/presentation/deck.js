@@ -22,9 +22,33 @@
      al desplazar, al cambiar el tamaño y al cambiar el contenido, de modo que el indicador refleja siempre
      el estado real del contenedor; el desplazamiento con teclado sigue a cargo de su tabindex. */
   const SCROLLABLE = '.editor-code, [role="region"][tabindex], [data-scroll-hint]';
+  /*
+   * Fase 4 (OPT-07): registro explícito con un solo ResizeObserver compartido y un único listener de
+   * desplazamiento en captura (sin listeners ni observadores por nodo). Las mutaciones solo marcan como
+   * pendientes las regiones afectadas; en cada frame se leen todos los estados y después se escriben
+   * (sin alternar lecturas y escrituras). Los nodos desconectados se desregistran con unobserve.
+   */
   const tracked = new Set();
-  function updateScrollHint(node) {
-    if (!node.isConnected) { tracked.delete(node); return; }
+  const dirty = new Set();
+  let hintFrame = 0;
+  const resizeObserver = global.ResizeObserver ? new ResizeObserver(entries => entries.forEach(e => markDirty(e.target))) : null;
+
+  function track(node) {
+    if (tracked.has(node)) return;
+    tracked.add(node);
+    if (resizeObserver) resizeObserver.observe(node);
+    markDirty(node);
+  }
+  function untrack(node) {
+    tracked.delete(node);
+    dirty.delete(node);
+    if (resizeObserver) resizeObserver.unobserve(node);
+  }
+  function markDirty(node) {
+    dirty.add(node);
+    if (!hintFrame) hintFrame = requestAnimationFrame(flushScrollHints);
+  }
+  function hintState(node) {
     const cs = getComputedStyle(node);
     const canY = /(auto|scroll)/.test(cs.overflowY), canX = /(auto|scroll)/.test(cs.overflowX);
     const more = [];
@@ -32,33 +56,56 @@
     if (canY && node.scrollHeight - node.clientHeight - node.scrollTop > 1) more.push('bottom');
     if (canX && node.scrollLeft > 1) more.push('left');
     if (canX && node.scrollWidth - node.clientWidth - node.scrollLeft > 1) more.push('right');
-    const value = more.join(' ');
-    if (value) { if (node.getAttribute('data-more') !== value) node.setAttribute('data-more', value); }
-    else if (node.hasAttribute('data-more')) node.removeAttribute('data-more');
+    return more.join(' ');
   }
-  let hintFrame = 0;
-  function refreshScrollHints() {
-    if (hintFrame) return;
-    hintFrame = requestAnimationFrame(() => {
-      hintFrame = 0;
-      document.querySelectorAll(SCROLLABLE).forEach(node => {
-        if (!tracked.has(node)) {
-          tracked.add(node);
-          node.addEventListener('scroll', () => updateScrollHint(node), { passive: true });
-          if (global.ResizeObserver) new ResizeObserver(() => updateScrollHint(node)).observe(node);
-        }
-      });
-      tracked.forEach(updateScrollHint);
-    });
+  function flushScrollHints() {
+    hintFrame = 0;
+    const nodes = [...dirty];
+    dirty.clear();
+    const states = [];
+    for (const node of nodes) {
+      if (!node.isConnected) { untrack(node); continue; }
+      states.push([node, hintState(node)]); // fase de lectura
+    }
+    for (const [node, value] of states) { // fase de escritura
+      if (value) { if (node.getAttribute('data-more') !== value) node.setAttribute('data-more', value); }
+      else if (node.hasAttribute('data-more')) node.removeAttribute('data-more');
+    }
   }
+  function scan(root) {
+    if (root.nodeType !== 1) return;
+    if (root.matches(SCROLLABLE)) track(root);
+    root.querySelectorAll(SCROLLABLE).forEach(track);
+  }
+  /** Marca los contenedores registrados dentro de `root` o que lo contienen (su contenido cambió). */
+  function markWithin(root) {
+    if (root.nodeType !== 1) root = root.parentElement;
+    if (!root) return;
+    const owner = root.closest(SCROLLABLE);
+    if (owner && tracked.has(owner)) markDirty(owner);
+    tracked.forEach(n => { if (root.contains(n)) markDirty(n); });
+  }
+  function refreshScrollHints() { tracked.forEach(markDirty); }
   function watchScrollHints() {
-    refreshScrollHints();
-    // Los cambios de diapositiva, diálogos y simulaciones alteran clases, atributos o hijos.
+    scan(document.body);
+    document.addEventListener('scroll', e => { if (tracked.has(e.target)) markDirty(e.target); }, { capture: true, passive: true });
     new MutationObserver(records => {
-      if (records.some(r => r.type === 'childList' || r.attributeName !== 'data-more')) refreshScrollHints();
-    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'data-more'] });
+      let removed = false;
+      for (const r of records) {
+        if (r.type === 'childList') {
+          r.addedNodes.forEach(scan);
+          if (r.removedNodes.length) removed = true;
+          markWithin(r.target);
+        } else if (r.attributeName !== 'data-more') {
+          markWithin(r.target);
+          if (r.target.nodeType === 1 && r.target.matches(SCROLLABLE)) track(r.target);
+        }
+      }
+      if (removed) tracked.forEach(n => { if (!n.isConnected) untrack(n); });
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'data-more', 'role', 'tabindex', 'data-scroll-hint'] });
     addEventListener('resize', refreshScrollHints);
   }
+  global.AcademicScrollHints = { size: () => tracked.size };
 
   /* ---------- Diálogos: pila con foco atrapado y restauración ---------- */
   const stack = [];

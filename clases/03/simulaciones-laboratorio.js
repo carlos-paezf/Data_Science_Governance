@@ -682,20 +682,13 @@ function buildMonitor(root) {
 
 function stop() { plStop(); }
 
-function watchSlide(el) {
-  const slide = el && el.closest ? el.closest('.slide') : null;
-  if (slide && window.MutationObserver) {
-    new MutationObserver(() => { if (slide.getAttribute('aria-hidden') === 'true') plStop(); }).observe(slide, { attributes: true, attributeFilter: ['aria-hidden', 'class'] });
-  }
-}
-
 function init() {
-  const pl = $('pipelineSim');
-  const mon = $('monitorSim');
-  if (pl) { buildPipeline(pl); watchSlide(pl); }
-  if (mon) buildMonitor(mon);
+  // Montaje perezoso (Fase 4, OPT-05): AcademicSimulationHost construye cada laboratorio al visitar su diapositiva;
+  // suspend detiene la reproducción del pipeline al salir o al ocultar la pestaña (el estado se conserva).
+  const Host = window.AcademicSimulationHost;
+  Host.register('pipelineSim', { init: buildPipeline, suspend: plStop });
+  Host.register('monitorSim', { init: buildMonitor });
   window.addEventListener('hashchange', plStop);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) plStop(); });
 }
 init();
 

@@ -8,15 +8,36 @@
   'use strict';
 
   const classes = new Map();
+  const conflicts = new Map(); // classId -> ['clave: id duplicado x']
   const MAP_KEYS = ['expansions', 'topicStudy'];
   const LIST_KEYS = ['concepts', 'questions', 'topics', 'slides', 'resources'];
+
+  /**
+   * Une listas sin duplicar. Un elemento idéntico a uno ya registrado con el mismo `id` es una reejecución
+   * de la misma parte y se ignora; uno distinto con el mismo `id` se conserva (como antes) y se anota en
+   * `conflicts`, que `validate()` informa como error. Así una carga repetida no duplica conceptos,
+   * preguntas, temas, diapositivas ni recursos, y un id duplicado de verdad sigue siendo visible.
+   */
+  function mergeList(current, incoming, key, conflicts) {
+    const out = current.slice();
+    const byId = new Map(out.filter(x => x && x.id != null).map(x => [x.id, JSON.stringify(x)]));
+    for (const item of incoming) {
+      const id = item && item.id;
+      if (id != null && byId.has(id)) {
+        if (byId.get(id) === JSON.stringify(item)) continue;
+        conflicts.push(`${key}: id duplicado ${id}`);
+      } else if (id != null) byId.set(id, JSON.stringify(item));
+      out.push(item);
+    }
+    return out;
+  }
 
   function define(classId, part) {
     if (typeof classId !== 'string' || !/^[a-z0-9-]+$/i.test(classId)) throw new Error(`Identificador de clase inválido: ${classId}`);
     const current = classes.get(classId) || { id: classId };
     for (const [key, value] of Object.entries(part || {})) {
       if (MAP_KEYS.includes(key)) current[key] = { ...(current[key] || {}), ...value };
-      else if (LIST_KEYS.includes(key)) current[key] = [...(current[key] || []), ...value];
+      else if (LIST_KEYS.includes(key)) current[key] = mergeList(current[key] || [], value, key, (conflicts.get(classId) || conflicts.set(classId, []).get(classId)));
       else current[key] = value;
     }
     classes.set(classId, current);
@@ -25,7 +46,7 @@
 
   const get = classId => classes.get(classId) || null;
   const all = () => [...classes.values()];
-  const clear = () => classes.clear();
+  const clear = () => { classes.clear(); conflicts.clear(); };
 
   const BLOCK_TYPES = ['p', 'h', 'list', 'table', 'code', 'flow', 'callout', 'question', 'references', 'formula'];
   const SECTION_KEYS = ['fundamentos', 'aplicacion', 'repaso'];
@@ -41,6 +62,7 @@
     const ownConcepts = new Set((data.concepts || []).map(c => c.id));
     const knownConcept = id => ownConcepts.has(id) || Boolean(conceptIndex && conceptIndex.has(id));
 
+    (conflicts.get(data.id) || []).forEach(fail);
     if (!data.title) fail('falta title');
     if (!Number.isFinite(data.presentationMinutes) || data.presentationMinutes <= 0) fail('presentationMinutes inválido');
     if (!topicIds.size) fail('no declara temas');

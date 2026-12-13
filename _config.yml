@@ -1,0 +1,19 @@
+# GitHub Pages (Jekyll del despliegue por rama; el mecanismo no cambia). Fase 4 · OPT-13:
+# se publica solo el material académico. Las herramientas de ingeniería y las evidencias de verificación
+# siguen en el repositorio (y en la vista de GitHub), pero no en el sitio público.
+# Ninguna página pública enlaza estas rutas (comprobado con site.spec 33c y búsqueda de enlaces).
+exclude:
+  - tests/
+  - scripts/
+  - docs/
+  - tmp/
+  - node_modules/
+  - vendor/
+  - AGENTS.md
+  - CLAUDE.md
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - requirements-notebooks.txt
+  - Gemfile
+  - Gemfile.lock

@@ -3,10 +3,16 @@ import { test as base, expect } from '@playwright/test';
 import { P01, openDeck } from './helpers.js';
 
 const blockFile = (page, file) => page.route(`**/clases/01/${file}`, route => route.abort());
-const pages = [['portal', 'index.html'], ['progreso', 'progreso.html'], ['biblioteca', 'biblioteca/index.html'], ['glosario', 'biblioteca/glosario.html']];
+// Fase 4 (OPT-03): cada página carga solo su perfil de datos; se bloquea cada archivo que esa página usa.
+const pages = [
+  ['portal', 'index.html', ['config.js']],
+  ['progreso', 'progreso.html', ['config.js', 'preguntas.js']],
+  ['biblioteca', 'biblioteca/index.html', ['config.js', 'conocimiento.js']],
+  ['glosario', 'biblioteca/glosario.html', ['config.js', 'conocimiento.js']]
+];
 
-for (const file of ['config.js', 'conocimiento.js']) {
-  for (const [name, url] of pages) {
+for (const [name, url, files] of pages) {
+  for (const file of files) {
     base(`ADV-02 · sin ${file}, ${name} avisa y no lanza errores`, async ({ page }) => {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
@@ -18,6 +24,16 @@ for (const file of ['config.js', 'conocimiento.js']) {
     });
   }
 }
+
+base('ADV-02 · el portal no depende de conocimiento.js: sin él la clase 01 sigue disponible y no se solicita', async ({ page }) => {
+  const requested = [];
+  page.on('request', r => { if (r.url().includes('/clases/01/conocimiento.js')) requested.push(r.url()); });
+  await blockFile(page, 'conocimiento.js');
+  await page.goto('index.html');
+  await expect(page.locator('#clase-01 .links a').first()).toBeVisible();
+  await expect(page.locator('#clase-01 .notice')).toHaveCount(0);
+  expect(requested).toEqual([]);
+});
 
 base('ADV-02 · sin config.js la presentación sigue navegable y avisa', async ({ page }) => {
   const errors = [];

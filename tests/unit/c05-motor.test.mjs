@@ -721,4 +721,19 @@ if (!existsSync(rutaExpected)) {
   console.log(`expected.json comparado (tolerancia 1e-6); omitido por requerir coeficientes: ${omitidas.join(', ')}`);
 }
 
+// OPT-11: proporciones por intervalo exportadas por el motor (la interfaz del monitor ya no las recalcula).
+{
+  const bordes = [1, 2, 3];
+  assert.equal(JSON.stringify(M.proporciones([0, 1, 1.5, 2, 3, 4, null, undefined], bordes)), JSON.stringify([2 / 6, 2 / 6, 1 / 6, 1 / 6]));
+  assert.equal(M.proporciones([null, undefined], bordes), null);
+  assert.equal(M.intervalo(2, bordes), 1);
+  assert.equal(M.intervalo(9, bordes), 3);
+  // El PSI usa exactamente esas proporciones.
+  const ref = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], obs = [3, 3, 4, 5, 9, 9, 10, 10, 10, 2];
+  const b = M.bordesDeciles(ref);
+  const r = M.proporciones(ref, b), o = M.proporciones(obs, b);
+  const manual = r.reduce((acc, rj, j) => { const a = rj || 1e-4, q = o[j] || 1e-4; return acc + (q - a) * Math.log(q / a); }, 0);
+  assert.ok(Math.abs(M.psi(ref, obs) - manual) < 1e-12);
+}
+
 console.log('c05-motor: OK');

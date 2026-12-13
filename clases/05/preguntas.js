@@ -82,7 +82,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Ningún algoritmo garantiza la exactitud por sí mismo ni incorpora las políticas."
       },
       {
-        "text": "La eliminación de la revisión de alertas, porque la IA decide con autoridad propia sobre los datos",
+        "text": "La eliminación de la revisión de alertas, porque la IA decide con autoridad propia sobre los datos de la empresa",
         "feedback": "La IA propone; la decisión corresponde a un rol con autoridad."
       },
       {
@@ -219,7 +219,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "¿Qué diferencia principal presenta la integración de API frente al web scraping según el libro?",
     "options": [
       {
-        "text": "La API no necesita validación porque siempre entrega datos de calidad desde el sistema que la expone",
+        "text": "La API no necesita validación porque siempre entrega datos de calidad desde el sistema que la expone y publica",
         "feedback": "Aun con una API hay que validar esquema, versión y completitud."
       },
       {
@@ -509,7 +509,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "Tras remediar un defecto del entrenamiento, la métrica sobre la prueba de referencia no mejora. ¿Qué conclusión es la más razonable?",
     "options": [
       {
-        "text": "Revertir siempre la remediación, porque lo que no mejora la métrica no tiene valor para la organización",
+        "text": "Revertir siempre la remediación, porque lo que no mejora la métrica no tiene valor para la organización ni para el equipo",
         "feedback": "Una remediación puede tener valor de calidad aunque una métrica no cambie."
       },
       {
@@ -546,7 +546,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Correcto: la variable «llega del futuro» y delata el resultado que se quiere predecir."
       },
       {
-        "text": "Ruido de medición, pues las llamadas se registran con errores aleatorios en el sistema de soporte",
+        "text": "Ruido de medición, pues las llamadas se registran con errores aleatorios en el sistema de soporte de la empresa",
         "feedback": "El problema no es el error de registro, sino el momento en que existe la variable."
       },
       {
@@ -658,7 +658,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "El detector señala una factura ficticia de 4 800 000 de un cliente empresarial, cuando el promedio es de 120 000. ¿Qué conviene hacer primero?",
     "options": [
       {
-        "text": "Eliminarla de inmediato, porque supera ampliamente tres desviaciones estándar",
+        "text": "Eliminarla de inmediato, porque supera ampliamente tres desviaciones estándar respecto del promedio",
         "feedback": "Eliminar sin verificar puede destruir un dato legítimo."
       },
       {
@@ -749,7 +749,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Correcto: evalúa la observación en conjunto y no solo columna por columna."
       },
       {
-        "text": "Demuestra que los eventos señalados son errores, sin necesidad de ninguna revisión posterior",
+        "text": "Demuestra que los eventos señalados son errores, sin necesidad de ninguna revisión posterior por parte de una persona",
         "feedback": "Sigue entregando una señal de revisión, no una confirmación de error."
       },
       {
@@ -985,7 +985,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "¿Cuál es la diferencia esencial entre la cadena de hashes local de la simulación y una blockchain distribuida?",
     "options": [
       {
-        "text": "La local usa hashes y la distribuida no, por eso la primera es más sencilla de operar y verificar",
+        "text": "La local usa hashes y la distribuida no, por eso la primera es más sencilla de operar y de verificar a diario",
         "feedback": "Ambas usan hashes."
       },
       {
@@ -1043,7 +1043,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "El libro afirma que Blockchain asegura integridad e inmutabilidad. ¿Cómo lo precisa la clase?",
     "options": [
       {
-        "text": "Es absoluta: ninguna cadena puede modificarse jamás en ninguna circunstancia técnica o humana",
+        "text": "Es absoluta: ninguna cadena puede modificarse jamás en ninguna circunstancia técnica, legal ni humana posible",
         "feedback": "La inmutabilidad depende de supuestos y de costos."
       },
       {
@@ -1134,7 +1134,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "El PSI no mide el rendimiento del modelo."
       },
       {
-        "text": "Que no ocurre nada, porque el PSI es solo una medida decorativa sin utilidad en producción",
+        "text": "Que no ocurre nada, porque el PSI es solo una medida decorativa sin utilidad en producción ni en monitoreo",
         "feedback": "Es un indicador útil de cambio de distribución."
       },
       {
@@ -1163,7 +1163,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Un PSI bajo indica que la distribución casi no cambió."
       },
       {
-        "text": "Un error de cálculo del PSI, porque si no cambian los datos no puede caer el F1 del modelo",
+        "text": "Un error de cálculo del PSI, porque si no cambian los datos no puede caer el F1 del modelo en producción",
         "feedback": "El F1 puede caer por un cambio de relación, sin cambio en los datos de entrada."
       },
       {
@@ -1333,7 +1333,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "Una analista detecta que un grupo de facturas tiene la unidad equivocada y propone corregirlas en masa, lo que cambiaría cifras ya publicadas. ¿Quién debe aprobar la corrección?",
     "options": [
       {
-        "text": "La propia analista, porque fue quien detectó el error y conoce mejor el problema técnico",
+        "text": "La propia analista, porque fue quien detectó el error y conoce mejor el problema técnico del caso",
         "feedback": "Detectar el error no otorga autoridad para decidir un cambio masivo."
       },
       {
@@ -1511,7 +1511,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Correcto: se elige una tecnología y se explica su aporte; el paso no pide desarrollarla."
       },
       {
-        "text": "Implementar y desplegar ambas tecnologías sobre el dataset completo y entregar el código fuente",
+        "text": "Implementar y desplegar ambas tecnologías sobre el dataset completo y entregar el código fuente del proyecto",
         "feedback": "El verbo del paso es explicar, no implementar."
       },
       {
@@ -1573,7 +1573,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "El drift no implica mejora ni empeoramiento."
       },
       {
-        "text": "Porque el PSI se calcula solo sobre el conjunto de entrenamiento original, sin ventanas nuevas",
+        "text": "Porque el PSI se calcula solo sobre el conjunto de entrenamiento original, sin ventanas nuevas de datos",
         "feedback": "El PSI compara una referencia con una ventana nueva."
       },
       {
@@ -1631,7 +1631,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Correcto: son conceptos de clases distintas que comparten un nombre en inglés."
       },
       {
-        "text": "Que el 10 % restante de los datos está duplicado, porque ese porcentaje no se acertó en la prueba",
+        "text": "Que el 10 % restante de los datos está duplicado, porque ese porcentaje no se acertó en la prueba del modelo",
         "feedback": "Los errores del modelo no equivalen a duplicados en los datos."
       },
       {
@@ -1656,7 +1656,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "El hash no mide exactitud ni completitud."
       },
       {
-        "text": "Sustituye al linaje, porque el hash ya describe todas las transformaciones aplicadas al lote",
+        "text": "Sustituye al linaje, porque el hash ya describe todas las transformaciones aplicadas al lote de datos",
         "feedback": "El hash no describe transformaciones; el linaje y el registro de transformaciones siguen siendo necesarios."
       },
       {
@@ -1685,7 +1685,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Correcto: se separa quién rinde cuentas, quién gestiona y quién opera."
       },
       {
-        "text": "El propietario ejecuta el cambio técnico, el custodio aprueba y el administrador solo observa",
+        "text": "El propietario ejecuta el cambio técnico, el custodio aprueba y el administrador solo observa el proceso",
         "feedback": "Se invirtieron las funciones: el propietario no opera ni el custodio aprueba."
       },
       {
@@ -1797,7 +1797,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "Un proceso nocturno por lotes del operador ficticio pasa a recibir lecturas en flujo continuo. ¿Qué controles de las clases anteriores deben trasladarse al flujo?",
     "options": [
       {
-        "text": "Ninguno: en un flujo los datos son siempre confiables porque llegan en tiempo real",
+        "text": "Ninguno: en un flujo los datos son siempre confiables porque llegan en tiempo real y sin errores",
         "feedback": "Que lleguen en tiempo real no los hace confiables."
       },
       {
@@ -1863,7 +1863,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Correcto: la alerta es una sospecha y la acción depende de lo que revele la verificación."
       },
       {
-        "text": "Eliminarlo de inmediato para que los indicadores de calidad suban en el próximo reporte",
+        "text": "Eliminarlo de inmediato para que los indicadores de calidad suban en el próximo reporte mensual de la dirección",
         "feedback": "Eliminar sin verificar puede destruir un dato legítimo."
       },
       {
@@ -1892,7 +1892,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Correcto: mantiene calidad antes del modelo y control después de él."
       },
       {
-        "text": "Integrar los datos, publicar el modelo, validar la calidad cuando haya incidencias y auditar al cierre",
+        "text": "Integrar los datos, publicar el modelo, validar la calidad cuando haya incidencias y auditar al cierre del proyecto",
         "feedback": "Validar solo después de publicar traslada defectos a producción."
       },
       {

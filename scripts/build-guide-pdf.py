@@ -13,12 +13,13 @@ from __future__ import annotations
 
 import argparse
 import html
+import io
 import json
 import os
 import re
-import shutil
 from pathlib import Path
 
+from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -28,6 +29,10 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import BaseDocTemplate, Frame, KeepTogether, PageBreak, Paragraph, Spacer, Table, TableStyle, XPreformatted
 from reportlab.platypus.tableofcontents import TableOfContents
+
+# Fase 4 · OPT-14: salida reproducible (sin fecha de creación ni /ID aleatorio) para que regenerar sin
+# cambios en la fuente no reescriba los PDF publicados ni sus alias.
+rl_config.invariant = 1
 
 ROOT = Path(__file__).resolve().parents[1]
 ACCENT = colors.HexColor("#1f7185")
@@ -253,6 +258,14 @@ def resolve_fonts(required: set[int], font=None, font_bold=None):
     raise FileNotFoundError(f"No hay fuentes que cubran el documento ({detail}). Indique --font y --font-bold o GUIDE_FONT_REGULAR/GUIDE_FONT_BOLD.")
 
 
+def write_if_changed(path: Path, data: bytes) -> bool:
+    """Escribe solo si el contenido cambia (generación incremental: no toca archivos ni sus fechas)."""
+    if path.exists() and path.read_bytes() == data:
+        return False
+    path.write_bytes(data)
+    return True
+
+
 def build(source: Path, output: Path, legacy=None, *, class_id: str, title: str,
           author="Data Science Governance", guide_name="Guía de repaso y apoyo", footer=None,
           subtitle="Material público para aprendizaje autónomo", skip_lines=0, font=None, font_bold=None,
@@ -269,7 +282,8 @@ def build(source: Path, output: Path, legacy=None, *, class_id: str, title: str,
     pdfmetrics.registerFontFamily("GuideMono", normal="GuideMono", bold="GuideMono", italic="GuideMono", boldItalic="GuideMono")
     pdfmetrics.registerFontFamily("Guide", normal="Guide", bold="GuideBold", italic="Guide", boldItalic="GuideBold")
     st = styles()
-    doc = GuideDoc(str(output), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2.1 * cm, bottomMargin=2.1 * cm)
+    buffer = io.BytesIO()
+    doc = GuideDoc(buffer, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2.1 * cm, bottomMargin=2.1 * cm)
     doc.heading_pages = {}
     doc.guide_title = f"{guide_name} | Clase {class_id}"
     doc.guide_author = author
@@ -320,15 +334,16 @@ def build(source: Path, output: Path, legacy=None, *, class_id: str, title: str,
     flush_paragraph(); flush_table(); flush_code()
     output.parent.mkdir(parents=True, exist_ok=True)
     doc.multiBuild(story)
-    for alias in aliases:
-        alias.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(output, alias)
+    pdf = buffer.getvalue()
+    for target in [output, *aliases]:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        write_if_changed(target, pdf)
     if pages_output:
         pages_output.parent.mkdir(parents=True, exist_ok=True)
         payload = json.dumps(doc.heading_pages, ensure_ascii=False, indent=2)
-        pages_output.write_text(
+        write_if_changed(pages_output, (
             f"/* Generado por scripts/build-guide-pdf.py: página del PDF de cada encabezado de la guía. No editar. */\n"
-            f"AcademicRegistry.define({json.dumps(class_id)}, {{ guidePages: {payload} }});\n", encoding="utf-8")
+            f"AcademicRegistry.define({json.dumps(class_id)}, {{ guidePages: {payload} }});\n").encode("utf-8"))
     return doc.heading_pages
 
 

@@ -10,7 +10,10 @@ Si alguna verificación B5 falla (medianas, escalador, recomputación, prediccio
 SHA-256/canon no coincide, el programa sale con código 1 y NO escribe nada.
 
 Aritmética: valores de entrada con Fraction(str(v)) (nunca Fraction(float)); cuantiles con posición entera (B13);
-z sin raíz; IQR, KS y métricas exactos; PSI con math.log sobre fracciones convertidas. Los números se publican
+z sin raíz; IQR, KS y métricas exactos. Determinismo entre plataformas (Fase 4, OPT-01): exp y log no usan la libm
+(math.exp/math.log difieren en el último bit entre UCRT de Windows y glibc); se calculan con `decimal` a 50 dígitos
+y se convierten una sola vez a float. El PSI se acumula entero en Decimal. Las demás operaciones son las básicas
+de IEEE 754 y math.sqrt, con redondeo correcto en toda plataforma. Los números se publican
 sin redondear (float de la fracción). Salida: json.dumps(ensure_ascii=False, indent=1, sort_keys=True) + "\\n".
 
 ESQUEMA (claves de primer nivel: _meta, metricas_limite, ml, anomalias, monitoreo, cadena, adquisicion)
@@ -53,9 +56,11 @@ DECISIONES DE INTERPRETACIÓN (donde el contrato es ambiguo)
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 import unicodedata
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -183,10 +188,27 @@ def auc_exacta(probs, ys):
     return (suma - Fraction(npos * (npos + 1), 2)) / (npos * nneg)
 
 
+PREC_DEC = 50
+
+
+def exp_det(x):
+    """exp(x) determinista: Decimal(x) es exacto desde el float; una sola conversión final a float."""
+    with localcontext() as c:
+        c.prec = PREC_DEC
+        return float(Decimal(x).exp())
+
+
+def ln_dec(q):
+    """ln de una fracción positiva, en Decimal (sin pasar por float)."""
+    with localcontext() as c:
+        c.prec = PREC_DEC
+        return (Decimal(q.numerator) / Decimal(q.denominator)).ln()
+
+
 def sigmoide(eta):
     if eta >= 0:
-        return 1.0 / (1.0 + math.exp(-eta))
-    e = math.exp(eta)
+        return 1.0 / (1.0 + exp_det(-eta))
+    e = exp_det(eta)
     return e / (1.0 + e)
 
 
@@ -667,7 +689,7 @@ def psi(ref, obs, bordes):
         cr[intervalo(v, bordes)] += 1
     for v in obs:
         co[intervalo(v, bordes)] += 1
-    total = 0.0
+    total = Decimal(0)
     for j in range(k):
         r = Fraction(cr[j], len(ref))
         o = Fraction(co[j], len(obs))
@@ -675,8 +697,11 @@ def psi(ref, obs, bordes):
             r = EPS
         if o == 0:
             o = EPS
-        total += float(o - r) * math.log(float(o / r))
-    return total
+        with localcontext() as c:
+            c.prec = PREC_DEC
+            d = o - r
+            total += Decimal(d.numerator) / Decimal(d.denominator) * ln_dec(o / r)
+    return float(total)
 
 
 def ks(ref, obs):
@@ -932,6 +957,64 @@ def construir():
     return esperado
 
 
+# Contrato de precisión de --check (OPT-01). Conteos, ids, hashes, decisiones, cadenas, booleanos, enteros y la
+# estructura (claves, longitudes, tipos) se comparan exactamente. Los float se comparan en ULP: el cálculo es
+# determinista (solo IEEE 754 básico, math.sqrt y Decimal) y es byte a byte igual en Windows y Linux, así que por
+# defecto se exige 0 ULP (cualquier diferencia es material). Solo para diagnóstico local puede fijarse
+# C05_MAX_ULP=<n> (p. ej. 4) y ver las diferencias continuas como avisos; la CI no lo fija.
+MAX_ULP = int(os.environ.get("C05_MAX_ULP", "0"))
+
+
+def ulps(a, b):
+    if a == b:
+        return 0
+    return abs(a - b) / math.ulp(max(abs(a), abs(b)))
+
+
+def comparar(versionado, generado, ruta="$", max_ulp=None):
+    max_ulp = MAX_ULP if max_ulp is None else max_ulp
+    materiales, menores = [], []
+
+    def rec(a, b, r):
+        if isinstance(a, bool) or isinstance(b, bool) or not (isinstance(a, (int, float)) and isinstance(b, (int, float))):
+            if type(a) is not type(b):
+                materiales.append("%s: tipo %s != %s" % (r, type(a).__name__, type(b).__name__))
+            elif isinstance(a, dict):
+                for k in sorted(set(a) | set(b)):
+                    if k not in a or k not in b:
+                        materiales.append("%s.%s: clave solo en %s" % (r, k, "versionado" if k in a else "generado"))
+                    else:
+                        rec(a[k], b[k], "%s.%s" % (r, k))
+            elif isinstance(a, list):
+                if len(a) != len(b):
+                    materiales.append("%s: longitud %d != %d" % (r, len(a), len(b)))
+                else:
+                    for i, (x, y) in enumerate(zip(a, b)):
+                        rec(x, y, "%s[%d]" % (r, i))
+            elif a != b:
+                materiales.append("%s: %r != %r" % (r, a, b))
+            return
+        if isinstance(a, int) and isinstance(b, int):
+            if a != b:
+                materiales.append("%s: entero %d != %d" % (r, a, b))
+            return
+        if isinstance(a, int) != isinstance(b, int):
+            materiales.append("%s: tipo numérico %s != %s" % (r, type(a).__name__, type(b).__name__))
+            return
+        if not (math.isfinite(a) and math.isfinite(b)):
+            materiales.append("%s: valor no finito %r / %r" % (r, a, b))
+            return
+        u = ulps(a, b)
+        if u == 0:
+            return
+        rel = abs(a - b) / max(abs(a), abs(b))
+        linea = "%s: versionado %r, generado %r, abs %.3g, rel %.3g, %g ULP" % (r, a, b, abs(a - b), rel, u)
+        (menores if u <= max_ulp else materiales).append(linea)
+
+    rec(versionado, generado, ruta)
+    return materiales, menores
+
+
 def main():
     esperado = construir()
     if ERRORES:
@@ -942,10 +1025,17 @@ def main():
         print("AVISO (diseño):", m, file=sys.stderr)
     texto = json.dumps(esperado, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     if "--check" in sys.argv:
-        ok = OUT.exists() and OUT.read_bytes() == texto.encode("utf-8")
-        if not ok:
-            sys.exit("expected.json desactualizado")
-        print("OK: expected.json coincide byte a byte")
+        if OUT.exists() and OUT.read_bytes() == texto.encode("utf-8"):
+            print("OK: expected.json coincide byte a byte")
+            return
+        if not OUT.exists():
+            sys.exit("expected.json no existe")
+        materiales, menores = comparar(json.loads(OUT.read_text(encoding="utf-8")), esperado)
+        for m in materiales + menores:
+            print(m, file=sys.stderr)
+        if materiales:
+            sys.exit("expected.json desactualizado: %d diferencias materiales" % len(materiales))
+        print("OK con avisos (C05_MAX_ULP=%d, solo diagnóstico): %d valores continuos difieren en <= %d ULP" % (MAX_ULP, len(menores), MAX_ULP))
         return
     OUT.write_bytes(texto.encode("utf-8"))
     print("escrito %s (%d bytes)" % (OUT.relative_to(RAIZ), len(texto.encode("utf-8"))))

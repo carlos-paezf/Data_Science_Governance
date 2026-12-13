@@ -65,3 +65,23 @@ test.describe('REP-05 · móvil 390×844', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 });
+
+test('REP-05 · «Todas» pinta por lotes sin perder ni reordenar preguntas; un cambio de filtro cancela los lotes pendientes (OPT-09)', async ({ page }) => {
+  await page.goto('repaso.html');
+  await ready(page);
+  const ids = await page.evaluate(() => window.AcademicCourse.classes.filter(c => c.status === 'published')
+    .flatMap(c => window.AcademicRegistry.get(c.id).questions.map(q => q.id)));
+  expect(ids.length).toBeGreaterThan(40);
+  await page.locator('#f-cantidad').selectOption('0');
+  await expect(page.locator('#preguntas .quiz-card')).toHaveCount(ids.length);
+  await expect(page.locator('#preguntas')).not.toHaveAttribute('data-quiz-pending', /.*/);
+  expect(await page.locator('#preguntas .quiz-card').evaluateAll(n => n.map(c => c.dataset.questionId))).toEqual(ids);
+  const prompts = await page.locator('#preguntas .quiz-prompt').evaluateAll(n => n.map(p => p.textContent));
+  prompts.forEach((t, i) => expect(t.startsWith(`${i + 1}. `)).toBe(true));
+  // Cambiar la clase mientras quedan lotes: solo quedan las preguntas de la nueva selección.
+  const n03 = await page.evaluate(() => window.AcademicRegistry.get('03').questions.length);
+  await page.evaluate(() => { const s = document.getElementById('f-clase'); s.value = ''; s.dispatchEvent(new Event('change')); s.value = '03'; s.dispatchEvent(new Event('change')); });
+  await expect(page.locator('#preguntas .quiz-card')).toHaveCount(n03);
+  await page.waitForTimeout(300);
+  await expect(page.locator('#preguntas .quiz-card')).toHaveCount(n03);
+});

@@ -2086,11 +2086,11 @@
      "vp": 48
     },
     "psi": {
-     "consumo_mensual": 0.03800872553243732,
+     "consumo_mensual": 0.03800872553243731,
      "tickets_6m": 0.027055789009650485
     },
     "sin_etiquetas": {
-     "psi_probabilidad": 0.025447604983502167,
+     "psi_probabilidad": 0.025447604983502164,
      "tasa_positivos_predichos": 0.185
     },
     "tasa_nulos": {
@@ -2120,11 +2120,11 @@
      "vp": 72
     },
     "psi": {
-     "consumo_mensual": 0.6998459230743299,
+     "consumo_mensual": 0.6998459230743298,
      "tickets_6m": 0.025397894846579946
     },
     "sin_etiquetas": {
-     "psi_probabilidad": 0.08677945988079716,
+     "psi_probabilidad": 0.08677945988079717,
      "tasa_positivos_predichos": 0.2875
     },
     "tasa_nulos": {
@@ -2154,7 +2154,7 @@
      "vp": 73
     },
     "psi": {
-     "consumo_mensual": 0.28692220950064273,
+     "consumo_mensual": 0.2869222095006428,
      "tickets_6m": 0.034450420826744314
     },
     "sin_etiquetas": {
@@ -2188,11 +2188,11 @@
      "vp": 29
     },
     "psi": {
-     "consumo_mensual": 0.03800872553243732,
+     "consumo_mensual": 0.03800872553243731,
      "tickets_6m": 0.027055789009650485
     },
     "sin_etiquetas": {
-     "psi_probabilidad": 0.025447604983502167,
+     "psi_probabilidad": 0.025447604983502164,
      "tasa_positivos_predichos": 0.185
     },
     "tasa_nulos": {
@@ -2212,7 +2212,7 @@
     "lectura": "solo_alerta_datos_sin_etiquetas",
     "metricas": null,
     "psi": {
-     "consumo_mensual": 0.9564763055850452,
+     "consumo_mensual": 0.9564763055850454,
      "tickets_6m": 0.029714334067428298
     },
     "sin_etiquetas": {

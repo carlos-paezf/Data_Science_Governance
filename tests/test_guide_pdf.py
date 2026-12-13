@@ -79,6 +79,24 @@ class GuidePdfTest(unittest.TestCase):
             self.assertIn("Clase 99", pdf.metadata.title)
             self.assertEqual(output.read_bytes(), alias.read_bytes())
 
+    def test_regeneration_is_reproducible_and_incremental(self):
+        # Fase 4 · OPT-14: la misma fuente produce los mismos bytes y no se reescribe un PDF sin cambios.
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            source = folder / "source.md"
+            output = folder / "guide.pdf"
+            source.write_text("# Reproducible\n\nTexto estable.\n", encoding="utf-8")
+            cmd = [sys.executable, str(SCRIPT), "--source", str(source), "--output", str(output),
+                   "--class-id", "99", "--title", "Clase sintética"]
+            subprocess.run(cmd, check=True)
+            first, mtime = output.read_bytes(), output.stat().st_mtime_ns
+            subprocess.run(cmd, check=True)
+            self.assertEqual(output.read_bytes(), first)
+            self.assertEqual(output.stat().st_mtime_ns, mtime, "un PDF sin cambios no debe reescribirse")
+            source.write_text("# Reproducible\n\nTexto modificado.\n", encoding="utf-8")
+            subprocess.run(cmd, check=True)
+            self.assertNotEqual(output.read_bytes(), first)
+
 
     def test_published_guides_regenerate_with_page_map(self):
         """Cada clase publicada regenera su guía desde la configuración, con mapa sección→página coherente."""

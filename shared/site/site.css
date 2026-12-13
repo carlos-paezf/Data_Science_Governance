@@ -156,3 +156,6 @@ main > section { margin-top: 34px; }
 .review-quiz .line-no { user-select: none; text-align: right; padding-right: 13px; color: #9aa4b0; font-size: .82em; }
 .review-quiz .syntax-keyword { color: #ff7b96; } .review-quiz .syntax-string { color: #a5d6ff; } .review-quiz .syntax-key, .review-quiz .syntax-number { color: #79c0ff; }
 .review-quiz .syntax-function { color: #d2a8ff; } .review-quiz .syntax-variable { color: #ffa657; } .review-quiz .syntax-comment { color: #8b949e; } .review-quiz .syntax-punct { color: #c9d1d9; }
+
+/* Biblioteca: carga progresiva de resultados (Fase 4, OPT-08) */
+.more-results { display: block; margin: 14px auto 0; }

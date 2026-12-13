@@ -22,8 +22,8 @@
     history.replaceState(null, '', url);
   }
 
-  async function load(rootPath) {
-    const loaded = await global.AcademicLoader.loadPublished(rootPath);
+  async function load(rootPath, profile) {
+    const loaded = await global.AcademicLoader.loadPublished(rootPath, { profile });
     const concepts = new Map();
     loaded.classes.forEach(c => (c.data.concepts || []).forEach(x => concepts.set(x.id, { ...x, classId: c.id, classTitle: c.title })));
     return { ...loaded, concepts };
@@ -55,7 +55,7 @@
     }
 
     let data;
-    try { data = await load(rootPath); }
+    try { data = await load(rootPath, 'biblioteca'); }
     catch (error) { status.textContent = `No se pudo cargar la biblioteca: ${error.message}`; return; }
     const { classes, concepts } = data;
     const index = global.AcademicSearch.buildIndex(classes, { rootPath });
@@ -98,17 +98,25 @@
       return article;
     }
 
-    function render() {
+    const PAGE = 40;
+    // Mientras se escribe, los resultados se actualizan en cada frame, pero el anuncio de estado (aria-live) y la
+    // URL se confirman 300 ms después de la última pulsación: menos anuncios para lectores de pantalla y menos
+    // llamadas a history.replaceState (revisión adversarial B4). Fuera de la escritura se confirman al instante.
+    let commitTimer = 0;
+    const commit = (typing, fn) => { clearTimeout(commitTimer); if (typing) commitTimer = setTimeout(fn, 300); else fn(); };
+    function render(typing) {
+      typing = typing === true;
       const query = fields.q.value.trim();
       const filters = { classId: fields.clase.value, topic: fields.tema.value, category: fields.categoria.value, type: fields.tipo.value };
-      setParams({ q: query, clase: filters.classId, tema: filters.topic, categoria: filters.category, tipo: filters.type, concepto: params().get('concepto') });
+      const urlValues = { q: query, clase: filters.classId, tema: filters.topic, categoria: filters.category, tipo: filters.type, concepto: params().get('concepto') };
+      const announce = text => commit(typing, () => { setParams(urlValues); status.textContent = text; });
       const found = global.AcademicSearch.search(index, query, filters);
       results.replaceChildren();
       const active = query || Object.values(filters).some(Boolean);
       if (!found.length) {
-        status.textContent = query && !global.AcademicSearch.terms(query).length
+        announce(query && !global.AcademicSearch.terms(query).length
           ? `La consulta «${query}» no contiene términos de búsqueda (solo palabras vacías o símbolos). Escribe un concepto, por ejemplo «latencia».`
-          : 'No hay resultados para esta búsqueda y estos filtros. Prueba con un sinónimo, el término en inglés o limpia los filtros.';
+          : 'No hay resultados para esta búsqueda y estos filtros. Prueba con un sinónimo, el término en inglés o limpia los filtros.');
         const empty = el('div', null, 'empty');
         const clear = el('button', 'Limpiar búsqueda y filtros');
         clear.type = 'button';
@@ -117,13 +125,35 @@
         results.append(empty);
         return;
       }
-      status.textContent = active
+      announce(active
         ? `${found.length} ${found.length === 1 ? 'resultado' : 'resultados'}${query ? ` para «${query}»` : ''}.`
-        : `${found.length} elementos publicados. Escribe para buscar o explora por clase y tema.`;
+        : `${found.length} elementos publicados. Escribe para buscar o explora por clase y tema.`);
       if (query) {
+        // Renderizado progresivo (OPT-08): primeras PAGE tarjetas y un botón para ver el resto; ningún
+        // resultado se pierde y el recuento total se anuncia en el estado.
         const list = el('div', null, 'result-list');
-        found.forEach(r => list.append(card(r.doc)));
         results.append(list);
+        let shown = 0;
+        const more = el('button', null, 'more-results');
+        more.type = 'button';
+        const appendPage = () => {
+          const frag = document.createDocumentFragment();
+          const next = found.slice(shown, shown + PAGE);
+          next.forEach(r => frag.append(card(r.doc)));
+          list.append(frag);
+          shown += next.length;
+          if (shown < found.length) more.textContent = `Mostrar ${Math.min(PAGE, found.length - shown)} resultados más (${shown} de ${found.length} visibles)`;
+          else more.remove();
+          return next.length;
+        };
+        more.onclick = () => {
+          const first = shown;
+          appendPage();
+          const target = list.children[first]?.querySelector('a, button');
+          if (target) target.focus();
+        };
+        appendPage();
+        if (shown < found.length) results.append(more);
       } else {
         // Navegación sin consulta: clase → tema → elementos.
         classes.filter(c => !filters.classId || c.id === filters.classId).forEach(c => {
@@ -235,10 +265,11 @@
       if (focus) { detail.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true }); }
     }
 
-    let timer;
-    fields.q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
+    // Un render por frame mientras se escribe (sin espera fija): la búsqueda cuesta pocos milisegundos.
+    let frame = 0;
+    fields.q.addEventListener('input', () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; render(true); }); });
     fields.clase.addEventListener('change', () => { fillTopics(); render(); });
-    ['tema', 'categoria', 'tipo'].forEach(k => fields[k].addEventListener('change', render));
+    ['tema', 'categoria', 'tipo'].forEach(k => fields[k].addEventListener('change', () => render()));
     form.addEventListener('submit', event => { event.preventDefault(); render(); });
     form.addEventListener('reset', () => setTimeout(() => { fillTopics(); detail.hidden = true; setParams({ concepto: '' }); render(); fields.q.focus(); }, 0));
 
@@ -258,7 +289,7 @@
     const classSelect = $('clase');
     const form = $('glossary-filter');
     let data;
-    try { data = await load(rootPath); }
+    try { data = await load(rootPath, 'glosario'); }
     catch (error) { status.textContent = `No se pudo cargar el glosario: ${error.message}`; return; }
     const { classes, concepts } = data;
     classes.forEach(c => option(classSelect, c.id, `Clase ${c.id} · ${c.title}`));
