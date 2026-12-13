@@ -283,7 +283,7 @@
       id: 'fuente-verdad', name: 'Fuente de verdad (Source of Truth)', english: 'Source of truth', aliases: ['source of truth', 'single source of truth', 'sistema de registro', 'fuente autoritativa'],
       category: 'Datos maestros', topic: 'modelado',
       definition: 'Sistema o conjunto de datos declarado como autoridad para un atributo o entidad, de modo que prevalece cuando las demás fuentes lo contradicen.',
-      explanation: 'El libro (pp. 68–70) la presenta dentro del MDM como la fuente única de datos maestros. Se define atributo por atributo, no para todo el sistema: el CRM puede ser la fuente del segmento y el ERP la de las facturas. Declararla es una decisión de gobernanza (la toman el Data Owner y el Data Steward) y no una inferencia automática.',
+      explanation: 'El libro (pp. 68–70) la presenta dentro del MDM como la fuente única de datos maestros. Se define atributo por atributo, no para todo el sistema: el CRM puede ser la fuente del segmento y el ERP la de las facturas. Declararla es una decisión de gobernanza (la decide el Data Owner, con la evidencia y la propuesta del Data Steward) y no una inferencia automática.',
       example: 'Para el segmento del cliente, el caso declara al CRM como fuente de verdad. Por eso, ante el conflicto de C05 (CRM Empresa, ERP Hogar), se conserva Empresa y el conflicto queda en la evidencia.',
       related: ['datos-maestros', 'compatibilidad-semantica', 'sincronizacion-datos', 'data-owner', 'data-steward'],
       slides: ['datos-maestros', 'laboratorio-integracion'], guideSection: G.modelado,

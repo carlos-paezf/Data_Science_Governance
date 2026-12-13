@@ -87,7 +87,7 @@ AcademicRegistry.define('01', { expansions: {
 
   'ruta-aprendizaje': {
     kind: 'administrative',
-    context: 'Esta diapositiva organiza el recorrido de cinco encuentros y las dos actividades calificables. Las fechas coinciden con las publicadas en el portal del curso.',
+    context: 'Esta diapositiva organiza el recorrido de cinco encuentros y las dos actividades calificables. Las fechas proceden del calendario del curso de este portal; confírmalas en el aula virtual.',
     concepts: ['evidencia'],
     guide: { section: '01–03. El problema antes que la tecnología' },
     sections: {

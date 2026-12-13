@@ -73,7 +73,7 @@ export default {
         p("En la Clase 04 se integró un conjunto de clientes, se separaron entrenamiento y prueba y se midió un clasificador con accuracy, precision y recall. Eso responde si el modelo funciona sobre los datos que se le dieron. No responde si esos datos eran confiables, si seguirán siendo iguales mañana, si alguien puede demostrar qué se hizo con ellos ni quién autorizó usar el modelo. Esas son preguntas de gobernanza, y son el eje de la Clase 05."),
         table("Qué aportó cada clase y qué pregunta deja abierta", ['Clase', 'Aportó', 'Pregunta que deja abierta'], [
           ['01 · Adquisición y exploración', 'Fuentes, ciclo de vida, lote frente a flujo, almacenamiento y perfilado', '¿Qué pasa cuando la captura es automática y continua?'],
-          ['02 · Transformación y gobernanza', 'ETL y ELT, limpieza, políticas y roles (Owner, Steward, Custodian)', '¿Quién responde cuando un modelo usa datos transformados?'],
+          ['02 · Transformación y gobernanza', 'ETL y ELT, limpieza, políticas y roles (Owner, Steward; Custodian es ampliación externa de la Clase 02, no exigida por la actividad)', '¿Quién responde cuando un modelo usa datos transformados?'],
           ['03 · Calidad e integridad', 'Dimensiones, reglas, indicadores, quality gates, remediación y monitoreo', '¿Cuánto daña un defecto de calidad a un modelo?'],
           ['04 · Integración y arquitectura', 'Joins, arquitecturas, modelado, clasificación y clustering', '¿Cómo se vigila un modelo que ya está en uso?'],
           ['05 · Gobernanza avanzada e IA', 'Calidad para ML, anomalías, hashes, monitoreo, auditoría y caso integrador', 'Se resuelve con controles, responsables y evidencia']

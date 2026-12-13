@@ -1598,12 +1598,13 @@ filas válidas (una A y al menos una R): 5 de 5`, explanation: 'La matriz se gua
         { type: 'list', items: [
           '**Consultas:** el nivel más alto de la rúbrica pide comparaciones, segmentaciones o hallazgos; no basta con repetir conteos (Ruta S1, p. 5–6).',
           '**Gobernanza:** el nivel más alto espera un texto contextualizado al conjunto y con criterios aplicables a un entorno organizacional real, no frases genéricas.',
-          '**Limpieza:** explicar qué se cambió, por qué y cómo afecta el análisis; decidir con evidencia y sin eliminar filas por comodidad (diapositiva 27 y bitácora de la diapositiva 11).',
+          '**Limpieza:** explicar qué se cambió, por qué y cómo afecta el análisis (Ruta S1, p. 5).',
           '**Niveles de desempeño:** la ruta define cuatro intervalos de nota (0,0 a 3,4; 3,5 a 3,9; 4,0 a 4,5; 4,6 a 5,0) y la descripción de cada criterio; léelos antes de entregar.'
         ] },
         { type: 'h', text: 'Recomendaciones de trabajo' },
         { type: 'list', items: [
           '**Trabaja sobre una copia** y conserva el crudo para poder comparar antes y después.',
+          '**Decide la limpieza con evidencia y evita eliminar filas por comodidad.** Es una buena práctica de la clase (diapositiva 27 y bitácora de la diapositiva 11), no un criterio de la rúbrica.',
           '**Recalcula tus propias cifras.** Los valores de la clase pertenecen a un conjunto sintético de nueve filas y no coinciden con el archivo real; copiarlos al trabajo sería un error de fondo.',
           '**Redacta la gobernanza con tus palabras**, a partir de lo que cada elemento debe responder; la clase muestra ejemplos de otra institución, no un modelo para transcribir.',
           '**Revisa que el notebook se ejecute de principio a fin** en un entorno limpio antes de subirlo.'

@@ -72,7 +72,7 @@ AcademicRegistry.define('05', { expansions: {
         { type: 'p', text: 'En la Clase 04 se integró un conjunto de clientes, se separaron entrenamiento y prueba y se midió un clasificador con accuracy, precision y recall. Eso responde si el modelo funciona sobre los datos que se le dieron. No responde si esos datos eran confiables, si seguirán siendo iguales mañana, si alguien puede demostrar qué se hizo con ellos ni quién autorizó usar el modelo. Esas son preguntas de gobernanza, y son el eje de la Clase 05.' },
         { type: 'table', caption: 'Qué aportó cada clase y qué pregunta deja abierta', headers: ['Clase', 'Aportó', 'Pregunta que deja abierta'], rows: [
             ['01 · Adquisición y exploración', 'Fuentes, ciclo de vida, lote frente a flujo, almacenamiento y perfilado', '¿Qué pasa cuando la captura es automática y continua?'],
-            ['02 · Transformación y gobernanza', 'ETL y ELT, limpieza, políticas y roles (Owner, Steward, Custodian)', '¿Quién responde cuando un modelo usa datos transformados?'],
+            ['02 · Transformación y gobernanza', 'ETL y ELT, limpieza, políticas y roles (Owner, Steward; Custodian es ampliación externa de la Clase 02, no exigida por la actividad)', '¿Quién responde cuando un modelo usa datos transformados?'],
             ['03 · Calidad e integridad', 'Dimensiones, reglas, indicadores, quality gates, remediación y monitoreo', '¿Cuánto daña un defecto de calidad a un modelo?'],
             ['04 · Integración y arquitectura', 'Joins, arquitecturas, modelado, clasificación y clustering', '¿Cómo se vigila un modelo que ya está en uso?'],
             ['05 · Gobernanza avanzada e IA', 'Calidad para ML, anomalías, hashes, monitoreo, auditoría y caso integrador', 'Se resuelve con controles, responsables y evidencia']
@@ -1241,7 +1241,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
         { type: 'p', text: 'La Actividad 2.1 pondera el 50 % de la calificación (Actividad 2.1, p. 2; Ruta de aprendizaje general, pp. 8–11) y es **individual**. Su fecha de entrega, el 19 de enero de 2027, procede del calendario del curso y no de los documentos institucionales; confirma la fecha vigente en el aula. El paso 9 (Actividad 2.1, pp. 4–5) pide **explicar** cómo una tecnología emergente, Inteligencia Artificial **o** Blockchain, podría fortalecer la estrategia de calidad, integración y gobernanza que propusiste, mediante aspectos como la automatización de controles de calidad, la trazabilidad, la auditoría y el monitoreo de los datos.' },
         { type: 'list', items: [
             '**El verbo es «explica»:** se pide una explicación argumentada, no un desarrollo técnico ni una implementación. No se exige programar IA ni Blockchain.',
-            '**Eliges una sola tecnología:** IA o Blockchain, no ambas. Elegir bien y justificar la elección forma parte de la explicación.',
+            '**Una tecnología:** el paso habla de «una tecnología emergente (IA o Blockchain)». El documento no aclara si puede combinarse; consulta al docente antes de usar ambas.',
             '**La tecnología «podría» fortalecer tu estrategia:** se refiere a la estrategia que propusiste en los pasos 3 a 8, con tu escenario y tu dataset; no a un caso genérico.',
             '**Los aspectos a) a d) son orientativos** («aspectos como»): son los ejes sugeridos, no una lista exhaustiva ni obligatoria.'
           ] },
@@ -1265,7 +1265,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
         { type: 'p', text: 'El detalle de la ruta completa, con los pasos 1 a 10 y el ítem 11, está en la diapositiva siguiente y en la guía. La política de uso transparente de la IA aplica a toda la actividad (Ruta de aprendizaje general, p. 11).' }
       ],
       repaso: [
-        { type: 'question', prompt: '¿Cuántas tecnologías debes elegir en el paso 9 y qué se te pide hacer con ella?', answer: 'Una sola: Inteligencia Artificial o Blockchain. Se pide explicar cómo podría fortalecer la estrategia de calidad, integración y gobernanza que propusiste, no implementarla.' },
+        { type: 'question', prompt: '¿Cuántas tecnologías debes elegir en el paso 9 y qué se te pide hacer con ella?', answer: 'El paso habla de una tecnología (Inteligencia Artificial o Blockchain). Se pide explicar cómo podría fortalecer la estrategia de calidad, integración y gobernanza que propusiste, no implementarla.' },
         { type: 'question', prompt: '¿Los aspectos a) a d) del paso 9 son obligatorios?', answer: 'No. El paso los introduce con «aspectos como», es decir, como ejes orientativos: automatización de controles de calidad, trazabilidad, auditoría y monitoreo de los datos. Tu explicación puede apoyarse en ellos, pero no se restringe a ellos.' },
         { type: 'question', prompt: '¿Dónde se valora el aporte de la tecnología emergente en la rúbrica?', answer: 'En el criterio de diseño de la estrategia de gestión, integración y gobernanza de datos, que vale el 25 % (Actividad 2.1, pp. 7–8). Los otros tres criterios valen 30, 30 y 15 %; la clase no agrega criterios.' },
         { type: 'references', items: [
@@ -1301,8 +1301,8 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
             ['11', 'Criterios técnicos: normas institucionales de presentación, referencias en APA 7, notebook ejecutado, dataset final, carpeta con acceso público y entrega en PDF (p. 5)', 'Aplica a toda la entrega']
           ] },
         { type: 'h', text: 'Matriz de mapeo del paso 9' },
-        { type: 'callout', tone: 'warning', title: 'Mapa de orientación, no una respuesta', text: 'Esta matriz no contiene texto redactado como respuesta ni un modelo de explicación. Señala dónde se trabaja cada idea en la clase y qué límites conviene considerar. Eliges **una** sola tecnología. No se exige implementar: se pide explicar cómo podría fortalecer tu estrategia.' },
-        { type: 'table', caption: 'Mapeo del paso 9 (aspectos a) a d))', headers: ['Aspecto', 'IA: conceptos de la clase', 'Blockchain: conceptos de la clase', 'Qué no garantiza (límites)', 'Qué evidencia se pide'], rows: [
+        { type: 'callout', tone: 'warning', title: 'Mapa de orientación, no una respuesta', text: 'Esta matriz no contiene texto redactado como respuesta ni un modelo de explicación. Señala dónde se trabaja cada idea en la clase y qué límites conviene considerar. El paso menciona una tecnología (IA o Blockchain); consulta al docente antes de combinarlas. No se exige implementar: se pide explicar cómo podría fortalecer tu estrategia.' },
+        { type: 'table', caption: 'Mapeo del paso 9 (aspectos a) a d))', headers: ['Aspecto', 'IA: conceptos de la clase', 'Blockchain: conceptos de la clase', 'Qué no garantiza (límites)', 'Evidencia sugerida (orientación didáctica, no exigida)'], rows: [
             ['a) Automatización de controles de calidad', 'Detección de anomalías, clasificación de incidencias, supervisión humana', 'Registro de reglas y resultados de controles con hash', 'IA: una alerta no es un error confirmado. Blockchain: un hash no prueba veracidad', 'En tu documento: qué control de tu estrategia y con qué criterio de aceptación'],
             ['b) Trazabilidad', 'Clasificación y etiquetado de eventos; metadatos y linaje', 'Cadena de hashes, anclaje externo, registro de auditoría', 'IA: depende de datos de entrenamiento y de supervisión. Blockchain: la inmutabilidad es práctica y depende de supuestos', 'Qué registro de tu estrategia debe demostrarse inalterado y quién lo verifica'],
             ['c) Auditoría', 'Supervisión humana, uso transparente de IA, registro de decisiones', 'Verificación de integridad de registros, anclaje', 'Ninguna sustituye la decisión autorizada ni al auditor independiente', 'Qué decisiones se reconstruirían y con qué evidencias'],
@@ -1346,7 +1346,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
         { type: 'p', text: 'Cada clase añadió una capa a la anterior. La **Clase 01** trató de dónde vienen los datos y cómo se exploran; la **Clase 02**, cómo se transforman y quién responde por ellos; la **Clase 03**, cuándo son suficientemente buenos y cómo se controla; la **Clase 04**, cómo se integran y se usan para modelar; y la **Clase 05**, cómo se gobiernan cuando alimentan modelos, se automatizan los controles y hay que demostrar qué pasó.' },
         { type: 'table', caption: 'Mapa de las cinco clases', headers: ['Clase', 'Idea central', 'Conceptos clave', 'Conecta con'], rows: [
             ['01 · Adquisición y exploración', 'Los datos tienen origen, ciclo de vida y forma de llegar', 'Evidencia, metadatos, trazabilidad, lote y flujo, evento tardío, perfilado, valores faltantes', 'Clase 05: captura automática y registro de lotes'],
-            ['02 · Transformación y gobernanza', 'Transformar con registro y gobernar con roles', 'ETL y ELT, limpieza, imputación, políticas, Owner, Steward, Custodian, RACI', 'Clase 05: responsables de los controles'],
+            ['02 · Transformación y gobernanza', 'Transformar con registro y gobernar con roles', 'ETL y ELT, limpieza, imputación, políticas, Owner, Steward, Custodian (ampliación externa de la Clase 02, no exigida por la actividad), RACI', 'Clase 05: responsables de los controles'],
             ['03 · Calidad e integridad', 'La calidad se mide y se controla con reglas', 'Dimensiones, reglas, indicadores, umbrales, quality gate, integridad, cuarentena, remediación, monitoreo', 'Clase 05: calidad para ML e indicadores de monitoreo'],
             ['04 · Integración y arquitectura', 'Integrar bien exige claves, cardinalidad y arquitectura', 'Joins, arquitecturas, esquema en estrella, fuente de verdad, clasificación, matriz de confusión', 'Clase 05: el modelo como consumidor del dato'],
             ['05 · Gobernanza avanzada e IA', 'Gobernar con evidencia, supervisión y verificación', 'Calidad para ML, anomalía frente a error, hash y cadena, drift y PSI, comité de gobernanza', 'Actividad 2.1 y cuestionario final']
@@ -1358,7 +1358,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
         { type: 'h', text: 'Un repaso en cinco preguntas, una por clase' },
         { type: 'list', items: [
             '**Clase 01:** ¿cómo distingues un evento tardío de un duplicado y qué haces con cada uno?',
-            '**Clase 02:** ¿qué cambia si una transformación no se registra? ¿quién responde: Owner, Steward o Custodian?',
+            '**Clase 02:** ¿qué cambia si una transformación no se registra? ¿quién responde: Owner, Steward o, como ampliación externa no exigida por la actividad, Custodian?',
             '**Clase 03:** ¿qué regla de calidad, qué indicador y qué umbral usarías para decidir si un lote pasa un quality gate?',
             '**Clase 04:** ¿qué cardinalidad esperas al unir clientes y facturas y qué comprobarías después de unir?',
             '**Clase 05:** ¿qué diferencia hay entre un cambio de datos, un problema de calidad y una degradación del modelo?'
@@ -1401,7 +1401,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
       aplicacion: [
         { type: 'p', text: 'Para cerrar, conviene repasar los límites que la clase declaró. Los resultados de scikit-learn y de Isolation Forest son precalculados y proceden de datos sintéticos de un operador ficticio; los umbrales de PSI son un criterio operativo (convención) y no una norma; una cadena local de hashes no es una blockchain distribuida y la inmutabilidad es práctica y depende de supuestos; y la accuracy de clasificación no es la exactitud de calidad de la Clase 03.' },
         { type: 'list', items: [
-            '**Antes del 19 de enero de 2027:** completa los pasos pendientes de la Actividad 2.1 (en particular el paso 9, con una sola tecnología, y el paso 10 con las evidencias) y revisa el ítem 11 de criterios técnicos.',
+            '**Antes del 19 de enero de 2027:** completa los pasos pendientes de la Actividad 2.1 (en particular el paso 9, con la tecnología elegida, y el paso 10 con las evidencias) y revisa el ítem 11 de criterios técnicos.',
             '**Del 20 al 22 de enero de 2027:** cuestionario final (10 %), según el calendario del curso. Usa el banco formativo y la página de repaso global para practicar; no reproducen preguntas oficiales.',
             '**Acción Formativa 2:** foro sin incidencia en la calificación; úsalo para argumentar con rigor.',
             '**Uso de IA en tus trabajos:** declara de forma transparente qué herramientas usaste y en qué grado (Ruta de aprendizaje general, p. 11).'

@@ -78,7 +78,7 @@ AcademicRegistry.define('05', {
     actividad: {
       intro: 'La Actividad 2.1 (50 % de la asignatura, individual) incluye en el paso 9 explicar cómo una tecnología emergente, Inteligencia Artificial o Blockchain, podría fortalecer la estrategia de calidad, integración y gobernanza que propusiste. Este tema orienta ese paso con un mapa conceptual, recorre la ruta completa de los pasos 1 a 10 y el ítem 11 de criterios técnicos, y recuerda la política de uso transparente de la IA. No resuelve la actividad ni exige implementar. La entrega es el 19 de enero de 2027, según el calendario del curso.',
       objectives: [
-        'Identificar que el paso 9 pide explicar, con una sola tecnología (IA o Blockchain), sin implementarla.',
+        'Identificar que el paso 9 pide explicar, con una tecnología emergente (IA o Blockchain), sin implementarla.',
         'Ubicar los aspectos a) a d) como ejes orientativos y los conceptos de la clase que los iluminan.',
         'Recorrer los pasos 1 a 10 y el ítem 11, con el documento, las evidencias y los criterios técnicos.',
         'Reconocer los cuatro criterios de la rúbrica y sus pesos: 30, 30, 25 y 15 %.',

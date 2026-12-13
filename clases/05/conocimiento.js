@@ -230,7 +230,7 @@
       id: 'umbral-decision', name: 'Umbral de decisión', english: 'Decision threshold', aliases: ['punto de corte', 'threshold', 'umbral de clasificación', 'corte de probabilidad'],
       category: 'Aprendizaje automático', topic: 'calidad-ml',
       definition: 'Valor de probabilidad a partir del cual un modelo de clasificación asigna la clase positiva.',
-      explanation: 'En la clase se usa 0,5 con la regla «probabilidad mayor o igual que 0,5 es positivo». No es una propiedad del modelo sino una decisión de uso: subirlo reduce los falsos positivos y aumenta los falsos negativos, y bajarlo hace lo contrario, de modo que cambian la precisión y el recall sin cambiar el modelo. Elegirlo es una decisión de gobierno que depende del costo de cada tipo de error. Los umbrales de decisión de un modelo son distintos de los umbrales de aceptación de calidad (Clase 03) y de los umbrales de PSI.',
+      explanation: 'En la clase se usa 0,5 con la regla «probabilidad mayor o igual que 0,5 es positivo». No es una propiedad del modelo sino una decisión de uso: subirlo reduce los falsos positivos y aumenta los falsos negativos, y bajarlo hace lo contrario, de modo que cambian la Precision y el recall sin cambiar el modelo. Elegirlo es una decisión de gobierno que depende del costo de cada tipo de error. Los umbrales de decisión de un modelo son distintos de los umbrales de aceptación de calidad (Clase 03) y de los umbrales de PSI.',
       example: 'El operador ficticio quiere llamar a los clientes con riesgo de abandono. Con un umbral de 0,5 llama a 200 clientes; si lo baja a 0,3 llama a más, captura más abandonos reales pero malgasta más llamadas en clientes que no se iban.',
       related: ['regresion-logistica', 'falso-positivo', 'falso-negativo', 'precision-clasificacion', 'recall-clasificacion', 'matriz-confusion', 'umbral-aceptacion'],
       slides: ['laboratorio-calidad-ml'], guideSection: G.ml,
@@ -239,8 +239,8 @@
     {
       id: 'f1-score', name: 'F1-score', english: 'F1 score', aliases: ['F1', 'media armónica de precisión y recall', 'puntaje F1', 'F-measure'],
       category: 'Aprendizaje automático', topic: 'calidad-ml',
-      definition: 'Media armónica de la precisión y el recall de la clase positiva: F1 = 2·P·R / (P + R).',
-      explanation: 'Resume en un solo número el equilibrio entre acertar cuando se predice positivo (precisión) y encontrar los positivos reales (recall). La media armónica castiga que una de las dos sea baja. Se calcula desde la matriz de confusión; si la precisión o el recall no están definidos (no hubo predicciones positivas o no hay positivos reales), F1 tampoco lo está, y conviene declararlo en lugar de forzar un cero. No usa los verdaderos negativos y no sustituye a la lectura de la matriz. No es la accuracy ni la exactitud de la Clase 03.',
+      definition: 'Media armónica de la Precision (de clasificación, Clase 04) y el recall de la clase positiva: F1 = 2·P·R / (P + R).',
+      explanation: 'Resume en un solo número el equilibrio entre acertar cuando se predice positivo (precisión) y encontrar los positivos reales (recall). La media armónica castiga que una de las dos sea baja. Se calcula desde la matriz de confusión; si la precisión o el recall no están definidos (no hubo predicciones positivas o no hay positivos reales), F1 tampoco lo está, y conviene declararlo en lugar de forzar un cero. No usa los verdaderos negativos y no sustituye a la lectura de la matriz. No es la accuracy ni la exactitud de la Clase 03. Aquí «Precision» es la métrica de clasificación, no la «precisión» del libro (Accuracy) ni la repetibilidad de la Clase 03.',
       example: 'Matriz de confusión: vp = 30, fp = 10, fn = 20. Precisión = 30/40 = 0,75; recall = 30/50 = 0,60; F1 = 2·0,75·0,60 / (0,75 + 0,60) = 0,666667. Con vp = 30, fp = 0 y fn = 60, la precisión es 1,00 pero el recall es 0,333333 y F1 baja a 0,5.',
       related: ['precision-clasificacion', 'recall-clasificacion', 'matriz-confusion', 'accuracy-clasificacion', 'falso-positivo', 'falso-negativo', 'degradacion-modelo'],
       slides: ['laboratorio-calidad-ml', 'detector-anomalias', 'tipos-deriva'], guideSection: G.ml,
@@ -333,7 +333,7 @@
       category: 'Detección de anomalías', topic: 'ia-gobernanza',
       definition: 'Caso que el método señala como positivo (por ejemplo, alerta de error) y que en la referencia verificada no lo es.',
       explanation: 'Es el contador fp de la matriz de confusión. En un detector, un falso positivo cuesta tiempo de revisión y, si abundan, genera fatiga: las personas dejan de atender las alertas. Reducirlos con umbrales más exigentes suele aumentar los falsos negativos. Qué se cuenta como falso positivo depende de qué se llama positivo: si el positivo es «error confirmado», una anomalía legítima señalada es un falso positivo para ese objetivo, aunque sea una anomalía real.',
-      example: 'El detector señala 25 eventos ficticios; 9 son errores confirmados y 16 no lo son (10 legítimos y 6 sin hallazgo). Si el objetivo es encontrar errores, hay 16 falsos positivos; la precisión del detector es 9/25 = 0,36.',
+      example: 'El detector señala 25 eventos ficticios; 9 son errores confirmados y 16 no lo son (10 legítimos y 6 sin hallazgo). Si el objetivo es encontrar errores, hay 16 falsos positivos; la Precision (de clasificación) del detector es 9/25 = 0,36.',
       related: ['falso-negativo', 'matriz-confusion', 'precision-clasificacion', 'deteccion-anomalias', 'anomalia', 'supervision-humana'],
       slides: ['detector-anomalias', 'anomalia-error'], guideSection: G.ia,
       references: [guia(G.ia), skMetrics, DID]

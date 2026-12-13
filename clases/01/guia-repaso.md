@@ -48,7 +48,7 @@ Para predecir el abandono del próximo mes, la fecha de cancelación del mes sig
 
 ### Ruta académica
 
-La actividad 1.1 se entrega el 27 de diciembre (40 %), la actividad 2.1 el 19 de enero (50 %) y el cuestionario final (10 %) estará disponible del 20 al 22 de enero. Los foros son formativos. Esta guía ayuda a iniciar el diagnóstico de la actividad 1.1; los tratamientos de limpieza, consultas y gobernanza se desarrollan en las unidades siguientes.
+La actividad 1.1 se entrega el 27 de diciembre (40 %), la actividad 2.1 el 19 de enero (50 %) y el cuestionario final (10 %) estará disponible del 20 al 22 de enero. Los foros son formativos. Estas fechas proceden del calendario del curso de este portal; confírmalas en el aula virtual. Esta guía ayuda a iniciar el diagnóstico de la actividad 1.1; los tratamientos de limpieza, consultas y gobernanza se desarrollan en las unidades siguientes.
 
 ===
 ## 04. Dato, información, conocimiento y evidencia
@@ -831,7 +831,7 @@ La muestra tiene seis filas y tres valores `Yes` (50 % de filas). Si solo se ret
 ===
 ## 21. Actividad 1.1: orientación y criterios de evaluación
 
-La carpeta «Del dato crudo al dato gobernado» corresponde al 40 % de la calificación total. Fecha de entrega del cronograma: 27 de diciembre de 2026. Esta primera clase prepara directamente el criterio de carga y Data Profiling; la segunda aborda los demás componentes. Los siguientes requisitos proceden del documento oficial de la actividad 1.1.
+La carpeta «Del dato crudo al dato gobernado» corresponde al 40 % de la calificación total. Fecha de entrega según el calendario del curso de este portal: 27 de diciembre de 2026 (no figura en la Ruta ni en el documento de la actividad; confírmala en el aula virtual). Esta primera clase prepara directamente el criterio de carga y Data Profiling; la segunda aborda los demás componentes. Los siguientes requisitos proceden del documento oficial de la actividad 1.1.
 
 | Criterio | Peso interno | Evidencia esperada |
 |---|---:|---|

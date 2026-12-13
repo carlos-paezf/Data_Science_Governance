@@ -922,7 +922,7 @@ El texto del paso 9 es este (Actividad 2.1, pp. 4-5): «Explica cómo una tecnol
 Qué se desprende de él:
 
 - **Es una explicación**, no una implementación: el verbo es «Explica» y la tecnología «podría» fortalecer la estrategia. No se exige programar IA ni Blockchain.
-- **Se elige una sola tecnología**: Inteligencia Artificial **o** Blockchain.
+- **Una tecnología:** el paso habla de «una tecnología emergente (IA o Blockchain)». El documento no aclara si puede combinarse; consulta al docente antes de usar ambas.
 - **Los aspectos a) a d) son orientativos** («aspectos como»).
 - **Se valora el aporte de las tecnologías emergentes** al fortalecimiento del proceso, dentro del criterio de diseño de la estrategia de gestión, integración y gobernanza (25 %; Actividad 2.1, pp. 7-8).
 
@@ -962,7 +962,7 @@ Tres hilos atraviesan las cinco clases:
 
 ### Ejercicios y preguntas
 
-- **Pregunta 1.** ¿Cuántas tecnologías se eligen en el paso 9 y qué se debe hacer con ella? **Respuesta:** una sola, Inteligencia Artificial o Blockchain; se debe explicar cómo podría fortalecer la estrategia, sin implementarla.
+- **Pregunta 1.** ¿Cuántas tecnologías menciona el paso 9 y qué se debe hacer con ella? **Respuesta:** el paso habla de una tecnología (Inteligencia Artificial o Blockchain); se debe explicar cómo podría fortalecer la estrategia, sin implementarla.
 - **Pregunta 2.** ¿Por qué la guía no incluye una solución del paso 9? **Respuesta:** porque la actividad evalúa tu explicación sobre tu propia estrategia y tus datos; la clase enseña los conceptos con datos sintéticos distintos.
 - **Pregunta 3.** ¿Qué relación hay entre los pasos 3 a 8 y el paso 9? **Respuesta:** el paso 9 se aplica sobre la estrategia de calidad, integración y gobernanza que construiste antes; sin esa estrategia no hay nada que fortalecer.
 - **Pregunta 4.** ¿Dónde aparece la política de uso de IA? **Respuesta:** en la Ruta de aprendizaje general (p. 11): hay que declarar de forma transparente qué herramientas de IA se usaron y en qué medida.
