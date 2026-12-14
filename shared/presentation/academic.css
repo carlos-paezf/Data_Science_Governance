@@ -24,7 +24,8 @@ body > .dialog > .modal { width: min(1040px, 100%); max-height: calc(100vh - 32p
 :focus-visible { outline: 2px solid var(--a-cyan); outline-offset: 2px; }
 
 /* ---------- Contadores ---------- */
-.v3-timers { position: absolute; z-index: 42; top: 22px; right: 64px; display: grid; gap: 4px; text-align: right; }
+/* contain: el cambio de texto de un contador en marcha (una vez por segundo) no invalida el layout de la diapositiva. */
+.v3-timers { position: absolute; z-index: 42; top: 22px; right: 64px; display: grid; gap: 4px; text-align: right; contain: layout style; }
 .v3-timers button { padding: 3px 0 3px 12px; border: 0; background: transparent; border-radius: 0; color: var(--a-muted); font: 600 16px/1.15 Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; min-height: 0; text-align: right; }
 .v3-timers button:hover { color: #f5f7fa; }
 .v3-timers small { display: block; font: 600 10px/1.1 Inter, 'Segoe UI', Arial, sans-serif; letter-spacing: 1px; }

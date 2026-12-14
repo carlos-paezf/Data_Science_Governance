@@ -11,7 +11,9 @@ const anim = (page, sel) => page.locator(sel).first().evaluate(e => {
 async function toTiles(page) {
   const i = await page.evaluate(() => [...document.querySelectorAll('.slide')].findIndex(s => s.querySelectorAll('.tiles > .tile').length >= 3));
   expect(i).toBeGreaterThan(0);
-  for (let k = 0; k < i; k++) await page.keyboard.press('ArrowRight');
+  for (let k = 0; k < i - 1; k++) await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(400); // la última pulsación es una navegación aislada (no rápida)
+  await page.keyboard.press('ArrowRight');
   return '.slide.active .tiles > .tile';
 }
 
@@ -37,6 +39,24 @@ test.describe('Animaciones · tarjetas', () => {
     await page.locator('#monitorSim .c5-svg .anim-bar').first().waitFor();
     expect((await anim(page, '#monitorSim .c5-svg .anim-bar')).name).toBe('none');
   });
+});
+
+test('ANI-05 · navegación rápida (< 250 ms entre cambios): la diapositiva entra sin animación de tarjetas', async ({ page }) => {
+  await openDeck(page);
+  const sel = await toTiles(page);
+  expect((await anim(page, sel)).name).toBe('card-in');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowRight'); // dos cambios seguidos
+  await expect(page.locator('#stage')).toHaveClass(/nav-rapida/);
+  expect((await anim(page, sel)).name).toBe('none');
+  // Las tarjetas se ven completas aunque no se animen.
+  expect(await page.locator(sel).first().evaluate(e => getComputedStyle(e).opacity)).toBe('1');
+  await page.waitForTimeout(400);
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForTimeout(400);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#stage')).not.toHaveClass(/nav-rapida/);
+  expect((await anim(page, sel)).name).toBe('card-in');
 });
 
 test.describe('Animaciones · gráficas', () => {
