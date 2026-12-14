@@ -1,6 +1,6 @@
 # Fase 4 · Informe de cierre
 
-Base `61a37c8` · rama `feat/phase-04-stabilization-performance` · 12 commits por bloque (`063a14e`…`be0caaf`) · PR #7 hacia `main`.
+Base `61a37c8` · rama `feat/phase-04-stabilization-performance` · 12 commits por bloque (`063a14e`…`be0caaf`) · PR #7 fusionado en `main` (`51228a1`, 13-dic-2026).
 
 ## Veredicto
 
@@ -8,15 +8,14 @@ Base `61a37c8` · rama `feat/phase-04-stabilization-performance` · 12 commits p
 
 **CI remota en verde.** Ejecución [49017566701](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/49017566701) del PR #7 (head `be0caaf`, 12-dic-2026): los 4 jobs en verde. «Contratos y pruebas unitarias» (8 s); «Generador de guías» (7 pruebas, 33 s); «Notebooks de laboratorio» (`c05_reference --check` byte a byte en Linux y 13 pruebas, 1 min 7 s); «Navegador» (332 passed en 3,3 min, 4 workers, sin omitidas). Quedan confirmadas las acciones `@v7`/`cache@v6` y el input `package-manager-cache`.
 
-**GO global pendiente.** Requiere:
-- fusión del PR #7 autorizada por el usuario;
-- Pages publicando el commit fusionado, con el portal, los PDF (incluido `clases/01/guion.pdf`) y los notebooks respondiendo 200 y `docs/` respondiendo 404.
+**GO global.** PR #7 fusionado en `main` (`51228a1`, 13-dic-2026). CI de `main` [49120840595](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/49120840595) con los 4 jobs en verde (E2E 332 passed en 4,1 min; `c05_reference --check` byte a byte). Pages [49120838902](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/49120838902) desplegado. Comprobación del sitio publicado: portal, `biblioteca/`, `repaso.html`, `progreso.html`, `clases/01/guion.pdf`, las guías PDF, los 5 notebooks y la presentación de la Clase 05 (con `simulations.js`) responden 200; `docs/`, `docs/bitacora.md`, `tests/`, `scripts/`, `CLAUDE.md` y `package.json` responden 404.
+
+Siguen abiertos, sin bloquear el despliegue: revisión académica humana de los distractores alargados (M3), lector de pantalla real, Colab manual, pandas 3 real y el P95 de navegación con CPU ×4 en las clases 04 y 05.
 
 ## Estado por requisito
 
 Ver `matriz-trazabilidad.md`. Resumen:
-- **VERIFICADO:** OPT-01 a OPT-12, OPT-14 y OPT-16 (local y CI remota).
-- **IMPLEMENTADO:** OPT-13 (Pages); necesita el despliegue tras la fusión.
+- **VERIFICADO:** OPT-01 a OPT-14 y OPT-16 (local, CI remota y, para OPT-13, sitio publicado).
 - **PARCIAL:** OPT-15. El sesgo de longitud está verificado. Faltan el lector de pantalla real, Colab manual, pandas 3 real y la revisión académica humana de los distractores alargados.
 
 ## Regresión final
@@ -36,7 +35,7 @@ Ver `matriz-trazabilidad.md`. Resumen:
 2. **Repaso «Todas».** La lista completa tarda más en terminar de pintarse: escritorio de 94 a 277 ms, CPU ×4 de 327 a 435 ms. A cambio desaparece la tarea larga de 225 ms.
 3. **Distractores alargados (M3).** Pueden contener relleno genérico. Necesitan revisión académica humana antes de considerarse definitivos.
 4. **CI remota.** Cerrado: ejecución [49017566701](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/49017566701) en verde con las acciones `@v7`/`cache@v6`, `package-manager-cache` y 4 workers en los runners de GitHub.
-5. **Cambio de despliegue.** `_config.yml` cambia lo que publica Pages. Solo se verificó con un cálculo estático y pruebas locales.
+5. **Cambio de despliegue.** Cerrado: tras el despliegue [49120838902](https://github.com/carlos-paezf/Data_Science_Governance/actions/runs/49120838902), el material académico responde 200 y las herramientas y evidencias, 404.
 6. **PDF.** Los PDF versionados cambian una vez, solo en los metadatos de fecha e /ID, para quedar reproducibles. Su fecha de creación queda fija en 2000-01-01.
 
 ## Protección de `main` (recomendación; sin cambios remotos)
