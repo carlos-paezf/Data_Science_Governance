@@ -6,6 +6,10 @@ async function setup(page, query = '', path) {
   await openDeck(page, query, path);
   await freezeClock(page);
 }
+// Temas cuyo contador está en marcha según localStorage (clase 01).
+const runningTopics = page => page.evaluate(() => Object.keys(localStorage)
+  .filter(k => k.startsWith('academic-timer:v1:01:') && !k.endsWith(':presentacion'))
+  .filter(k => JSON.parse(localStorage.getItem(k)).running).map(k => k.split(':').pop()).sort());
 const startFirst = async page => { await page.keyboard.press('t'); await page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary').click(); };
 
 test.describe('Contadores', () => {
@@ -28,7 +32,7 @@ test.describe('Contadores', () => {
     await expect(hud(page).nth(1)).toContainText('12:00');
   });
 
-  test('13 · contador por tema: independiente, se pausa al cambiar de tema y conserva su valor', async ({ page }) => {
+  test('13 · contador por tema: al cambiar de tema se pausa el que se deja y se inicia o reanuda el nuevo', async ({ page }) => {
     await setup(page);
     await expect(hud(page).nth(1)).toContainText(/FUNDAMENTOS DEL DATO/i);
     await page.keyboard.press('t');
@@ -39,20 +43,93 @@ test.describe('Contadores', () => {
     await page.clock.fastForward(2 * 60000);
     await expect(row.getByRole('timer')).toHaveText('10:00');
     await page.keyboard.press('Escape');
-    // Pasar a un tema distinto (diapositiva 6: Requerimientos y adquisición)
+    // Pasar a un tema distinto (diapositiva 6: Requerimientos y adquisición): su contador se inicia solo
     for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
     await expect(hud(page).nth(1)).toContainText(/REQUERIMIENTOS Y ADQUISICIÓN/i);
     await expect(hud(page).nth(1)).toContainText('08:00');
     await page.clock.fastForward(60000);
-    await expect(hud(page).nth(1)).toContainText('08:00');
-    // Volver al tema anterior: conserva 10:00 y quedó pausado
+    await expect(hud(page).nth(1)).toContainText('07:00');
+    expect(await runningTopics(page)).toEqual(['acq']);
+    expect((await storageJson(page, 'academic-timer:v1:01:fund')).remainingMs).toBe(10 * 60000);
+    // Volver al tema anterior: se reanuda desde 10:00 (sin reiniciarse) y el de Requerimientos queda en 07:00
     for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowLeft');
     await expect(hud(page).nth(1)).toContainText(/FUNDAMENTOS DEL DATO/i);
     await expect(hud(page).nth(1)).toContainText('10:00');
     await page.clock.fastForward(60000);
-    await expect(hud(page).nth(1)).toContainText('10:00');
-    // El contador de la clase no se ve afectado
+    await expect(hud(page).nth(1)).toContainText('09:00');
+    expect(await runningTopics(page)).toEqual(['fund']);
+    expect((await storageJson(page, 'academic-timer:v1:01:acq')).remainingMs).toBe(7 * 60000);
+    // Ida y vuelta otra vez: cada tema retoma su propio valor
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+    await expect(hud(page).nth(1)).toContainText('07:00');
+    expect(await runningTopics(page)).toEqual(['acq']);
+    // El contador de la clase no se ve afectado (sigue siendo manual)
     await expect(hud(page).nth(0)).toContainText('90:00');
+  });
+
+  test('13c · sin intervención manual: el primer cambio de diapositiva inicia el tema y solo avanza uno', async ({ page }) => {
+    await setup(page);
+    await page.clock.fastForward(5 * 60000); // abrir la página no inicia ningún contador
+    await expect(hud(page).nth(1)).toContainText('12:00');
+    expect(await runningTopics(page)).toEqual([]);
+    await page.keyboard.press('ArrowRight'); // diapositiva 2, mismo tema
+    await page.clock.fastForward(60000);
+    await expect(hud(page).nth(1)).toContainText('11:00');
+    expect(await runningTopics(page)).toEqual(['fund']);
+    await page.keyboard.press('End'); // último tema
+    const last = await page.evaluate(() => window.AcademicPresentation.current.activeTopic());
+    expect(await runningTopics(page)).toEqual([last]);
+    await page.keyboard.press('Home');
+    await expect(hud(page).nth(1)).toContainText('11:00');
+    expect(await runningTopics(page)).toEqual(['fund']);
+    await page.clock.fastForward(30000);
+    await expect(hud(page).nth(1)).toContainText('10:30');
+    await expect(hud(page).nth(0)).toContainText('90:00');
+  });
+
+  test('13d · los controles manuales se conservan: una pausa manual se respeta dentro del tema', async ({ page }) => {
+    await setup(page);
+    await page.keyboard.press('ArrowRight');
+    await page.clock.fastForward(60000);
+    await page.keyboard.press('t');
+    const row = page.locator('#timerDialog .timer-row').nth(1);
+    await expect(row.locator('.timer-actions .primary')).toHaveText('Pausar');
+    await row.locator('.timer-actions .primary').click();
+    await expect(row.locator('.timer-actions .primary')).toHaveText('Continuar');
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('ArrowRight'); // sigue en el mismo tema
+    await page.clock.fastForward(60000);
+    await expect(hud(page).nth(1)).toContainText('11:00');
+    expect(await runningTopics(page)).toEqual([]);
+    // Reinicio manual del tema y salida a otro tema: el reiniciado queda detenido en su duración
+    await page.keyboard.press('t');
+    await row.locator('.timer-actions button').nth(1).click();
+    await expect(row.getByRole('timer')).toHaveText('12:00');
+    await page.keyboard.press('Escape');
+    for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+    expect(await runningTopics(page)).toEqual(['acq']);
+    expect((await storageJson(page, 'academic-timer:v1:01:fund')).remainingMs).toBe(12 * 60000);
+  });
+
+  test('13e · un enlace profundo y la recarga no inician contadores; el estado antiguo con varios en marcha se corrige', async ({ page }) => {
+    await setup(page);
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+    const url = page.url();
+    expect(url).toContain('diapositiva=');
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(url);
+    await page.locator('#count').waitFor();
+    await expect(page.locator('#count')).toHaveText('06 / 24');
+    expect(await runningTopics(page)).toEqual([]);
+    // Estado guardado por una versión anterior: dos contadores de tema en marcha
+    await page.evaluate(() => {
+      const t = Date.now();
+      for (const id of ['fund', 'acq']) localStorage.setItem(`academic-timer:v1:01:${id}`, JSON.stringify({ durationMs: 720000, remainingMs: 600000, running: true, startedAt: t }));
+    });
+    await page.goto(url);
+    await page.locator('#count').waitFor();
+    await page.waitForFunction(() => Boolean(window.AcademicPresentation && window.AcademicPresentation.current));
+    expect(await runningTopics(page)).toEqual(['acq']);
   });
 
   test('13b · el diálogo se abre con clic en el HUD, muestra pistas y se cierra con Escape devolviendo el foco', async ({ page }) => {
