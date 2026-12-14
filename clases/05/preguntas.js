@@ -219,7 +219,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "¿Qué diferencia principal presenta la integración de API frente al web scraping según el libro?",
     "options": [
       {
-        "text": "La API no necesita validación porque siempre entrega datos de calidad desde el sistema que la expone y publica",
+        "text": "La API no necesita validación porque siempre entrega datos de calidad, ya que el sistema que la expone los controla",
         "feedback": "Aun con una API hay que validar esquema, versión y completitud."
       },
       {
@@ -509,7 +509,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "Tras remediar un defecto del entrenamiento, la métrica sobre la prueba de referencia no mejora. ¿Qué conclusión es la más razonable?",
     "options": [
       {
-        "text": "Revertir siempre la remediación, porque lo que no mejora la métrica no tiene valor para la organización ni para el equipo",
+        "text": "Revertir siempre la remediación, porque lo que no mejora la métrica no tiene valor, aunque corrija defectos reales",
         "feedback": "Una remediación puede tener valor de calidad aunque una métrica no cambie."
       },
       {
@@ -1043,7 +1043,7 @@ AcademicRegistry.define('05', { questions: [
     "prompt": "El libro afirma que Blockchain asegura integridad e inmutabilidad. ¿Cómo lo precisa la clase?",
     "options": [
       {
-        "text": "Es absoluta: ninguna cadena puede modificarse jamás en ninguna circunstancia técnica, legal ni humana posible",
+        "text": "Es absoluta: ninguna cadena puede modificarse jamás, ni siquiera con el control de la mayoría de la red",
         "feedback": "La inmutabilidad depende de supuestos y de costos."
       },
       {
@@ -1863,7 +1863,7 @@ AcademicRegistry.define('05', { questions: [
         "feedback": "Correcto: la alerta es una sospecha y la acción depende de lo que revele la verificación."
       },
       {
-        "text": "Eliminarlo de inmediato para que los indicadores de calidad suban en el próximo reporte mensual de la dirección",
+        "text": "Eliminarlo de inmediato para que los indicadores de calidad suban, sin dejar registro de la decisión",
         "feedback": "Eliminar sin verificar puede destruir un dato legítimo."
       },
       {

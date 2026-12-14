@@ -206,7 +206,7 @@ add('Actividad 2.1', 'El paso 9 pide explicar cómo una tecnología emergente po
 // 20 ruta completa
 add('Actividad 2.1', 'La ruta completa en cuatro tramos y un mapa para el paso 9: pistas para explicar, no respuestas.',
   `<div class="chips compact"><div class="chip4"><b>Pasos 1 a 2</b>escenario y dataset</div><div class="chip4 amber"><b>Pasos 3 a 5</b>fuentes, diagnóstico y preparación (Clase 03)</div><div class="chip4 green"><b>Pasos 6 a 8</b>integración, estrategia y análisis (Clase 04)</div><div class="chip4 violet"><b>Pasos 9 y 10</b>tecnología emergente y documento (Clase 05)</div></div>` +
-  `<table class="std-table dense th-table ruta-table"><thead><tr><th style="width:17%">Aspecto del paso 9</th><th style="width:21%">Qué aporta la IA</th><th style="width:21%">Qué aporta Blockchain</th><th style="width:21%">Qué no garantiza</th><th>Qué evidencia se pide</th></tr></thead><tbody>` +
+  `<table class="std-table dense th-table ruta-table"><thead><tr><th style="width:17%">Aspecto del paso 9</th><th style="width:21%">Qué aporta la IA</th><th style="width:21%">Qué aporta Blockchain</th><th style="width:21%">Qué no garantiza</th><th>Evidencia sugerida (orientación didáctica, no exigida)</th></tr></thead><tbody>` +
   `<tr><td>a) Automatizar controles</td><td>detectar y clasificar</td><td>registrar la ejecución</td><td>que la alerta sea un error</td><td>qué control y quién lo supervisa</td></tr>` +
   `<tr><td>b) Trazabilidad</td><td>relacionar eventos</td><td>cadena de registros</td><td>que el dato sea verdadero</td><td>qué se registra y quién responde</td></tr>` +
   `<tr><td>c) Auditoría</td><td>priorizar señales</td><td>verificar integridad</td><td>independencia de quien registra</td><td>cómo se verifica y se ancla</td></tr>` +

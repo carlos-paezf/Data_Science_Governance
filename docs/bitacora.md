@@ -60,3 +60,14 @@ Se preservaron las 24 diapositivas y simulaciones de Clase 01. Se añadieron tem
 - Revisión adversarial: 0 CRÍTICO, 0 ALTO, 4 MEDIO, 9 BAJO; corregidos M1, M2, M4, B1–B4 y B9; M3 (calidad de los distractores alargados) queda para revisión académica humana.
 - Integración: 12 commits por bloque en la rama y PR #7 hacia `main`; CI remota en verde en sus 4 jobs (ejecución 49017566701, E2E 332 passed en 3,3 min, `c05_reference --check` byte a byte en Linux). PR #7 fusionado en `main` (`51228a1`, 13-dic-2026); CI de `main` en verde (49120840595, 332 passed) y Pages desplegado (49120838902): material académico 200, `docs/`, `tests/` y `scripts/` 404. GO global.
 
+
+## Fase 4B · Release Candidate (en curso, rama `feat/phase-04b-release-candidate`)
+
+- Producción verificada con un smoke test reproducible y URL base configurable (`scripts/smoke/pages-smoke.mjs`): 330/330 sobre `51228a1`, con control negativo de las exclusiones. OPT-13 pasa a VERIFICADO. Excluir rutas del despliegue no las hace privadas.
+- Ensayo técnico de la Clase 01 (`scripts/smoke/rehearsal.mjs`). Detectó D-01: el descanso de la Clase 01 no anunciaba su fin con `aria-live`. Corregido y cubierto por TRV-08 en las cinco clases. El re-ensayo dio 16/16 en `file://`, servidor local y `python -m http.server`. `?precargar=todas` no tiene efectos secundarios, así que no se añade un control de interfaz.
+- Navegación: el perfilado CDP atribuye la latencia de la primera visita al *shaping* de texto en el primer layout, no a script ni al tamaño del DOM. El precalentado ocioso de la diapositiva siguiente baja C04 con CPU×4 de 165–167 a 79–88 ms. C05 sigue en 136–156 ms por su diapositiva 3, visitada 80 ms después de la primera pulsación. Coste documentado: con CPU×4 y navegación rápida sube la latencia de activación. Se descartaron, con medición, el precalentado de fuentes, `overflow-wrap`, el *shaping* fuera de contexto y la cadena de 2–3 diapositivas.
+- Biblioteca: ~4 s en producción con CPU×4. El índice compacto (−41 % en bytes con gzip) queda propuesto y no se implementa antes de clase.
+- Notebooks: 13/13 desde kernel limpio con `REQUIRE_NOTEBOOKS=1`. Colab y pandas 3 siguen pendientes.
+- Contenido: RC-07 corrigió 15 opciones de autoevaluación sin tocar ids, respuestas, enunciados ni conceptos. RC-08 corrigió 6 hallazgos MEDIO de coherencia: fechas con salvedad, Custodian rotulado, Owner y Steward, «Precision», y restricciones y criterio no respaldados por las actividades. Son revisiones de agente: el VoBo humano está pendiente.
+- Accesibilidad: auditoría de contraste automática (`scripts/smoke/contrast-audit.mjs`, 151 vistas). Se corrigió la leyenda rayada de la Clase 05. El lector de pantalla está pendiente y no se declara conformidad WCAG.
+- Roadmap reorganizado en seis etapas. Documentados la propuesta de protección de `main`, que sigue sin protección, y el procedimiento de recuperación. Notas de versión propuestas para `v1.0.0-rc.1`, sin tag.

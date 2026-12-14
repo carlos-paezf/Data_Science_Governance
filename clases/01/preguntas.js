@@ -1563,7 +1563,7 @@ AcademicRegistry.define('01', { questions: [
         "feedback": "La deslizante se define por duración y paso, no por periodos sin actividad."
       },
       {
-        "text": "Ninguna, porque un flujo no admite agregaciones por tiempo de ningún tipo",
+        "text": "Ninguna, porque un flujo continuo no tiene fin y no admite agregaciones por tiempo",
         "feedback": "Las ventanas existen justamente para agregar en un flujo sin total final."
       },
       {

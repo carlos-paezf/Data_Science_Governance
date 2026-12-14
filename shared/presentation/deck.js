@@ -223,6 +223,31 @@
       next.disabled = i === slides.length - 1;
       document.title = `${i + 1} · ${plain(slides[i].dataset.title)}${classLabel ? ' | ' + classLabel : ''}`;
       if (previous !== i) listeners.forEach(fn => fn(i, previous));
+      warmed.add(i);
+      prewarmNeighbour();
+    }
+
+    /* Pre-calentado de la diapositiva siguiente (Fase 4B · RC-03). La primera visita a una diapositiva densa
+       era lenta por la conformación de texto en frío: con CPU ×4, del layout de 236 ms del simulador de JOIN,
+       173 ms eran InlineNode::ShapeText y ≈55 ms carga de fuentes de reserva; la segunda visita tardaba ≈30 ms
+       porque esa caché se conserva aunque la diapositiva vuelva a display:none (scripts/performance/profile-nav.mjs).
+       En un segundo turno ocioso, después de que AcademicSimulationHost precargue la simulación siguiente, se
+       maqueta una vez, sin pintarla, la diapositiva siguiente aún no visitada; se descarta si entretanto hubo otra
+       navegación. Conformar los textos fuera de contexto no sirve: la caché no se reutiliza. Solo afecta a cachés
+       del navegador: ni estado, ni animaciones, ni progreso. */
+    const warmed = new Set();
+    const idle = global.requestIdleCallback ? cb => global.requestIdleCallback(cb, { timeout: 3000 }) : cb => setTimeout(cb, 300);
+    let warmToken = 0;
+    function prewarmNeighbour() {
+      const token = ++warmToken;
+      idle(() => idle(() => {
+        const j = current + 1;
+        if (token !== warmToken || !slides[j] || warmed.has(j)) return;
+        warmed.add(j);
+        slides[j].classList.add('prewarm');
+        void slides[j].offsetHeight; // fuerza estilo y layout dentro de esta tarea; se retira antes de pintar
+        slides[j].classList.remove('prewarm');
+      }));
     }
 
     /* Índice */

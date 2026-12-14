@@ -1,5 +1,7 @@
 # Fase 3D · Informe de cierre · Clase 05 «Gobernanza avanzada e inteligencia artificial»
 
+> **Actualización posterior (Fase 4B, 13-dic-2026).** Este informe describe el estado local previo a la integración y se conserva como evidencia histórica. La Clase 05 se integró después en `main` mediante el PR #6 (`61a37c8`, 11-dic-2026). La CI de ese commit quedó en rojo (ejecución 48904852484: jobs «Notebooks» por la referencia C05 en Linux y «Navegador» por MOV-02 en el tema blockchain) aunque Pages desplegó (48904851797). Ambos fallos se corrigieron en la Fase 4 (PR #7, `51228a1`): CI de `main` 49120840595 con los cuatro jobs en verde y Pages 49120838902. Ver `docs/fases/04/informe-cierre.md`.
+
 ## Veredicto
 
 - **GO local**: los 14 requisitos funcionales y 4 de los 5 transversales están VERIFICADOS localmente con pruebas ejecutadas; RT-C05-04 (CI) está IMPLEMENTADO con su equivalente local en verde.

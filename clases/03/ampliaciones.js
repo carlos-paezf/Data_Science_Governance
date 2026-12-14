@@ -2058,12 +2058,12 @@ Lotes con incumplimiento: ['S5', 'S6']`, explanation: 'Cada indicador se calcula
   /* ------------------------------------------------------------------ 25 */
   'incidencias-roles': {
     kind: 'academic',
-    context: 'Cómo se gestiona una incidencia de calidad: detectar, formular una hipótesis, verificarla con evidencia, actuar, comprobar la recuperación y documentar. Se distingue correlación temporal de causa confirmada y se asignan responsables (Owner, Steward y Custodian).',
+    context: 'Cómo se gestiona una incidencia de calidad: detectar, formular una hipótesis, verificarla con evidencia, actuar, comprobar la recuperación y documentar. Se distingue correlación temporal de causa confirmada y se asignan responsables (Owner, Steward y Custodian; este último es ampliación de literatura externa de la Clase 02, no exigida por la actividad).',
     concepts: ['incidencia-calidad', 'monitoreo-calidad', 'data-owner', 'data-steward', 'data-custodian', 'gobernanza-datos', 'trazabilidad', 'remediacion-datos'],
     guide: { section: '24–25. Monitoreo histórico, incidencias y roles' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'El libro institucional afirma que la calidad y la gobernanza no son lo mismo, pero se trabajan conjuntamente, y que un marco de gobernanza define métricas de calidad y procesos de mejora continua (Libro institucional, p. 41; Bernardo et al., 2024). En ese marco aparecen los roles de data owner y data steward (p. 41), junto con auditoría periódica y trazabilidad (pp. 43–44). El rol de custodio se trabajó en la Clase 02.' },
+        { type: 'p', text: 'El libro institucional afirma que la calidad y la gobernanza no son lo mismo, pero se trabajan conjuntamente, y que un marco de gobernanza define métricas de calidad y procesos de mejora continua (Libro institucional, p. 41; Bernardo et al., 2024). En ese marco aparecen los roles de data owner y data steward (p. 41), junto con auditoría periódica y trazabilidad (pp. 43–44). El rol de custodio es una ampliación de literatura externa trabajada en la Clase 02 y no está exigido por la actividad.' },
         { type: 'flow', caption: 'Ciclo de una incidencia', steps: [
             'Detectar: el indicador cruza el umbral (S5)',
             'Registrar la incidencia con indicador, lote, valor y umbral',
@@ -2084,7 +2084,7 @@ Lotes con incumplimiento: ['S5', 'S6']`, explanation: 'Cada indicador se calcula
         { type: 'table', caption: 'Roles en la incidencia (cargos de la organización ficticia)', headers: ['Rol', 'Qué hace en una incidencia', 'En el caso'], rows: [
             ['Data Owner', 'Decide umbrales y prioridades; responde por el dato', 'Gerencia comercial: aprueba el umbral y la prioridad'],
             ['Data Steward', 'Investiga, documenta y coordina la corrección', 'Analista de datos de clientes'],
-            ['Data Custodian', 'Aplica los cambios técnicos y protege el dato', 'Equipo de plataforma, que incluye al equipo del formulario: aplica el cambio técnico']
+            ['Data Custodian (ampliación externa, no exigida por la actividad)', 'Aplica los cambios técnicos y protege el dato', 'Equipo de plataforma, que incluye al equipo del formulario: aplica el cambio técnico']
           ] },
         { type: 'callout', tone: 'error', title: 'Correlación temporal no es causalidad', text: 'Que dos cosas ocurran en fechas próximas es una pista, no una prueba: otra campaña, un cambio de fuente o un fallo de carga podrían coincidir también. La hipótesis orienta qué revisar; la causa se confirma con evidencia verificable, como la configuración versionada.' }
       ],
