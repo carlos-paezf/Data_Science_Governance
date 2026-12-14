@@ -1,6 +1,6 @@
-# Notas de versión propuestas · `v1.0.0-rc.1`
+# Notas de versión · `v1.0.0-rc.1`
 
-> **Propuesta.** El tag y la GitHub Release no se han creado; requieren autorización expresa. El tag debe apuntar al commit de `main` resultante de fusionar la Fase 4B: `ae2c652`, con CI de `main` 49288703829 en verde y smoke 330/330 en producción (14-dic-2026).
+> El usuario autorizó el tag y la GitHub Release el 14-dic-2026. El tag apunta al commit de `main` que fusiona la mejora de rendimiento de las animaciones; antes se integraron la Fase 4B (`ae2c652`), los contadores automáticos, las animaciones y la vista Ampliar (`aef643d`).
 
 ## Qué es
 
@@ -22,7 +22,7 @@ Primera versión candidata de la plataforma académica de *Adquisición, Gestió
 - biblioteca, glosario y búsqueda local con un índice común;
 - repaso global;
 - progreso anónimo, que solo se guarda en `localStorage`;
-- temporizadores de clase, tema y descanso;
+- temporizadores de clase, tema y descanso; el contador de cada tema se inicia o reanuda al entrar en él y se pausa al salir;
 - enlaces profundos;
 - `?precargar=todas` para preparar la sesión.
 
@@ -44,6 +44,13 @@ Primera versión candidata de la plataforma académica de *Adquisición, Gestió
   - ensayo técnico de clase (`scripts/smoke/rehearsal.mjs`);
   - perfilador de navegación (`scripts/performance/profile-nav.mjs`).
 - **Documentación:** roadmap en seis etapas, matriz de compatibilidad, procedimiento de recuperación y propuesta de protección de `main`.
+
+## Cambios posteriores a la Fase 4B (PR #11 y siguiente)
+
+- **Contadores automáticos por tema:** al cambiar de tema se pausa el contador del que se deja y se inicia o reanuda el del nuevo; solo avanza uno. Abrir la página o un enlace profundo no inicia nada. Los controles manuales se conservan y el contador de la presentación sigue siendo manual.
+- **Animaciones:** entrada escalonada de tarjetas (0,34 s), barras de los histogramas de la Clase 05 y puntos de K-Means de la Clase 04. Solo `transform` y `opacity`; desactivadas con `prefers-reduced-motion`.
+- **Vista Ampliar:** más padding y texto justificado a todo el ancho del contenedor.
+- **Rendimiento de las animaciones:** al navegar rápido (menos de 250 ms entre cambios) la diapositiva entra sin animación de tarjetas, y el HUD de contadores usa `contain: layout style`. En la misma sesión, con CPU×4, el P95 de navegación pasa de 93–95 a 97–98 ms en C04 (sin cambio, dentro del ruido) y de 144–148 a 90–105 ms en C05; la versión anterior a las animaciones dio 96–111 y 101–135 ms. Escritorio sin cambios (P95 ≈33 ms). Las mediciones de esta sesión son más lentas que las de la Fase 4B: no se comparan entre sesiones.
 
 ## Pruebas
 
@@ -100,7 +107,8 @@ Después, abre `clases/<n>/presentacion.html?precargar=todas` y recorre las diap
 
 ## Limitaciones conocidas
 
-- La navegación de C05 con CPU×4 y 80 ms entre pulsaciones tiene un P95 de 136–156 ms. La causa es la primera visita a la diapositiva 3, que se alcanza 80 ms después de la primera pulsación. A ritmo de aula (segundos por diapositiva), la misma transición pinta en 71–82 ms.
+- La navegación de C05 con CPU×4 y 80 ms entre pulsaciones tuvo en la Fase 4B un P95 de 136–156 ms, por la primera visita a la diapositiva 3. Tras la mejora de las animaciones, en una sesión distinta, dio 90–105 ms; el ruido entre sesiones es alto y el objetivo de 100 ms no se considera garantizado. A ritmo de aula (segundos por diapositiva), la misma transición pinta en 71–82 ms.
+- Una navegación aislada a una diapositiva con tarjetas conserva su animación y el coste de estilo y pintura asociado; solo se omite al navegar rápido.
 - El precalentado sube la latencia de activación con CPU×4 y navegación muy rápida: un máximo de ~330 ms frente a ~100 ms. Es el mismo layout desplazado en el tiempo. En escritorio no hay regresión.
 - La biblioteca tarda unos 4 s en producción con CPU×4 y red lenta. El índice compacto queda propuesto, no implementado.
 - No se ha probado con un lector de pantalla y no se declara conformidad WCAG.

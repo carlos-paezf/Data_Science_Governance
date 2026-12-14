@@ -208,10 +208,19 @@
       toastTimer = setTimeout(() => { toastBox.hidden = true; }, 2600);
     }
 
+    /* Navegación rápida: si el cambio llega menos de 250 ms después del anterior, la diapositiva entra sin la
+       animación de tarjetas (deck.css, #stage.nav-rapida). Al recorrer diapositivas seguidas no se crean capas
+       de animación que nadie llega a ver; una navegación aislada conserva la animación. */
+    let lastNav = -Infinity;
     function go(target) {
       const i = Math.max(0, Math.min(slides.length - 1, Number(target) || 0));
       const previous = current;
       current = i;
+      if (previous !== i) {
+        const t = global.performance.now();
+        stage.classList.toggle('nav-rapida', t - lastNav < 250);
+        lastNav = t;
+      }
       slides.forEach((slide, j) => {
         slide.classList.toggle('active', j === i);
         slide.setAttribute('aria-hidden', String(j !== i));
