@@ -1,13 +1,13 @@
 # Roadmap
 
-## Estado por etapas (actualizado en la Fase 4B, 13-dic-2026)
+## Estado por etapas (actualizado en la Fase 4B, 14-dic-2026)
 
 | # | Etapa | Estado | Fases históricas | Evidencia |
 |---|---|---|---|---|
 | 1 | Infraestructura académica | Cerrada | 1 y 2 | PR #2 (`58424e9`); `docs/fases/02/` |
 | 2 | Desarrollo de las cinco clases | Cerrada | 3A, 3B, 3C y 3D | PR #3–#6; `docs/fases/03a/`–`03d/` |
 | 3 | Estabilización y optimización | Integrada | 4 | PR #7 (`51228a1`): CI de `main` 49120840595 y Pages 49120838902 en verde; `docs/fases/04/` |
-| 4 | Release Candidate | En ejecución | 4B | Rama `feat/phase-04b-release-candidate`; `docs/fases/04b/` |
+| 4 | Release Candidate | Integrada (`v1.0.0-rc.1` sin tag) | 4B | PR #9 (`ae2c652`): CI de `main` 49288703829 y Pages 49288700079 en verde; smoke 330/330; `docs/fases/04b/` |
 | 5 | Integraciones prácticas (empresa agéntica, Data Visual Lab) | Pendiente | — | — |
 | 6 | Evaluación privada (asistente docente, rúbricas) | Pendiente | — | — |
 

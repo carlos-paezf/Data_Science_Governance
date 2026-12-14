@@ -5,7 +5,7 @@ Fecha: 13-dic-2026. Primera sesión de clase: 14-dic-2026.
 ## Línea base y rama
 
 - **Línea base pública:** `51228a1`, la fusión del PR #7. CI de `main` 49120840595 con 4/4 jobs y Pages 49120838902.
-- **Rama:** `feat/phase-04b-release-candidate`, creada desde `f327479` (rama del PR #8, solo documentación, todavía abierto). Los cambios están **sin commit**: no se ha hecho commit, push, PR, tag ni release.
+- **Rama:** `feat/phase-04b-release-candidate`, creada desde `f327479` (rama del PR #8, solo documentación, todavía abierto). Al redactar este informe (13-dic) los cambios estaban sin commit. Después se crearon 6 commits, el PR #9 y su fusión (`ae2c652`); ver «Integración y verificación posterior». No hay tag ni release.
 
 ## Estado de producción (RC-01)
 
@@ -136,19 +136,21 @@ Las correcciones se re-verificaron con la regresión completa.
 5. `test(smoke): smoke de producción, ensayo de clase y auditoría de contraste`: `scripts/smoke/`
 6. `docs(fase-04b): evidencias, roadmap, compatibilidad y notas de versión rc.1`: `docs/**`
 
+## Integración y verificación posterior (14-dic-2026)
+
+- **PR #9** (`feat/phase-04b-release-candidate`, cabeza `e94178d`): CI remota 49145904663 en verde en sus 4 jobs (Playwright 338 passed en 3,1 min; guías 7 tests; notebooks; `c05_reference --check` byte a byte) y GitGuardian. Fusionado por el usuario en `main` como `ae2c652`. El PR #8 (solo documentación) también se fusionó (`683058d`).
+- **`main` tras la fusión:** CI 49288703829 en verde y Pages 49288700079 desplegado, ambos sobre `ae2c652`.
+- **Smoke contra producción** (`node scripts/smoke/pages-smoke.mjs --browser`): 330/330 en 28,9 s (manifiesto 1, HTTP 200 283, exclusiones 404 11, navegador 35). Producción sirve la corrección D-01 (`#timerLive` en `clases/01/presentacion.html`) y el precalentado (`prewarmNeighbour` en `deck.js`).
+
 ## Veredictos
 
-- **GO para uso académico el 14-dic: GO**, con la versión publicada `51228a1`.
-  - Pages está verificado y el ensayo de la Clase 01 pasó en producción, salvo D-01, que es MEDIO y se mitiga de viva voz.
+- **GO para uso académico el 14-dic: GO.** Producción sirve ahora `ae2c652`, que incluye la corrección de D-01; ya no hace falta mitigarlo de viva voz.
+  - Pages está verificado y el ensayo de la Clase 01 pasó en producción (sobre `51228a1`, 15/16 con D-01; 16/16 en local tras la corrección).
   - Los recursos esenciales responden 200 y hay respaldo sin conexión verificado.
   - No hay defectos CRÍTICO ni ALTO para la sesión.
 - **GO técnico RC: CONDITIONAL GO.**
   - Se cumplen la regresión completa local en verde, las optimizaciones con evidencia, los cambios académicos verificados dentro del alcance, los riesgos documentados, los 8 QG y el procedimiento de recuperación.
   - Condiciones: RC-03 queda PARCIAL (C05) y el VoBo humano está pendiente, declarado y fuera del alcance de un agente.
-- **GO global: NO todavía.** Requiere, por orden:
-  1. autorización para los commits, el push y el PR;
-  2. los cuatro checks remotos en verde en el commit autorizado;
-  3. la fusión en `main` autorizada por el usuario;
-  4. Pages desplegado y el smoke test repetido contra producción.
-
-  Opcionalmente, la creación autorizada del tag `v1.0.0-rc.1`.
+- **GO global: GO** (registrado el 14-dic-2026). Se cumplieron, por orden, las cuatro condiciones: commits, push y PR autorizados; cuatro checks remotos en verde en `e94178d`; fusión en `main` por el usuario (`ae2c652`); Pages desplegado y smoke 330/330 contra producción.
+  - El GO global no cambia el GO técnico RC: siguen abiertos RC-03 en C05 (PARCIAL) y las verificaciones humanas (VoBo académico, lector de pantalla, Colab, pandas 3, proyector y protección de `main`).
+  - El tag `v1.0.0-rc.1` y la GitHub Release no se han creado; requieren autorización expresa y apuntarían a `ae2c652`.

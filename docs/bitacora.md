@@ -61,7 +61,7 @@ Se preservaron las 24 diapositivas y simulaciones de Clase 01. Se añadieron tem
 - Integración: 12 commits por bloque en la rama y PR #7 hacia `main`; CI remota en verde en sus 4 jobs (ejecución 49017566701, E2E 332 passed en 3,3 min, `c05_reference --check` byte a byte en Linux). PR #7 fusionado en `main` (`51228a1`, 13-dic-2026); CI de `main` en verde (49120840595, 332 passed) y Pages desplegado (49120838902): material académico 200, `docs/`, `tests/` y `scripts/` 404. GO global.
 
 
-## Fase 4B · Release Candidate (en curso, rama `feat/phase-04b-release-candidate`)
+## Fase 4B · Release Candidate (integrada, PR #9 → `ae2c652`)
 
 - Producción verificada con un smoke test reproducible y URL base configurable (`scripts/smoke/pages-smoke.mjs`): 330/330 sobre `51228a1`, con control negativo de las exclusiones. OPT-13 pasa a VERIFICADO. Excluir rutas del despliegue no las hace privadas.
 - Ensayo técnico de la Clase 01 (`scripts/smoke/rehearsal.mjs`). Detectó D-01: el descanso de la Clase 01 no anunciaba su fin con `aria-live`. Corregido y cubierto por TRV-08 en las cinco clases. El re-ensayo dio 16/16 en `file://`, servidor local y `python -m http.server`. `?precargar=todas` no tiene efectos secundarios, así que no se añade un control de interfaz.
@@ -71,3 +71,4 @@ Se preservaron las 24 diapositivas y simulaciones de Clase 01. Se añadieron tem
 - Contenido: RC-07 corrigió 15 opciones de autoevaluación sin tocar ids, respuestas, enunciados ni conceptos. RC-08 corrigió 6 hallazgos MEDIO de coherencia: fechas con salvedad, Custodian rotulado, Owner y Steward, «Precision», y restricciones y criterio no respaldados por las actividades. Son revisiones de agente: el VoBo humano está pendiente.
 - Accesibilidad: auditoría de contraste automática (`scripts/smoke/contrast-audit.mjs`, 151 vistas). Se corrigió la leyenda rayada de la Clase 05. El lector de pantalla está pendiente y no se declara conformidad WCAG.
 - Roadmap reorganizado en seis etapas. Documentados la propuesta de protección de `main`, que sigue sin protección, y el procedimiento de recuperación. Notas de versión propuestas para `v1.0.0-rc.1`, sin tag.
+- Integración: 6 commits y PR #9 hacia `main`; CI remota en verde en sus 4 jobs (49145904663, E2E 338 passed en 3,1 min). PR #9 fusionado en `main` (`ae2c652`, 14-dic-2026); CI de `main` (49288703829) y Pages (49288700079) en verde; smoke contra producción 330/330, con D-01 y el precalentado servidos. GO global; GO técnico RC sigue CONDITIONAL (RC-03 C05 y verificaciones humanas). Sin tag.
