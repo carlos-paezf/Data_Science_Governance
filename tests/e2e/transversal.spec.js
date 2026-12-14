@@ -130,7 +130,8 @@ test('TRV-09 · el pre-calentado no deja clases, no muestra diapositivas ni camb
     new MutationObserver(list => list.forEach(m => { if (m.target.classList.contains('prewarm') || (m.oldValue || '').includes('prewarm')) window.__prewarmSeen.add(m.target.dataset.id); }))
       .observe(document.querySelector('.deck') || document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
   });
-  const before = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
+  // Los contadores de tema se inician al navegar (control automático por tema); aquí se compara el resto del estado.
+  const before = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).filter(k => !k.startsWith('academic-timer:')).sort().map(k => [k, localStorage.getItem(k)])));
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight'); // diapositiva 4: la siguiente (5) es el simulador de JOIN
@@ -149,6 +150,6 @@ test('TRV-09 · el pre-calentado no deja clases, no muestra diapositivas ni camb
   // Solo la simulación de la diapositiva siguiente puede estar precargada; ninguna en marcha.
   expect(Object.values(r.states).filter(s => s !== 'UNINITIALIZED')).toEqual(['READY']);
   expect(r.states.joinSim).toBe('READY');
-  const after = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
+  const after = await page.evaluate(() => JSON.stringify(Object.keys(localStorage).filter(k => !k.startsWith('academic-timer:')).sort().map(k => [k, localStorage.getItem(k)])));
   expect(after).toBe(before); // el pre-calentado no escribe progreso ni estado
 });

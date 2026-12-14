@@ -764,7 +764,8 @@ function buildMonitorSim(root) {
     const pr = bin(ref), po = bin(obs);
     const W = 330, H = 108, X0 = 6, Y0 = 8, BH = 78, n = pr.length;
     const max = Math.max.apply(null, pr.concat(po), 0.0001);
-    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'c5-svg', role: 'img', 'aria-label': `Histograma de ${variable}: ${n} intervalos con proporciones de la referencia (trazo con rayado) y de la ventana ${S.w} (relleno).` });
+    // .chart-anim: las barras crecen desde la base al mostrar cada ventana (deck.css; sin animación con movimiento reducido).
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'c5-svg chart-anim', role: 'img', 'aria-label': `Histograma de ${variable}: ${n} intervalos con proporciones de la referencia (trazo con rayado) y de la ventana ${S.w} (relleno).` });
     const defs = sv('defs'); const pat = sv('pattern', { id: 'monRay' + variable, width: '5', height: '5', patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
     pat.append(sv('rect', { width: '5', height: '5', fill: '#05080b' }), sv('line', { x1: '0', y1: '0', x2: '0', y2: '5', stroke: '#a8b2bf', 'stroke-width': '2' })); defs.append(pat); svg.append(defs);
     svg.append(sv('line', { x1: X0, y1: Y0 + BH, x2: W - X0, y2: Y0 + BH, class: 'frame' }));
@@ -772,8 +773,8 @@ function buildMonitorSim(root) {
     for (let j = 0; j < n; j++) {
       const x = X0 + j * bw;
       const hr = (pr[j] / max) * BH, ho = (po[j] / max) * BH;
-      svg.append(sv('rect', { x: x + 2, y: Y0 + BH - hr, width: bw / 2 - 2, height: hr, fill: `url(#monRay${variable})`, stroke: '#a8b2bf', 'stroke-width': '1' }));
-      svg.append(sv('rect', { x: x + bw / 2, y: Y0 + BH - ho, width: bw / 2 - 2, height: ho, fill: '#66d9ef', stroke: '#66d9ef' }));
+      svg.append(sv('rect', { x: x + 2, y: Y0 + BH - hr, width: bw / 2 - 2, height: hr, fill: `url(#monRay${variable})`, stroke: '#a8b2bf', 'stroke-width': '1', class: 'anim-bar', style: `--i:${j}` }));
+      svg.append(sv('rect', { x: x + bw / 2, y: Y0 + BH - ho, width: bw / 2 - 2, height: ho, fill: '#66d9ef', stroke: '#66d9ef', class: 'anim-bar', style: `--i:${j}` }));
       svg.append(sv('text', { x: x + bw / 2, y: Y0 + BH + 12, 'text-anchor': 'middle', class: 'tick' }, j < bordes.length ? '≤' + fx(bordes[j], bordes[j] % 1 === 0 ? 0 : 0) : '>' + fx(bordes[bordes.length - 1], 0)));
     }
     const t1 = sv('text', { x: W - X0, y: 8, 'text-anchor': 'end', class: 'tick' }, `máx. ${fx(max * 100, 0)} %`); svg.append(t1);

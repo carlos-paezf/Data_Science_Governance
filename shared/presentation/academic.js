@@ -167,7 +167,7 @@
       timerDialog.panel.replaceChildren(
         head,
         timerRow('Presentación', presentationTimer, `Presupuesto total de ${data.presentationMinutes} min.${data.session ? ` Sesión de ${Object.values(data.session).reduce((a, b) => a + b, 0)} min: ${data.session.ingreso} de ingreso, ${data.session.contenido} de contenido, ${data.session.pausa} de pausa, ${data.session.contingencia} de contingencia y ${data.session.cierre} de cierre.` : ''} El valor negativo indica tiempo excedido.`),
-        timerRow(`Tema: ${topics.get(activeTopic).name}`, topicTimers.get(activeTopic), 'Cada tema conserva su propio contador; se pausa al pasar a otro tema.')
+        timerRow(`Tema: ${topics.get(activeTopic).name}`, topicTimers.get(activeTopic), 'Cada tema conserva su propio contador: se inicia o reanuda al entrar en el tema y se pausa al salir. Solo avanza uno a la vez.')
       );
       deck.openDialog(timerDialog.dialog, { initialFocus: close, returnFocus: hudPresentation, onClose: () => { drawers.clear(); visibleTimers.clear(); refresh(); } });
       refresh();
@@ -175,11 +175,30 @@
     hudPresentation.onclick = hudTopic.onclick = openTimers;
     deck.shortcut('t', openTimers);
 
+    /*
+     * Control automático por tema: un solo contador de tema avanza a la vez y el cambio no requiere pausar
+     * ni iniciar a mano. Al pasar a otro tema se pausa el que se deja y se inicia (primera visita) o se
+     * reanuda (desde donde quedó) el del nuevo tema. El primer cambio de diapositiva de la sesión inicia el
+     * tema actual si su contador está intacto. Abrir la página o restaurar un enlace profundo no inicia
+     * nada. Los controles manuales siguen disponibles: una pausa manual se respeta hasta el siguiente cambio
+     * de tema. El contador de la presentación sigue siendo manual.
+     */
+    let autoStarted = false;
+    const pristine = timer => { const s = timer.snapshot(); return !s.running && s.remainingMs === s.durationMs; };
+    function enterTopic(id) {
+      topicTimers.forEach((timer, key) => { if (key !== id) timer.pause(); });
+      topicTimers.get(id).start();
+    }
     deck.onChange(i => {
       const next = topicOfSlide(i);
-      if (next && next !== activeTopic) {
+      const changed = Boolean(next) && next !== activeTopic;
+      if (changed) {
         topicTimers.get(activeTopic).pause();
         activeTopic = next;
+      }
+      if (!restoring && next) {
+        if (changed || (!autoStarted && pristine(topicTimers.get(activeTopic)))) enterTopic(activeTopic);
+        autoStarted = true;
       }
       refresh();
       syncUrl();
@@ -551,6 +570,9 @@
       showExpansion(slideIndex.get(requestedSlide), params.get('seccion'));
     }
     if (progress.recovered()) deck.toast('Se descartó un registro de progreso dañado; se inicia un progreso nuevo.');
+    // Estado guardado de versiones anteriores: si varios contadores de tema quedaron en marcha, solo sigue el del tema actual.
+    const runningTopics = [...topicTimers].filter(([, timer]) => timer.snapshot().running);
+    if (runningTopics.length > 1) runningTopics.forEach(([key, timer]) => { if (key !== activeTopic) timer.pause(); });
     restoring = false;
     syncUrl();
     refresh();

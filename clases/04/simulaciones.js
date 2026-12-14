@@ -914,6 +914,7 @@ function buildKmeansSim(root) {
   const W = 520; const H = 384; const ML = 46; const MT = 20; const PW = 444; const PH = 310;
   const px = x => ML + x * PW; const py = y => MT + (1 - y) * PH;
 
+  let animated = false; // los puntos aparecen escalonados solo en el primer dibujo; los pasos no los repiten
   function draw(est) {
     const last = est.historia[est.historia.length - 1] || null;
     const asign = last ? last.asignaciones : null;
@@ -925,11 +926,15 @@ function buildKmeansSim(root) {
     svg.append(sv('rect', { x: ML, y: MT, width: PW, height: PH, class: 'frame', fill: 'none' }));
     svg.append(sv('text', { x: ML + PW / 2, y: H - 4, class: 'axis', 'text-anchor': 'middle' }, `${vars[0]} (escalado 0–1)`));
     svg.append(sv('text', { x: 12, y: MT + PH / 2, class: 'axis', 'text-anchor': 'middle', transform: `rotate(-90 12 ${MT + PH / 2})` }, `${vars[1]} (escalado 0–1)`));
+    const anim = !animated;
+    animated = true;
+    if (anim) svg.classList.add('chart-anim');
     sc.puntos.forEach((p, i) => {
       const g = asign ? asign[i] : -1;
       const m = g < 0 ? sv('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.6, fill: 'none', stroke: '#8b949e', 'stroke-width': '1.4' }) : marker(g % 6, px(p[0]), py(p[1]), 4.8, GRUPO[g % 6].color);
       m.append(sv('title', null, `${nombre(i)} · ${vars[0]} ${clientes[i][vars[0]]} · ${vars[1]} ${clientes[i][vars[1]]}${g >= 0 ? ' · grupo ' + g + ' (' + GRUPO[g % 6].forma + ')' : ''}`));
-      m.setAttribute('class', 'pt');
+      m.setAttribute('class', anim ? 'pt anim-pt' : 'pt');
+      if (anim) m.style.setProperty('--i', String(Math.min(i, 30)));
       svg.append(m);
     });
     est.centroides.forEach((c, j) => {
