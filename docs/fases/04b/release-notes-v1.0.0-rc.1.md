@@ -1,6 +1,6 @@
 # Notas de versión propuestas · `v1.0.0-rc.1`
 
-> **Propuesta.** El tag y la GitHub Release no se han creado; requieren autorización expresa. El tag debe apuntar al commit de `main` resultante de fusionar la Fase 4B, y solo cuando los cuatro checks remotos estén en verde.
+> **Propuesta.** El tag y la GitHub Release no se han creado; requieren autorización expresa. El tag debe apuntar al commit de `main` resultante de fusionar la Fase 4B: `ae2c652`, con CI de `main` 49288703829 en verde y smoke 330/330 en producción (14-dic-2026).
 
 ## Qué es
 
@@ -60,7 +60,7 @@ En local, antes de la fusión:
 | Ensayo de la Clase 01 | 16/16 en `file://`, servidor local y `python -m http.server` |
 | Contraste | 0 combinaciones bajo AA |
 
-En remoto se exigirán los cuatro jobs de `.github/workflows/checks.yml` en el commit fusionado.
+En remoto, los cuatro jobs de `.github/workflows/checks.yml` pasaron en el PR #9 (49145904663, 338 passed) y en `main` tras la fusión (49288703829).
 
 ## Compatibilidad
 

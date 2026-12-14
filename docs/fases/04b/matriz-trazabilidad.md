@@ -4,7 +4,7 @@ Estados: **VERIFICADO** (hay evidencia ejecutada), **IMPLEMENTADO** (hecho, falt
 
 | Id | Prioridad | Requisito | Estado | Evidencia |
 |---|---|---|---|---|
-| RC-01 | P0 | Verificación HTTP y en navegador del sitio publicado y de las exclusiones | **VERIFICADO** | `smoke-pages.md`: 330/330 sobre `51228a1`, con control negativo. `scripts/smoke/pages-smoke.mjs`. OPT-13 pasa a VERIFICADO |
+| RC-01 | P0 | Verificación HTTP y en navegador del sitio publicado y de las exclusiones | **VERIFICADO** | `smoke-pages.md`: 330/330 sobre `51228a1`, con control negativo. Repetido tras la fusión: 330/330 sobre `ae2c652` (14-dic). `scripts/smoke/pages-smoke.mjs`. OPT-13 pasa a VERIFICADO |
 | RC-02 | P0 | Ensayo técnico de la Clase 01 y acceso a las clases 02–05; evaluación de `?precargar=todas`; respaldo sin conexión | **VERIFICADO** | `ensayo-clase-01.md`: 16/16 en `file://`, servidor local y `python -m http.server` tras corregir D-01. No se añade control de preparación: está justificado. La pantalla completa en un proyector real queda pendiente del docente |
 | RC-03 | P1 | P95 de navegación de C04 y C05 de 100 ms o menos con CPU×4 | **PARCIAL** | `rendimiento-residual.md`: C04 cumple (78,8–88,3 ms); C05 no cumple (135,8–155,7 ms). Responsables: diapositiva 3 (segunda pulsación, 80 ms después de la primera) y diapositivas 5 y 8. Coste aceptado: con CPU×4 y navegación rápida sube la latencia de activación (máximo de ~330 ms; revisión H-A). Se documentan la causa y las hipótesis descartadas |
 | RC-04 | P2 | Disponibilidad de la biblioteca e índice compacto | **DESCARTADO en esta fase** | `rendimiento-residual.md` §Biblioteca: producción ~4 s; ahorro estimado del 41 % en bytes con gzip (unos 130 KB), sin una mejora medida de al menos el 30 % en `ready`; riesgo alto antes de clase |
@@ -15,7 +15,7 @@ Estados: **VERIFICADO** (hay evidencia ejecutada), **IMPLEMENTADO** (hecho, falt
 | RC-09 | — | Accesibilidad | **PARCIAL** | `accesibilidad.md`: teclado, foco, `aria-live`, movimiento reducido y contraste automático (0 bajo AA tras corregir uno). El lector de pantalla queda pendiente de una persona. No se declara conformidad WCAG |
 | RC-10 | — | Coherencia documental | **IMPLEMENTADO** | `docs/roadmap.md` en seis etapas; anotación posterior en `docs/fases/03d/informe-cierre.md`; `docs/compatibilidad.md`; `docs/bitacora.md` |
 | RC-11 | — | CI, protección y recuperación | **VERIFICADO** (lectura) / **PENDIENTE** (aplicar la protección) | `recuperacion-y-proteccion.md`: `main` sin protección (API). Cuatro jobs y 4 workers sin cambios. Procedimiento de reversión documentado |
-| RC-12 | — | Materiales de `v1.0.0-rc.1` | **IMPLEMENTADO** | `release-notes-v1.0.0-rc.1.md`. El tag y la Release no se han creado (requieren autorización) |
+| RC-12 | — | Materiales de `v1.0.0-rc.1` | **IMPLEMENTADO** | `release-notes-v1.0.0-rc.1.md`. Fusionado en `main` (`ae2c652`). El tag y la Release no se han creado (requieren autorización) |
 
 ## Cambios de código y sus pruebas
 
