@@ -169,7 +169,7 @@ AcademicRegistry.define('03', { questions: [
       }
     ],
     "answer": 3,
-    "justification": "El libro institucional (p. 56) plantea que la calidad depende del uso. Para contar contratos el lote es suficiente; para contactar clientes solo 10 de 13 filas tienen un correo utilizable.",
+    "justification": "El libro «Adquisición, gestión y gobernanza de datos» (p. 56) plantea que la calidad depende del uso. Para contar contratos el lote es suficiente; para contactar clientes solo 10 de 13 filas tienen un correo utilizable.",
     "concept": "adecuacion-proposito"
   },
   {

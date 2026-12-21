@@ -161,7 +161,7 @@ AcademicRegistry.define('01', { expansions: {
     guide: { section: '05. Ciclo de vida del dato' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'El **ciclo de vida del dato** describe las etapas por las que pasa un dato desde que se captura hasta que se archiva o elimina. El libro institucional ubica la adquisición al inicio y la gestión como el conjunto de prácticas que permiten localizar, acceder, procesar y reutilizar datos. La clase usa una secuencia simplificada de seis etapas.' },
+        { type: 'p', text: 'El **ciclo de vida del dato** describe las etapas por las que pasa un dato desde que se captura hasta que se archiva o elimina. El libro «Adquisición, gestión y gobernanza de datos» ubica la adquisición al inicio y la gestión como el conjunto de prácticas que permiten localizar, acceder, procesar y reutilizar datos. La clase usa una secuencia simplificada de seis etapas.' },
         { type: 'flow', caption: 'Seis etapas y tres procesos transversales', steps: ['Adquirir', 'Almacenar', 'Procesar', 'Analizar', 'Usar', 'Disponer'] },
         { type: 'table', caption: 'Etapas ilustradas con una venta', headers: ['Etapa', 'Qué ocurre', 'Ejemplo de una venta'], rows: [
           ['Adquisición', 'Capturar o extraer información', 'Recibir T001 del sistema de ventas'],
@@ -894,7 +894,7 @@ True` },
       { type: 'question', prompt: 'Una consulta muestra más abandonos absolutos en contratos anuales que en mensuales. ¿Se concluye que el contrato anual es peor?', answer: 'No. Hay que dividir por el denominador de cada grupo. Un grupo grande puede acumular más abandonos y tener una tasa menor (por ejemplo, 80 de 800 es 10,0 % y 60 de 200 es 30,0 %). Además, aun con la tasa correcta solo se observa una asociación.' },
       { type: 'question', prompt: 'Los clientes con contrato mensual abandonan más. ¿Por qué no se puede afirmar que pasarlos a contrato anual reducirá el abandono?', answer: 'Porque asociación no implica causalidad: pueden existir variables de confusión, como antigüedad, precio o perfil, que expliquen la diferencia. La intervención requiere hipótesis y evidencia adicional, idealmente un experimento controlado.' },
       { type: 'question', prompt: '¿Qué es la fuga de información y cómo se previene al construir un modelo de abandono?', answer: 'Es el uso, durante el entrenamiento, de información que no estaría disponible en el momento de predecir, o de datos del futuro para evaluar el pasado. Se previene definiendo el momento de predicción, excluyendo variables registradas después del evento y dividiendo entrenamiento y prueba por tiempo.' },
-      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 14 y 13–14 Profundización: diseño de almacenamiento y consulta' }, { label: 'Libro institucional, § 1.5.3 (recuperación de datos), según se cita en la guía' }] }
+      { type: 'references', items: [{ label: 'Guía de repaso, Clase 01 · secciones 14 y 13–14 Profundización: diseño de almacenamiento y consulta' }, { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, § 1.5.3 (recuperación de datos), según se cita en la guía' }] }
     ]
   }
 },
@@ -1395,7 +1395,7 @@ expansions['recursos'] = {
       { type: 'table', headers: ['Recurso', 'Para qué sirve', 'Cómo usarlo'], rows: [
         ['Guía de repaso y apoyo (y su PDF)', 'Fundamenta los conceptos y las simulaciones de la clase', 'Repasar un concepto; contrastar un resultado de la muestra sintética'],
         ['Notebook de la clase', 'Permite experimentar con Pandas', 'Ejecutar las celdas en orden e interpretar cada salida antes de continuar'],
-        ['Libro institucional, cap. 1, §§ 1.4–1.5', 'Adquisición y contexto de datos', 'Lectura de fundamento antes de la sesión de limpieza'],
+        ['«Adquisición, gestión y gobernanza de datos», cap. 1, §§ 1.4–1.5', 'Adquisición y contexto de datos', 'Lectura de fundamento antes de la sesión de limpieza'],
         ['Dataset Telco Customer Churn (Kaggle)', 'Datos del ejercicio', 'Cargarlo y obtener evidencias propias; no suponer que replica la muestra sintética'],
         ['Videos externos (EDA y análisis con Python)', 'Introducción al análisis exploratorio y apoyo práctico', 'Complemento; comparar su método con el de la clase y con las instrucciones de la actividad']
       ] }

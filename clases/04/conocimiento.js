@@ -1,7 +1,7 @@
 /* Clase 04 · catálogo de conceptos nuevos (fuente única de biblioteca, glosario y búsqueda). Contrato: docs/fases/02/contratos.md §2.2 */
 /* Los ejemplos usan el caso sintético de tests/fixtures/c04/dataset.json (operador ficticio de telecomunicaciones; CRM, ERP, soporte, planes y promociones):
    no hay datos reales. Cifras de referencia: tests/fixtures/c04/expected.json. Plan: docs/fases/03c/plan-academico.md.
-   Rotulado: «Libro institucional, p. N» solo respalda lo que el libro dice; los casos, los criterios de comparación y los cálculos son elaboración didáctica;
+   Rotulado: «“Adquisición, gestión y gobernanza de datos”, p. N» solo respalda lo que el libro dice; los casos, los criterios de comparación y los cálculos son elaboración didáctica;
    Lakehouse, virtualización, modelado dimensional detallado (grano, aditividad), CART/Gini, métricas de clasificación y fuga de información son profundización
    de literatura externa. Las simulaciones son pedagógicas, no infraestructura real, y no se dan cifras universales de costo ni de latencia.
    «Accuracy» de clasificación (proporción de predicciones correctas) no es la dimensión de calidad «precisión (Accuracy)» de la Clase 03. */
@@ -18,9 +18,9 @@
     conting: 'Contingencia: granularidad y Accuracy'
   };
   const guia = seccion => ({ label: 'Guía de repaso y apoyo, Clase 04: ' + seccion });
-  const libro = pags => ({ label: 'Libro institucional, ' + pags });
+  const libro = pags => ({ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, ' + pags });
   const act = pags => ({ label: 'Actividad 2.1, ' + pags });
-  const DID = { label: 'Elaboración didáctica de la Clase 04 (no proviene del libro institucional)' };
+  const DID = { label: 'Elaboración didáctica de la Clase 04 (no proviene del libro «Adquisición, gestión y gobernanza de datos»)' };
   const KIMBALL = { label: 'Kimball, R. y Ross, M. (2013). The data warehouse toolkit (3.ª ed.). Wiley (profundización: literatura externa)' };
   const ARMBRUST = { label: 'Armbrust, M., Ghodsi, A., Xin, R. y Zaharia, M. (2021). Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics. CIDR 2021 (profundización: literatura externa)' };
   const BREIMAN = { label: 'Breiman, L., Friedman, J., Olshen, R. y Stone, C. (1984). Classification and regression trees. Wadsworth (profundización: literatura externa)' };
@@ -39,7 +39,7 @@
       id: 'integracion-datos', name: 'Integración de datos', english: 'Data integration', aliases: ['data integration', 'integrar fuentes', 'unificar datos', 'integración y federación'],
       category: 'Integración', topic: 'integracion',
       definition: 'Proceso de reunir los datos de varias fuentes de una organización para ofrecer una vista única, con buena calidad, sin contradicciones y disponible para quien la necesita.',
-      explanation: 'El libro institucional (pp. 60–61) la presenta como reunir los datos de la organización con calidad y sin contradicciones, y distingue dos caminos: consolidar los datos en un lugar (ETL hacia un Data Warehouse o un Data Lake) o dejarlos en sus fuentes y consultarlos de forma unificada (federación). Integrar no es solo unir tablas: exige alinear esquemas y significados, resolver duplicados y conflictos y conservar la trazabilidad. Se apoya en la calidad medida en la Clase 03: integrar datos sin validar traslada sus defectos a la tabla integrada.',
+      explanation: 'El libro «Adquisición, gestión y gobernanza de datos» (pp. 60–61) la presenta como reunir los datos de la organización con calidad y sin contradicciones, y distingue dos caminos: consolidar los datos en un lugar (ETL hacia un Data Warehouse o un Data Lake) o dejarlos en sus fuentes y consultarlos de forma unificada (federación). Integrar no es solo unir tablas: exige alinear esquemas y significados, resolver duplicados y conflictos y conservar la trazabilidad. Se apoya en la calidad medida en la Clase 03: integrar datos sin validar traslada sus defectos a la tabla integrada.',
       example: 'Tres sistemas del operador ficticio describen al mismo cliente: el CRM (11 filas), el ERP de facturación (15 filas) y el sistema de soporte (8 tickets). Tras mapear claves, homogeneizar, validar y resolver conflictos, la tabla integrada queda con 10 clientes y una suma de valor de 1 406 800, y la evidencia registra qué se rechazó, qué quedó pendiente y qué se consolidó.',
       related: ['consolidacion-datos', 'federacion-datos', 'fuente-heterogenea', 'fusion-datos', 'etl', 'calidad-datos', 'linaje'],
       slides: ['integracion-federacion', 'compatibilidad-linaje', 'laboratorio-integracion', 'puente-clases'], guideSection: G.integ,
@@ -241,7 +241,7 @@
       id: 'data-lakehouse', name: 'Data Lakehouse', english: 'Data lakehouse', aliases: ['lakehouse', 'arquitectura lakehouse', 'lago y almacén unificados'],
       category: 'Arquitecturas', topic: 'arquitecturas',
       definition: 'Arquitectura que busca combinar el almacenamiento flexible de un Data Lake con la gestión y el rendimiento de consulta de un Data Warehouse sobre una misma base de datos. Es profundización de literatura externa.',
-      explanation: 'El libro institucional solo la cita en la bibliografía (p. 91, Janssen et al., 2024) y desarrolla el Data Lake (pp. 80–81) y el Data Warehouse (pp. 61–62); el resto es profundización (Armbrust et al., 2021). La clase la incluye en el comparador de arquitecturas como idea de integración de ambas, con capas, consumidores y controles de gobierno. El comparador es pedagógico: no mide infraestructura real y no ofrece cifras universales de costo o latencia.',
+      explanation: 'El libro «Adquisición, gestión y gobernanza de datos» solo la cita en la bibliografía (p. 91, Janssen et al., 2024) y desarrolla el Data Lake (pp. 80–81) y el Data Warehouse (pp. 61–62); el resto es profundización (Armbrust et al., 2021). La clase la incluye en el comparador de arquitecturas como idea de integración de ambas, con capas, consumidores y controles de gobierno. El comparador es pedagógico: no mide infraestructura real y no ofrece cifras universales de costo o latencia.',
       example: 'Supuesto didáctico: si el operador ficticio quisiera servir con una misma capa de datos tanto los informes de facturación como el entrenamiento de modelos con los tickets de soporte, el comparador le permite revisar capas, consumidores y controles de gobierno; la decisión real dependería de sus requisitos, no de este caso sintético.',
       related: ['data-lake', 'data-warehouse', 'virtualizacion-datos', 'etl', 'elt'],
       slides: ['arquitecturas-analiticas', 'eleccion-arquitectura'], guideSection: G.arq,

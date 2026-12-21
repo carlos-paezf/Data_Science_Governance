@@ -213,7 +213,7 @@ export default {
       aplicacion: [
         list([
           '**Antes de la actividad:** ejecuta el notebook y comprueba que obtienes las cifras de la clase (por ejemplo, la matriz del modelo base con accuracy ' + m('E0', 'accuracy', 3) + ' y recall ' + m('E0', 'recall', 3) + '), y luego aplica el procedimiento a tu propio conjunto.',
-          '**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro institucional.',
+          '**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro «Adquisición, gestión y gobernanza de datos».',
           '**Privacidad:** los datos de la clase son sintéticos; no subas datos personales reales a servicios externos.',
           '**Uso de IA:** si te apoyas en una herramienta de IA para estudiar o redactar, declara su uso en tus trabajos (Ruta de aprendizaje general, p. 11).'
         ]),

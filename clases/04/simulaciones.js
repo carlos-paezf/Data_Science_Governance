@@ -448,7 +448,7 @@ function buildIntegrationLab(root) {
 /* Contenido conceptual (elaboración didáctica); sin cifras de costo ni de latencia. */
 const ARQ = [
   {
-    id: 'dw', nombre: 'Data Warehouse', rotulo: null, fuente: 'Libro institucional, pp. 61–62 (Inmon; ETL; esquema en estrella)',
+    id: 'dw', nombre: 'Data Warehouse', rotulo: null, fuente: '«Adquisición, gestión y gobernanza de datos», pp. 61–62 (Inmon; ETL; esquema en estrella)',
     idea: 'Almacén integrado, histórico y no volátil, separado de los sistemas transaccionales.',
     capas: [['Fuentes', 'Sistemas operacionales, archivos planos, hojas de cálculo'], ['ETL', 'Extraer, limpiar, normalizar a un modelo común y cargar'], ['Data Warehouse', 'Modelo integrado e histórico (esquema en estrella)'], ['Consumo', 'Informes, tableros y análisis OLAP']],
     consumidores: ['Analistas de negocio', 'Informes institucionales', 'Tableros de KPI', 'Auditoría'],
@@ -456,7 +456,7 @@ const ARQ = [
     fuerte: 'Cifras consistentes y reproducibles entre áreas.', limite: 'Exige modelar y cargar antes de consultar; los cambios de esquema cuestan.'
   },
   {
-    id: 'lake', nombre: 'Data Lake', rotulo: null, fuente: 'Libro institucional, pp. 80–81 (Data Lake) y pp. 60–61',
+    id: 'lake', nombre: 'Data Lake', rotulo: null, fuente: '«Adquisición, gestión y gobernanza de datos», pp. 80–81 (Data Lake) y pp. 60–61',
     idea: 'Datos en su formato original, sin estructura inicial; la estructura se decide al leer.',
     capas: [['Fuentes', 'Logs, archivos, APIs, tablas, medios'], ['Ingesta', 'Carga en formato original, sin transformar'], ['Almacén con zonas', 'Crudo → depurado → listo para uso'], ['Catálogo', 'Metadatos para descubrir y entender los datos'], ['Consumo', 'Exploración y ciencia de datos']],
     consumidores: ['Científicos de datos', 'Ingeniería de datos', 'Exploración ad hoc'],
@@ -472,7 +472,7 @@ const ARQ = [
     fuerte: 'Una sola plataforma para analítica y ciencia de datos, con tablas gestionadas.', limite: 'Es un patrón reciente: las funciones y la madurez dependen de la plataforma elegida.'
   },
   {
-    id: 'federacion', nombre: 'Federación de datos', rotulo: null, fuente: 'Libro institucional, pp. 60–61 y 67–68 (compartición, intercambio, sincronización)',
+    id: 'federacion', nombre: 'Federación de datos', rotulo: null, fuente: '«Adquisición, gestión y gobernanza de datos», pp. 60–61 y 67–68 (compartición, intercambio, sincronización)',
     idea: 'Los datos permanecen en sus fuentes autónomas y se consultan mediante vistas unificadas.',
     capas: [['Sistemas fuente autónomos', 'Cada uno conserva sus datos y sus reglas'], ['Vistas unificadas', 'Esquema común de consulta sobre las fuentes'], ['Compartición, intercambio, sincronización', 'Acuerdos, estándares y mantenimiento de consistencia'], ['Consumo', 'Consultas sobre las vistas']],
     consumidores: ['Analistas que necesitan datos actuales', 'Áreas con datos sensibles', 'Socios con acuerdos de acceso'],
@@ -480,7 +480,7 @@ const ARQ = [
     fuerte: 'No replica datos: útil cuando copiar no es factible por seguridad, costo o rendimiento.', limite: 'Depende de que las fuentes estén disponibles; la calidad queda en cada origen.'
   },
   {
-    id: 'virtualizacion', nombre: 'Virtualización de datos', rotulo: null, fuente: 'Libro institucional, pp. 60–61 (vistas virtualizadas); el desarrollo de la capa es profundización',
+    id: 'virtualizacion', nombre: 'Virtualización de datos', rotulo: null, fuente: '«Adquisición, gestión y gobernanza de datos», pp. 60–61 (vistas virtualizadas); el desarrollo de la capa es profundización',
     idea: 'Una capa expone vistas virtuales que integran fuentes heterogéneas sin copiarlas.',
     capas: [['Fuentes heterogéneas', 'Bases, archivos y servicios sin mover los datos'], ['Capa de virtualización', 'Conectores y vistas virtuales'], ['Capa semántica', 'Nombres y reglas de negocio comunes'], ['Consumo', 'BI, aplicaciones y APIs']],
     consumidores: ['BI y tableros', 'Aplicaciones', 'Atención al cliente'],

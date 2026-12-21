@@ -9,7 +9,7 @@ export default {
     sections: {
       fundamentos: [
         h("Los diez pasos y la cifra de cada uno"),
-        table("Procedimiento del laboratorio (elaboración didáctica sobre Libro institucional, pp. 64–70)", ['Paso', 'Qué se hace', 'Cifra o resultado del caso'], [
+        table("Procedimiento del laboratorio (elaboración didáctica sobre «Adquisición, gestión y gobernanza de datos», pp. 64–70)", ['Paso', 'Qué se hace', 'Cifra o resultado del caso'], [
           ['1. Cargar', 'Leer las fuentes sin modificarlas', 'CRM 11 filas, ERP 15, soporte 8, planes 3, promociones 3'],
           ['2. Inspeccionar', 'Tipos y nulos por columna', 'ERP: 1 `id_cliente` nulo y 1 `valor` vacío; soporte: 1 `cliente_ref` nulo'],
           ['3. Granularidad', 'Qué es una fila en cada fuente', 'CRM: cliente. ERP: factura (cliente × periodo). Soporte: ticket'],
@@ -45,7 +45,7 @@ export default {
         q("La tabla integrada suma 1 406 800 y las facturas válidas suman 1 406 800. ¿Qué demuestra esa igualdad y qué no?", "Demuestra que la integración no duplicó ni perdió valor entre las facturas válidas y la tabla al grano cliente. No demuestra que las facturas sean correctas, que no falten facturas (F13 está pendiente) ni que los segmentos sean los adecuados: es una verificación de reconciliación, no de exactitud."),
         q("¿Por qué C09 tiene `valor_total` igual a 0 y no vacío en la tabla final?", "Porque el LEFT JOIN desde el CRM conserva a C09 y la ausencia de facturas es un hecho conocido (cero facturas), no un dato desconocido. Rellenar con 0 los conteos y las sumas del cliente sin facturas permite sumar sin error; el vacío se reserva para valores realmente desconocidos, como el valor de F15."),
         refs([
-          "Libro institucional, pp. 62, 64–70 (ETL, fusión, agregación, MDM) y Actividad 2.1, p. 4 (paso 6)",
+          "«Adquisición, gestión y gobernanza de datos», pp. 62, 64–70 (ETL, fusión, agregación, MDM) y Actividad 2.1, p. 4 (paso 6)",
           "Elaboración didáctica: procedimiento de diez pasos y reglas del caso (tests/fixtures/c04)",
           "Documentación oficial de pandas: merge, groupby y to_numeric"
         ])
@@ -61,7 +61,7 @@ export default {
     sections: {
       fundamentos: [
         h("Qué dice el libro y qué añade la clase"),
-        p("El libro define la agregación como resumir los datos con suma, promedio, conteo, máximo y mínimo agrupando por dimensiones; es la base de los KPI y de los informes, y una mala agregación puede introducir sesgo si mezcla poblaciones o periodos heterogéneos (Libro institucional, pp. 64–65). También pide criterios de agrupación, trazabilidad y verificación empírica de las agregaciones (pp. 66–67). Las reglas sobre el denominador y la duplicación son **elaboración didáctica**."),
+        p("El libro define la agregación como resumir los datos con suma, promedio, conteo, máximo y mínimo agrupando por dimensiones; es la base de los KPI y de los informes, y una mala agregación puede introducir sesgo si mezcla poblaciones o periodos heterogéneos («Adquisición, gestión y gobernanza de datos», pp. 64–65). También pide criterios de agrupación, trazabilidad y verificación empírica de las agregaciones (pp. 66–67). Las reglas sobre el denominador y la duplicación son **elaboración didáctica**."),
         table("Agregación por segmento sobre las 13 facturas válidas", ['Segmento', 'Filas (COUNT(*))', 'Con valor (COUNT(valor))', 'Suma', 'Promedio', 'Clientes distintos'], [
           ['Empresa', '5', '5', '949 500', '189 900,00', '4'],
           ['Hogar', '8', '7', '457 300', '65 328,57', '5']
@@ -86,7 +86,7 @@ export default {
         q("Un informe muestra los totales de octubre (395 600) y noviembre (1 011 200) sin más contexto. ¿Qué falta para interpretarlos?", "Falta el conteo y la cobertura: octubre tiene 5 facturas y solo 4 con valor, noviembre 8 con valor. Además, hay facturas pendientes (F13) y rechazadas (F14) fuera de la base. Sin estos datos, la diferencia puede deberse a cobertura y no a un cambio real del negocio."),
         q("¿Por qué agregar después de unir con una tabla de grano distinto suele ser un error?", "Porque la unión repite las filas del lado «uno» según las del lado «muchos», y la agregación posterior suma cada repetición. Es más seguro llevar cada tabla al grano de la consulta y unir después, validando la cardinalidad."),
         refs([
-          "Libro institucional, pp. 64–67 (agregación, criterios de agrupación, trazabilidad y verificación)",
+          "«Adquisición, gestión y gobernanza de datos», pp. 64–67 (agregación, criterios de agrupación, trazabilidad y verificación)",
           "Actividad 2.1, p. 4 (paso 8: agregación significativa)",
           "Documentación oficial de pandas: groupby; documentación de SQLite: funciones de agregación"
         ])
@@ -109,7 +109,7 @@ export default {
           ['Particionar', 'Separa entrenamiento y prueba antes de ajustar nada', 'Partición fija y estratificada: aquí 28 y 12 clientes, con abandono 16 y 7'],
           ['Excluir', 'Quita columnas que no son variables', 'Sin el objetivo (`abandono`), el identificador ni el conjunto']
         ]),
-        p("El libro ubica la preparación y la selección de variables entre las etapas de un proyecto de aprendizaje automático (Libro institucional, pp. 34–36) y recuerda la normalización y el escalado antes de ML (p. 59). La partición fija, la fuga y la regla de ajustar con entrenamiento son **elaboración didáctica**; la formulación de la fuga proviene de la literatura (Kaufman et al., 2012), **profundización**."),
+        p("El libro ubica la preparación y la selección de variables entre las etapas de un proyecto de aprendizaje automático («Adquisición, gestión y gobernanza de datos», pp. 34–36) y recuerda la normalización y el escalado antes de ML (p. 59). La partición fija, la fuga y la regla de ajustar con entrenamiento son **elaboración didáctica**; la formulación de la fuga proviene de la literatura (Kaufman et al., 2012), **profundización**."),
         h("Por qué las métricas de entrenamiento no son generalización"),
         p("Un modelo se ajusta a los datos de entrenamiento; medirlo con esos mismos datos mide qué tanto los memorizó, no qué tan bien funciona con clientes nuevos. La prueba se reserva para estimar el comportamiento con datos no vistos. Con 12 clientes de prueba, cada cliente pesa 8,3 puntos de accuracy (1/12), por lo que la estimación es muy incierta: el caso ilustra el procedimiento, no una evaluación fiable."),
         callout('error', "Dos formas de fuga", "**Fuga por la prueba:** calcular mín y máx con los 40 clientes antes de partir hace que el escalado «vea» la prueba. **Fuga por variable posterior:** usar como variable algo que ocurre después del evento que se predice (por ejemplo, un motivo de baja o una llamada de retención registrada tras abandonar). En ambos casos el modelo parece mejor de lo que sería en producción.")
@@ -128,7 +128,7 @@ export default {
         q("Un modelo para predecir abandono usa la variable «motivo de baja». ¿Cuál es el problema?", "El motivo de baja solo existe después de que el cliente abandonó, es decir, es información posterior al evento. El modelo aprendería a leer el resultado, no a anticiparlo, y su desempeño aparente no se reproduciría en producción. Se llama fuga de información."),
         q("Un modelo acierta 85,7 % con los datos con los que se entrenó. ¿Es una buena estimación de su desempeño con clientes nuevos?", "No necesariamente: el modelo se ajustó a esos datos. La estimación se hace con la prueba (83,3 % en el caso), y aun así con solo 12 clientes es muy incierta: un cliente cambia el accuracy en 8,3 puntos."),
         refs([
-          "Libro institucional, pp. 34–36 (etapas de un proyecto de aprendizaje automático) y p. 59 (normalización y escalado)",
+          "«Adquisición, gestión y gobernanza de datos», pp. 34–36 (etapas de un proyecto de aprendizaje automático) y p. 59 (normalización y escalado)",
           "Profundización: Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining. ACM TKDD, 6(4), 1–21",
           "Elaboración didáctica: partición fija 28/12, escalado con entrenamiento y reglas de fuga"
         ])
@@ -151,7 +151,7 @@ export default {
           ['Técnica del caso', 'Árbol de decisión con Gini', 'K-Means'],
           ['Riesgo', 'Fuga de información; sobreajuste', 'Escala de las variables; elegir K sin criterio']
         ]),
-        p("El libro presenta el aprendizaje automático como aprender de los datos para clasificar y predecir y enumera la minería de datos (clasificación, agrupamiento, reglas de asociación y anomalías) (Libro institucional, pp. 34–36). Su ejemplo de segmentación con k-means y de un modelo simple de churn aclara que el objetivo no es la precisión del modelo (pp. 38–39). La clase adopta la misma postura: los modelos se usan para entender el proceso de integración y preparación, no para optimizar un desempeño."),
+        p("El libro presenta el aprendizaje automático como aprender de los datos para clasificar y predecir y enumera la minería de datos (clasificación, agrupamiento, reglas de asociación y anomalías) («Adquisición, gestión y gobernanza de datos», pp. 34–36). Su ejemplo de segmentación con k-means y de un modelo simple de churn aclara que el objetivo no es la precisión del modelo (pp. 38–39). La clase adopta la misma postura: los modelos se usan para entender el proceso de integración y preparación, no para optimizar un desempeño."),
         h("El conjunto de la clase"),
         list([
           "**Tabla analítica:** 40 clientes sintéticos, una fila por cliente, con `consumo_mensual`, `tickets_6m`, `meses_antiguedad`, `pagos_tardios` y `abandono`.",
@@ -174,7 +174,7 @@ export default {
         q("¿Qué técnica de la clase necesita una variable objetivo y cuál no?", "El árbol de decisión necesita una variable objetivo (`abandono`) para aprender qué variables separan las clases. K-Means no la necesita: agrupa por similitud entre las variables. Si se usa el objetivo para formar los grupos, deja de ser no supervisado."),
         q("¿Por qué se estratifica la partición entrenamiento/prueba?", "Para que ambos conjuntos conserven aproximadamente la proporción de la clase objetivo (57,1 % de abandonos en entrenamiento y 58,3 % en prueba). Con pocos clientes, una partición al azar podría dejar casi sin casos positivos a uno de los conjuntos y volver inútil la evaluación."),
         refs([
-          "Libro institucional, pp. 34–36 (minería de datos y aprendizaje automático) y pp. 38–39 (k-means y churn)",
+          "«Adquisición, gestión y gobernanza de datos», pp. 34–36 (minería de datos y aprendizaje automático) y pp. 38–39 (k-means y churn)",
           "Profundización: Breiman, L., Friedman, J., Olshen, R., & Stone, C. (1984). Classification and regression trees. Wadsworth",
           "Elaboración didáctica: tabla analítica de 40 clientes y partición 28/12"
         ])
@@ -228,7 +228,7 @@ export default {
         q("¿Por qué la división `tickets_6m ≤ 4` se prefiere sobre `tickets_6m ≤ 5,5`?", "Porque su impureza ponderada es menor (0,285714 frente a 0,315789). Con 4,0 el lado derecho queda con 10 clientes puros (todos abandonan); con 5,5 la derecha tiene 9 clientes puros, pero la izquierda mezcla 12 y 7 en 19 clientes, que es más impura."),
         q("El árbol clasifica bien el 85,7 % del entrenamiento. ¿Por qué no basta como evidencia de que funcionará con clientes nuevos?", "Porque el árbol se construyó con esos clientes y sus métricas son optimistas. La evidencia es el desempeño en prueba (83,3 %), que además es muy incierto con solo 12 casos."),
         refs([
-          "Libro institucional, pp. 34–36 (clasificación como técnica de minería de datos)",
+          "«Adquisición, gestión y gobernanza de datos», pp. 34–36 (clasificación como técnica de minería de datos)",
           "Profundización: Breiman et al. (1984), CART y criterio de Gini; documentación oficial de scikit-learn (DecisionTreeClassifier)",
           "Elaboración didáctica: política del árbol y partición del caso"
         ])
@@ -275,7 +275,7 @@ export default {
         refs([
           "Elaboración didáctica: matriz del caso y métricas (tests/fixtures/c04/expected.json)",
           "Profundización: documentación oficial de scikit-learn (métricas de clasificación)",
-          "Libro institucional, pp. 34–36 (clasificación en minería de datos)"
+          "«Adquisición, gestión y gobernanza de datos», pp. 34–36 (clasificación en minería de datos)"
         ])
       ]
     }
@@ -289,7 +289,7 @@ export default {
     sections: {
       fundamentos: [
         h("El algoritmo y su matemática"),
-        p("El libro ilustra la segmentación con k-means (Libro institucional, pp. 38–39) y el escalado previo a ML (p. 59). La formulación del algoritmo de Lloyd (Lloyd, 1982) y su análisis son **profundización**; la política del simulador (escalado min-max, empates, grupos vacíos) es **elaboración didáctica**."),
+        p("El libro ilustra la segmentación con k-means («Adquisición, gestión y gobernanza de datos», pp. 38–39) y el escalado previo a ML (p. 59). La formulación del algoritmo de Lloyd (Lloyd, 1982) y su análisis son **profundización**; la política del simulador (escalado min-max, empates, grupos vacíos) es **elaboración didáctica**."),
         flow("Un ciclo de K-Means", ["Escalar las variables (min-max a [0, 1])", "Elegir K centroides iniciales", "Asignar cada punto al centroide más cercano", "Recalcular cada centroide como la media de sus puntos", "Repetir hasta que las asignaciones no cambien (o 20 iteraciones)"]),
         formula("d²(x, c) = Σ_j (x_j − c_j)²   (distancia euclidiana al cuadrado)", "La distancia euclidiana es la raíz de esta suma. Para asignar basta el cuadrado porque la raíz no cambia cuál centroide es el más cercano. Ejemplo (variables escaladas): el cliente 1 es (0,131429; 0,111111) y los centroides iniciales (clientes 0, 23 y 32) dan distancias 0,125714, 0,896548 y 0,909874: pertenece al grupo 0."),
         formula("c_k = (1 / |G_k|) · Σ_{x ∈ G_k} x", "El nuevo centroide es la media de los puntos del grupo. La media minimiza la suma de distancias al cuadrado: si se deriva Σ(x − c)² respecto de c y se iguala a cero, queda Σ(x − c) = 0, es decir, c = media."),
@@ -314,7 +314,7 @@ export default {
         q("K = 3 con dos inicios distintos termina en la misma inercia (0,881407) pero K = 2 no (5,328687 frente a 4,43014). ¿Qué significa?", "Que el algoritmo converge a mínimos locales y el resultado depende del inicio. Para K = 3 los dos inicios llegan al mismo mínimo; para K = 2 uno queda en una partición peor. Por eso se prueban varios inicios y se compara la inercia."),
         q("¿Qué hace el simulador si un grupo queda vacío?", "Conserva el centroide anterior y lo informa. Es una política de la clase: no recalcula el centroide de un grupo sin puntos (no existe media de un conjunto vacío) y deja constancia de que el grupo quedó vacío."),
         refs([
-          "Libro institucional, pp. 38–39 (ejemplo de k-means) y p. 59 (escalado)",
+          "«Adquisición, gestión y gobernanza de datos», pp. 38–39 (ejemplo de k-means) y p. 59 (escalado)",
           "Profundización: Lloyd, S. (1982). Least squares quantization in PCM. IEEE Transactions on Information Theory, 28(2), 129–137; documentación oficial de scikit-learn (KMeans)",
           "Elaboración didáctica: políticas del simulador (inicio, empate, grupo vacío, convergencia)"
         ])
@@ -360,7 +360,7 @@ export default {
         q("El grupo con muchos tickets tiene abandono de 14 de 14. ¿Se puede afirmar que los tickets causan el abandono?", "No. El agrupamiento muestra una asociación en estos datos sintéticos. Puede haber una causa común (mala experiencia del servicio), causalidad inversa o azar con pocos clientes. Para una causa se necesita otro diseño de análisis."),
         q("¿Por qué se escalan las variables antes de K-Means aunque en este lote no cambie la partición?", "Porque el algoritmo usa distancias y una variable de rango grande domina las demás. Que no cambie aquí es una propiedad de estos datos bien separados, no de la técnica; con datos distintos el resultado podría diferir."),
         refs([
-          "Libro institucional, pp. 38–39 (segmentación con k-means) y p. 59 (escalado)",
+          "«Adquisición, gestión y gobernanza de datos», pp. 38–39 (segmentación con k-means) y p. 59 (escalado)",
           "Profundización: documentación oficial de scikit-learn (KMeans, advertencias sobre la escala)",
           "Elaboración didáctica: inercia frente a K, cliente hipotético y perfil de grupos del caso"
         ])
@@ -438,7 +438,7 @@ export default {
         q("Resume en dos frases por qué un JOIN correcto no garantiza una agregación correcta.", "Un JOIN correcto puede repetir filas de un lado según la cardinalidad, y sumar o promediar después multiplica los valores. Hay que llevar cada tabla al grano de la consulta, validar la cardinalidad y reconciliar sumas."),
         q("¿Por qué una métrica de prueba alta no basta para confiar en un modelo entrenado con una tabla mal integrada?", "Porque la métrica solo mide la concordancia con las etiquetas de esa tabla: si la integración duplicó filas, asignó tickets a la persona equivocada o dejó fuera registros, el modelo aprende y se evalúa sobre esos mismos errores. La calidad y la integración condicionan lo que la métrica puede afirmar."),
         refs([
-          "Libro institucional, pp. 60–70 (integración, fusión, agregación, federación y datos maestros)",
+          "«Adquisición, gestión y gobernanza de datos», pp. 60–70 (integración, fusión, agregación, federación y datos maestros)",
           "Elaboración didáctica: cifras del caso sintético de la Clase 04"
         ])
       ]
@@ -465,7 +465,7 @@ export default {
       aplicacion: [
         list([
           "**Antes de la actividad:** ejecuta el notebook y comprueba que obtienes las cifras de la clase (por ejemplo 10 clientes y suma 1 406 800), y luego aplica el procedimiento a tu conjunto.",
-          "**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro institucional.",
+          "**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro «Adquisición, gestión y gobernanza de datos».",
           "**Privacidad:** los datos de la clase son sintéticos; no subas datos personales reales a servicios externos."
         ]),
         callout('tip', "Orden de uso sugerido", "Primero la guía para el concepto, luego el notebook para practicar y por último la documentación oficial para resolver dudas de sintaxis.")
@@ -519,7 +519,7 @@ export default {
     sections: {
       fundamentos: [
         table("Dos sentidos de Accuracy", ['Aspecto', 'Precisión (Accuracy) de calidad de datos', 'Accuracy de clasificación'], [
-          ['Dónde aparece', 'Libro institucional, Clase 03', 'Evaluación de modelos de clasificación (profundización)'],
+          ['Dónde aparece', '«Adquisición, gestión y gobernanza de datos», Clase 03', 'Evaluación de modelos de clasificación (profundización)'],
           ['Qué mide', 'Qué tan cerca está un dato de la realidad', 'Proporción de predicciones correctas: (VP + VN) / n'],
           ['Objeto evaluado', 'Los datos', 'Un modelo y su partición de prueba'],
           ['Ejemplo', 'Un correo que coincide con la fuente de referencia', '83,3 % en prueba del caso']
@@ -541,7 +541,7 @@ export default {
         q("¿Qué accuracy tiene un clasificador que siempre predice abandono en la prueba del caso y por qué importa?", "58,3 % (7 de 12). Importa porque es la base de comparación: el árbol (83,3 %) debe mejorar esa base para aportar valor; un accuracy aislado no dice si el modelo es bueno."),
         q("Un informe de calidad dice «precisión (Accuracy) del 100 %». ¿Es lo mismo que un modelo con accuracy de 100 %?", "No. El primero indica que los datos verificables coinciden con una referencia de la realidad (dimensión de calidad); el segundo, que un modelo clasificó bien todos los casos de una partición de prueba. Son conceptos y objetos distintos."),
         refs([
-          "Libro institucional (Clase 03): precisión (Accuracy) como dimensión de calidad",
+          "«Adquisición, gestión y gobernanza de datos» (Clase 03): precisión (Accuracy) como dimensión de calidad",
           "Profundización: documentación oficial de scikit-learn (métricas de clasificación y DummyClassifier)",
           "Elaboración didáctica: comparación con la clase mayoritaria en el caso"
         ])

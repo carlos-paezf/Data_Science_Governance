@@ -42,7 +42,7 @@ add('Conexión', 'Medir la calidad fue el paso previo; ahora juntamos las fuente
   flow(proc('Clase 02', 'Transformar: decidir y registrar', 0), proc('Clase 03', 'Medir: reglas e indicadores', 0), proc('Clase 04', 'Integrar: unir sin perder evidencia', 1)) +
   `<div class="chips"><div class="chip4"><b>CRM</b>grano cliente · ${EXP.integracion.cargar.crm_clientes.filas} filas</div><div class="chip4 amber"><b>ERP</b>grano factura (cliente × periodo) · ${EXP.integracion.cargar.erp_facturas.filas} filas</div><div class="chip4 green"><b>Soporte</b>grano ticket · ${EXP.integracion.cargar.soporte_tickets.filas} filas</div></div>` +
   take('Integrar datos sin validarlos arrastra sus problemas a la tabla integrada.') +
-  src('Libro institucional, pp. 60–61. Caso sintético de un operador de telecomunicaciones ficticio y relación entre clases: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 60–61. Caso sintético de un operador de telecomunicaciones ficticio y relación entre clases: elaboración didáctica.'));
 
 // 3
 add('Integración', 'Dos formas de integrar: mover los datos a un lugar común o consultarlos donde están.',
@@ -50,7 +50,7 @@ add('Integración', 'Dos formas de integrar: mover los datos a un lugar común o
   panel('cyan', 'Consolidación · integración física', dflow(proc('Fuentes', 'CRM · ERP · Soporte', 0), proc('ETL', 'limpia y unifica', 0), proc('Almacén', 'Data Warehouse o Lake', 1)) + kv('Los datos', 'se copian') + kv('Aporta', 'un lugar con calidad y sin contradicciones') + kv('Cuesta', 'replicar y mantener la copia')) +
   panel('amber', 'Federación · integración lógica', dflow(proc('Consulta', 'usuario o modelo', 0), proc('Vista unificada', 'federada o virtualizada', 1), proc('Fuentes', 'autónomas', 0)) + kv('Los datos', 'permanecen en sus fuentes') + kv('Útil cuando', 'replicar no es factible: seguridad, costo o rendimiento') + kv('Depende de', 'la disponibilidad de cada fuente')) +
   `</div>` + take('Consolidar mueve los datos; federar mueve la consulta.') +
-  src('Libro institucional, pp. 60–61 (consolidación y federación). Ventajas y costos como contraste: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 60–61 (consolidación y federación). Ventajas y costos como contraste: elaboración didáctica.'));
 
 // 4
 add('Integración', 'Antes de unir se alinean nombres y tipos, el significado de los valores y el registro de decisiones.',
@@ -59,11 +59,11 @@ add('Integración', 'Antes de unir se alinean nombres y tipos, el significado de
     tile('amber', 'Semántica', `<p>Mismo nombre, otro significado o código</p>${ex('<code>segmento</code> Hogar / Empresa ↔ <code>tipo</code> R / B')}${ex('Valor como texto; cadena vacía = faltante')}`),
     tile('green', 'Linaje', `<p>Cada decisión deja evidencia</p>${ex('fuente · registro · decisión · motivo')}${ex('Ej.: F14 rechazada, id_cliente nulo')}`)) +
   take('Sin mapeo explícito, un JOIN «funciona» pero une cosas distintas.') +
-  src('Libro institucional, pp. 66–67 (reglas de transformación documentadas, trazabilidad). Mapeo del caso: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 66–67 (reglas de transformación documentadas, trazabilidad). Mapeo del caso: elaboración didáctica.'));
 
 // 5 sim joins
 add('Joins · interactivo', 'Elige un escenario y un tipo de JOIN; compara filas, pares sin coincidencia y sumas.',
-  `<div id="joinSim"></div>` + simNote('Simulación pedagógica con tablas pequeñas del caso sintético; no ejecuta SQL real. Inner, Left y Outer: Libro institucional, pp. 64–65. Right, Cross y la comparación SQL / pandas: elaboración didáctica.'), { cls: SIM });
+  `<div id="joinSim"></div>` + simNote('Simulación pedagógica con tablas pequeñas del caso sintético; no ejecuta SQL real. Inner, Left y Outer: «Adquisición, gestión y gobernanza de datos», pp. 64–65. Right, Cross y la comparación SQL / pandas: elaboración didáctica.'), { cls: SIM });
 
 // 6 cardinalidad
 {
@@ -75,7 +75,7 @@ add('Joins · interactivo', 'Elige un escenario y un tipo de JOIN; compara filas
     mini('facturas · «muchos»', ['factura', 'cliente', 'valor'], [['F01', 'C01', fm(45900)], ['F02', 'C01', fm(45900)], ['F03', 'C02', fm(189900)], ['F04', 'C02', fm(189900)], ['F05', 'C03', fm(79900)], { cls: 'nul', c: ['F13', 'C11', fm(45900)] }]) +
     `<div class="res-list">${kv('INNER', r.inner.sql.filas + ' filas')}${kv('LEFT', r.left.sql.filas + ' filas<small>C09 sin facturas</small>')}${kv('RIGHT', r.right.sql.filas + ' filas<small>F13 sin cliente</small>')}${kv('FULL', r.full.sql.filas + ' filas')}${kv('CROSS', r.cross.sql.filas + ' filas<small>4 × 6</small>')}${kv('Suma de valor', `${N(r.inner.sql.suma_antes)} → ${N(r.inner.sql.suma_despues)}`, 'hot')}</div></div>` +
     take(`INNER o LEFT descartan F13: la suma de la tabla derecha baja de ${N(r.inner.sql.suma_antes)} a ${N(r.inner.sql.suma_despues)}.`) +
-    src('Elaboración didáctica sobre tablas del caso sintético. Inner, Left y Outer Join: Libro institucional, pp. 64–65.'));
+    src('Elaboración didáctica sobre tablas del caso sintético. Inner, Left y Outer Join: «Adquisición, gestión y gobernanza de datos», pp. 64–65.'));
 }
 
 // 7 union vs join
@@ -99,7 +99,7 @@ add('Joins', 'Apilar añade filas con las mismas columnas; unir añade columnas 
 
 // 9 sim arquitecturas
 add('Arquitecturas · interactivo', 'Compara Data Warehouse, Data Lake, Lakehouse, federación y virtualización por escenario.',
-  `<div id="archSim"></div>` + simNote('Simulación pedagógica: no representa infraestructura real ni da cifras universales de costo o latencia. Data Warehouse y Data Lake: Libro institucional, pp. 61–62 y 80; Lakehouse: profundización.'), { cls: SIM });
+  `<div id="archSim"></div>` + simNote('Simulación pedagógica: no representa infraestructura real ni da cifras universales de costo o latencia. Data Warehouse y Data Lake: «Adquisición, gestión y gobernanza de datos», pp. 61–62 y 80; Lakehouse: profundización.'), { cls: SIM });
 
 // 10
 add('Arquitecturas', 'La federación opera con tres métodos que mantienen a cada fuente autónoma.',
@@ -108,7 +108,7 @@ add('Arquitecturas', 'La federación opera con tres métodos que mantienen a cad
     tile('amber', 'Intercambiar', `<p>Transferencia con estándares, formatos y protocolos</p>${ex('Ej.: tickets en CSV con esquema acordado')}`),
     tile('green', 'Sincronizar', `<p>Mantener consistentes los datos entre sistemas</p>${ex('Ej.: un cambio de segmento en el CRM debe llegar al ERP (C05)')}`)) +
   take('Sin sincronización, las fuentes se desfasan y la vista unificada se contradice.') +
-  src('Libro institucional, pp. 67–68 (compartición, intercambio, sincronización). Ejemplos del caso: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 67–68 (compartición, intercambio, sincronización). Ejemplos del caso: elaboración didáctica.'));
 
 // 11
 add('Arquitecturas', 'La arquitectura se elige por el escenario y los requisitos, no por moda.',
@@ -118,11 +118,11 @@ add('Arquitecturas', 'La arquitectura se elige por el escenario y los requisitos
   `<tr><td>Replicar no es viable por seguridad, costo o rendimiento</td><td class="hotb">Federación o virtualización</td><td>Los datos permanecen en sus fuentes</td></tr>` +
   `<tr><td>Análisis y aprendizaje automático sobre los mismos datos</td><td class="ext">Lakehouse (profundización)</td><td>Combina almacenamiento abierto y gestión de tablas</td></tr></tbody></table>` +
   take('Una arquitectura sin gobierno (dueños, catálogo, controles) solo mueve el desorden.') +
-  src('Libro institucional, pp. 60–62, 67–69 y 80. Lakehouse: profundización (Armbrust et al., 2021). Criterios de elección: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 60–62, 67–69 y 80. Lakehouse: profundización (Armbrust et al., 2021). Criterios de elección: elaboración didáctica.'));
 
 // 12 sim estrella
 add('Modelado · interactivo', 'Arma una estrella: declara el grano, elige hechos y dimensiones y consulta por cada una.',
-  `<div id="starSim"></div>` + simNote('Simulación pedagógica con las 13 facturas válidas del caso sintético. Estrella, hechos y dimensiones: Libro institucional, pp. 62–63. Grano y aditividad: profundización (Kimball y Ross, 2013).'), { cls: SIM });
+  `<div id="starSim"></div>` + simNote('Simulación pedagógica con las 13 facturas válidas del caso sintético. Estrella, hechos y dimensiones: «Adquisición, gestión y gobernanza de datos», pp. 62–63. Grano y aditividad: profundización (Kimball y Ross, 2013).'), { cls: SIM });
 
 // 13 datos maestros
 add('Modelado', 'Un dato maestro tiene una fuente de verdad y un identificador único por cliente.',
@@ -130,18 +130,18 @@ add('Modelado', 'Un dato maestro tiene una fuente de verdad y un identificador �
   panel('amber', 'C07 · clave duplicada en el CRM', mini('', ['customer_id', 'nombre', 'correo'], [['C07', 'Laura Vega', 'laura.vega@…'], { cls: 'dup', c: ['C07', 'Laura Vega Ríos', 'laura.vega@…'] }]) + `<p>Mismo correo: es la misma persona. Se conserva el <b>nombre más completo</b>: <code>Laura Vega Ríos</code>.</p>`) +
   panel('cyan', 'C05 · conflicto de segmento', `<div class="chips"><div class="chip4"><b>CRM</b>Empresa</div><div class="chip4 amber"><b>ERP</b>tipo R → Hogar</div></div><p>El CRM es la <b>fuente de verdad</b> del segmento: se conserva <code>Empresa</code> y el conflicto queda registrado.</p>`) +
   `</div>` + take('No se completa ni se corrige por inferencia arbitraria: se decide con una regla y se registra.') +
-  src('Libro institucional, pp. 68–70 (MDM, fuente de verdad, valor canónico). Aplicación al caso sintético: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 68–70 (MDM, fuente de verdad, valor canónico). Aplicación al caso sintético: elaboración didáctica.'));
 
 // 14 descanso
 S.push({ brk: true, section: 'Pausa', sub: 'Pausa para descansar. Al volver: el laboratorio de integración y agregación.', body: `<div class="timer"><div id="timerDisplay" role="timer">10:00</div><div id="timerLive" class="sr-live" role="status" aria-live="polite"></div><div class="timer-bar"><div id="timerFill"></div></div><div class="controls centered"><button class="primary" id="timerStart">Iniciar descanso</button><button id="timerReset">Reiniciar</button></div></div>` });
 
 // 15 lab integración
 add('Laboratorio · interactivo', 'Diez pasos para integrar CRM, ERP y soporte conservando los originales y la evidencia.',
-  `<div id="integrationLab"></div>` + simNote('Simulación pedagógica con datos sintéticos; pasos y código ilustrativos, no sustituyen el laboratorio en Python. Integración y transformación: Libro institucional, pp. 62, 66–70; los diez pasos son elaboración didáctica.'), { cls: SIM });
+  `<div id="integrationLab"></div>` + simNote('Simulación pedagógica con datos sintéticos; pasos y código ilustrativos, no sustituyen el laboratorio en Python. Integración y transformación: «Adquisición, gestión y gobernanza de datos», pp. 62, 66–70; los diez pasos son elaboración didáctica.'), { cls: SIM });
 
 // 16 lab agregación
 add('Laboratorio · interactivo', 'Agrega las facturas con pandas y SQL sincronizados; compara COUNT(*) con COUNT(valor).',
-  `<div id="aggLab"></div>` + simNote('Simulación pedagógica con las 13 facturas válidas del caso sintético. Agregación: Libro institucional, pp. 64–67; filtros y variable derivada: elaboración didáctica.'), { cls: SIM });
+  `<div id="aggLab"></div>` + simNote('Simulación pedagógica con las 13 facturas válidas del caso sintético. Agregación: «Adquisición, gestión y gobernanza de datos», pp. 64–67; filtros y variable derivada: elaboración didáctica.'), { cls: SIM });
 
 // 17 preparación
 add('Laboratorio', 'Antes de modelar: derivar, escalar y separar, sin que el objetivo ni la prueba contaminen el ajuste.',
@@ -152,7 +152,7 @@ add('Laboratorio', 'Antes de modelar: derivar, escalar y separar, sin que el obj
   `</div><div class="code-col">` +
   code('python', 'Python · pandas', `base["valor_miles"] = base["valor"] / 1000\n\nX = datos[["tickets_6m", "meses_antiguedad",\n           "pagos_tardios"]]\ny = datos["abandono"]        # objetivo: nunca en X\n\nent = datos["conjunto"] == "entrenamiento"\nX_ent, y_ent = X[ent], y[ent]     # ${EXP.arbol.entrenamiento} filas\nX_pru, y_pru = X[~ent], y[~ent]   # ${EXP.arbol.prueba} filas, no se tocan`) +
   `</div></div>` +
-  src('Libro institucional, p. 59 (escalado) y pp. 34–36 (etapas de un proyecto de ML). Fuga de información: profundización (Kaufman et al., 2012). Caso: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», p. 59 (escalado) y pp. 34–36 (etapas de un proyecto de ML). Fuga de información: profundización (Kaufman et al., 2012). Caso: elaboración didáctica.'));
 
 // 18 supervisado
 add('Clasificación', 'Con una variable objetivo se clasifica; sin ella se descubren grupos.',
@@ -160,7 +160,7 @@ add('Clasificación', 'Con una variable objetivo se clasifica; sin ella se descu
     tile('cyan', 'Supervisado · clasificación', `<p>Aprende de ejemplos con etiqueta y predice la clase</p>${ex('Objetivo: <code>abandono</code> (0 / 1)')}${ex('Variables: <code>tickets_6m</code>, <code>meses_antiguedad</code>, <code>pagos_tardios</code>')}${ex('Técnica de la clase: árbol de decisión')}`),
     tile('amber', 'No supervisado · clustering', `<p>Agrupa por parecido, sin etiqueta</p>${ex('Variables: <code>consumo_mensual</code>, <code>tickets_6m</code>')}${ex('<code>abandono</code> no se usa para agrupar')}${ex('Técnica de la clase: K-Means')}`)) +
   `<div class="chips"><div class="chip4"><b>40</b>clientes sintéticos</div><div class="chip4 green"><b>${EXP.arbol.entrenamiento}</b>entrenamiento</div><div class="chip4 amber"><b>${EXP.arbol.prueba}</b>prueba</div></div>` +
-  src('Libro institucional, pp. 34–36 y 38–39 (minería de datos, aprendizaje automático, k-means). Tabla analítica de 40 clientes: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 34–36 y 38–39 (minería de datos, aprendizaje automático, k-means). Tabla analítica de 40 clientes: elaboración didáctica.'));
 
 // 19 sim árbol
 add('Clasificación · interactivo', 'Recorre el árbol de profundidad 2: cada división reduce el Gini hasta llegar a una hoja.',
@@ -178,7 +178,7 @@ add('Clasificación · interactivo', 'Recorre el árbol de profundidad 2: cada d
 
 // 21 sim kmeans
 add('Clustering · interactivo', 'Elige K y el inicio, avanza una iteración a la vez y mira cómo bajan la inercia y los cambios.',
-  `<div id="kmeansSim"></div>` + simNote('Simulación pedagógica con 40 clientes sintéticos, variables escaladas a [0, 1]; el resultado depende de K y del inicio. K-Means: Libro institucional, pp. 34 y 38; algoritmo: profundización (Lloyd, 1982).'), { cls: SIM });
+  `<div id="kmeansSim"></div>` + simNote('Simulación pedagógica con 40 clientes sintéticos, variables escaladas a [0, 1]; el resultado depende de K y del inicio. K-Means: «Adquisición, gestión y gobernanza de datos», pp. 34 y 38; algoritmo: profundización (Lloyd, 1982).'), { cls: SIM });
 
 // 22 interpretar grupos
 {
@@ -200,7 +200,7 @@ add('Clustering · interactivo', 'Elige K y el inicio, avanza una iteración a l
   const tb = `<table class="mini inert-table"><thead><tr><th>K</th><th>Inicio</th><th class="num">Inercia</th></tr></thead><tbody><tr><td>2</td><td>primeros</td><td class="num">${D(kc.K2_primeros.inercia_final, 6)}</td></tr><tr><td>3</td><td>ambos</td><td class="num">${D(kc.K3_dispersos.inercia_final, 6)}</td></tr><tr><td>4</td><td>dispersos</td><td class="num">${D(kc.K4_dispersos.inercia_final, 6)}</td></tr><tr><td>4</td><td>primeros</td><td class="num">${D(kc.K4_primeros.inercia_final, 6)}</td></tr></tbody></table>`;
   add('Clustering', 'La inercia baja al subir K y depende del inicio: no decide sola cuántos grupos hay.',
     `<div class="row2" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center"><div>${svg}</div><div class="grp">${grp}${tb}</div></div>` +
-    src('Elaboración didáctica sobre el caso sintético (K = 3; X marca el centroide; cada grupo tiene color y forma propios). Nombrar un grupo es interpretación humana, no resultado del algoritmo. K-Means: Libro institucional, pp. 34 y 38; escalado, p. 59.'));
+    src('Elaboración didáctica sobre el caso sintético (K = 3; X marca el centroide; cada grupo tiene color y forma propios). Nombrar un grupo es interpretación humana, no resultado del algoritmo. K-Means: «Adquisición, gestión y gobernanza de datos», pp. 34 y 38; escalado, p. 59.'));
 }
 
 // 23 actividad
@@ -250,7 +250,7 @@ add('Recursos · consulta autónoma', 'Lecturas y herramientas para continuar.',
       tile('amber', 'Accuracy · clasificación', `<p>Proporción de predicciones correctas</p>${ex('Prueba: ' + D(m.accuracy_pct, 1) + ' %')}`),
       tile('violet', 'Precision · clasificación', `<p>De lo marcado como positivo, cuánto lo era</p>${ex('Prueba: ' + D(m.precision_pct, 1) + ' %. No es la precisión de medida (repetibilidad)')}`)) +
     take('Al leer «Accuracy» o «precisión», pregunta si se habla de datos, de un modelo o de una medición.') +
-    src('Libro institucional, p. 57 (dimensión de calidad). Métricas de clasificación y precisión de medida: profundización.'));
+    src('«Adquisición, gestión y gobernanza de datos», p. 57 (dimensión de calidad). Métricas de clasificación y precisión de medida: profundización.'));
 }
 
 if (S.length !== 27) throw new Error('slides ' + S.length);

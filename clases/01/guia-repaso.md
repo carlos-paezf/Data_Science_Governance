@@ -10,7 +10,7 @@ Esta guía pública permite estudiar los fundamentos de la Clase 01 sin haber as
 
 **Resultados de aprendizaje.** Al terminar el repaso podrás distinguir dato, información y evidencia; formular requerimientos de adquisición; comparar Batch, Streaming y Microbatch; relacionar almacenamiento con patrones de uso; y ejecutar un diagnóstico inicial de estructura, tipos, faltantes, duplicados y cardinalidad.
 
-**Base documental.** El eje conceptual se apoya en el capítulo 1, §§ 1.4–1.5, del libro institucional y en la descripción y rúbrica de la actividad 1.1. Los desarrollos técnicos, diagramas, casos, preguntas y ejemplos de esta guía son elaboraciones didácticas propias. Los ejemplos de programación no son resultados obtenidos del CSV real de Kaggle. La muestra de la diapositiva 20 se reproduce exactamente y sus resultados se verifican con Pandas.
+**Base documental.** El eje conceptual se apoya en el capítulo 1, §§ 1.4–1.5, del libro «Adquisición, gestión y gobernanza de datos» y en la descripción y rúbrica de la actividad 1.1. Los desarrollos técnicos, diagramas, casos, preguntas y ejemplos de esta guía son elaboraciones didácticas propias. Los ejemplos de programación no son resultados obtenidos del CSV real de Kaggle. La muestra de la diapositiva 20 se reproduce exactamente y sus resultados se verifican con Pandas.
 
 **Idea transversal.** Antes de decidir qué algoritmo utilizar, es necesario establecer qué representa cada dato, de dónde proviene, cómo se obtuvo, qué limitaciones tiene y qué evidencia permite utilizarlo. El proyecto de abandono de clientes servirá como hilo conductor.
 
@@ -83,7 +83,7 @@ Observa el valor `85` y escribe al menos dos significados posibles. Después añ
 ===
 ## 05. Ciclo de vida del dato
 
-El libro institucional sitúa la adquisición al inicio del ciclo y la gestión en el conjunto de prácticas que permiten localizar, acceder, procesar y reutilizar datos. Para la clase, se representa una secuencia simplificada de seis etapas. No constituye una norma universal ni un flujo necesariamente lineal.
+El libro «Adquisición, gestión y gobernanza de datos» sitúa la adquisición al inicio del ciclo y la gestión en el conjunto de prácticas que permiten localizar, acceder, procesar y reutilizar datos. Para la clase, se representa una secuencia simplificada de seis etapas. No constituye una norma universal ni un flujo necesariamente lineal.
 
 FLOW: Adquirir | Almacenar | Procesar | Analizar | Usar | Disponer
 
@@ -111,7 +111,7 @@ Selecciona cada nodo y sigue una única venta. El registro inicial tiene identif
 ===
 ## 06. Adquisición de datos: requerimientos, fuentes y viabilidad
 
-Referencia conceptual: libro institucional § 1.4.1. La adquisición determina dónde obtener la información y por qué se necesita. El material institucional estructura el proceso en identificación de requerimientos, identificación de fuentes y evaluación de viabilidad y calidad. En la práctica, la captura técnica debe responder a esas decisiones.
+Referencia conceptual: libro «Adquisición, gestión y gobernanza de datos», § 1.4.1. La adquisición determina dónde obtener la información y por qué se necesita. El material institucional estructura el proceso en identificación de requerimientos, identificación de fuentes y evaluación de viabilidad y calidad. En la práctica, la captura técnica debe responder a esas decisiones.
 
 FLOW: Requerimientos | Identificar fuentes | Evaluar viabilidad | Capturar | Registrar evidencia
 
@@ -170,7 +170,7 @@ Si se calcula una huella criptográfica de un archivo, esta permite comparar byt
 ===
 ## 07. Fuentes de datos: procedencia y confiabilidad
 
-Referencia: libro institucional § 1.4.2. Las cuatro familias expuestas en la diapositiva son una clasificación útil, pero sus categorías pueden superponerse. Un sensor de una empresa puede ser IoT e interno al mismo tiempo. El criterio interno/externo se refiere a la relación con la organización; IoT y redes sociales describen mecanismos o contextos de generación.
+Referencia: libro «Adquisición, gestión y gobernanza de datos», § 1.4.2. Las cuatro familias expuestas en la diapositiva son una clasificación útil, pero sus categorías pueden superponerse. Un sensor de una empresa puede ser IoT e interno al mismo tiempo. El criterio interno/externo se refiere a la relación con la organización; IoT y redes sociales describen mecanismos o contextos de generación.
 
 | Familia | Qué aporta | Ejemplos | Riesgo típico |
 |---|---|---|---|
@@ -332,7 +332,7 @@ Una extracción completa solicita el conjunto definido para un corte; una increm
 ===
 ## 10. Calidad por diseño y buenas prácticas
 
-Referencia: libro institucional § 1.4.3. La calidad por diseño incorpora controles desde la adquisición para reducir la propagación de defectos y el reproceso. No se trata de asegurar calidad exclusivamente al final, sino de prevenir, detectar y gestionar incidencias en cada etapa.
+Referencia: libro «Adquisición, gestión y gobernanza de datos», § 1.4.3. La calidad por diseño incorpora controles desde la adquisición para reducir la propagación de defectos y el reproceso. No se trata de asegurar calidad exclusivamente al final, sino de prevenir, detectar y gestionar incidencias en cada etapa.
 
 FLOW: Capturar | Validar contrato | Aceptar o aislar | Registrar evidencia | Publicar
 
@@ -452,7 +452,7 @@ Si en 10 s llegan 100 eventos y se publican 80, las tasas observadas son 10 even
 ===
 ## 13. Contexto: almacenamiento y arquitectura
 
-Referencia: libro institucional § 1.5.1–1.5.2. Almacenar consiste en conservar y organizar datos de modo que puedan utilizarse posteriormente. El libro distingue capas física, lógica, de acceso y de seguridad. Esta separación ayuda a no confundir los dispositivos de almacenamiento con las estructuras de datos y los servicios que las consultan.
+Referencia: libro «Adquisición, gestión y gobernanza de datos», § 1.5.1–1.5.2. Almacenar consiste en conservar y organizar datos de modo que puedan utilizarse posteriormente. El libro distingue capas física, lógica, de acceso y de seguridad. Esta separación ayuda a no confundir los dispositivos de almacenamiento con las estructuras de datos y los servicios que las consultan.
 
 FLOW: Capa física | Organización lógica | Acceso y consultas | Consumo autorizado
 
@@ -480,7 +480,7 @@ El Lakehouse incorpora capacidades de gestión de tablas sobre almacenamiento de
 ===
 ## 14. Recuperar, consultar, descubrir y predecir
 
-Referencia: libro institucional § 1.5.3. La recuperación de datos permite localizar, acceder y obtener información almacenada mediante consultas y mecanismos de búsqueda. Su eficacia depende de la organización lógica, metadatos, controles de acceso y, según la tecnología, índices y planes de ejecución.
+Referencia: libro «Adquisición, gestión y gobernanza de datos», § 1.5.3. La recuperación de datos permite localizar, acceder y obtener información almacenada mediante consultas y mecanismos de búsqueda. Su eficacia depende de la organización lógica, metadatos, controles de acceso y, según la tecnología, índices y planes de ejecución.
 
 FLOW: Pregunta | Consulta y recuperación | Análisis exploratorio | Hipótesis | Decisión
 
@@ -876,7 +876,7 @@ Notebook ejecutado con análisis final, dataset ajustado y texto breve de gobern
 
 ### Trabajo autónomo y transición
 
-Consulta los numerales 1.4–1.5 del libro institucional y los recursos de EDA y análisis con Python. Adquiere el CSV, ejecuta e interpreta el perfilamiento y registra preguntas sobre valores que requieran tratamiento. ETL/ELT, limpieza, estandarización, consultas y gobernanza amplían posteriormente este diagnóstico hasta convertirlo en un proceso reproducible y argumentado.
+Consulta los numerales 1.4–1.5 del libro «Adquisición, gestión y gobernanza de datos» y los recursos de EDA y análisis con Python. Adquiere el CSV, ejecuta e interpreta el perfilamiento y registra preguntas sobre valores que requieran tratamiento. ETL/ELT, limpieza, estandarización, consultas y gobernanza amplían posteriormente este diagnóstico hasta convertirlo en un proceso reproducible y argumentado.
 
 ===
 ## 24. Reserva: saturación, colas y capacidad
@@ -922,7 +922,7 @@ Un buffer puede absorber picos transitorios, pero no resuelve una sobrecarga sos
 
 ### Documentos base consultados
 
-Contreras Ortiz, M. S., Puerto Moreno, S. A., & Suárez Rojas, A. L. *Adquisición, gestión y gobernanza de datos*. Ediciones USTA Tunja. Primera edición indicada: 2026 (la ficha inicial del archivo consigna 2025). ISBN 978-628-7845-44-2. Capítulo 1, §§ 1.4, 1.4.1–1.4.3, 1.5, 1.5.1–1.5.3.
+Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). *Adquisición, gestión y gobernanza de datos*. Ediciones USTA Tunja. La ficha inicial del archivo consigna 2025; se cita la primera edición indicada, 2026. ISBN 978-628-7845-44-2. Capítulo 1, §§ 1.4, 1.4.1–1.4.3, 1.5, 1.5.1–1.5.3.
 
 Universidad Santo Tomás. *Ruta general de aprendizaje: Adquisición, Gestión y Gobernanza de Datos*, versión 4. Competencias, metodología, organización formativa y distribución de evaluación.
 

@@ -3,7 +3,7 @@
   "id": "web-scraping",
   "name": "Extracción de datos web (Web Scraping)",
   "definition": "Extracción automatizada de información de páginas web mediante herramientas o scripts, para reunir datos públicos de portales, medios o instituciones.",
-  "rot": "El libro institucional (p. 72) la presenta como una técnica "
+  "rot": "El libro «Adquisición, gestión y gobernanza de datos» (p. 72) la presenta como una técnica "
  },
  {
   "id": "integracion-api",
@@ -45,7 +45,7 @@
   "id": "captura-cambios-cdc",
   "name": "Captura de cambios de datos (CDC)",
   "definition": "Técnica que detecta y propaga solo las inserciones, actualizaciones y borrados ocurridos en una fuente, en lugar de copiarla completa en cada ejecución.",
-  "rot": "Es profundización: el libro institucional no la desarrolla. "
+  "rot": "Es profundización: el libro «Adquisición, gestión y gobernanza de datos» no la desarrolla. "
  },
  {
   "id": "versionado-datos",

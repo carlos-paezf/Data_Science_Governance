@@ -41,7 +41,7 @@ let out = `/* Clase 05 · ampliaciones de las ${ids.length} diapositivas. Contra
    Generador: scripts/c05/ampliaciones/build.mjs. Todas las cifras de experimentos, anomalías, monitoreo, cadena de hashes y adquisición se insertan desde
    tests/fixtures/c05/expected.json (referencia independiente), dataset.json y experimentos.json; ninguna se escribe a mano. El código se ejecutó sobre esos archivos
    (Python 3.13, pandas 2.3, scikit-learn 1.8) y las salidas de cada bloque son las reales. Los resultados de scikit-learn y de Isolation Forest que muestran las
-   simulaciones están precalculados. Rotulado: «Libro institucional, p. N» solo con páginas del plan; «Elaboración didáctica» y «Profundización» para lo demás. */
+   simulaciones están precalculados. Rotulado: «“Adquisición, gestión y gobernanza de datos”, p. N» solo con páginas del plan; «Elaboración didáctica» y «Profundización» para lo demás. */
 AcademicRegistry.define('05', { expansions: {
 `;
 out += presentes.map(id => {

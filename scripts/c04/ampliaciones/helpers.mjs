@@ -9,7 +9,9 @@ export const table = (caption, headers, rows) => ({ type: 'table', caption, head
 export const flow = (caption, steps) => ({ type: 'flow', caption, steps });
 export const callout = (tone, title, text) => ({ type: 'callout', tone, title, text });
 export const q = (prompt, answer) => ({ type: 'question', prompt, answer });
-export const refs = items => ({ type: 'references', items: items.map(label => ({ label })) });
+// En las referencias, la cita del libro de la asignatura se expande a su ficha completa con los autores.
+export const LIBRO_REF = 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja';
+export const refs = items => ({ type: 'references', items: items.map(label => ({ label: label.replace(/^«Adquisición, gestión y gobernanza de datos»/, LIBRO_REF) })) });
 export const formula = (expression, explanation) => ({ type: 'formula', expression, explanation });
 export function code(name, explanation, opts = {}) {
   const sql = fs.existsSync(path.join(base, 'snippets', name + '.sql'));

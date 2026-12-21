@@ -29,7 +29,7 @@ Los conceptos de las clases anteriores se mencionan por su identificador en la b
 
 ### Convenciones y límites
 
-- **Contenido institucional.** Se cita por documento y página del visor, por ejemplo «Libro institucional, pp. 60-61» o «Actividad 2.1, p. 4». El libro es *Adquisición, gestión y gobernanza de datos*. Está redactado con palabras propias.
+- **Contenido institucional.** Se cita por documento y página del visor, por ejemplo «“Adquisición, gestión y gobernanza de datos”, pp. 60-61» o «Actividad 2.1, p. 4». El libro es *Adquisición, gestión y gobernanza de datos*. Está redactado con palabras propias.
 - **Elaboración didáctica.** El caso de telecomunicaciones, los joins Right y Cross, la cardinalidad 1:1, 1:N y N:M, la expansión de filas, la comparación entre apilar y unir, la semántica de nulos SQL frente a pandas, los diez pasos del laboratorio, los criterios para comparar arquitecturas, la política de K-Means y el árbol con Gini son desarrollos propios de esta clase. Se rotulan como tales.
 - **Profundización de literatura externa.** El Data Lakehouse, el modelado dimensional detallado (grano y aditividad), la virtualización, el criterio de Gini, K-Means, las métricas de clasificación y la fuga de información no están desarrollados en el libro. Se rotulan «Profundización» y no forman parte de la rúbrica.
 - **Dos sentidos de «Accuracy».** El libro llama «precisión (Accuracy)» a la dimensión de calidad que la Clase 03 midió. En clasificación, *Accuracy* es la proporción de predicciones correctas. No son lo mismo, y *Precision* de clasificación tampoco es la precisión de medida. La guía los separa donde corresponde.
@@ -130,7 +130,7 @@ Las tres fuentes describen al mismo cliente con claves distintas y con granulari
 ===
 ## 01–02. De la calidad a la integración
 
-**Resultado de aprendizaje:** ubicar la Clase 04 después de medir la calidad (Clase 03) y reconocer por qué integrar datos sin validarlos arrastra los problemas a la tabla integrada. Referencia: diapositivas 1 y 2; Libro institucional, pp. 60-61.
+**Resultado de aprendizaje:** ubicar la Clase 04 después de medir la calidad (Clase 03) y reconocer por qué integrar datos sin validarlos arrastra los problemas a la tabla integrada. Referencia: diapositivas 1 y 2; «Adquisición, gestión y gobernanza de datos», pp. 60-61.
 
 ### Tres preguntas en secuencia
 
@@ -144,7 +144,7 @@ La Actividad 2.1 sigue ese orden: los pasos 3 a 5 (fuentes, diagnóstico y prepa
 
 ### Qué dice el libro
 
-El libro entiende la integración como reunir los datos de la organización en un lugar, con buena calidad, sin contradicciones y disponibles para quien los necesite. Presenta el Data Warehouse y el Data Lake como centros de información y la consolidación mediante ETL como una vía; describe la federación como la alternativa en la que los datos permanecen en sus fuentes y se consultan mediante vistas unificadas o virtualizadas (Libro institucional, pp. 60-61). La Ruta general de aprendizaje formula la pregunta problematizadora de la sección: cómo operan los procesos de integración y federación y qué ventajas ofrecen.
+El libro entiende la integración como reunir los datos de la organización en un lugar, con buena calidad, sin contradicciones y disponibles para quien los necesite. Presenta el Data Warehouse y el Data Lake como centros de información y la consolidación mediante ETL como una vía; describe la federación como la alternativa en la que los datos permanecen en sus fuentes y se consultan mediante vistas unificadas o virtualizadas («Adquisición, gestión y gobernanza de datos», pp. 60-61). La Ruta general de aprendizaje formula la pregunta problematizadora de la sección: cómo operan los procesos de integración y federación y qué ventajas ofrecen.
 
 ### Ejercicios y preguntas
 
@@ -154,11 +154,11 @@ El libro entiende la integración como reunir los datos de la organización en u
 ===
 ## 03–04. Integración, consolidación y federación
 
-**Resultado de aprendizaje:** diferenciar consolidación física de federación y virtualización, y explicar por qué la compatibilidad de esquema, la compatibilidad semántica y el linaje condicionan cualquier integración. Referencia: diapositivas 3 y 4; Libro institucional, pp. 60-62 y 66-67.
+**Resultado de aprendizaje:** diferenciar consolidación física de federación y virtualización, y explicar por qué la compatibilidad de esquema, la compatibilidad semántica y el linaje condicionan cualquier integración. Referencia: diapositivas 3 y 4; «Adquisición, gestión y gobernanza de datos», pp. 60-62 y 66-67.
 
 ### Consolidar o federar
 
-La **consolidación** (`consolidacion-datos`) copia los datos de las fuentes a un destino común mediante un proceso `etl` o `elt` y los almacena allí, normalmente en un Data Warehouse o en un Data Lake. La consulta se hace sobre la copia. La **federación** (`federacion-datos`) deja los datos en sus sistemas y expone una vista unificada que los consulta cuando se necesita. La **virtualización** (`virtualizacion-datos`) es la capa que presenta esa vista como si fuera una sola base, sin materializarla. El libro describe la federación como útil cuando replicar los datos no es factible por razones de seguridad, de costo o de rendimiento, y resalta la autonomía de cada sistema fuente (Libro institucional, pp. 60-61).
+La **consolidación** (`consolidacion-datos`) copia los datos de las fuentes a un destino común mediante un proceso `etl` o `elt` y los almacena allí, normalmente en un Data Warehouse o en un Data Lake. La consulta se hace sobre la copia. La **federación** (`federacion-datos`) deja los datos en sus sistemas y expone una vista unificada que los consulta cuando se necesita. La **virtualización** (`virtualizacion-datos`) es la capa que presenta esa vista como si fuera una sola base, sin materializarla. El libro describe la federación como útil cuando replicar los datos no es factible por razones de seguridad, de costo o de rendimiento, y resalta la autonomía de cada sistema fuente («Adquisición, gestión y gobernanza de datos», pp. 60-61).
 
 | Criterio | Consolidación | Federación o virtualización |
 |---|---|---|
@@ -189,7 +189,7 @@ copia     filas 2  suma 91800
 vista     filas 3  suma 171700
 ```
 
-La copia quedó desactualizada: es el riesgo de **desincronización** que el libro asocia a los métodos de sincronización (Libro institucional, pp. 67-68). La vista siempre refleja la fuente, a cambio de depender de ella en cada consulta. Ninguna opción es mejor en abstracto; la elección depende del escenario, como se verá en la sección 09–11.
+La copia quedó desactualizada: es el riesgo de **desincronización** que el libro asocia a los métodos de sincronización («Adquisición, gestión y gobernanza de datos», pp. 67-68). La vista siempre refleja la fuente, a cambio de depender de ella en cada consulta. Ninguna opción es mejor en abstracto; la elección depende del escenario, como se verá en la sección 09–11.
 
 ### Esquema, semántica y linaje
 
@@ -201,7 +201,7 @@ Para integrar hay que resolver tres problemas distintos, que conviene no mezclar
 | **Compatibilidad semántica** (`compatibilidad-semantica`) | ¿Las columnas con el mismo significado aparente significan lo mismo? | `segmento` (Hogar o Empresa) en el CRM frente a `tipo` (R o B) en el ERP; C05 es Empresa en el CRM y R (Hogar) en el ERP |
 | **Linaje** (`linaje`) | ¿Se puede reconstruir de dónde salió cada valor y qué se le hizo? | Qué filas se rechazaron, cuáles quedaron pendientes y por qué |
 
-La compatibilidad de esquema se resuelve con un **mapeo de columnas** (`mapeo-columnas`), que declara cómo cada columna de cada fuente se convierte en la columna del modelo común. La compatibilidad semántica exige una decisión de negocio: cuando dos sistemas discrepan, ¿cuál manda? Es la idea de **fuente de verdad** (`fuente-verdad`) que aparece en la sección 12–13. El linaje es lo que permite auditar después esas decisiones; por eso el libro insiste en documentar y versionar las reglas de transformación (Libro institucional, pp. 66-67).
+La compatibilidad de esquema se resuelve con un **mapeo de columnas** (`mapeo-columnas`), que declara cómo cada columna de cada fuente se convierte en la columna del modelo común. La compatibilidad semántica exige una decisión de negocio: cuando dos sistemas discrepan, ¿cuál manda? Es la idea de **fuente de verdad** (`fuente-verdad`) que aparece en la sección 12–13. El linaje es lo que permite auditar después esas decisiones; por eso el libro insiste en documentar y versionar las reglas de transformación («Adquisición, gestión y gobernanza de datos», pp. 66-67).
 
 Un mapeo declarado como datos, y no escondido en el código, ya es una forma de linaje:
 
@@ -238,11 +238,11 @@ fuente_de_verdad_segmento  crm_clientes
 ===
 ## 05–08. Joins, cardinalidad y conflictos
 
-**Resultado de aprendizaje:** anticipar cuántas filas produce una unión a partir de la cardinalidad, distinguir unir de apilar, y explicar por qué una clave nula se empareja en pandas pero no en SQL. Referencia: diapositivas 5 a 8; Libro institucional, pp. 64-65 (fusión de datos y tipos de unión); cardinalidad, expansión y nulos son elaboración didáctica.
+**Resultado de aprendizaje:** anticipar cuántas filas produce una unión a partir de la cardinalidad, distinguir unir de apilar, y explicar por qué una clave nula se empareja en pandas pero no en SQL. Referencia: diapositivas 5 a 8; «Adquisición, gestión y gobernanza de datos», pp. 64-65 (fusión de datos y tipos de unión); cardinalidad, expansión y nulos son elaboración didáctica.
 
 ### Los cinco tipos de unión
 
-La **fusión de datos** (`fusion-datos`) combina registros de varias fuentes mediante una **clave de integración** (`clave-integracion`): un identificador, un código, una fecha o un atributo común (Libro institucional, p. 64). El libro presenta Inner Join (solo coincidencias), Left Join y Outer Join (todos los registros). Esta guía añade Right y Cross Join como elaboración didáctica.
+La **fusión de datos** (`fusion-datos`) combina registros de varias fuentes mediante una **clave de integración** (`clave-integracion`): un identificador, un código, una fecha o un atributo común («Adquisición, gestión y gobernanza de datos», p. 64). El libro presenta Inner Join (solo coincidencias), Left Join y Outer Join (todos los registros). Esta guía añade Right y Cross Join como elaboración didáctica.
 
 | Tipo | Conserva | Filas sin pareja |
 |---|---|---|
@@ -493,19 +493,19 @@ Con el mismo dato, el `inner` da 2 filas en pandas (C10 y la pareja de nulos) y 
 ===
 ## 09–11. Arquitecturas analíticas
 
-**Resultado de aprendizaje:** comparar Data Warehouse, Data Lake, Lakehouse, federación y virtualización por criterios, y distinguir compartir, intercambiar y sincronizar datos. Referencia: diapositivas 9 a 11; Libro institucional, pp. 60-62, 67-69 y 80-81; Lakehouse es profundización.
+**Resultado de aprendizaje:** comparar Data Warehouse, Data Lake, Lakehouse, federación y virtualización por criterios, y distinguir compartir, intercambiar y sincronizar datos. Referencia: diapositivas 9 a 11; «Adquisición, gestión y gobernanza de datos», pp. 60-62, 67-69 y 80-81; Lakehouse es profundización.
 
 ### Cinco opciones
 
 | Opción | Qué es | Respaldo |
 |---|---|---|
-| **Data Warehouse** (`data-warehouse`) | Repositorio integrado, histórico, no volátil y separado de los sistemas transaccionales; recibe datos limpios y modelados, típicamente por `etl` | Libro institucional, pp. 61-62 |
-| **Data Lake** (`data-lake`) | Almacena los datos en su formato original, sin estructura inicial obligatoria; la estructura se aplica al leer | Libro institucional, pp. 80-81 |
+| **Data Warehouse** (`data-warehouse`) | Repositorio integrado, histórico, no volátil y separado de los sistemas transaccionales; recibe datos limpios y modelados, típicamente por `etl` | «Adquisición, gestión y gobernanza de datos», pp. 61-62 |
+| **Data Lake** (`data-lake`) | Almacena los datos en su formato original, sin estructura inicial obligatoria; la estructura se aplica al leer | «Adquisición, gestión y gobernanza de datos», pp. 80-81 |
 | **Data Lakehouse** (`data-lakehouse`) | Plataforma que intenta combinar el almacenamiento abierto del lake con la gestión y las garantías de consulta del warehouse | Profundización (Armbrust et al., 2021; Janssen et al., 2024); el libro solo cita a Janssen en su bibliografía, p. 91 |
-| **Federación** | Los datos permanecen en las fuentes; una vista unificada los consulta | Libro institucional, pp. 60-61 y 67-69 |
-| **Virtualización** (`virtualizacion-datos`) | La capa lógica que presenta varias fuentes como una sola base, sin copiar | Libro institucional, pp. 60-61; el término técnico es elaboración didáctica |
+| **Federación** | Los datos permanecen en las fuentes; una vista unificada los consulta | «Adquisición, gestión y gobernanza de datos», pp. 60-61 y 67-69 |
+| **Virtualización** (`virtualizacion-datos`) | La capa lógica que presenta varias fuentes como una sola base, sin copiar | «Adquisición, gestión y gobernanza de datos», pp. 60-61; el término técnico es elaboración didáctica |
 
-El libro describe el Data Warehouse con las cuatro características de Inmon (integrado, histórico, no volátil y separado de lo transaccional) y recuerda que su ETL extrae, limpia, normaliza a un modelo común y carga (Libro institucional, pp. 61-62). También cita que una parte mayoritaria de los datos de las organizaciones es no estructurada, lo que explica el interés en el Data Lake. Un **Data Lakehouse** es una arquitectura posterior que busca reunir ambas ventajas; se presenta aquí como profundización y no como requisito.
+El libro describe el Data Warehouse con las cuatro características de Inmon (integrado, histórico, no volátil y separado de lo transaccional) y recuerda que su ETL extrae, limpia, normaliza a un modelo común y carga («Adquisición, gestión y gobernanza de datos», pp. 61-62). También cita que una parte mayoritaria de los datos de las organizaciones es no estructurada, lo que explica el interés en el Data Lake. Un **Data Lakehouse** es una arquitectura posterior que busca reunir ambas ventajas; se presenta aquí como profundización y no como requisito.
 
 ### Criterios para comparar
 
@@ -533,7 +533,7 @@ Dos precisiones evitan errores frecuentes. Primero, un Data Lake **no** es un re
 
 ### Compartir, intercambiar y sincronizar
 
-El libro distingue tres métodos que sostienen la federación (Libro institucional, pp. 67-68): `data-sharing`, `data-exchange` y `sincronizacion-datos` en la biblioteca.
+El libro distingue tres métodos que sostienen la federación («Adquisición, gestión y gobernanza de datos», pp. 67-68): `data-sharing`, `data-exchange` y `sincronizacion-datos` en la biblioteca.
 
 | Método | Idea | Pregunta de control | Riesgo |
 |---|---|---|---|
@@ -563,11 +563,11 @@ Una buena respuesta de examen nombra **el criterio que decide** (frescura, tipo 
 ===
 ## 12–13. Modelado dimensional y datos maestros
 
-**Resultado de aprendizaje:** diseñar una estrella simple declarando su grano y la aditividad de las medidas, y explicar qué resuelven los datos maestros y la fuente de verdad. Referencia: diapositivas 12 y 13; Libro institucional, pp. 62-63 y 68-70; el grano y la aditividad son profundización (Kimball y Ross, 2013).
+**Resultado de aprendizaje:** diseñar una estrella simple declarando su grano y la aditividad de las medidas, y explicar qué resuelven los datos maestros y la fuente de verdad. Referencia: diapositivas 12 y 13; «Adquisición, gestión y gobernanza de datos», pp. 62-63 y 68-70; el grano y la aditividad son profundización (Kimball y Ross, 2013).
 
 ### Hechos, dimensiones y estrella
 
-El libro describe el **esquema en estrella**: una **tabla de hechos** (`tabla-hechos`) con medidas numéricas, rodeada de **tablas de dimensión** (`tabla-dimension`) jerárquicas que permiten consultar la medida con distintos niveles de agregación (Libro institucional, pp. 62-63; la Figura 13 muestra la estrella de ventas con tiempo, cliente, producto, vendedor y tienda). El modelado se asocia al `olap`, en contraste con el `oltp` de los sistemas operativos.
+El libro describe el **esquema en estrella**: una **tabla de hechos** (`tabla-hechos`) con medidas numéricas, rodeada de **tablas de dimensión** (`tabla-dimension`) jerárquicas que permiten consultar la medida con distintos niveles de agregación («Adquisición, gestión y gobernanza de datos», pp. 62-63; la Figura 13 muestra la estrella de ventas con tiempo, cliente, producto, vendedor y tienda). El modelado se asocia al `olap`, en contraste con el `oltp` de los sistemas operativos.
 
 La **profundización** añade dos ideas que evitan los errores más caros:
 
@@ -647,7 +647,7 @@ Las sumas se recomponen exactamente; el promedio de los promedios (127 614,29) n
 
 ### Datos maestros y fuente de verdad
 
-Cuando un mismo cliente aparece en varios sistemas, alguien debe decidir cuál es su registro correcto. El libro describe la gestión de **datos maestros** (`datos-maestros`) como las reglas para crear, modificar, validar, unificar y gobernar esos datos, con una **fuente de verdad** (`fuente-verdad`) única y un identificador maestro por cliente aunque aparezca en varios sistemas (Libro institucional, pp. 68-70). El ejemplo del libro ilustra tres sistemas con duplicados y dos criterios que esta guía reproduce:
+Cuando un mismo cliente aparece en varios sistemas, alguien debe decidir cuál es su registro correcto. El libro describe la gestión de **datos maestros** (`datos-maestros`) como las reglas para crear, modificar, validar, unificar y gobernar esos datos, con una **fuente de verdad** (`fuente-verdad`) única y un identificador maestro por cliente aunque aparezca en varios sistemas («Adquisición, gestión y gobernanza de datos», pp. 68-70). El ejemplo del libro ilustra tres sistemas con duplicados y dos criterios que esta guía reproduce:
 
 - **No corregir atributos incompletos por inferencia arbitraria.** Si un dato falta o es dudoso, no se inventa.
 - **Con un atributo fuerte** (el correo) se unifican los registros y se elige un **valor canónico**: el nombre más completo o el del sistema más confiable.
@@ -684,7 +684,7 @@ Este bloque reúne las diapositivas 15 a 17: la integración de tres fuentes (15
 
 ### 15. Laboratorio de integración de tres fuentes
 
-**Resultado de aprendizaje:** ejecutar un procedimiento de diez pasos que integra CRM, ERP y soporte, conserva los originales, y deja un registro de rechazos, pendientes y conflictos. Referencia: diapositiva 15; Libro institucional, pp. 62 y 66-70; Actividad 2.1, paso 6 (p. 4). Los diez pasos son elaboración didáctica.
+**Resultado de aprendizaje:** ejecutar un procedimiento de diez pasos que integra CRM, ERP y soporte, conserva los originales, y deja un registro de rechazos, pendientes y conflictos. Referencia: diapositiva 15; «Adquisición, gestión y gobernanza de datos», pp. 62 y 66-70; Actividad 2.1, paso 6 (p. 4). Los diez pasos son elaboración didáctica.
 
 ### El procedimiento
 
@@ -799,7 +799,7 @@ Este es el paso más importante porque aquí aparecen las tres categorías que l
 
 - **Rechazada:** la factura F14 no tiene cliente; sin clave no hay a quién asignarla.
 - **Pendiente:** la factura F13 apunta a un cliente (11) que no existe en el CRM. No se descarta ni se inventa su cliente: queda a la espera de que el responsable del dato decida.
-- **Ticket pendiente por conflicto de identidad:** T07 trae un correo que no está en el CRM y una referencia a C08. Asignarlo por la referencia sería inferir; asignarlo por el correo es imposible. Es la regla del libro de no corregir por inferencia arbitraria (Libro institucional, p. 70). T08 queda pendiente por no tener coincidencia alguna.
+- **Ticket pendiente por conflicto de identidad:** T07 trae un correo que no está en el CRM y una referencia a C08. Asignarlo por la referencia sería inferir; asignarlo por el correo es imposible. Es la regla del libro de no corregir por inferencia arbitraria («Adquisición, gestión y gobernanza de datos», p. 70). T08 queda pendiente por no tener coincidencia alguna.
 
 ### Pasos 7 y 8: resolver conflictos e integrar
 
@@ -898,11 +898,11 @@ La verificación del paso 9 busca que las cifras de la tabla integrada **cuadren
 
 ### 16. Agregación y granularidad
 
-**Resultado de aprendizaje:** agregar sin cambiar el grano por accidente, distinguir `COUNT(*)` de `COUNT(columna)`, declarar el denominador de un promedio y reconocer cuándo una unión multiplica una cifra. Referencia: diapositiva 16; Libro institucional, pp. 64-67 (agregación, Tabla 6 y Figura 15); `COUNT` frente a `COUNT(columna)` y el error de granularidad son elaboración didáctica.
+**Resultado de aprendizaje:** agregar sin cambiar el grano por accidente, distinguir `COUNT(*)` de `COUNT(columna)`, declarar el denominador de un promedio y reconocer cuándo una unión multiplica una cifra. Referencia: diapositiva 16; «Adquisición, gestión y gobernanza de datos», pp. 64-67 (agregación, Tabla 6 y Figura 15); `COUNT` frente a `COUNT(columna)` y el error de granularidad son elaboración didáctica.
 
 ### Resumir con sentido
 
-La **agregación de datos** (`agregacion-datos`) resume registros con suma, promedio, conteo, máximo o mínimo agrupando por una o más dimensiones; es la base de los indicadores y los informes. El libro advierte que una mala agregación puede introducir sesgo si mezcla poblaciones o periodos heterogéneos, y que los criterios de agrupación deben ser trazables y verificables empíricamente (Libro institucional, pp. 64-67). Dos preguntas acompañan toda agregación: **qué es una fila** (el grano) y **qué cuenta cada columna** (el denominador).
+La **agregación de datos** (`agregacion-datos`) resume registros con suma, promedio, conteo, máximo o mínimo agrupando por una o más dimensiones; es la base de los indicadores y los informes. El libro advierte que una mala agregación puede introducir sesgo si mezcla poblaciones o periodos heterogéneos, y que los criterios de agrupación deben ser trazables y verificables empíricamente («Adquisición, gestión y gobernanza de datos», pp. 64-67). Dos preguntas acompañan toda agregación: **qué es una fila** (el grano) y **qué cuenta cada columna** (el denominador).
 
 ### COUNT(*) frente a COUNT(columna)
 
@@ -1026,7 +1026,7 @@ En la primera consulta Hogar suma 640 900 en lugar de 457 300 (C01, con tres tic
 
 ### 17. Preparación de variables sin fuga de información
 
-**Resultado de aprendizaje:** derivar, escalar y codificar variables, y explicar por qué cualquier cálculo que use información del conjunto de prueba o posterior al evento es una fuga. Referencia: diapositiva 17; Libro institucional, pp. 34-36, 59 y 66-67; la fuga de información es profundización (Kaufman et al., 2012).
+**Resultado de aprendizaje:** derivar, escalar y codificar variables, y explicar por qué cualquier cálculo que use información del conjunto de prueba o posterior al evento es una fuga. Referencia: diapositiva 17; «Adquisición, gestión y gobernanza de datos», pp. 34-36, 59 y 66-67; la fuga de información es profundización (Kaufman et al., 2012).
 
 ### La tabla analítica
 
@@ -1071,10 +1071,10 @@ max            217.0         9.0              47.0            4.0       1.0
 
 ### Variables derivadas, escalado y codificación
 
-La **ingeniería de características** (`ingenieria-caracteristicas`) crea y transforma variables para que el modelo aprenda mejor (Libro institucional, pp. 34-36 y 66-67). Tres operaciones frecuentes:
+La **ingeniería de características** (`ingenieria-caracteristicas`) crea y transforma variables para que el modelo aprenda mejor («Adquisición, gestión y gobernanza de datos», pp. 34-36 y 66-67). Tres operaciones frecuentes:
 
 - **Variable derivada** (`variable-derivada`): se calcula a partir de otras columnas **de la misma fila y del mismo momento**, por ejemplo una bandera de antigüedad o un cociente.
-- **Escalamiento** (`escalamiento-variables`): lleva las variables a una escala comparable. El min-max de la clase lleva cada variable a [0, 1] con su mínimo y su máximo (`normalizacion-estadistica`, Libro institucional, p. 59).
+- **Escalamiento** (`escalamiento-variables`): lleva las variables a una escala comparable. El min-max de la clase lleva cada variable a [0, 1] con su mínimo y su máximo (`normalizacion-estadistica`, «Adquisición, gestión y gobernanza de datos», p. 59).
 - **Codificación categórica** (`codificacion-categorica`): convierte categorías en números. Una variable nominal (segmento) se codifica en columnas indicadoras; una ordinal (nivel de plan) puede conservar el orden.
 
 ```python
@@ -1134,11 +1134,11 @@ Una variable que dependa del resultado produce un acierto perfecto que no tiene 
 ===
 ## 18–20. Clasificación supervisada
 
-**Resultado de aprendizaje:** distinguir aprendizaje supervisado y no supervisado, construir un árbol de decisión con Gini, y calcular e interpretar accuracy, precision y recall sin confundirlos con las dimensiones de calidad de la Clase 03. Referencia: diapositivas 18 a 20; Libro institucional, pp. 34-36 y 39; Gini y métricas son profundización (Breiman et al., 1984).
+**Resultado de aprendizaje:** distinguir aprendizaje supervisado y no supervisado, construir un árbol de decisión con Gini, y calcular e interpretar accuracy, precision y recall sin confundirlos con las dimensiones de calidad de la Clase 03. Referencia: diapositivas 18 a 20; «Adquisición, gestión y gobernanza de datos», pp. 34-36 y 39; Gini y métricas son profundización (Breiman et al., 1984).
 
 ### Supervisado y no supervisado
 
-El libro presenta la minería de datos (clasificación, agrupamiento, reglas de asociación, detección de anomalías) y el aprendizaje automático como la capacidad de aprender de los datos para clasificar o predecir, con un ejemplo de diez clientes con la variable `churn` (Libro institucional, pp. 34-36). Dos familias organizan esas técnicas:
+El libro presenta la minería de datos (clasificación, agrupamiento, reglas de asociación, detección de anomalías) y el aprendizaje automático como la capacidad de aprender de los datos para clasificar o predecir, con un ejemplo de diez clientes con la variable `churn` («Adquisición, gestión y gobernanza de datos», pp. 34-36). Dos familias organizan esas técnicas:
 
 | | **Aprendizaje supervisado** (`aprendizaje-supervisado`) | **Aprendizaje no supervisado** (`aprendizaje-no-supervisado`) |
 |---|---|---|
@@ -1147,7 +1147,7 @@ El libro presenta la minería de datos (clasificación, agrupamiento, reglas de 
 | Ejemplo de la clase | Clasificar si un cliente abandona (`clasificacion-supervisada`) | Agrupar clientes por consumo y tickets (`clustering`) |
 | Evaluación | Contra la respuesta conocida, en un conjunto de prueba (`particion-entrenamiento-prueba`) | Sin respuesta de referencia: se interpreta |
 
-El libro aclara que sus ejemplos no buscan la precisión del modelo, sino ilustrar la técnica (Libro institucional, pp. 38-39); esta clase mantiene ese espíritu.
+El libro aclara que sus ejemplos no buscan la precisión del modelo, sino ilustrar la técnica («Adquisición, gestión y gobernanza de datos», pp. 38-39); esta clase mantiene ese espíritu.
 
 ### El árbol de decisión y el índice de Gini
 
@@ -1240,7 +1240,7 @@ La palabra aparece en dos lugares de la asignatura y significa dos cosas:
 
 | Término | Dónde | Qué mide | Pregunta |
 |---|---|---|---|
-| «Precisión (Accuracy)» del libro (exactitud) | Calidad de datos (Clase 03; Libro institucional, p. 57) | Qué tanto un **dato** representa el valor verdadero | ¿El dato se parece a la realidad? |
+| «Precisión (Accuracy)» del libro (exactitud) | Calidad de datos (Clase 03; «Adquisición, gestión y gobernanza de datos», p. 57) | Qué tanto un **dato** representa el valor verdadero | ¿El dato se parece a la realidad? |
 | Accuracy de clasificación | Evaluación de un modelo (Clase 04) | La proporción de **predicciones** correctas | ¿Acertó el modelo? |
 | *Precision* de clasificación | Evaluación de un modelo | De las alertas, cuántas fueron correctas | ¿Se puede confiar en una alerta? |
 | *Precision* de medida | Instrumentos (Clase 03, profundización) | Repetibilidad de las mediciones | ¿Las mediciones se parecen entre sí? |
@@ -1257,11 +1257,11 @@ Un modelo con alta accuracy entrenado con datos de baja exactitud (Accuracy de c
 ===
 ## 21–22. Clustering con K-Means
 
-**Resultado de aprendizaje:** ejecutar K-Means paso a paso, calcular la inercia, explicar por qué se escala, elegir K con criterio y aplicar las políticas de empate y de grupo vacío. Referencia: diapositivas 21 y 22; Libro institucional, pp. 34, 38 y 59; el algoritmo y las políticas son profundización (Lloyd, 1982).
+**Resultado de aprendizaje:** ejecutar K-Means paso a paso, calcular la inercia, explicar por qué se escala, elegir K con criterio y aplicar las políticas de empate y de grupo vacío. Referencia: diapositivas 21 y 22; «Adquisición, gestión y gobernanza de datos», pp. 34, 38 y 59; el algoritmo y las políticas son profundización (Lloyd, 1982).
 
 ### La idea
 
-El **clustering** (`clustering`) agrupa casos parecidos sin una respuesta conocida. El libro lo menciona entre las técnicas de minería y lo ilustra con la segmentación de clientes mediante **k-means** (`k-means`) (Libro institucional, pp. 34 y 38). El algoritmo de Lloyd repite dos pasos:
+El **clustering** (`clustering`) agrupa casos parecidos sin una respuesta conocida. El libro lo menciona entre las técnicas de minería y lo ilustra con la segmentación de clientes mediante **k-means** (`k-means`) («Adquisición, gestión y gobernanza de datos», pp. 34 y 38). El algoritmo de Lloyd repite dos pasos:
 
 - **Asignar** cada punto al **centroide** (`centroide`) más cercano, por distancia euclidiana.
 - **Recalcular** cada centroide como el promedio de los puntos asignados.
@@ -1270,7 +1270,7 @@ Termina cuando las asignaciones no cambian (convergencia) o al llegar al máximo
 
 ### Escalar antes de medir distancias
 
-El consumo mensual va de 42 a 217 y los tickets de 0 a 9. Sin escalar, la distancia la dominaría el consumo y los tickets casi no influirían. El min-max lleva ambas variables a [0, 1] (Libro institucional, p. 59, aplicado al clustering).
+El consumo mensual va de 42 a 217 y los tickets de 0 a 9. Sin escalar, la distancia la dominaría el consumo y los tickets casi no influirían. El min-max lleva ambas variables a [0, 1] («Adquisición, gestión y gobernanza de datos», p. 59, aplicado al clustering).
 
 ```python
 columnas = ["consumo_mensual", "tickets_6m"]
@@ -1569,7 +1569,7 @@ Cada término remite, entre paréntesis, al identificador del concepto en la bib
 
 ### Documentos institucionales consultados
 
-Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (s. f.). *Adquisición, gestión y gobernanza de datos* (V1). Ediciones USTA Tunja. Se cita por página del visor PDF: aprendizaje automático (pp. 34-36 y 38-39), calidad y normalización estadística (p. 59), integración y federación (pp. 60-62), fusión y agregación (pp. 64-67), métodos de federación (pp. 67-68), datos maestros (pp. 68-70), Data Lake (pp. 80-81), referencias (p. 91) y glosario (pp. 92-95).
+Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). *Adquisición, gestión y gobernanza de datos*. Ediciones USTA Tunja. Se cita por página del visor PDF: aprendizaje automático (pp. 34-36 y 38-39), calidad y normalización estadística (p. 59), integración y federación (pp. 60-62), fusión y agregación (pp. 64-67), métodos de federación (pp. 67-68), datos maestros (pp. 68-70), Data Lake (pp. 80-81), referencias (p. 91) y glosario (pp. 92-95).
 
 Universidad Santo Tomás. (s. f.). *Actividad 2.1* (descripción de la actividad, p. 4). Aula virtual.
 

@@ -1,6 +1,6 @@
 /* Clase 04 · ampliaciones de las 27 diapositivas. Contrato: docs/fases/02/contratos.md §2.3. Plan: docs/fases/03c/plan-academico.md.
    Las cifras provienen del lote sintético (tests/fixtures/c04/dataset.json y expected.json). El código se ejecutó sobre ese lote
-   (Python 3.13, pandas 2.3, SQLite 3.49, scikit-learn 1.8) y las salidas de cada bloque son las reales. Rotulado: «Libro institucional, p. N»
+   (Python 3.13, pandas 2.3, SQLite 3.49, scikit-learn 1.8) y las salidas de cada bloque son las reales. Rotulado: «“Adquisición, gestión y gobernanza de datos”, p. N»
    solo con páginas del plan; «Elaboración didáctica» y «Profundización» para lo demás. Simulaciones pedagógicas, sin cifras universales de costo o latencia. */
 AcademicRegistry.define('04', { expansions: {
   /* ---- 1 */
@@ -11,7 +11,7 @@ AcademicRegistry.define('04', { expansions: {
     guide: { section: '01–02. De la calidad a la integración' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'La Clase 03 respondió **¿qué tan buenos son los datos para su propósito?** La Clase 04 plantea la pregunta siguiente: **¿cómo reúno datos que viven en sistemas distintos sin contradecirme, dónde los dejo para analizarlos y qué puedo aprender de ellos con técnicas de minería de datos?** La fuente institucional define la integración como reunir los datos de la organización en un lugar, con buena calidad, sin contradicciones y disponibles, y distingue la consolidación (copiar y transformar, por ejemplo con ETL) de la federación (consultar sin mover) (Libro institucional, pp. 60–61). Después trata la fusión de datos, la agregación, los métodos de federación y los datos maestros (pp. 64–70), y presenta la minería de datos y el aprendizaje automático como usos de los datos integrados (pp. 34–36).' },
+        { type: 'p', text: 'La Clase 03 respondió **¿qué tan buenos son los datos para su propósito?** La Clase 04 plantea la pregunta siguiente: **¿cómo reúno datos que viven en sistemas distintos sin contradecirme, dónde los dejo para analizarlos y qué puedo aprender de ellos con técnicas de minería de datos?** La fuente institucional define la integración como reunir los datos de la organización en un lugar, con buena calidad, sin contradicciones y disponibles, y distingue la consolidación (copiar y transformar, por ejemplo con ETL) de la federación (consultar sin mover) («Adquisición, gestión y gobernanza de datos», pp. 60–61). Después trata la fusión de datos, la agregación, los métodos de federación y los datos maestros (pp. 64–70), y presenta la minería de datos y el aprendizaje automático como usos de los datos integrados (pp. 34–36).' },
         { type: 'table', caption: 'Recorrido de la sesión (90 minutos en los contadores)', headers: ['Tema', 'Minutos', 'Qué se trabaja'], rows: [
             ['Conexión con la Clase 03', '4', 'De medir la calidad a integrar fuentes'],
             ['Integración, consolidación y federación', '8', 'Dos formas de integrar; esquema, semántica y linaje'],
@@ -38,7 +38,7 @@ AcademicRegistry.define('04', { expansions: {
         { type: 'h', text: 'Cómo se trabaja' },
         { type: 'list', items: [
             '**Un caso sintético:** un operador ficticio de telecomunicaciones con tres sistemas (CRM de clientes, ERP de facturas y soporte de tickets), un catálogo de planes y promociones, y una tabla analítica de 40 clientes (28 de entrenamiento y 12 de prueba). Ningún dato es real; todas las cifras salen del mismo lote.',
-            '**Fuente y rótulos:** lo que viene del libro se cita con su página (Libro institucional, pp. 60–70 para integración y federación). Lo que construyó la clase para enseñar (cardinalidad, UNION frente a JOIN, nulos, política de K-Means, Gini, fuga) se rotula **Elaboración didáctica**; la literatura externa (Lakehouse, modelado dimensional, CART, k-means, fuga) se rotula **Profundización**.',
+            '**Fuente y rótulos:** lo que viene del libro se cita con su página («Adquisición, gestión y gobernanza de datos», pp. 60–70 para integración y federación). Lo que construyó la clase para enseñar (cardinalidad, UNION frente a JOIN, nulos, política de K-Means, Gini, fuga) se rotula **Elaboración didáctica**; la literatura externa (Lakehouse, modelado dimensional, CART, k-means, fuga) se rotula **Profundización**.',
             '**Simulaciones pedagógicas:** el simulador de JOIN, el laboratorio de integración, el comparador de arquitecturas, el laboratorio dimensional, el laboratorio de agregación, K-Means y el árbol son modelos didácticos sobre el caso; no son infraestructura real y no producen cifras universales de costo o latencia.',
             '**Actividad 2.1:** pesa el 50 % (Ruta de aprendizaje general, pp. 8–9). La clase orienta los pasos 6 a 8 (integrar, definir una estrategia y aplicar una técnica de clustering o de clasificación supervisada) sin resolverlos ni añadir criterios a la rúbrica. La fecha de entrega del 19 de enero de 2027 y la del cuestionario final (20 a 22 de enero de 2027) provienen del calendario del curso, no de los documentos institucionales.'
           ] },
@@ -58,7 +58,7 @@ AcademicRegistry.define('04', { expansions: {
     sections: {
       fundamentos: [
         { type: 'h', text: 'De la calidad dentro de una tabla a la coherencia entre tablas' },
-        { type: 'p', text: 'La Clase 03 midió la calidad **dentro** de un lote: completitud, consistencia, exactitud, claves e integridad referencial. La integración plantea un problema nuevo: los defectos ya no están solo en una tabla, sino **entre** fuentes que se diseñaron por separado. El libro describe la meta como reunir los datos con buena calidad, sin contradicciones y disponibles (Libro institucional, pp. 60–61); una contradicción entre sistemas es, en el fondo, un fallo de consistencia que ninguna de las dos tablas muestra por sí sola.' },
+        { type: 'p', text: 'La Clase 03 midió la calidad **dentro** de un lote: completitud, consistencia, exactitud, claves e integridad referencial. La integración plantea un problema nuevo: los defectos ya no están solo en una tabla, sino **entre** fuentes que se diseñaron por separado. El libro describe la meta como reunir los datos con buena calidad, sin contradicciones y disponibles («Adquisición, gestión y gobernanza de datos», pp. 60–61); una contradicción entre sistemas es, en el fondo, un fallo de consistencia que ninguna de las dos tablas muestra por sí sola.' },
         { type: 'table', caption: 'Qué defecto de calidad se vuelve problema de integración (caso de la Clase 04, datos sintéticos)', headers: ['Defecto (Clase 03)', 'Dónde aparece en el caso', 'Qué provoca al integrar'], rows: [
             ['Duplicados (unicidad)', 'El CRM trae C07 dos veces con nombres distintos (Laura Vega y Laura Vega Ríos) y el mismo correo', 'Un JOIN por `customer_id` duplica las facturas de C07 (relación N:1 donde se esperaba 1:1)'],
             ['Valores faltantes (completitud)', 'La factura F15 llega con el valor vacío; la factura F14 llega sin cliente', 'F15 entra a la suma como faltante; F14 no puede unirse a nadie'],
@@ -97,7 +97,7 @@ SOP  correos sin cliente: ['acano@otra.test', 'nuevo@correo.test']` }
         { type: 'question', prompt: 'En el caso, la factura F13 apunta al cliente 11, que no existe en el CRM. ¿Es un problema de calidad de una tabla o de integración entre tablas?', answer: 'De integración: la fila de la factura es válida por sí sola (tiene factura, periodo y valor); el defecto aparece solo al contrastarla con el CRM. Es un registro huérfano detectado por integridad referencial entre fuentes. Decisión del caso: queda **pendiente de revisión**, no se descarta ni se le inventa un cliente.' },
         { type: 'question', prompt: '¿Por qué conviene validar cada fuente antes de unirlas en lugar de unirlas primero y limpiar después?', answer: 'Porque la unión multiplica los defectos y los esconde: un duplicado de clave se convierte en filas repetidas y en sumas infladas, y una clave nula o inexistente desaparece en un INNER JOIN sin dejar rastro. Con cada fuente validada, el número de filas y las sumas del resultado se pueden reconciliar con lo esperado.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 60–61 (integración: calidad, sin contradicciones, disponibilidad)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 60–61 (integración: calidad, sin contradicciones, disponibilidad)' },
             { label: 'Clase 03 de la plataforma: integridad referencial y registros huérfanos' },
             { label: 'Elaboración didáctica: caso sintético de telecomunicaciones (tests/fixtures/c04/dataset.json)' }
           ] }
@@ -114,7 +114,7 @@ SOP  correos sin cliente: ['acano@otra.test', 'nuevo@correo.test']` }
     sections: {
       fundamentos: [
         { type: 'h', text: 'Dos caminos para el mismo objetivo' },
-        { type: 'p', text: 'El libro presenta la integración como la reunión de los datos de la organización en un lugar, con buena calidad y disponibles, y nombra el Data Warehouse y el Data Lake como centros de información. La **consolidación** se logra con procesos ETL que extraen, transforman y cargan los datos en un repositorio común. La **federación** deja los datos en sus fuentes y los consulta mediante vistas unificadas o virtualizadas; es útil cuando replicar no es factible por seguridad, costo o rendimiento, y respeta la autonomía de cada sistema fuente (Libro institucional, pp. 60–61).' },
+        { type: 'p', text: 'El libro presenta la integración como la reunión de los datos de la organización en un lugar, con buena calidad y disponibles, y nombra el Data Warehouse y el Data Lake como centros de información. La **consolidación** se logra con procesos ETL que extraen, transforman y cargan los datos en un repositorio común. La **federación** deja los datos en sus fuentes y los consulta mediante vistas unificadas o virtualizadas; es útil cuando replicar no es factible por seguridad, costo o rendimiento, y respeta la autonomía de cada sistema fuente («Adquisición, gestión y gobernanza de datos», pp. 60–61).' },
         { type: 'table', caption: 'Consolidación y federación frente a frente', headers: ['Aspecto', 'Consolidación (copia)', 'Federación y virtualización (consulta sin mover)'], rows: [
             ['Dónde viven los datos', 'En un repositorio común (Data Warehouse, Data Lake)', 'En cada sistema fuente'],
             ['Frescura', 'La del último ETL: puede estar atrasada', 'La del origen en el momento de la consulta'],
@@ -126,7 +126,7 @@ SOP  correos sin cliente: ['acano@otra.test', 'nuevo@correo.test']` }
           ] },
         { type: 'callout', tone: 'info', title: 'Rótulo de la fuente', text: 'Las definiciones de integración, consolidación y federación y sus ventajas provienen del libro (pp. 60–61). La tabla comparativa por aspectos es **elaboración didáctica**. **Virtualización** se usa aquí como la capa que presenta la vista unificada sin copiar los datos (el libro habla de «vistas unificadas o virtualizadas»); su detalle técnico es profundización.' },
         { type: 'h', text: 'ETL como mecanismo de la consolidación' },
-        { type: 'p', text: 'El libro describe el ETL como extraer los datos de las fuentes, limpiarlos (duplicados, inconsistencias), normalizarlos a un modelo común y cargarlos (Libro institucional, p. 62). Es el mismo proceso de la Clase 02, ahora con **varias** fuentes. La frase decisiva es «a un modelo común»: sin un esquema y una semántica compartidos, copiar tres tablas en un mismo lugar no las integra; solo las junta.' },
+        { type: 'p', text: 'El libro describe el ETL como extraer los datos de las fuentes, limpiarlos (duplicados, inconsistencias), normalizarlos a un modelo común y cargarlos («Adquisición, gestión y gobernanza de datos», p. 62). Es el mismo proceso de la Clase 02, ahora con **varias** fuentes. La frase decisiva es «a un modelo común»: sin un esquema y una semántica compartidos, copiar tres tablas en un mismo lugar no las integra; solo las junta.' },
         { type: 'flow', caption: 'Camino de la consolidación', steps: ['Extraer de cada fuente (CRM, ERP, soporte)', 'Limpiar y validar claves, tipos y duplicados', 'Mapear al modelo común (nombres, formatos, valores)', 'Cargar en el repositorio con trazabilidad', 'Consultar el repositorio'] },
         { type: 'flow', caption: 'Camino de la federación', steps: ['Declarar la vista unificada sobre las fuentes', 'Una consulta llega a la vista', 'La vista lee cada fuente en el momento', 'Se combinan y mapean los resultados', 'Se devuelve el resultado sin haber copiado nada'] }
       ],
@@ -170,8 +170,8 @@ C09         | 1          | 79900` },
         { type: 'question', prompt: 'Una vista unificada (federación) devuelve hoy una factura que un Data Warehouse todavía no tiene. ¿Por qué, y qué se pierde a cambio?', answer: 'La vista lee el origen en el momento de la consulta, mientras que el Data Warehouse refleja el último ETL. Lo que se gana es frescura; lo que se pierde es el control de calidad aplicado una sola vez, la historia que cada fuente no conserva y el aislamiento: cada consulta analítica carga a los sistemas fuente y depende de que todos estén disponibles.' },
         { type: 'question', prompt: 'Se copian el CRM, el ERP y el sistema de soporte a un mismo servidor sin cambiar nada. ¿Es una integración?', answer: 'No completamente. Reunir las tablas es solo el primer paso: falta el modelo común (claves del mismo formato, nombres y valores mapeados, duplicados resueltos). Sin eso los datos conviven pero no se pueden unir de forma confiable: `7` y `C07` no coinciden y «R» no es «Hogar».' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 60–61 (integración, consolidación, federación)' },
-            { label: 'Libro institucional, p. 62 (ETL: extraer, limpiar, normalizar a un modelo común y cargar)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 60–61 (integración, consolidación, federación)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 62 (ETL: extraer, limpiar, normalizar a un modelo común y cargar)' },
             { label: 'Elaboración didáctica: tabla comparativa y ejemplo de vista en SQLite' },
             { label: 'Profundización: virtualización de datos como capa de acceso (documentación del producto que se use)' }
           ] }
@@ -193,10 +193,10 @@ C09         | 1          | 79900` },
             ['Semántica', '¿Un mismo valor significa lo mismo?', 'ERP `tipo` R/B frente a CRM `segmento` Hogar/Empresa', 'Tabla de equivalencias (R = Hogar, B = Empresa) y una fuente de verdad para el segmento: el CRM'],
             ['Identidad', '¿Dos filas con la misma clave son la misma entidad?', 'T07 trae un correo que no coincide con ningún cliente del CRM, con la referencia C08', 'No asumir: dejar el ticket pendiente por conflicto de identidad']
           ] },
-        { type: 'p', text: 'Los tres niveles son **elaboración didáctica** sobre la idea del libro de que la fusión exige claves de unión comunes (un identificador, un código, una fecha o un atributo compartido) (Libro institucional, p. 64). Un `mapeo de columnas` es la tabla que dice, por cada columna destino, de qué columna fuente sale y con qué transformación.' },
-        { type: 'callout', tone: 'warning', title: 'Igualdad de ID no es identidad semántica', text: 'Que dos filas tengan el mismo identificador solo dice que **pueden** hablar de la misma entidad; que tengan identificadores distintos no prueba que sean entidades distintas. Por eso el caso vincula los tickets por un atributo fuerte (el correo, Libro institucional, p. 70) y trata como conflicto la contradicción entre el correo y la referencia del ticket.' },
+        { type: 'p', text: 'Los tres niveles son **elaboración didáctica** sobre la idea del libro de que la fusión exige claves de unión comunes (un identificador, un código, una fecha o un atributo compartido) («Adquisición, gestión y gobernanza de datos», p. 64). Un `mapeo de columnas` es la tabla que dice, por cada columna destino, de qué columna fuente sale y con qué transformación.' },
+        { type: 'callout', tone: 'warning', title: 'Igualdad de ID no es identidad semántica', text: 'Que dos filas tengan el mismo identificador solo dice que **pueden** hablar de la misma entidad; que tengan identificadores distintos no prueba que sean entidades distintas. Por eso el caso vincula los tickets por un atributo fuerte (el correo, «Adquisición, gestión y gobernanza de datos», p. 70) y trata como conflicto la contradicción entre el correo y la referencia del ticket.' },
         { type: 'h', text: 'Linaje: por qué cada decisión se registra' },
-        { type: 'p', text: 'El **linaje** responde de dónde viene cada valor y qué transformaciones sufrió; la **trazabilidad** permite recorrer ese camino en ambos sentidos. En la integración cada decisión (mapear, descartar un duplicado, rechazar una factura, conservar el segmento del CRM) debe quedar en un registro con la fuente, el registro afectado, la decisión y el motivo. Así, una cifra de la tabla integrada se puede explicar hasta su origen y la decisión se puede revisar si resultó equivocada. El libro insiste en la trazabilidad de las agregaciones y en que las reglas de negocio se documenten y versionen (Libro institucional, pp. 66–67).' }
+        { type: 'p', text: 'El **linaje** responde de dónde viene cada valor y qué transformaciones sufrió; la **trazabilidad** permite recorrer ese camino en ambos sentidos. En la integración cada decisión (mapear, descartar un duplicado, rechazar una factura, conservar el segmento del CRM) debe quedar en un registro con la fuente, el registro afectado, la decisión y el motivo. Así, una cifra de la tabla integrada se puede explicar hasta su origen y la decisión se puede revisar si resultó equivocada. El libro insiste en la trazabilidad de las agregaciones y en que las reglas de negocio se documenten y versionen («Adquisición, gestión y gobernanza de datos», pp. 66–67).' }
       ],
       aplicacion: [
         { type: 'p', text: 'El fragmento siguiente muestra el primer obstáculo de esquema: la clave del ERP es numérica (y como hay un nulo, pandas la guarda como `float64`) y la del CRM es texto. El `merge` directo falla de forma explícita; el mapeo acordado la vuelve comparable y deja a la vista qué claves del ERP no existen en el CRM.' },
@@ -236,8 +236,8 @@ ids ERP sin cliente en CRM: ['C11']` },
         { type: 'question', prompt: 'El CRM dice que C05 es Empresa y el ERP lo marca como tipo R (Hogar). ¿Es un problema de esquema o de semántica? ¿Qué se decide?', answer: 'De **semántica**: los dos valores son legibles y comparables, pero no coinciden. Hay que decidir una fuente de verdad para el atributo. En el caso se conserva el CRM y la diferencia queda registrada como conflicto, con su decisión («se conserva CRM»), para que alguien pueda revisarla.' },
         { type: 'question', prompt: '¿Qué diferencia hay entre linaje y trazabilidad en una integración?', answer: 'El linaje describe el origen y las transformaciones de un dato (de qué fuente salió y qué reglas se le aplicaron); la trazabilidad es la capacidad de recorrer ese camino, hacia atrás desde una cifra del resultado hasta el registro de origen y hacia adelante desde un registro hasta los lugares donde se usó. El registro de decisiones sostiene a ambos.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, p. 64 (claves de unión) y p. 70 (atributo fuerte: correo)' },
-            { label: 'Libro institucional, pp. 66–67 (trazabilidad de las agregaciones; reglas de negocio documentadas y versionadas)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 64 (claves de unión) y p. 70 (atributo fuerte: correo)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 66–67 (trazabilidad de las agregaciones; reglas de negocio documentadas y versionadas)' },
             { label: 'Elaboración didáctica: niveles de compatibilidad, mapeo del caso y registro de decisiones' }
           ] }
       ]
@@ -253,7 +253,7 @@ ids ERP sin cliente en CRM: ['C11']` },
     sections: {
       fundamentos: [
         { type: 'h', text: 'La fusión de datos y los tipos de unión' },
-        { type: 'p', text: 'La fusión de datos combina fuentes mediante claves de unión (un identificador, un código, una fecha o un atributo común); el libro describe el **Inner Join** (solo coincidencias), el **Left Join** y el **Outer Join** (todos los registros) (Libro institucional, pp. 64–65). El simulador añade **Right Join** y **Cross Join**, que son elaboración didáctica. Todos parten de la misma idea: se compara la clave de cada fila de la izquierda con la de cada fila de la derecha y se decide qué filas conservar.' },
+        { type: 'p', text: 'La fusión de datos combina fuentes mediante claves de unión (un identificador, un código, una fecha o un atributo común); el libro describe el **Inner Join** (solo coincidencias), el **Left Join** y el **Outer Join** (todos los registros) («Adquisición, gestión y gobernanza de datos», pp. 64–65). El simulador añade **Right Join** y **Cross Join**, que son elaboración didáctica. Todos parten de la misma idea: se compara la clave de cada fila de la izquierda con la de cada fila de la derecha y se decide qué filas conservar.' },
         { type: 'table', caption: 'Qué conserva cada tipo (L = tabla izquierda, R = tabla derecha)', headers: ['Tipo', 'Conserva', 'Filas sin pareja'], rows: [
             ['INNER', 'Solo los pares que coinciden', 'Se descartan las de L y las de R'],
             ['LEFT', 'Todas las filas de L; sus parejas de R si existen', 'Las de L salen con campos de R vacíos; las de R se descartan'],
@@ -353,7 +353,7 @@ cliente factura     _merge
         { type: 'question', prompt: '¿Por qué LEFT y RIGHT devuelven 6 filas en el escenario uno a muchos y, sin embargo, sus sumas de `valor` son distintas?', answer: 'Los dos conservan 6 filas, pero LEFT conserva a C09 (sin facturas, valor vacío) y descarta la factura F13 (cliente inexistente), mientras que RIGHT conserva F13 y descarta a C09. La suma de `valor` de las facturas es 551 500 en LEFT (sin F13) y 597 400 en RIGHT (con F13). Igual número de filas no implica igual contenido.' },
         { type: 'question', prompt: '¿Para qué sirve `indicator=True` en `merge`?', answer: 'Para etiquetar cada fila resultante como `both`, `left_only` o `right_only`. Permite contar y listar las filas sin pareja (huérfanos) sin reconstruir la unión, y verificar que el número de coincidencias es el esperado.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 64–65 (fusión de datos: Inner, Left y Outer Join; Figura 14)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 64–65 (fusión de datos: Inner, Left y Outer Join; Figura 14)' },
             { label: 'Elaboración didáctica: Right y Cross Join, fórmulas de conteo y escenarios del simulador' },
             { label: 'Documentación oficial de pandas (merge, join y concat) y de SQLite (SELECT y JOIN)' }
           ] }
@@ -456,7 +456,7 @@ validate='one_to_many' -> Merge keys are not unique in left dataset; not a one-t
         { type: 'question', prompt: 'Un analista une facturas con promociones por `plan_cod` y suma `valor`. Obtiene un total mayor que el de la tabla de facturas. ¿Qué pasó y cómo lo comprobaría?', answer: 'La relación es N:M: las facturas de un plan se repiten una vez por cada promoción de ese plan, y el valor se suma varias veces. Se comprueba contando filas por `plan_cod` en cada lado antes de unir (o usando `validate` en `merge`) y comparando la suma antes y después de la unión; la diferencia debe explicarse con las repeticiones.' },
         { type: 'question', prompt: '¿Por qué el número de filas igual antes y después de un JOIN no garantiza que la unión sea correcta?', answer: 'Porque pueden perderse filas de unos grupos y duplicarse las de otros en la misma cantidad. En el caso, unir las 13 facturas con las promociones devuelve 13 filas, pero Hogar baja de 457 300 a 137 700 y Empresa sube de 949 500 a 1 899 000. El control debe incluir la reconciliación de sumas por grupo.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 64–65 (fusión de datos y tipos de unión)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 64–65 (fusión de datos y tipos de unión)' },
             { label: 'Elaboración didáctica: cardinalidad observada, expansión de filas y duplicación de métricas' },
             { label: 'Documentación oficial de pandas: merge (parámetros validate e indicator)' }
           ] }
@@ -480,7 +480,7 @@ validate='one_to_many' -> Merge keys are not unique in left dataset; not a one-t
             ['Número de filas', 'Suma de las filas de las tablas', 'Depende de la cardinalidad'],
             ['Riesgo típico', 'Columnas desalineadas o duplicados exactos', 'Expansión de filas, huérfanos y claves nulas']
           ] },
-        { type: 'p', text: 'En SQL, `UNION ALL` apila **todas** las filas; `UNION` apila y además **elimina las filas repetidas** (compara la fila completa). En pandas, `concat` apila por defecto sin eliminar repetidos (se usa `drop_duplicates` aparte) y alinea las columnas **por nombre**: una columna que no existe en una de las tablas queda vacía en sus filas. Es **elaboración didáctica**; el libro menciona la combinación de fuentes por clave (Libro institucional, pp. 64–65).' },
+        { type: 'p', text: 'En SQL, `UNION ALL` apila **todas** las filas; `UNION` apila y además **elimina las filas repetidas** (compara la fila completa). En pandas, `concat` apila por defecto sin eliminar repetidos (se usa `drop_duplicates` aparte) y alinea las columnas **por nombre**: una columna que no existe en una de las tablas queda vacía en sus filas. Es **elaboración didáctica**; el libro menciona la combinación de fuentes por clave («Adquisición, gestión y gobernanza de datos», pp. 64–65).' },
         { type: 'callout', tone: 'error', title: 'UNION puede perder hechos', text: 'Si se eliminan repetidos sin incluir la columna que distingue un hecho de otro (la factura), dos hechos distintos con los mismos valores se tratan como uno. Con las facturas del caso, apilar los dos periodos conservando la factura da 15 filas; omitiéndola con `UNION` da 12: se pierden F02, F04 y F07, que repiten el cliente y el valor de F01, F03 y F06 en otro periodo.' }
       ],
       aplicacion: [
@@ -542,7 +542,7 @@ UNION sin la factura (pierde filas): 12` },
         { type: 'question', prompt: 'Se tienen las facturas de octubre y de noviembre con las mismas columnas. ¿Se apilan o se unen? ¿Qué cambia en la forma de la tabla?', answer: 'Se apilan: las dos tablas tienen el mismo esquema y representan hechos del mismo tipo en periodos distintos. Cambia el número de filas (suma de las dos) y no cambia el de columnas. Un JOIN por cliente no es lo correcto, porque emparejaría cada factura de octubre con cada factura de noviembre del mismo cliente.' },
         { type: 'question', prompt: '¿Qué ocurre con `pd.concat` al apilar el CRM y el ERP sin mapear sus columnas?', answer: 'Genera la unión de las columnas de ambas tablas (12 en el caso), deja vacías las que una tabla no tiene y mezcla filas de clientes con filas de facturas en la misma tabla. No falla ni avisa: el resultado parece una tabla válida con muchas celdas vacías. La prevención es mapear antes de apilar y revisar las columnas resultantes.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 64–65 (fusión de datos)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 64–65 (fusión de datos)' },
             { label: 'Elaboración didáctica: UNION frente a JOIN y casos del ERP sintético' },
             { label: 'Documentación oficial de pandas: concat, merge y drop_duplicates; documentación de SQLite: operadores compuestos (UNION, UNION ALL)' }
           ] }
@@ -655,7 +655,7 @@ claves nulas  facturas: 1 | tickets: 1` },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué es cada arquitectura' },
-        { type: 'p', text: 'El libro presenta el **Data Warehouse** como un repositorio integrado, histórico, no volátil y separado de los sistemas transaccionales (Inmon, 1990), alimentado con ETL desde fuentes relacionales, planos, CSV, XML u hojas de cálculo (Libro institucional, pp. 61–62). El **Data Lake** conserva los datos en su formato original, sin estructura inicial, en contraste con el Data Warehouse (Libro institucional, pp. 80–81). La **federación** y la virtualización consultan las fuentes sin copiarlas (Libro institucional, pp. 60–61, 67–69). El **Lakehouse** pretende combinar ambos mundos y solo aparece citado en la bibliografía del libro (Janssen et al., 2024, p. 91): su desarrollo aquí es **profundización** (Armbrust et al., 2021).' },
+        { type: 'p', text: 'El libro presenta el **Data Warehouse** como un repositorio integrado, histórico, no volátil y separado de los sistemas transaccionales (Inmon, 1990), alimentado con ETL desde fuentes relacionales, planos, CSV, XML u hojas de cálculo («Adquisición, gestión y gobernanza de datos», pp. 61–62). El **Data Lake** conserva los datos en su formato original, sin estructura inicial, en contraste con el Data Warehouse («Adquisición, gestión y gobernanza de datos», pp. 80–81). La **federación** y la virtualización consultan las fuentes sin copiarlas («Adquisición, gestión y gobernanza de datos», pp. 60–61, 67–69). El **Lakehouse** pretende combinar ambos mundos y solo aparece citado en la bibliografía del libro (Janssen et al., 2024, p. 91): su desarrollo aquí es **profundización** (Armbrust et al., 2021).' },
         { type: 'table', caption: 'Comparador por criterios (descripción cualitativa)', headers: ['Criterio', 'Data Warehouse', 'Data Lake', 'Lakehouse (profundización)', 'Federación / virtualización'], rows: [
             ['Qué almacena', 'Datos integrados y limpios, con historia', 'Datos en formato original (estructurados y no estructurados)', 'Datos del lago con una capa de gestión tipo almacén', 'No almacena: consulta las fuentes'],
             ['Cuándo se da estructura', 'Antes de cargar (esquema en la escritura)', 'Al leer o al usar (esquema en la lectura)', 'Se exige esquema y transacciones sobre el almacenamiento abierto', 'La define la vista unificada'],
@@ -666,7 +666,7 @@ claves nulas  facturas: 1 | tickets: 1` },
           ] },
         { type: 'callout', tone: 'info', title: 'Rótulos', text: 'Las definiciones de Data Warehouse y Data Lake y la idea de federación provienen del libro (pp. 60–62, 67–69, 80–81). La tabla por criterios es **elaboración didáctica**. El Lakehouse y la distinción esquema en la escritura frente a esquema en la lectura son **profundización**; los detalles de implementación dependen de cada plataforma y no se tratan aquí.' },
         { type: 'h', text: 'Capas, no solo cajas' },
-        { type: 'p', text: 'Una arquitectura analítica se entiende por capas: **fuentes**, **ingesta** (ETL o ELT), **almacenamiento**, **gobierno** (metadatos, calidad, linaje, accesos) y **consumo** (informes, análisis, modelos). El ETL transforma antes de cargar; el ELT carga primero y transforma en el destino. Cambiar de arquitectura mueve la responsabilidad de la calidad de una capa a otra, pero no la elimina: el libro advierte que una mala calidad produce hallazgos erróneos (Libro institucional, pp. 54–55).' }
+        { type: 'p', text: 'Una arquitectura analítica se entiende por capas: **fuentes**, **ingesta** (ETL o ELT), **almacenamiento**, **gobierno** (metadatos, calidad, linaje, accesos) y **consumo** (informes, análisis, modelos). El ETL transforma antes de cargar; el ELT carga primero y transforma en el destino. Cambiar de arquitectura mueve la responsabilidad de la calidad de una capa a otra, pero no la elimina: el libro advierte que una mala calidad produce hallazgos erróneos («Adquisición, gestión y gobernanza de datos», pp. 54–55).' }
       ],
       aplicacion: [
         { type: 'h', text: 'Cómo usar el comparador' },
@@ -680,11 +680,11 @@ claves nulas  facturas: 1 | tickets: 1` },
       ],
       repaso: [
         { type: 'question', prompt: '¿En qué momento se aplica la estructura en un Data Warehouse y en un Data Lake, y qué riesgo introduce cada uno?', answer: 'En el Data Warehouse se aplica antes de cargar (el ETL limpia y mapea al modelo común), de modo que los datos consultables están gobernados; el riesgo es la rigidez frente a datos nuevos o sin estructura. En el Data Lake se conserva el formato original y la estructura se da al usar los datos; el riesgo es que sin metadatos y catálogo nadie sepa qué hay ni si puede confiar en ello.' },
-        { type: 'question', prompt: '¿Por qué el Lakehouse se rotula como profundización en esta clase?', answer: 'Porque el libro solo lo cita en la bibliografía (Libro institucional, p. 91, Janssen et al., 2024) sin desarrollarlo. Su descripción proviene de literatura externa (Armbrust et al., 2021) y se marca así para distinguir qué es contenido institucional y qué es ampliación.' },
+        { type: 'question', prompt: '¿Por qué el Lakehouse se rotula como profundización en esta clase?', answer: 'Porque el libro solo lo cita en la bibliografía («Adquisición, gestión y gobernanza de datos», p. 91, Janssen et al., 2024) sin desarrollarlo. Su descripción proviene de literatura externa (Armbrust et al., 2021) y se marca así para distinguir qué es contenido institucional y qué es ampliación.' },
         { type: 'question', prompt: 'Una vista federada consulta tres sistemas. ¿Qué dependencia crea que un Data Warehouse no tiene?', answer: 'Depende de que todas las fuentes estén disponibles y respondan en el momento de la consulta, y cada consulta analítica carga a esos sistemas. El almacén, en cambio, absorbe esa carga en la ventana del ETL y responde con los datos ya copiados.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 61–62 (Data Warehouse, ETL, esquema en estrella) y pp. 80–81 (Data Lake)' },
-            { label: 'Libro institucional, pp. 60–61 y 67–69 (federación); p. 91 (Janssen et al., 2024, solo en referencias)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 61–62 (Data Warehouse, ETL, esquema en estrella) y pp. 80–81 (Data Lake)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 60–61 y 67–69 (federación); p. 91 (Janssen et al., 2024, solo en referencias)' },
             { label: 'Profundización: Armbrust, M., Ghodsi, A., Xin, R., & Zaharia, M. (2021). Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics. CIDR 2021' },
             { label: 'Elaboración didáctica: criterios del comparador de arquitecturas (simulación pedagógica)' }
           ] }
@@ -701,12 +701,12 @@ claves nulas  facturas: 1 | tickets: 1` },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Tres métodos, tres preguntas' },
-        { type: 'table', caption: 'Métodos de federación (Libro institucional, pp. 67–68) y ejemplos del caso', headers: ['Método', 'Pregunta que responde', 'Qué requiere', 'Ejemplo del caso (elaboración didáctica)'], rows: [
+        { type: 'table', caption: 'Métodos de federación («Adquisición, gestión y gobernanza de datos», pp. 67–68) y ejemplos del caso', headers: ['Método', 'Pregunta que responde', 'Qué requiere', 'Ejemplo del caso (elaboración didáctica)'], rows: [
             ['Compartición (data sharing)', '¿Quién puede acceder a los datos del otro sistema y bajo qué reglas?', 'Acuerdos, catálogos y controles de acceso', 'El área comercial consulta una vista del CRM con ciudad y segmento, sin ver el correo personal'],
             ['Intercambio (data exchange)', '¿Cómo se transfieren los datos de un sistema a otro?', 'Formatos y protocolos estándar y un contrato de datos', 'El ERP entrega cada mes un archivo de facturas con columnas, tipos y periodos acordados'],
             ['Sincronización', '¿Cómo se mantienen consistentes los datos que viven en varios sistemas?', 'Reglas de qué sistema manda, frecuencia y detección de cambios', 'Un cambio de segmento en el CRM se propaga al ERP para que C05 deje de figurar como Hogar']
           ] },
-        { type: 'p', text: 'El libro distingue estos tres métodos y advierte el riesgo de la **desincronización**: cuando los sistemas dejan de coincidir, las decisiones se toman con versiones contradictorias (Libro institucional, pp. 67–68). Los ejemplos son **elaboración didáctica**.' },
+        { type: 'p', text: 'El libro distingue estos tres métodos y advierte el riesgo de la **desincronización**: cuando los sistemas dejan de coincidir, las decisiones se toman con versiones contradictorias («Adquisición, gestión y gobernanza de datos», pp. 67–68). Los ejemplos son **elaboración didáctica**.' },
         { type: 'h', text: 'La desincronización en el caso' },
         { type: 'p', text: 'El cliente C05 (Sofía León) figura como **Empresa** en el CRM y como tipo **R** (Hogar) en el ERP. Es una desincronización de un atributo compartido. La política del caso es que el CRM es la fuente de verdad del segmento; mientras el ERP no se actualice, cada integración debe resolver el conflicto de la misma forma y registrarlo. Si no, dos informes pueden asignar la misma factura (F08, de 189 900) a segmentos distintos.' },
         { type: 'flow', caption: 'Ciclo básico de una sincronización', steps: ['Detectar el cambio (fecha de modificación, marca de versión o comparación)', 'Decidir qué sistema manda para ese atributo', 'Aplicar el cambio al sistema receptor', 'Verificar con una reconciliación (conteos y sumas de control)', 'Registrar el resultado y los conflictos'] },
@@ -729,7 +729,7 @@ claves nulas  facturas: 1 | tickets: 1` },
         { type: 'question', prompt: '¿En qué se diferencia el intercambio de la compartición de datos?', answer: 'En el **intercambio** los datos se transfieren de un sistema a otro con formatos y protocolos acordados, y quien los recibe tiene su copia. En la **compartición** el acceso se concede bajo reglas y los datos permanecen en su sistema de origen. La primera mueve datos; la segunda gobierna el acceso.' },
         { type: 'question', prompt: 'El CRM y el ERP tienen el segmento de C05 distinto. ¿Es un problema de intercambio, de compartición o de sincronización? ¿Qué se necesita para resolverlo?', answer: 'De sincronización: un atributo compartido dejó de coincidir entre dos sistemas. Se necesita definir la fuente de verdad (el CRM), un mecanismo para propagar el valor correcto y una reconciliación que detecte cuándo vuelve a divergir; mientras tanto, cada integración debe aplicar la misma regla y registrar el conflicto.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 67–68 (compartición, intercambio y sincronización; riesgo de desincronización)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 67–68 (compartición, intercambio y sincronización; riesgo de desincronización)' },
             { label: 'Clase 02: roles de gobernanza (data owner y data steward)' },
             { label: 'Elaboración didáctica: ejemplos del operador sintético y controles mínimos' }
           ] }
@@ -779,7 +779,7 @@ claves nulas  facturas: 1 | tickets: 1` },
         { type: 'question', prompt: 'Un área de riesgo no puede copiar datos de clientes fuera del sistema de origen por una política de seguridad, pero necesita consultarlos cada día. ¿Qué opción es coherente y qué límite acepta?', answer: 'La federación o la virtualización: respeta la autonomía de la fuente y evita replicar los datos. El límite es que el rendimiento y la disponibilidad dependen del sistema de origen, y que cada consulta carga a ese sistema; se mitiga con permisos específicos de la vista y con controles de acceso, no copiando los datos.' },
         { type: 'question', prompt: '¿Por qué «Data Lake para todo» no es una justificación suficiente?', answer: 'Porque no dice qué problema resuelve ni qué se acepta a cambio. Un lago admite datos sin estructura, pero sin catálogo, metadatos y dueños se vuelve difícil de usar y de confiar. La justificación debe vincular el criterio (variedad, volumen, exploración) con la decisión y declarar el riesgo de gobierno y cómo se controla.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 60–62, 67–69 y 80–81 (integración, federación y repositorios)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 60–62, 67–69 y 80–81 (integración, federación y repositorios)' },
             { label: 'Actividad 2.1, p. 4 (paso 7: estrategia con Data Warehouse, Data Lake o virtualización)' },
             { label: 'Profundización: Armbrust et al. (2021) sobre el Lakehouse' },
             { label: 'Elaboración didáctica: criterios y escenarios' }
@@ -797,7 +797,7 @@ claves nulas  facturas: 1 | tickets: 1` },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Hechos, dimensiones y grano' },
-        { type: 'p', text: 'El libro describe el esquema en estrella como una **tabla de hechos** con medidas numéricas rodeada de **dimensiones** jerárquicas que permiten distintos niveles de agregación (Libro institucional, pp. 61–62; Figura 13 en la p. 63: `hechos_ventas` con dimensiones de tiempo, cliente, producto, vendedor y tienda). La declaración del **grano** (qué representa exactamente una fila del hecho), la aditividad de las medidas y el modelado dimensional detallado son **profundización** (Kimball & Ross, 2013).' },
+        { type: 'p', text: 'El libro describe el esquema en estrella como una **tabla de hechos** con medidas numéricas rodeada de **dimensiones** jerárquicas que permiten distintos niveles de agregación («Adquisición, gestión y gobernanza de datos», pp. 61–62; Figura 13 en la p. 63: `hechos_ventas` con dimensiones de tiempo, cliente, producto, vendedor y tienda). La declaración del **grano** (qué representa exactamente una fila del hecho), la aditividad de las medidas y el modelado dimensional detallado son **profundización** (Kimball & Ross, 2013).' },
         { type: 'table', caption: 'Estrella del caso (datos sintéticos)', headers: ['Elemento', 'Contenido', 'Grano o rol'], rows: [
             ['`fact_facturacion`', 'factura, cliente, periodo, plan, `valor`', 'Una fila por factura (cliente × periodo): 13 filas'],
             ['`dim_cliente`', 'customer_id, segmento, ciudad', 'Una fila por cliente consolidado: 10 filas'],
@@ -873,7 +873,7 @@ Hogar    | 12    | 640900` },
         { type: 'question', prompt: '¿Por qué no se suma `precio_lista` a través de las facturas para obtener un ingreso total?', answer: 'Porque `precio_lista` es un atributo del plan, no una medida de cada factura: el mismo precio se repite en todas las facturas del plan, y la factura F15 tiene precio de lista pero valor faltante. Sumarlo da 1 486 700, que no es el valor facturado (1 406 800). El ingreso se calcula con `valor`; el precio de lista se informa por plan.' },
         { type: 'question', prompt: 'Los clientes distintos por periodo son 5 y 8. ¿Por qué el total no es 13?', answer: 'Porque el conteo de clientes distintos no es aditivo: algunos clientes facturan en los dos periodos y se cuentan en ambos. El total debe calcularse con un conteo distinto sobre todo el conjunto (9 clientes), no sumando los subtotales.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 61–63 (esquema en estrella, hechos y dimensiones; Figura 13)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 61–63 (esquema en estrella, hechos y dimensiones; Figura 13)' },
             { label: 'Profundización: Kimball, R., & Ross, M. (2013). The data warehouse toolkit (3.ª ed.). Wiley (grano y aditividad)' },
             { label: 'Elaboración didáctica: estrella de facturación del caso y error de granularidad' }
           ] }
@@ -890,7 +890,7 @@ Hogar    | 12    | 640900` },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué dice el libro' },
-        { type: 'p', text: 'El libro presenta la **gestión de datos maestros (MDM)** como el conjunto de reglas para crear, modificar, validar, unificar y gobernar los datos maestros, con una **fuente de verdad** única y un **identificador maestro único** por cliente aunque aparezca en varios sistemas. Su ejemplo con tres sistemas con duplicados enseña dos reglas: **no corregir atributos incompletos por inferencia arbitraria** y, con un atributo fuerte (el correo), elegir un valor canónico, por ejemplo el nombre más completo o el del sistema más confiable (Libro institucional, pp. 68–70).' },
+        { type: 'p', text: 'El libro presenta la **gestión de datos maestros (MDM)** como el conjunto de reglas para crear, modificar, validar, unificar y gobernar los datos maestros, con una **fuente de verdad** única y un **identificador maestro único** por cliente aunque aparezca en varios sistemas. Su ejemplo con tres sistemas con duplicados enseña dos reglas: **no corregir atributos incompletos por inferencia arbitraria** y, con un atributo fuerte (el correo), elegir un valor canónico, por ejemplo el nombre más completo o el del sistema más confiable («Adquisición, gestión y gobernanza de datos», pp. 68–70).' },
         { type: 'table', caption: 'Decisiones de reconciliación en el caso (elaboración didáctica sobre las pp. 68–70)', headers: ['Situación', 'Evidencia', 'Decisión', 'Motivo'], rows: [
             ['C07 aparece dos veces en el CRM', 'Misma clave y mismo correo; nombres «Laura Vega» y «Laura Vega Ríos»', 'Registro canónico con «Laura Vega Ríos»; el otro se conserva como evidencia', 'Atributo fuerte (correo) coincide; se elige el nombre más completo, como describe el libro'],
             ['C05 es Empresa en el CRM y Hogar en el ERP', 'Dos valores del mismo atributo', 'Se conserva el valor del CRM y se registra el conflicto', 'El CRM es la fuente de verdad del segmento'],
@@ -940,7 +940,7 @@ id_maestro crm  erp                 correo
         { type: 'question', prompt: 'En el caso, ¿por qué T07 queda pendiente en lugar de asignarse al cliente C08, que es el que su referencia declara?', answer: 'Porque la referencia (C08) y el correo (que no coincide con ningún cliente del CRM) no se confirman entre sí. Asignarlo por la referencia ignora la evidencia del atributo fuerte; asignarlo por el correo implicaría una persona que no está en el CRM. Sin una fuente de verdad que resuelva la contradicción, la decisión correcta es no asignar y escalar al responsable.' },
         { type: 'question', prompt: '¿Qué diferencia hay entre un dato maestro y uno transaccional en el caso?', answer: 'Los clientes y los planes son datos maestros: entidades de referencia con un identificador estable que varios sistemas comparten. Las facturas y los tickets son transaccionales: eventos que referencian al cliente. Un defecto en el maestro (clave duplicada) se multiplica en las transacciones.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 68–70 (MDM, fuente de verdad, identificador maestro, atributo fuerte, valor canónico)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 68–70 (MDM, fuente de verdad, identificador maestro, atributo fuerte, valor canónico)' },
             { label: 'Clase 02: roles de gobernanza (data owner y data steward)' },
             { label: 'Elaboración didáctica: reglas de consolidación y reconciliación del caso sintético' }
           ] }
@@ -976,7 +976,7 @@ id_maestro crm  erp                 correo
     sections: {
       fundamentos: [
         { type: 'h', text: 'Los diez pasos y la cifra de cada uno' },
-        { type: 'table', caption: 'Procedimiento del laboratorio (elaboración didáctica sobre Libro institucional, pp. 64–70)', headers: ['Paso', 'Qué se hace', 'Cifra o resultado del caso'], rows: [
+        { type: 'table', caption: 'Procedimiento del laboratorio (elaboración didáctica sobre «Adquisición, gestión y gobernanza de datos», pp. 64–70)', headers: ['Paso', 'Qué se hace', 'Cifra o resultado del caso'], rows: [
             ['1. Cargar', 'Leer las fuentes sin modificarlas', 'CRM 11 filas, ERP 15, soporte 8, planes 3, promociones 3'],
             ['2. Inspeccionar', 'Tipos y nulos por columna', 'ERP: 1 `id_cliente` nulo y 1 `valor` vacío; soporte: 1 `cliente_ref` nulo'],
             ['3. Granularidad', 'Qué es una fila en cada fuente', 'CRM: cliente. ERP: factura (cliente × periodo). Soporte: ticket'],
@@ -1070,7 +1070,7 @@ C09               Elena Ríos    Hogar           0            0          0` },
         { type: 'question', prompt: 'La tabla integrada suma 1 406 800 y las facturas válidas suman 1 406 800. ¿Qué demuestra esa igualdad y qué no?', answer: 'Demuestra que la integración no duplicó ni perdió valor entre las facturas válidas y la tabla al grano cliente. No demuestra que las facturas sean correctas, que no falten facturas (F13 está pendiente) ni que los segmentos sean los adecuados: es una verificación de reconciliación, no de exactitud.' },
         { type: 'question', prompt: '¿Por qué C09 tiene `valor_total` igual a 0 y no vacío en la tabla final?', answer: 'Porque el LEFT JOIN desde el CRM conserva a C09 y la ausencia de facturas es un hecho conocido (cero facturas), no un dato desconocido. Rellenar con 0 los conteos y las sumas del cliente sin facturas permite sumar sin error; el vacío se reserva para valores realmente desconocidos, como el valor de F15.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 62, 64–70 (ETL, fusión, agregación, MDM) y Actividad 2.1, p. 4 (paso 6)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 62, 64–70 (ETL, fusión, agregación, MDM) y Actividad 2.1, p. 4 (paso 6)' },
             { label: 'Elaboración didáctica: procedimiento de diez pasos y reglas del caso (tests/fixtures/c04)' },
             { label: 'Documentación oficial de pandas: merge, groupby y to_numeric' }
           ] }
@@ -1087,7 +1087,7 @@ C09               Elena Ríos    Hogar           0            0          0` },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué dice el libro y qué añade la clase' },
-        { type: 'p', text: 'El libro define la agregación como resumir los datos con suma, promedio, conteo, máximo y mínimo agrupando por dimensiones; es la base de los KPI y de los informes, y una mala agregación puede introducir sesgo si mezcla poblaciones o periodos heterogéneos (Libro institucional, pp. 64–65). También pide criterios de agrupación, trazabilidad y verificación empírica de las agregaciones (pp. 66–67). Las reglas sobre el denominador y la duplicación son **elaboración didáctica**.' },
+        { type: 'p', text: 'El libro define la agregación como resumir los datos con suma, promedio, conteo, máximo y mínimo agrupando por dimensiones; es la base de los KPI y de los informes, y una mala agregación puede introducir sesgo si mezcla poblaciones o periodos heterogéneos («Adquisición, gestión y gobernanza de datos», pp. 64–65). También pide criterios de agrupación, trazabilidad y verificación empírica de las agregaciones (pp. 66–67). Las reglas sobre el denominador y la duplicación son **elaboración didáctica**.' },
         { type: 'table', caption: 'Agregación por segmento sobre las 13 facturas válidas', headers: ['Segmento', 'Filas (COUNT(*))', 'Con valor (COUNT(valor))', 'Suma', 'Promedio', 'Clientes distintos'], rows: [
             ['Empresa', '5', '5', '949 500', '189 900,00', '4'],
             ['Hogar', '8', '7', '457 300', '65 328,57', '5']
@@ -1175,7 +1175,7 @@ Name: valor, dtype: float64` },
         { type: 'question', prompt: 'Un informe muestra los totales de octubre (395 600) y noviembre (1 011 200) sin más contexto. ¿Qué falta para interpretarlos?', answer: 'Falta el conteo y la cobertura: octubre tiene 5 facturas y solo 4 con valor, noviembre 8 con valor. Además, hay facturas pendientes (F13) y rechazadas (F14) fuera de la base. Sin estos datos, la diferencia puede deberse a cobertura y no a un cambio real del negocio.' },
         { type: 'question', prompt: '¿Por qué agregar después de unir con una tabla de grano distinto suele ser un error?', answer: 'Porque la unión repite las filas del lado «uno» según las del lado «muchos», y la agregación posterior suma cada repetición. Es más seguro llevar cada tabla al grano de la consulta y unir después, validando la cardinalidad.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 64–67 (agregación, criterios de agrupación, trazabilidad y verificación)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 64–67 (agregación, criterios de agrupación, trazabilidad y verificación)' },
             { label: 'Actividad 2.1, p. 4 (paso 8: agregación significativa)' },
             { label: 'Documentación oficial de pandas: groupby; documentación de SQLite: funciones de agregación' }
           ] }
@@ -1199,7 +1199,7 @@ Name: valor, dtype: float64` },
             ['Particionar', 'Separa entrenamiento y prueba antes de ajustar nada', 'Partición fija y estratificada: aquí 28 y 12 clientes, con abandono 16 y 7'],
             ['Excluir', 'Quita columnas que no son variables', 'Sin el objetivo (`abandono`), el identificador ni el conjunto']
           ] },
-        { type: 'p', text: 'El libro ubica la preparación y la selección de variables entre las etapas de un proyecto de aprendizaje automático (Libro institucional, pp. 34–36) y recuerda la normalización y el escalado antes de ML (p. 59). La partición fija, la fuga y la regla de ajustar con entrenamiento son **elaboración didáctica**; la formulación de la fuga proviene de la literatura (Kaufman et al., 2012), **profundización**.' },
+        { type: 'p', text: 'El libro ubica la preparación y la selección de variables entre las etapas de un proyecto de aprendizaje automático («Adquisición, gestión y gobernanza de datos», pp. 34–36) y recuerda la normalización y el escalado antes de ML (p. 59). La partición fija, la fuga y la regla de ajustar con entrenamiento son **elaboración didáctica**; la formulación de la fuga proviene de la literatura (Kaufman et al., 2012), **profundización**.' },
         { type: 'h', text: 'Por qué las métricas de entrenamiento no son generalización' },
         { type: 'p', text: 'Un modelo se ajusta a los datos de entrenamiento; medirlo con esos mismos datos mide qué tanto los memorizó, no qué tan bien funciona con clientes nuevos. La prueba se reserva para estimar el comportamiento con datos no vistos. Con 12 clientes de prueba, cada cliente pesa 8,3 puntos de accuracy (1/12), por lo que la estimación es muy incierta: el caso ilustra el procedimiento, no una evaluación fiable.' },
         { type: 'callout', tone: 'error', title: 'Dos formas de fuga', text: '**Fuga por la prueba:** calcular mín y máx con los 40 clientes antes de partir hace que el escalado «vea» la prueba. **Fuga por variable posterior:** usar como variable algo que ocurre después del evento que se predice (por ejemplo, un motivo de baja o una llamada de retención registrada tras abandonar). En ambos casos el modelo parece mejor de lo que sería en producción.' }
@@ -1247,7 +1247,7 @@ columnas que NO deben ser variables del modelo: ['abandono (objetivo)', 'conjunt
         { type: 'question', prompt: 'Un modelo para predecir abandono usa la variable «motivo de baja». ¿Cuál es el problema?', answer: 'El motivo de baja solo existe después de que el cliente abandonó, es decir, es información posterior al evento. El modelo aprendería a leer el resultado, no a anticiparlo, y su desempeño aparente no se reproduciría en producción. Se llama fuga de información.' },
         { type: 'question', prompt: 'Un modelo acierta 85,7 % con los datos con los que se entrenó. ¿Es una buena estimación de su desempeño con clientes nuevos?', answer: 'No necesariamente: el modelo se ajustó a esos datos. La estimación se hace con la prueba (83,3 % en el caso), y aun así con solo 12 clientes es muy incierta: un cliente cambia el accuracy en 8,3 puntos.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 34–36 (etapas de un proyecto de aprendizaje automático) y p. 59 (normalización y escalado)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 34–36 (etapas de un proyecto de aprendizaje automático) y p. 59 (normalización y escalado)' },
             { label: 'Profundización: Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining. ACM TKDD, 6(4), 1–21' },
             { label: 'Elaboración didáctica: partición fija 28/12, escalado con entrenamiento y reglas de fuga' }
           ] }
@@ -1271,7 +1271,7 @@ columnas que NO deben ser variables del modelo: ['abandono (objetivo)', 'conjunt
             ['Técnica del caso', 'Árbol de decisión con Gini', 'K-Means'],
             ['Riesgo', 'Fuga de información; sobreajuste', 'Escala de las variables; elegir K sin criterio']
           ] },
-        { type: 'p', text: 'El libro presenta el aprendizaje automático como aprender de los datos para clasificar y predecir y enumera la minería de datos (clasificación, agrupamiento, reglas de asociación y anomalías) (Libro institucional, pp. 34–36). Su ejemplo de segmentación con k-means y de un modelo simple de churn aclara que el objetivo no es la precisión del modelo (pp. 38–39). La clase adopta la misma postura: los modelos se usan para entender el proceso de integración y preparación, no para optimizar un desempeño.' },
+        { type: 'p', text: 'El libro presenta el aprendizaje automático como aprender de los datos para clasificar y predecir y enumera la minería de datos (clasificación, agrupamiento, reglas de asociación y anomalías) («Adquisición, gestión y gobernanza de datos», pp. 34–36). Su ejemplo de segmentación con k-means y de un modelo simple de churn aclara que el objetivo no es la precisión del modelo (pp. 38–39). La clase adopta la misma postura: los modelos se usan para entender el proceso de integración y preparación, no para optimizar un desempeño.' },
         { type: 'h', text: 'El conjunto de la clase' },
         { type: 'list', items: [
             '**Tabla analítica:** 40 clientes sintéticos, una fila por cliente, con `consumo_mensual`, `tickets_6m`, `meses_antiguedad`, `pagos_tardios` y `abandono`.',
@@ -1294,7 +1294,7 @@ columnas que NO deben ser variables del modelo: ['abandono (objetivo)', 'conjunt
         { type: 'question', prompt: '¿Qué técnica de la clase necesita una variable objetivo y cuál no?', answer: 'El árbol de decisión necesita una variable objetivo (`abandono`) para aprender qué variables separan las clases. K-Means no la necesita: agrupa por similitud entre las variables. Si se usa el objetivo para formar los grupos, deja de ser no supervisado.' },
         { type: 'question', prompt: '¿Por qué se estratifica la partición entrenamiento/prueba?', answer: 'Para que ambos conjuntos conserven aproximadamente la proporción de la clase objetivo (57,1 % de abandonos en entrenamiento y 58,3 % en prueba). Con pocos clientes, una partición al azar podría dejar casi sin casos positivos a uno de los conjuntos y volver inútil la evaluación.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 34–36 (minería de datos y aprendizaje automático) y pp. 38–39 (k-means y churn)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 34–36 (minería de datos y aprendizaje automático) y pp. 38–39 (k-means y churn)' },
             { label: 'Profundización: Breiman, L., Friedman, J., Olshen, R., & Stone, C. (1984). Classification and regression trees. Wadsworth' },
             { label: 'Elaboración didáctica: tabla analítica de 40 clientes y partición 28/12' }
           ] }
@@ -1418,7 +1418,7 @@ pagos_tardios      mejor umbral 0.5   impureza ponderada 0.347826
         { type: 'question', prompt: '¿Por qué la división `tickets_6m ≤ 4` se prefiere sobre `tickets_6m ≤ 5,5`?', answer: 'Porque su impureza ponderada es menor (0,285714 frente a 0,315789). Con 4,0 el lado derecho queda con 10 clientes puros (todos abandonan); con 5,5 la derecha tiene 9 clientes puros, pero la izquierda mezcla 12 y 7 en 19 clientes, que es más impura.' },
         { type: 'question', prompt: 'El árbol clasifica bien el 85,7 % del entrenamiento. ¿Por qué no basta como evidencia de que funcionará con clientes nuevos?', answer: 'Porque el árbol se construyó con esos clientes y sus métricas son optimistas. La evidencia es el desempeño en prueba (83,3 %), que además es muy incierto con solo 12 casos.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 34–36 (clasificación como técnica de minería de datos)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 34–36 (clasificación como técnica de minería de datos)' },
             { label: 'Profundización: Breiman et al. (1984), CART y criterio de Gini; documentación oficial de scikit-learn (DecisionTreeClassifier)' },
             { label: 'Elaboración didáctica: política del árbol y partición del caso' }
           ] }
@@ -1492,7 +1492,7 @@ Recall    = 7/(7+0) = 1.000` },
         { type: 'references', items: [
             { label: 'Elaboración didáctica: matriz del caso y métricas (tests/fixtures/c04/expected.json)' },
             { label: 'Profundización: documentación oficial de scikit-learn (métricas de clasificación)' },
-            { label: 'Libro institucional, pp. 34–36 (clasificación en minería de datos)' }
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 34–36 (clasificación en minería de datos)' }
           ] }
       ]
     }
@@ -1507,7 +1507,7 @@ Recall    = 7/(7+0) = 1.000` },
     sections: {
       fundamentos: [
         { type: 'h', text: 'El algoritmo y su matemática' },
-        { type: 'p', text: 'El libro ilustra la segmentación con k-means (Libro institucional, pp. 38–39) y el escalado previo a ML (p. 59). La formulación del algoritmo de Lloyd (Lloyd, 1982) y su análisis son **profundización**; la política del simulador (escalado min-max, empates, grupos vacíos) es **elaboración didáctica**.' },
+        { type: 'p', text: 'El libro ilustra la segmentación con k-means («Adquisición, gestión y gobernanza de datos», pp. 38–39) y el escalado previo a ML (p. 59). La formulación del algoritmo de Lloyd (Lloyd, 1982) y su análisis son **profundización**; la política del simulador (escalado min-max, empates, grupos vacíos) es **elaboración didáctica**.' },
         { type: 'flow', caption: 'Un ciclo de K-Means', steps: ['Escalar las variables (min-max a [0, 1])', 'Elegir K centroides iniciales', 'Asignar cada punto al centroide más cercano', 'Recalcular cada centroide como la media de sus puntos', 'Repetir hasta que las asignaciones no cambien (o 20 iteraciones)'] },
         { type: 'formula', expression: 'd²(x, c) = Σ_j (x_j − c_j)²   (distancia euclidiana al cuadrado)', explanation: 'La distancia euclidiana es la raíz de esta suma. Para asignar basta el cuadrado porque la raíz no cambia cuál centroide es el más cercano. Ejemplo (variables escaladas): el cliente 1 es (0,131429; 0,111111) y los centroides iniciales (clientes 0, 23 y 32) dan distancias 0,125714, 0,896548 y 0,909874: pertenece al grupo 0.' },
         { type: 'formula', expression: 'c_k = (1 / |G_k|) · Σ_{x ∈ G_k} x', explanation: 'El nuevo centroide es la media de los puntos del grupo. La media minimiza la suma de distancias al cuadrado: si se deriva Σ(x − c)² respecto de c y se iguala a cero, queda Σ(x − c) = 0, es decir, c = media.' },
@@ -1589,7 +1589,7 @@ K=6: inercia = 0.3303` },
         { type: 'question', prompt: 'K = 3 con dos inicios distintos termina en la misma inercia (0,881407) pero K = 2 no (5,328687 frente a 4,43014). ¿Qué significa?', answer: 'Que el algoritmo converge a mínimos locales y el resultado depende del inicio. Para K = 3 los dos inicios llegan al mismo mínimo; para K = 2 uno queda en una partición peor. Por eso se prueban varios inicios y se compara la inercia.' },
         { type: 'question', prompt: '¿Qué hace el simulador si un grupo queda vacío?', answer: 'Conserva el centroide anterior y lo informa. Es una política de la clase: no recalcula el centroide de un grupo sin puntos (no existe media de un conjunto vacío) y deja constancia de que el grupo quedó vacío.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 38–39 (ejemplo de k-means) y p. 59 (escalado)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 38–39 (ejemplo de k-means) y p. 59 (escalado)' },
             { label: 'Profundización: Lloyd, S. (1982). Least squares quantization in PCM. IEEE Transactions on Information Theory, 28(2), 129–137; documentación oficial de scikit-learn (KMeans)' },
             { label: 'Elaboración didáctica: políticas del simulador (inicio, empate, grupo vacío, convergencia)' }
           ] }
@@ -1697,7 +1697,7 @@ grupo
         { type: 'question', prompt: 'El grupo con muchos tickets tiene abandono de 14 de 14. ¿Se puede afirmar que los tickets causan el abandono?', answer: 'No. El agrupamiento muestra una asociación en estos datos sintéticos. Puede haber una causa común (mala experiencia del servicio), causalidad inversa o azar con pocos clientes. Para una causa se necesita otro diseño de análisis.' },
         { type: 'question', prompt: '¿Por qué se escalan las variables antes de K-Means aunque en este lote no cambie la partición?', answer: 'Porque el algoritmo usa distancias y una variable de rango grande domina las demás. Que no cambie aquí es una propiedad de estos datos bien separados, no de la técnica; con datos distintos el resultado podría diferir.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 38–39 (segmentación con k-means) y p. 59 (escalado)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 38–39 (segmentación con k-means) y p. 59 (escalado)' },
             { label: 'Profundización: documentación oficial de scikit-learn (KMeans, advertencias sobre la escala)' },
             { label: 'Elaboración didáctica: inercia frente a K, cliente hipotético y perfil de grupos del caso' }
           ] }
@@ -1777,7 +1777,7 @@ grupo
         { type: 'question', prompt: 'Resume en dos frases por qué un JOIN correcto no garantiza una agregación correcta.', answer: 'Un JOIN correcto puede repetir filas de un lado según la cardinalidad, y sumar o promediar después multiplica los valores. Hay que llevar cada tabla al grano de la consulta, validar la cardinalidad y reconciliar sumas.' },
         { type: 'question', prompt: '¿Por qué una métrica de prueba alta no basta para confiar en un modelo entrenado con una tabla mal integrada?', answer: 'Porque la métrica solo mide la concordancia con las etiquetas de esa tabla: si la integración duplicó filas, asignó tickets a la persona equivocada o dejó fuera registros, el modelo aprende y se evalúa sobre esos mismos errores. La calidad y la integración condicionan lo que la métrica puede afirmar.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 60–70 (integración, fusión, agregación, federación y datos maestros)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 60–70 (integración, fusión, agregación, federación y datos maestros)' },
             { label: 'Elaboración didáctica: cifras del caso sintético de la Clase 04' }
           ] }
       ]
@@ -1805,7 +1805,7 @@ grupo
       aplicacion: [
         { type: 'list', items: [
             '**Antes de la actividad:** ejecuta el notebook y comprueba que obtienes las cifras de la clase (por ejemplo 10 clientes y suma 1 406 800), y luego aplica el procedimiento a tu conjunto.',
-            '**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro institucional.',
+            '**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro «Adquisición, gestión y gobernanza de datos».',
             '**Privacidad:** los datos de la clase son sintéticos; no subas datos personales reales a servicios externos.'
           ] },
         { type: 'callout', tone: 'tip', title: 'Orden de uso sugerido', text: 'Primero la guía para el concepto, luego el notebook para practicar y por último la documentación oficial para resolver dudas de sintaxis.' }
@@ -1899,7 +1899,7 @@ filas tras agregar primero: 13 | suma: 1406800
     sections: {
       fundamentos: [
         { type: 'table', caption: 'Dos sentidos de Accuracy', headers: ['Aspecto', 'Precisión (Accuracy) de calidad de datos', 'Accuracy de clasificación'], rows: [
-            ['Dónde aparece', 'Libro institucional, Clase 03', 'Evaluación de modelos de clasificación (profundización)'],
+            ['Dónde aparece', '«Adquisición, gestión y gobernanza de datos», Clase 03', 'Evaluación de modelos de clasificación (profundización)'],
             ['Qué mide', 'Qué tan cerca está un dato de la realidad', 'Proporción de predicciones correctas: (VP + VN) / n'],
             ['Objeto evaluado', 'Los datos', 'Un modelo y su partición de prueba'],
             ['Ejemplo', 'Un correo que coincide con la fuente de referencia', '83,3 % en prueba del caso']
@@ -1939,7 +1939,7 @@ constant       accuracy=0.583 precision=0.583 recall=1.000` },
         { type: 'question', prompt: '¿Qué accuracy tiene un clasificador que siempre predice abandono en la prueba del caso y por qué importa?', answer: '58,3 % (7 de 12). Importa porque es la base de comparación: el árbol (83,3 %) debe mejorar esa base para aportar valor; un accuracy aislado no dice si el modelo es bueno.' },
         { type: 'question', prompt: 'Un informe de calidad dice «precisión (Accuracy) del 100 %». ¿Es lo mismo que un modelo con accuracy de 100 %?', answer: 'No. El primero indica que los datos verificables coinciden con una referencia de la realidad (dimensión de calidad); el segundo, que un modelo clasificó bien todos los casos de una partición de prueba. Son conceptos y objetos distintos.' },
         { type: 'references', items: [
-            { label: 'Libro institucional (Clase 03): precisión (Accuracy) como dimensión de calidad' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja (Clase 03): precisión (Accuracy) como dimensión de calidad' },
             { label: 'Profundización: documentación oficial de scikit-learn (métricas de clasificación y DummyClassifier)' },
             { label: 'Elaboración didáctica: comparación con la clase mayoritaria en el caso' }
           ] }

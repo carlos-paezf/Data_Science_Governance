@@ -2,7 +2,7 @@
 /* Los ejemplos usan el escenario sintético del operador ficticio de telecomunicaciones (cartera de clientes, facturación, lecturas de sensores de red y registro de decisiones):
    no hay datos reales. Ningún ejemplo cita resultados de los laboratorios (tests/fixtures/c05/experimentos.json y expected.json): las cifras que aparecen aquí son
    autocontenidas y se pueden verificar a mano. Plan: docs/fases/03d/plan-academico.md; contrato de contenido: tmp/c05/opus/contrato-contenido.md.
-   Rotulado: «Libro institucional, p. N» solo respalda lo que el libro dice (técnicas avanzadas de adquisición y gestión, IA y Blockchain como tendencias, roles, auditoría y calidad);
+   Rotulado: «“Adquisición, gestión y gobernanza de datos”, p. N» solo respalda lo que el libro dice (técnicas avanzadas de adquisición y gestión, IA y Blockchain como tendencias, roles, auditoría y calidad);
    casos, cálculos, umbrales ilustrativos y la distinción entre anomalía y error son elaboración didáctica; errores de etiquetado, sesgos, Isolation Forest, z-score e IQR,
    drift, PSI, KS, hashes, firma digital y consenso son profundización de literatura externa.
    Precisiones: una anomalía no es un error confirmado; un hash prueba integridad frente a un valor previo, no veracidad; una cadena local no es una blockchain distribuida;
@@ -18,10 +18,10 @@
     caso: '07. Caso integrador y gobierno'
   };
   const guia = seccion => ({ label: 'Guía de repaso y apoyo, Clase 05: ' + seccion });
-  const libro = pags => ({ label: 'Libro institucional, ' + pags });
+  const libro = pags => ({ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, ' + pags });
   const act = pags => ({ label: 'Actividad 2.1, ' + pags });
   const ruta = pags => ({ label: 'Ruta de aprendizaje general, ' + pags });
-  const DID = { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro institucional)' };
+  const DID = { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro «Adquisición, gestión y gobernanza de datos»)' };
   const CHANDOLA = { label: 'Chandola, V., Banerjee, A. y Kumar, V. (2009). Anomaly detection: A survey. ACM Computing Surveys, 41(3), 15 (profundización: literatura externa)' };
   const LIU = { label: 'Liu, F. T., Ting, K. M. y Zhou, Z.-H. (2008). Isolation forest. Eighth IEEE International Conference on Data Mining, 413–422 (profundización: literatura externa)' };
   const GAMA = { label: 'Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M. y Bouchachia, A. (2014). A survey on concept drift adaptation. ACM Computing Surveys, 46(4), 44 (profundización: literatura externa)' };
@@ -48,7 +48,7 @@
       id: 'web-scraping', name: 'Extracción de datos web (Web Scraping)', english: 'Web scraping', aliases: ['web scraping', 'scraping', 'raspado web', 'extracción web', 'extraer datos de páginas'],
       category: 'Adquisición avanzada', topic: 'avanzadas',
       definition: 'Extracción automatizada de información de páginas web mediante herramientas o scripts, para reunir datos públicos de portales, medios o instituciones.',
-      explanation: 'El libro institucional (p. 72) la presenta como una técnica avanzada de adquisición y, en su recuadro «¿Sabías qué?» (p. 76), advierte retos que deben preverse desde el diseño: la estructura HTML cambia y rompe los scripts, hay varias tablas o elementos parecidos que dificultan ubicar la fuente correcta, parte del contenido se carga con JavaScript y no está en el HTML inicial, y los datos llegan incompletos o con formatos distintos, de modo que exigen limpieza y validación posterior. También señala los aspectos éticos y legales: no todos los sitios permiten la extracción automatizada, y el analista debe revisar las políticas de uso, respetar las licencias y evitar sobrecargar los servidores. En gobernanza, lo capturado por scraping es una fuente sin contrato de datos: conviene registrar la URL, la fecha de captura y la versión del script.',
+      explanation: 'El libro «Adquisición, gestión y gobernanza de datos» (p. 72) la presenta como una técnica avanzada de adquisición y, en su recuadro «¿Sabías qué?» (p. 76), advierte retos que deben preverse desde el diseño: la estructura HTML cambia y rompe los scripts, hay varias tablas o elementos parecidos que dificultan ubicar la fuente correcta, parte del contenido se carga con JavaScript y no está en el HTML inicial, y los datos llegan incompletos o con formatos distintos, de modo que exigen limpieza y validación posterior. También señala los aspectos éticos y legales: no todos los sitios permiten la extracción automatizada, y el analista debe revisar las políticas de uso, respetar las licencias y evitar sobrecargar los servidores. En gobernanza, lo capturado por scraping es una fuente sin contrato de datos: conviene registrar la URL, la fecha de captura y la versión del script.',
       example: 'El operador ficticio compara tarifas públicas de dos competidores ficticios. Un día el portal renombra una clase HTML y el script devuelve 0 filas sin avisar. Un control mínimo cuenta las filas esperadas, registra URL y fecha de cada captura y envía a cuarentena la corrida que no cumple el esquema.',
       related: ['adquisicion', 'fuente-datos', 'validacion-esquema', 'trazabilidad', 'proteccion-datos-personales', 'automatizacion-adquisicion'],
       slides: ['adquisicion-avanzada'], guideSection: G.adq,
@@ -102,7 +102,7 @@
       example: 'Un archivo de facturación del operador ficticio llega a la capa cruda tal cual; la capa procesada guarda la versión con valores homogeneizados y el registro de lo que se rechazó; la capa lista para análisis solo contiene las filas que pasaron las reglas de calidad. Si hay una disputa, se vuelve al archivo crudo.',
       related: ['data-lake', 'data-lakehouse', 'data-warehouse', 'registro-transformaciones', 'quality-gate', 'linaje', 'evidencia'],
       slides: ['gestion-avanzada'], guideSection: G.adq,
-      references: [guia(G.adq), libro('p. 80, Tabla 8 (p. 81) y ejemplo c (capas lógicas), p. 83'), { label: 'Los nombres bronce, plata y oro son profundización: terminología de la industria, no del libro institucional' }]
+      references: [guia(G.adq), libro('p. 80, Tabla 8 (p. 81) y ejemplo c (capas lógicas), p. 83'), { label: 'Los nombres bronce, plata y oro son profundización: terminología de la industria, no del libro «Adquisición, gestión y gobernanza de datos»' }]
     },
     {
       id: 'automatizacion-adquisicion', name: 'Automatización de la adquisición', english: 'Acquisition automation', aliases: ['adquisición automatizada', 'pipeline de adquisición', 'captura automática', 'programar la extracción'],
@@ -118,11 +118,11 @@
       id: 'captura-cambios-cdc', name: 'Captura de cambios de datos (CDC)', english: 'Change data capture (CDC)', aliases: ['CDC', 'change data capture', 'replicación incremental', 'captura de cambios'],
       category: 'Adquisición avanzada', topic: 'avanzadas',
       definition: 'Técnica que detecta y propaga solo las inserciones, actualizaciones y borrados ocurridos en una fuente, en lugar de copiarla completa en cada ejecución.',
-      explanation: 'Es profundización: el libro institucional no la desarrolla. Se menciona porque conecta la extracción incremental (Clase 01) con la adquisición continua: en vez de comparar tablas enteras, se leen los cambios del registro de transacciones o de marcas de modificación. Plantea retos propios de gobernanza: el orden de los cambios, los borrados, las correcciones tardías y la necesidad de poder reconstruir el estado de la fuente en una fecha. No se simula en la clase.',
+      explanation: 'Es profundización: el libro «Adquisición, gestión y gobernanza de datos» no la desarrolla. Se menciona porque conecta la extracción incremental (Clase 01) con la adquisición continua: en vez de comparar tablas enteras, se leen los cambios del registro de transacciones o de marcas de modificación. Plantea retos propios de gobernanza: el orden de los cambios, los borrados, las correcciones tardías y la necesidad de poder reconstruir el estado de la fuente en una fecha. No se simula en la clase.',
       example: 'En lugar de copiar cada noche los 10 000 clientes del CRM ficticio, el operador solo lleva a su zona procesada los 37 que cambiaron durante el día. Si el CRM corrige un plan con efecto retroactivo, el cambio llega como un evento nuevo y la versión anterior se conserva.',
       related: ['extraccion-incremental', 'etl', 'versionado-datos', 'idempotencia', 'streaming', 'evento-tardio'],
       slides: ['adquisicion-avanzada'], guideSection: G.adq,
-      references: [guia(G.adq), { label: 'Profundización: técnica de integración de datos de uso en la industria; el libro institucional no la trata (no se cita fuente adicional)' }]
+      references: [guia(G.adq), { label: 'Profundización: técnica de integración de datos de uso en la industria; el libro «Adquisición, gestión y gobernanza de datos» no la trata (no se cita fuente adicional)' }]
     },
     {
       id: 'versionado-datos', name: 'Versionado de datos', english: 'Data versioning', aliases: ['versiones de un conjunto de datos', 'versión del lote', 'huella del lote', 'snapshot de datos', 'control de versiones de datos'],
