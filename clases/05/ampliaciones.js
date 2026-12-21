@@ -2,7 +2,7 @@
    Generador: scripts/c05/ampliaciones/build.mjs. Todas las cifras de experimentos, anomalías, monitoreo, cadena de hashes y adquisición se insertan desde
    tests/fixtures/c05/expected.json (referencia independiente), dataset.json y experimentos.json; ninguna se escribe a mano. El código se ejecutó sobre esos archivos
    (Python 3.13, pandas 2.3, scikit-learn 1.8) y las salidas de cada bloque son las reales. Los resultados de scikit-learn y de Isolation Forest que muestran las
-   simulaciones están precalculados. Rotulado: «Libro institucional, p. N» solo con páginas del plan; «Elaboración didáctica» y «Profundización» para lo demás. */
+   simulaciones están precalculados. Rotulado: «“Adquisición, gestión y gobernanza de datos”, p. N» solo con páginas del plan; «Elaboración didáctica» y «Profundización» para lo demás. */
 AcademicRegistry.define('05', { expansions: {
   /* ---- 1 */
   'introduccion': {
@@ -12,7 +12,7 @@ AcademicRegistry.define('05', { expansions: {
     guide: { section: '01. Conexión con las clases anteriores' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'Las cuatro clases anteriores respondieron preguntas sucesivas: de dónde vienen los datos y cómo se exploran (Clase 01), cómo se transforman y quién responde por ellos (Clase 02), qué tan buenos son para su propósito (Clase 03) y cómo se reúnen y se usan para modelar (Clase 04). La Clase 05 plantea la pregunta que sigue: **¿cómo se gobierna un dato que ya no solo se consulta, sino que alimenta decisiones automáticas?** La fuente institucional abre esa pregunta con las técnicas avanzadas de adquisición y gestión y con las tendencias emergentes en gobernanza, en particular la inteligencia artificial y Blockchain (Libro institucional, pp. 71–85).' },
+        { type: 'p', text: 'Las cuatro clases anteriores respondieron preguntas sucesivas: de dónde vienen los datos y cómo se exploran (Clase 01), cómo se transforman y quién responde por ellos (Clase 02), qué tan buenos son para su propósito (Clase 03) y cómo se reúnen y se usan para modelar (Clase 04). La Clase 05 plantea la pregunta que sigue: **¿cómo se gobierna un dato que ya no solo se consulta, sino que alimenta decisiones automáticas?** La fuente institucional abre esa pregunta con las técnicas avanzadas de adquisición y gestión y con las tendencias emergentes en gobernanza, en particular la inteligencia artificial y Blockchain («Adquisición, gestión y gobernanza de datos», pp. 71–85).' },
         { type: 'table', caption: 'Recorrido de la sesión (90 minutos en los contadores)', headers: ['Tema', 'Minutos', 'Qué se trabaja'], rows: [
             ['Conexión con las clases 01 a 04', '4', 'Del dato integrado al dato gobernado'],
             ['Adquisición y gestión avanzada', '8', 'Scraping, API y streaming; Big Data, nube y Data Lake por capas'],
@@ -45,16 +45,16 @@ AcademicRegistry.define('05', { expansions: {
           ] }
       ],
       aplicacion: [
-        { type: 'p', text: 'Antes de la sesión conviene ubicar tres fechas del calendario del curso: la clase se dicta el 18 de enero de 2027, la Actividad 2.1 se entrega el 19 de enero de 2027 y pondera el 50 %, y el cuestionario final se abre del 20 al 22 de enero de 2027 y pondera el 10 %. Las fechas proceden del calendario del curso, no de los documentos institucionales; confirma la vigente en el aula (Libro institucional, Ruta de aprendizaje general, pp. 8–11).' },
+        { type: 'p', text: 'Antes de la sesión conviene ubicar tres fechas del calendario del curso: la clase se dicta el 18 de enero de 2027, la Actividad 2.1 se entrega el 19 de enero de 2027 y pondera el 50 %, y el cuestionario final se abre del 20 al 22 de enero de 2027 y pondera el 10 %. Las fechas proceden del calendario del curso, no de los documentos institucionales; confirma la vigente en el aula («Adquisición, gestión y gobernanza de datos», Ruta de aprendizaje general, pp. 8–11).' },
         { type: 'callout', tone: 'warning', title: 'Uso transparente de la inteligencia artificial en tus trabajos', text: 'La Ruta de aprendizaje general (p. 11) exige indicar de forma transparente el grado de uso de herramientas de inteligencia artificial y cuáles se emplearon, y establece que su uso debe ser complementario y no reemplazar el análisis propio del autor. Esta clase habla de IA como objeto de estudio; esa política rige cómo la usas en tus entregas.' },
         { type: 'callout', tone: 'info', title: 'Lo que la clase no hace', text: 'No resuelve la Actividad 2.1, no reproduce preguntas del cuestionario oficial y no redacta una intervención modelo para el foro de la Acción Formativa 2. Orienta con preguntas y con mapas conceptuales.' }
       ],
       repaso: [
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 71–90 (2.6 Temas avanzados en la adquisición, gestión y gobernanza de datos)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 71–90 (2.6 Temas avanzados en la adquisición, gestión y gobernanza de datos)' },
             { label: 'Ruta de aprendizaje general, pp. 8–11 (ponderaciones, rúbrica y política de uso transparente de IA)' },
             { label: 'Calendario del curso (curso.js): entrega 19 de enero de 2027; cuestionario final 20 a 22 de enero de 2027' },
-            { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro institucional)' }
+            { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro «Adquisición, gestión y gobernanza de datos»)' }
           ] }
       ]
     }
@@ -77,7 +77,7 @@ AcademicRegistry.define('05', { expansions: {
             ['04 · Integración y arquitectura', 'Joins, arquitecturas, modelado, clasificación y clustering', '¿Cómo se vigila un modelo que ya está en uso?'],
             ['05 · Gobernanza avanzada e IA', 'Calidad para ML, anomalías, hashes, monitoreo, auditoría y caso integrador', 'Se resuelve con controles, responsables y evidencia']
           ] },
-        { type: 'p', text: 'La fuente institucional respalda la conexión: una calidad deficiente produce sesgos en los modelos de aprendizaje automático (Libro institucional, p. 55), la incompletitud introduce ruido y errores en los modelos predictivos (Libro institucional, p. 57) y una mala agregación sesga las conclusiones (Libro institucional, p. 65). La cadena de causa y efecto medida con datos propios de la clase es **Elaboración didáctica**.' },
+        { type: 'p', text: 'La fuente institucional respalda la conexión: una calidad deficiente produce sesgos en los modelos de aprendizaje automático («Adquisición, gestión y gobernanza de datos», p. 55), la incompletitud introduce ruido y errores en los modelos predictivos («Adquisición, gestión y gobernanza de datos», p. 57) y una mala agregación sesga las conclusiones («Adquisición, gestión y gobernanza de datos», p. 65). La cadena de causa y efecto medida con datos propios de la clase es **Elaboración didáctica**.' },
         { type: 'h', text: 'El modelo de referencia de la clase' },
         { type: 'p', text: 'Los experimentos usan una regresión logística entrenada con 600 clientes sintéticos del operador y evaluada con otros 400. Es un modelo modesto a propósito: con el umbral 0,5 obtiene accuracy 71,5 %, precision 0,60, recall 0,33 y F1 0,42. Detecta 42 de los 128 clientes de prueba que abandonan. No es un buen modelo; es una línea base contra la cual medir el daño que causan los defectos de datos.' },
         { type: 'callout', tone: 'warning', title: 'Dos sentidos de «exactitud»', text: 'La accuracy de un clasificador (aciertos sobre el total de predicciones) no es la dimensión de calidad «exactitud» de la Clase 03 (cercanía de un dato a la realidad). Un modelo puede tener accuracy alta con datos inexactos y viceversa; la clase mantiene separados los dos términos.' }
@@ -95,7 +95,7 @@ AcademicRegistry.define('05', { expansions: {
         { type: 'question', prompt: '¿Por qué una métrica de prueba aceptable no basta para decir que un modelo está bien gobernado?', answer: 'Porque la métrica solo describe la concordancia con las etiquetas de ese conjunto. No dice si los datos eran confiables, si seguirán siéndolo, quién autorizó el uso ni si hay evidencia verificable de lo que se hizo. Esas preguntas se contestan con calidad, monitoreo, responsables y registros.' },
         { type: 'question', prompt: '¿En qué se diferencian la accuracy de un clasificador y la exactitud como dimensión de calidad?', answer: 'La accuracy de clasificación es la proporción de predicciones correctas de un modelo. La exactitud de la Clase 03 mide qué tan cerca está un dato del valor real que representa. Son magnitudes distintas aunque compartan el nombre.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 55, 57 y 65 (calidad deficiente, incompletitud y agregación como causas de sesgos y ruido en modelos)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 55, 57 y 65 (calidad deficiente, incompletitud y agregación como causas de sesgos y ruido en modelos)' },
             { label: 'Elaboración didáctica: modelo de referencia E0 de la Clase 05 (tests/fixtures/c05/expected.json)' },
             { label: 'Clases 01 a 04 del curso (ampliaciones y guías de repaso y apoyo)' }
           ] }
@@ -112,7 +112,7 @@ AcademicRegistry.define('05', { expansions: {
     sections: {
       fundamentos: [
         { type: 'h', text: 'Tres técnicas complementarias' },
-        { type: 'p', text: 'El libro presenta tres métodos modernos de adquisición que se complementan: la extracción de datos web (web scraping), la integración de API y la transmisión de datos (streaming) (Libro institucional, pp. 71–73, Figura 16 y Tabla 7). El scraping extrae información de páginas web con scripts; las API dan acceso directo y estructurado entre aplicaciones mediante protocolos como REST o GraphQL; el streaming procesa flujos continuos, como los del Internet de las Cosas o la banca digital. Los tres ejemplos del libro usan fuentes públicas y métodos controlados (pp. 74–79).' },
+        { type: 'p', text: 'El libro presenta tres métodos modernos de adquisición que se complementan: la extracción de datos web (web scraping), la integración de API y la transmisión de datos (streaming) («Adquisición, gestión y gobernanza de datos», pp. 71–73, Figura 16 y Tabla 7). El scraping extrae información de páginas web con scripts; las API dan acceso directo y estructurado entre aplicaciones mediante protocolos como REST o GraphQL; el streaming procesa flujos continuos, como los del Internet de las Cosas o la banca digital. Los tres ejemplos del libro usan fuentes públicas y métodos controlados (pp. 74–79).' },
         { type: 'table', caption: 'Qué entrega cada técnica y qué debe controlar la gobernanza', headers: ['Técnica', 'Qué entrega', 'Riesgo principal', 'Control de gobernanza'], rows: [
             ['Web scraping', 'Tablas y textos de páginas públicas', 'Cambios en el HTML, contenido dinámico, datos incompletos, límites éticos y legales (Libro, p. 76)', 'Revisar condiciones de uso, validar tras la extracción, registrar fecha y fuente'],
             ['Integración de API', 'Datos estructurados (por ejemplo JSON) con acceso controlado', 'Dependencia del proveedor, límites de uso, cambios de versión', 'Registrar versión y fecha de consulta; validar esquema'],
@@ -181,10 +181,10 @@ hash_lote por ventana coincide con la referencia independiente: True` },
         { type: 'question', prompt: 'En la simulación, ¿por qué los duplicados y los inválidos son iguales en lote y en flujo?', answer: 'Porque su regla no depende del momento de cierre: un valor fuera de rango o nulo es inválido siempre y un id ya visto es un duplicado siempre. Solo los eventos tardíos dependen de cuándo se cierra la ventana.' },
         { type: 'question', prompt: '¿Qué prueba y qué no prueba un hash de lote?', answer: 'Prueba que la lista de ids aceptados es la misma que se registró (integridad respecto de un valor previo). No prueba que los valores de las lecturas sean correctos ni que no falten lecturas que nunca llegaron.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 71–79 (2.6.1 Técnicas avanzadas de adquisición: scraping, API y streaming; Tabla 7; ejemplos a–c; retos del scraping, p. 76)' },
-            { label: 'Libro institucional, glosario, pp. 92–95 (ETL)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 71–79 (2.6.1 Técnicas avanzadas de adquisición: scraping, API y streaming; Tabla 7; ejemplos a–c; retos del scraping, p. 76)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, glosario, pp. 92–95 (ETL)' },
             { label: 'Profundización: captura de cambios (CDC), ELT, Kafka y Flink; el libro solo menciona Kafka y Flink (pp. 78 y 85)' },
-            { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro institucional)' }
+            { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro «Adquisición, gestión y gobernanza de datos»)' }
           ] }
       ]
     }
@@ -199,9 +199,9 @@ hash_lote por ventana coincide con la referencia independiente: True` },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Volumen, variedad y velocidad' },
-        { type: 'p', text: 'La gestión contemporánea de datos enfrenta tres desafíos centrales: volumen, variedad y velocidad, que son los principios del Big Data (Libro institucional, p. 79). Big Data designa cantidades de información estructurada, semiestructurada y no estructurada cuya gestión excede a los sistemas clásicos; el libro nombra Hadoop, Spark y Flink como pilares de su ecosistema. La computación en la nube ofrece almacenamiento, procesamiento y software como servicio sobre una infraestructura flexible y escalable (pp. 79–80). El Data Lake almacena grandes cantidades de datos en su formato original, sin una estructura inicial, y se apoya en flexibilidad, trazabilidad y reutilización (p. 80 y Tabla 8, p. 81).' },
+        { type: 'p', text: 'La gestión contemporánea de datos enfrenta tres desafíos centrales: volumen, variedad y velocidad, que son los principios del Big Data («Adquisición, gestión y gobernanza de datos», p. 79). Big Data designa cantidades de información estructurada, semiestructurada y no estructurada cuya gestión excede a los sistemas clásicos; el libro nombra Hadoop, Spark y Flink como pilares de su ecosistema. La computación en la nube ofrece almacenamiento, procesamiento y software como servicio sobre una infraestructura flexible y escalable (pp. 79–80). El Data Lake almacena grandes cantidades de datos en su formato original, sin una estructura inicial, y se apoya en flexibilidad, trazabilidad y reutilización (p. 80 y Tabla 8, p. 81).' },
         { type: 'h', text: 'Capas lógicas en un Data Lake' },
-        { type: 'p', text: 'El ejemplo c del libro propone un Data Lake como repositorio central donde se definen capas lógicas que separan los **datos crudos**, los **datos procesados** y los **datos listos para ser analizados** (Libro institucional, ejemplo c, p. 83). La Tabla 8 describe las tres técnicas de gestión, pero no menciona las capas; estas aparecen en el texto del ejemplo. Los nombres bronce, plata y oro con que la industria denomina esas capas son **Profundización**, no vocabulario del libro.' },
+        { type: 'p', text: 'El ejemplo c del libro propone un Data Lake como repositorio central donde se definen capas lógicas que separan los **datos crudos**, los **datos procesados** y los **datos listos para ser analizados** («Adquisición, gestión y gobernanza de datos», ejemplo c, p. 83). La Tabla 8 describe las tres técnicas de gestión, pero no menciona las capas; estas aparecen en el texto del ejemplo. Los nombres bronce, plata y oro con que la industria denomina esas capas son **Profundización**, no vocabulario del libro.' },
         { type: 'table', caption: 'Capas lógicas y controles que pide cada una', headers: ['Capa', 'Qué contiene', 'Quién escribe', 'Controles de gobernanza'], rows: [
             ['Cruda', 'Datos tal como llegaron, en formato original', 'Solo el proceso de captura', 'Inmutable en la práctica, acceso restringido, registro de fuente y fecha, hash o versión'],
             ['Procesada', 'Datos validados, deduplicados y con tipos y unidades revisados', 'Procesos de transformación documentados', 'Reglas de calidad versionadas, cuarentena de inválidos, linaje hacia la capa cruda'],
@@ -240,17 +240,17 @@ las 4 lecturas descartadas siguen en la capa cruda: se puede reprocesar con otra
             '**El versionado de datos** (por ejemplo, un hash del lote o un identificador de versión por capa) permite decir con qué versión se calculó un indicador. Es una **Profundización** de la clase; el libro enfatiza la trazabilidad como principio.'
           ] },
         { type: 'p', text: 'En entornos multicloud, como el de la situación de la Acción Formativa 2, los mismos datos pueden vivir en varios proveedores. Los riesgos que la acción formativa nombra (calidad, duplicidad, seguridad y trazabilidad) se atienden con los controles de la tabla: registro de dónde reside cada capa, quién puede leerla y cómo se detectan copias divergentes.' },
-        { type: 'callout', tone: 'info', title: 'Casos del libro', text: 'El caso 2 (Data Lake híbrido en el sector salud, etapas I a VII, Libro institucional, p. 88) y el caso 1 (monitoreo de precios, etapas I a VIII, pp. 86–87) integran lagos, nube y procesamiento distribuido. El libro los presenta como ejemplos de alcance, sin cifras comparables con las de la simulación.' }
+        { type: 'callout', tone: 'info', title: 'Casos del libro', text: 'El caso 2 (Data Lake híbrido en el sector salud, etapas I a VII, «Adquisición, gestión y gobernanza de datos», p. 88) y el caso 1 (monitoreo de precios, etapas I a VIII, pp. 86–87) integran lagos, nube y procesamiento distribuido. El libro los presenta como ejemplos de alcance, sin cifras comparables con las de la simulación.' }
       ],
       repaso: [
         { type: 'question', prompt: '¿Qué capas lógicas menciona el libro para un Data Lake y en qué parte del texto aparecen?', answer: 'Datos crudos, datos procesados y datos listos para ser analizados, en el ejemplo c de la p. 83. La Tabla 8 (p. 81) describe Big Data, computación en la nube y Data Lake, pero no las capas. Bronce, plata y oro son nombres de la industria, es decir profundización.' },
         { type: 'question', prompt: '¿Por qué se conserva la capa cruda sin modificar?', answer: 'Porque permite reprocesar los datos con otras reglas y reconstruir cualquier cifra posterior. Si se modificara, se perdería la evidencia de lo que llegó y el linaje de las capas siguientes.' },
         { type: 'question', prompt: '¿Por qué «almacenar en su formato original» no significa «sin gobernanza»?', answer: 'Porque la flexibilidad del lago depende de metadatos, linaje, responsables y control de acceso. Sin ellos no se puede saber qué hay, quién es responsable ni si el dato es confiable.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 79–83 (2.6.2 Técnicas avanzadas de gestión; Tabla 8, p. 81; ejemplos a–c, pp. 82–83; capas lógicas en el ejemplo c, p. 83)' },
-            { label: 'Libro institucional, casos de estudio 1 y 2, pp. 85–88' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 79–83 (2.6.2 Técnicas avanzadas de gestión; Tabla 8, p. 81; ejemplos a–c, pp. 82–83; capas lógicas en el ejemplo c, p. 83)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, casos de estudio 1 y 2, pp. 85–88' },
             { label: 'Profundización: nombres bronce, plata y oro; versionado de datos' },
-            { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro institucional)' }
+            { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro «Adquisición, gestión y gobernanza de datos»)' }
           ] }
       ]
     }
@@ -366,7 +366,7 @@ umbral   VP   FP   FN   VN precision  recall     F1
         { type: 'references', items: [
             { label: 'Elaboración didáctica: experimentos E0 a E6r (tests/fixtures/c05/expected.json y experimentos.json)' },
             { label: 'Profundización: documentación de scikit-learn (regresión logística y métricas de clasificación)' },
-            { label: 'Libro institucional, pp. 55 y 57 (calidad deficiente y ruido en modelos)' }
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 55 y 57 (calidad deficiente y ruido en modelos)' }
           ] }
       ]
     }
@@ -381,7 +381,7 @@ umbral   VP   FP   FN   VN precision  recall     F1
     sections: {
       fundamentos: [
         { type: 'h', text: 'Seis defectos y lo que cada uno daña' },
-        { type: 'p', text: 'La calidad de los datos de entrenamiento condiciona lo que un modelo puede aprender. El libro lo anticipa al señalar que una mala calidad produce sesgos en los modelos de aprendizaje automático (Libro institucional, p. 55), que la incompletitud introduce ruido y errores en los modelos predictivos (p. 57) y que una mala agregación sesga las conclusiones (p. 65). La literatura externa profundiza dos de estos problemas, el aprendizaje con etiquetas ruidosas (Northcutt, Jiang y Chuang, 2021) y las «cascadas de datos» en sistemas de alto riesgo (Sambasivan et al., 2021): es **Profundización**.' },
+        { type: 'p', text: 'La calidad de los datos de entrenamiento condiciona lo que un modelo puede aprender. El libro lo anticipa al señalar que una mala calidad produce sesgos en los modelos de aprendizaje automático («Adquisición, gestión y gobernanza de datos», p. 55), que la incompletitud introduce ruido y errores en los modelos predictivos (p. 57) y que una mala agregación sesga las conclusiones (p. 65). La literatura externa profundiza dos de estos problemas, el aprendizaje con etiquetas ruidosas (Northcutt, Jiang y Chuang, 2021) y las «cascadas de datos» en sistemas de alto riesgo (Sambasivan et al., 2021): es **Profundización**.' },
         { type: 'table', caption: 'Cada problema, cómo se construyó en el laboratorio y qué se observó', headers: ['Problema', 'Qué es', 'Cómo se construyó', 'Qué se observó'], rows: [
             ['Faltantes no aleatorios (E1)', 'Los valores ausentes dependen de la respuesta, no del azar', '108 valores de tickets en nulo, más frecuentes entre quienes abandonan', 'Sin efecto observable (5 cambios de 400)'],
             ['Ruido de medición (E2)', 'Error aleatorio al medir una variable', 'Ruido en pagos tardíos de 339 filas (entrenamiento y prueba)', 'Cambios equilibrados (14 / 14); sin efecto neto en accuracy'],
@@ -444,7 +444,7 @@ E6 meses_antiguedad en días para 246 filas de crm_b (ej. M0005: 39 meses -> 117
         { type: 'question', prompt: 'En E5 se entrena solo con clientes sin pagos tardíos. ¿Qué tipo de problema es y qué efecto se observó?', answer: 'Es un sesgo de selección: la muestra no representa a toda la población. La variable pagos tardíos queda constante y el modelo ya no puede usarla. La accuracy casi no cambia, pero el recall y el AUC bajan, con muchos cambios que se compensan; además hay menos filas, así que no se puede separar del todo el efecto del sesgo y el de tener menos datos.' },
         { type: 'question', prompt: 'E4 duplicó clientes y no mostró un efecto distinguible. ¿Significa que los duplicados son irrelevantes?', answer: 'No. Significa que, con este modelo y esta muestra, la diferencia no supera el ruido. Los duplicados siguen siendo un defecto de unicidad y pueden inflar métricas si caen en entrenamiento y prueba a la vez. La regla es no afirmar un efecto que los datos no muestran, y tampoco concluir que no existe.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 55, 57 y 65 (calidad, incompletitud y agregación en modelos)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 55, 57 y 65 (calidad, incompletitud y agregación en modelos)' },
             { label: 'Profundización: Northcutt, C., Jiang, L. y Chuang, I. (2021). Confident learning: Estimating uncertainty in dataset labels. Journal of Artificial Intelligence Research, 70, 1373–1411' },
             { label: 'Profundización: Sambasivan, N. et al. (2021). «Everyone wants to do the model work, not the data work»: Data cascades in high-stakes AI. CHI \'21' },
             { label: 'Profundización: Mehrabi, N. et al. (2021). A survey on bias and fairness in machine learning. ACM Computing Surveys, 54(6), 115' },
@@ -496,7 +496,7 @@ E6 meses_antiguedad en días para 246 filas de crm_b (ej. M0005: 39 meses -> 117
         { type: 'references', items: [
             { label: 'Elaboración didáctica: escenarios de inferencia I1 a I3 (tests/fixtures/c05/expected.json)' },
             { label: 'Clase 03 del curso: reglas de calidad, umbrales y quality gates' },
-            { label: 'Libro institucional, pp. 55 y 57 (efecto de la calidad en modelos)' }
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 55 y 57 (efecto de la calidad en modelos)' }
           ] }
       ]
     }
@@ -511,7 +511,7 @@ E6 meses_antiguedad en días para 246 filas de crm_b (ej. M0005: 39 meses -> 117
     sections: {
       fundamentos: [
         { type: 'h', text: 'El lote de eventos y lo que se conoce de él' },
-        { type: 'p', text: 'La detección de anomalías es una técnica de minería de datos (Libro institucional, pp. 34–35) que el libro asocia con la IA para identificar errores y patrones inusuales a medida que surgen (p. 83). La clase la estudia con un lote sintético de 260 eventos de facturación (valor en miles de COP y consumo en GB). El lote tiene tres grupos con referencia conocida: 240 eventos normales, 10 **errores confirmados** (valor negativo, valor ×1000, consumo imposible y cobro sin consumo) y 10 **anomalías legítimas** (clientes empresariales grandes y picos de una promoción documentada). La referencia conocida es **Elaboración didáctica**; en una organización real, saber cuáles son errores es justamente lo que falta.' },
+        { type: 'p', text: 'La detección de anomalías es una técnica de minería de datos («Adquisición, gestión y gobernanza de datos», pp. 34–35) que el libro asocia con la IA para identificar errores y patrones inusuales a medida que surgen (p. 83). La clase la estudia con un lote sintético de 260 eventos de facturación (valor en miles de COP y consumo en GB). El lote tiene tres grupos con referencia conocida: 240 eventos normales, 10 **errores confirmados** (valor negativo, valor ×1000, consumo imposible y cobro sin consumo) y 10 **anomalías legítimas** (clientes empresariales grandes y picos de una promoción documentada). La referencia conocida es **Elaboración didáctica**; en una organización real, saber cuáles son errores es justamente lo que falta.' },
         { type: 'table', caption: 'Los cuatro métodos y su idea', headers: ['Método', 'Idea', 'Supuesto o parámetro', 'Qué se le escapa'], rows: [
             ['Reglas deterministas', 'Reglas de dominio fijas: valor menor que 0, consumo mayor que 1000 GB, cobro alto con consumo 0', 'Se conocen de antemano los defectos', 'Todo defecto sin regla: los eventos con valor ×1000 no tienen regla'],
             ['z-score', 'Alerta si un valor se aleja más de k desviaciones de la media del lote', 'Distribución aproximadamente simétrica; k = 2, 2,5 o 3', 'Con un lote contaminado la media y la desviación se desplazan y los extremos se enmascaran'],
@@ -603,7 +603,7 @@ for c, rs in [(0.02, 0), (0.05, 0), (0.08, 0), (0.08, 1), (0.08, 2)]:
         { type: 'question', prompt: '¿Qué efecto tiene aumentar `contamination` en Isolation Forest?', answer: 'Aumenta el número de eventos señalados, porque c fija cuántas observaciones se declaran anómalas. Con c = 0,08 se señalan 21 eventos, entre ellos 10 legítimas y 3 normales. Es una decisión del operador según cuántas alertas puede revisar.' },
         { type: 'question', prompt: '¿Por qué las reglas deterministas no capturan los errores de unidad ×1000?', answer: 'Porque no existe una regla que los describa: el valor es alto pero no viola un rango declarado. Las reglas solo detectan lo que alguien previó. Un método estadístico o un modelo puede señalar lo imprevisto, a costa de más alertas por revisar.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 34–35 (detección de anomalías como técnica de minería de datos) y p. 83 (IA para detectar inconsistencias)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 34–35 (detección de anomalías como técnica de minería de datos) y p. 83 (IA para detectar inconsistencias)' },
             { label: 'Profundización: Chandola, V., Banerjee, A. y Kumar, V. (2009). Anomaly detection: A survey. ACM Computing Surveys, 41(3), 15' },
             { label: 'Profundización: Liu, F. T., Ting, K. M. y Zhou, Z.-H. (2008). Isolation forest. Eighth IEEE International Conference on Data Mining, 413–422' },
             { label: 'Elaboración didáctica: lote de eventos y métricas de detección (tests/fixtures/c05/expected.json). Isolation Forest: resultados precalculados' }
@@ -621,7 +621,7 @@ for c, rs in [(0.02, 0), (0.05, 0), (0.08, 0), (0.08, 1), (0.08, 2)]:
     sections: {
       fundamentos: [
         { type: 'h', text: 'Dos conceptos que no son sinónimos' },
-        { type: 'p', text: 'Una **anomalía** es una observación que se aparta de lo esperado según algún criterio: una regla, una distribución o un modelo. Un **error confirmado** es una anomalía que, tras verificarla contra la fuente o con el responsable del dato, resulta ser un defecto: un valor mal registrado, una unidad equivocada, un dato imposible. La diferencia no está en el valor sino en la verificación. Esta distinción es **Elaboración didáctica**; el libro ubica la caracterización de anomalías entre las tareas de gobernanza (Libro institucional, p. 44) y la detección automática de errores entre las capacidades de la IA (p. 83).' },
+        { type: 'p', text: 'Una **anomalía** es una observación que se aparta de lo esperado según algún criterio: una regla, una distribución o un modelo. Un **error confirmado** es una anomalía que, tras verificarla contra la fuente o con el responsable del dato, resulta ser un defecto: un valor mal registrado, una unidad equivocada, un dato imposible. La diferencia no está en el valor sino en la verificación. Esta distinción es **Elaboración didáctica**; el libro ubica la caracterización de anomalías entre las tareas de gobernanza («Adquisición, gestión y gobernanza de datos», p. 44) y la detección automática de errores entre las capacidades de la IA (p. 83).' },
         { type: 'table', caption: 'Tipos de evento del lote y qué acción es adecuada', headers: ['Tipo de evento', 'Ejemplo del lote', '¿Anomalía?', '¿Error?', 'Acción adecuada'], rows: [
             ['Normal', 'Valor y consumo proporcionales', 'No', 'No', 'Ninguna'],
             ['Error: valor negativo', 'Factura con valor menor que 0', 'Sí', 'Sí, tras verificar', 'Cuarentena, corregir en origen y registrar'],
@@ -648,7 +648,7 @@ for c, rs in [(0.02, 0), (0.05, 0), (0.08, 0), (0.08, 1), (0.08, 2)]:
         { type: 'question', prompt: '¿Por qué una alerta no debe corregirse automáticamente?', answer: 'Porque puede ser una anomalía legítima. Corregirla destruye un dato válido y sesga los análisis. La alerta abre una revisión con responsable; solo después de verificar se decide corregir, conservar con excepción o investigar, y la decisión se registra.' },
         { type: 'question', prompt: '¿Qué es un falso positivo y qué es un falso negativo en la detección de anomalías?', answer: 'Falso positivo: una alerta sobre un evento que no es un defecto (consume revisión y, si se corrige solo, destruye datos). Falso negativo: un defecto que no genera alerta y pasa a los análisis. En este contexto, señalar una anomalía legítima también obliga a distinguirla de un error en la revisión.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, p. 44 (caracterización de anomalías y auditoría de datos) y p. 83 (detección de errores con IA)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 44 (caracterización de anomalías y auditoría de datos) y p. 83 (detección de errores con IA)' },
             { label: 'Elaboración didáctica: distinción entre anomalía y error confirmado; flujo de revisión y supervisión humana' },
             { label: 'Clase 03 del curso: cuarentena, remediación e incidencias de calidad' }
           ] }
@@ -665,7 +665,7 @@ for c, rs in [(0.02, 0), (0.05, 0), (0.08, 0), (0.08, 1), (0.08, 2)]:
     sections: {
       fundamentos: [
         { type: 'h', text: 'Reglas que ejecutan y modelos que aprenden' },
-        { type: 'p', text: 'La **automatización determinista** ejecuta reglas escritas por personas: una consulta que valida un rango, un quality gate que rechaza un lote, una conversión de unidades. Para la misma entrada produce siempre la misma salida y se puede auditar leyendo la regla. La **inteligencia artificial** que se estudia aquí, en cambio, usa modelos que aprenden de datos (por ejemplo, Isolation Forest o un clasificador de incidencias): su salida depende de los datos de entrenamiento y puede cambiar si cambian. El libro presenta la IA como una tendencia que automatiza la validación, la clasificación y la detección de inconsistencias (Libro institucional, p. 83; Tabla 9, p. 85) y, en el caso 3, como una pieza que automatiza la validación de la información (pp. 89–90). La separación entre ambas es **Elaboración didáctica**.' },
+        { type: 'p', text: 'La **automatización determinista** ejecuta reglas escritas por personas: una consulta que valida un rango, un quality gate que rechaza un lote, una conversión de unidades. Para la misma entrada produce siempre la misma salida y se puede auditar leyendo la regla. La **inteligencia artificial** que se estudia aquí, en cambio, usa modelos que aprenden de datos (por ejemplo, Isolation Forest o un clasificador de incidencias): su salida depende de los datos de entrenamiento y puede cambiar si cambian. El libro presenta la IA como una tendencia que automatiza la validación, la clasificación y la detección de inconsistencias («Adquisición, gestión y gobernanza de datos», p. 83; Tabla 9, p. 85) y, en el caso 3, como una pieza que automatiza la validación de la información (pp. 89–90). La separación entre ambas es **Elaboración didáctica**.' },
         { type: 'table', caption: 'Niveles de automatización y qué control exige cada uno', headers: ['Nivel', 'Qué hace', 'Quién decide', 'Control mínimo'], rows: [
             ['0 · Alerta informativa', 'Señala y notifica; no toca datos', 'Una persona revisa', 'Registro de alertas y de su resolución'],
             ['1 · Cuarentena reversible', 'Aparta el registro señalado, sin borrarlo', 'Una persona libera o confirma', 'Reversibilidad y registro de quién libera'],
@@ -684,7 +684,7 @@ for c, rs in [(0.02, 0), (0.05, 0), (0.08, 0), (0.08, 1), (0.08, 2)]:
             ['Autorizar una corrección o un reentrenamiento', 'Responsable', 'Consulta', 'Consulta', 'Aprueba'],
             ['Revisar el desempeño del modelo', 'Informado', 'Responsable', 'Consulta', 'Informado']
           ] },
-        { type: 'p', text: 'La tabla reutiliza los roles de la Clase 02. El libro nombra al Data Owner y al Data Steward (Libro institucional, pp. 41 y 44) y plantea políticas éticas de IA y auditoría continua (p. 43); el Data Custodian y la matriz RACI son **Profundización** de la clase. La matriz es una propuesta, no un esquema obligatorio.' },
+        { type: 'p', text: 'La tabla reutiliza los roles de la Clase 02. El libro nombra al Data Owner y al Data Steward («Adquisición, gestión y gobernanza de datos», pp. 41 y 44) y plantea políticas éticas de IA y auditoría continua (p. 43); el Data Custodian y la matriz RACI son **Profundización** de la clase. La matriz es una propuesta, no un esquema obligatorio.' },
         { type: 'h', text: 'Antes de adoptar un modelo en un control' },
         { type: 'list', items: [
             '**Línea base con reglas:** ¿qué captura ya el control determinista y cuánto cuesta mantenerlo? El modelo debe aportar algo que las reglas no dan.',
@@ -700,8 +700,8 @@ for c, rs in [(0.02, 0), (0.05, 0), (0.08, 0), (0.08, 1), (0.08, 2)]:
         { type: 'question', prompt: '¿Por qué la supervisión humana es un criterio didáctico de la clase y no una cita del libro?', answer: 'Porque el libro dice que la IA automatiza la validación (p. 90), pero no establece la supervisión humana como requisito. La clase la propone como buena práctica a partir de los resultados: las alertas incluyen anomalías legítimas que una corrección automática destruiría.' },
         { type: 'question', prompt: '¿Qué debes declarar al usar una herramienta de IA en un trabajo del curso?', answer: 'Debes indicar de forma transparente el grado de utilización y cuáles herramientas usaste, y recordar que la IA debe complementar y no reemplazar tu análisis propio (Ruta de aprendizaje general, p. 11).' },
         { type: 'references', items: [
-            { label: 'Libro institucional, p. 83, Tabla 9 (p. 85) y pp. 89–90 (IA para validación, clasificación y detección de inconsistencias)' },
-            { label: 'Libro institucional, pp. 41, 43 y 44 (Owner y Steward; políticas éticas de IA y auditoría continua)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 83, Tabla 9 (p. 85) y pp. 89–90 (IA para validación, clasificación y detección de inconsistencias)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 41, 43 y 44 (Owner y Steward; políticas éticas de IA y auditoría continua)' },
             { label: 'Ruta de aprendizaje general, p. 11 (política de uso transparente de IA)' },
             { label: 'Elaboración didáctica: niveles de automatización y matriz de responsables. Profundización: Data Custodian y RACI' }
           ] }
@@ -718,7 +718,7 @@ for c, rs in [(0.02, 0), (0.05, 0), (0.08, 0), (0.08, 1), (0.08, 2)]:
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué es una función hash' },
-        { type: 'p', text: 'Una función hash transforma cualquier dato en una huella de longitud fija. SHA-256 (norma FIPS 180-4, **Profundización**) produce 256 bits, que se escriben como 64 caracteres hexadecimales. Tiene tres propiedades útiles: es **determinista** (el mismo dato da siempre la misma huella), cambia por completo con una alteración mínima (**efecto avalancha**) y es impracticable invertirla o fabricar dos datos con la misma huella. Por eso sirve para verificar que un dato no cambió respecto de un valor previo. El libro describe el principio de bloques encadenados y protegidos criptográficamente (Libro institucional, pp. 83–84).' },
+        { type: 'p', text: 'Una función hash transforma cualquier dato en una huella de longitud fija. SHA-256 (norma FIPS 180-4, **Profundización**) produce 256 bits, que se escriben como 64 caracteres hexadecimales. Tiene tres propiedades útiles: es **determinista** (el mismo dato da siempre la misma huella), cambia por completo con una alteración mínima (**efecto avalancha**) y es impracticable invertirla o fabricar dos datos con la misma huella. Por eso sirve para verificar que un dato no cambió respecto de un valor previo. El libro describe el principio de bloques encadenados y protegidos criptográficamente («Adquisición, gestión y gobernanza de datos», pp. 83–84).' },
         { type: 'h', text: 'Cómo se encadenan los registros' },
         { type: 'flow', caption: 'Estructura de cada registro de la cadena', steps: ['hash_contenido = SHA-256(canon(evento))', 'hash_bloque = SHA-256(canon({actor, fecha, hash_anterior, hash_contenido, indice}))', 'hash_anterior del registro siguiente = hash_bloque de este', 'El primer registro usa 64 ceros como hash_anterior'] },
         { type: 'p', text: 'La función `canon` produce una serialización única: claves ordenadas, sin espacios y con texto UTF-8 normalizado, de modo que el mismo evento siempre genere los mismos bytes. La cadena del caso tiene 8 registros (incidente de calidad, decisiones, remediaciones y aprobaciones) y su diseño es **Elaboración didáctica**.' },
@@ -803,7 +803,7 @@ se truncan los registros 7 y 8 -> (None, 'válida internamente') | anclaje coinc
         { type: 'question', prompt: '¿Por qué el reencadenamiento y el truncamiento no se detectan con la verificación interna?', answer: 'Porque en ambos la cadena resultante es coherente consigo misma: el atacante recalculó todos los hashes posteriores o simplemente cortó la cola. Solo se descubren comparando con un valor guardado fuera de la cadena, el anclaje, que apunta a un registro y a un hash que ya no coinciden o ya no existen.' },
         { type: 'question', prompt: '¿Por qué el anclaje es un par (índice, hash) y no solo «el último hash»?', answer: 'Porque si el ancla fuera solo el último hash, agregar un registro legítimo posterior rompería la verificación. Con el par, el anclaje sigue siendo válido mientras exista el registro de ese índice y su hash coincida; los registros posteriores no lo invalidan.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 83–84 (bloques encadenados y protegidos criptográficamente)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 83–84 (bloques encadenados y protegidos criptográficamente)' },
             { label: 'Profundización: National Institute of Standards and Technology (2015). Secure Hash Standard (SHS), FIPS PUB 180-4; Haber, S. y Stornetta, W. S. (1991). How to time-stamp a digital document. Journal of Cryptology, 3(2), 99–111' },
             { label: 'Elaboración didáctica: cadena de 8 registros del caso y escalera de escenarios (tests/fixtures/c05/expected.json)' }
           ] }
@@ -820,7 +820,7 @@ se truncan los registros 7 y 8 -> (None, 'válida internamente') | anclaje coinc
     sections: {
       fundamentos: [
         { type: 'h', text: 'Lo que dice el libro y lo que la clase precisa' },
-        { type: 'p', text: 'El libro describe Blockchain como una forma descentralizada de gestión y registro de datos que nunca puede ser alterada, transparente y verificable, cuyos bloques encadenados y protegidos criptográficamente permiten rastrear cada transacción o modificación (Libro institucional, pp. 83–84). La Tabla 9 (p. 85) la presenta como una tendencia que asegura integridad e inmutabilidad, y el caso 3 (pp. 89–90) la usa para registrar cada actividad logística y asegurar transparencia. Son afirmaciones válidas como visión general de una tecnología. La clase añade una precisión que el libro no desarrolla: la inmutabilidad es **práctica**, no absoluta, y depende de supuestos.' },
+        { type: 'p', text: 'El libro describe Blockchain como una forma descentralizada de gestión y registro de datos que nunca puede ser alterada, transparente y verificable, cuyos bloques encadenados y protegidos criptográficamente permiten rastrear cada transacción o modificación («Adquisición, gestión y gobernanza de datos», pp. 83–84). La Tabla 9 (p. 85) la presenta como una tendencia que asegura integridad e inmutabilidad, y el caso 3 (pp. 89–90) la usa para registrar cada actividad logística y asegurar transparencia. Son afirmaciones válidas como visión general de una tecnología. La clase añade una precisión que el libro no desarrolla: la inmutabilidad es **práctica**, no absoluta, y depende de supuestos.' },
         { type: 'table', caption: 'De qué depende la inmutabilidad (Profundización)', headers: ['Supuesto', 'Qué significa', 'Qué pasa si falla'], rows: [
             ['Red distribuida', 'Muchos participantes independientes guardan copias del registro', 'Con pocos nodos o un solo operador, quien los controla puede reescribir'],
             ['Consenso', 'Reglas para que la red acuerde qué bloque se acepta (Nakamoto, 2008)', 'Un atacante con la mayoría del poder de decisión puede imponer una versión'],
@@ -852,7 +852,7 @@ se truncan los registros 7 y 8 -> (None, 'válida internamente') | anclaje coinc
         { type: 'question', prompt: '¿Por qué una blockchain no garantiza que un dato sea verdadero?', answer: 'Porque el hash y el consenso prueban que el dato registrado no cambió desde que se registró, no que fuera correcto al entrar. Un dato falso registrado correctamente conserva su integridad. La veracidad depende de los controles de calidad en el origen y de los responsables.' },
         { type: 'question', prompt: '¿Qué diferencia hay entre la cadena de hashes local de la clase y una blockchain distribuida?', answer: 'La cadena local no tiene red de participantes independientes, consenso para aceptar bloques ni firmas digitales. Quien controle toda la cadena puede reencadenarla. Una blockchain distribuida añade esos elementos para que reescribir el pasado sea impracticable bajo ciertos supuestos.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 83–85 (Blockchain; Figura 18 y Tabla 9) y pp. 89–90 (caso 3: IA y Blockchain en trazabilidad de alimentos)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 83–85 (Blockchain; Figura 18 y Tabla 9) y pp. 89–90 (caso 3: IA y Blockchain en trazabilidad de alimentos)' },
             { label: 'Profundización: Nakamoto, S. (2008). Bitcoin: A peer-to-peer electronic cash system; Narayanan, A., Bonneau, J., Felten, E., Miller, A. y Goldfeder, S. (2016). Bitcoin and cryptocurrency technologies. Princeton University Press' },
             { label: 'Elaboración didáctica: comparación entre la cadena local de la clase y una blockchain distribuida' }
           ] }
@@ -889,7 +889,7 @@ se truncan los registros 7 y 8 -> (None, 'válida internamente') | anclaje coinc
     sections: {
       fundamentos: [
         { type: 'h', text: 'La referencia y las ventanas' },
-        { type: 'p', text: 'La **referencia** son las 600 filas de entrenamiento del modelo base, con las variables `consumo_mensual` y `tickets_6m`. Cada **ventana** de producción tiene 400 filas del mismo operador. Las cinco ventanas (W1 a W5) están **construidas**, no sorteadas, para ilustrar cinco situaciones; esa construcción es **Elaboración didáctica**. El monitoreo de un modelo y la auditoría continua son prácticas que el libro menciona en sus casos de estudio (Libro institucional, p. 88, etapa VII; p. 43); los indicadores concretos son **Profundización** (Rabanser, Günnemann y Lipton, 2019; Siddiqi, 2006; Breck et al., 2017).' },
+        { type: 'p', text: 'La **referencia** son las 600 filas de entrenamiento del modelo base, con las variables `consumo_mensual` y `tickets_6m`. Cada **ventana** de producción tiene 400 filas del mismo operador. Las cinco ventanas (W1 a W5) están **construidas**, no sorteadas, para ilustrar cinco situaciones; esa construcción es **Elaboración didáctica**. El monitoreo de un modelo y la auditoría continua son prácticas que el libro menciona en sus casos de estudio («Adquisición, gestión y gobernanza de datos», p. 88, etapa VII; p. 43); los indicadores concretos son **Profundización** (Rabanser, Günnemann y Lipton, 2019; Siddiqi, 2006; Breck et al., 2017).' },
         { type: 'formula', expression: 'PSI = Σ (o − r) · ln(o / r)', explanation: 'r y o son las proporciones de la referencia y de la ventana en cada intervalo. Los intervalos salen de los deciles de la referencia (para consumo, 10 intervalos; para tickets, que es discreta, 6, porque los deciles se repiten). Si una proporción es 0 se sustituye por 0,0001 antes del logaritmo; la clase lo declara.' },
         { type: 'formula', expression: 'KS = máx | F_ref(x) − F_obs(x) |', explanation: 'Es la mayor distancia entre las funciones de distribución acumulada de la referencia y de la ventana, calculada sobre los valores no nulos. La clase no publica p-valor.' },
         { type: 'callout', tone: 'warning', title: 'Criterio operativo (convención)', text: 'Los umbrales PSI < 0,10 (estable), 0,10 a 0,25 (cambio moderado) y > 0,25 (cambio significativo), y la alerta de nulos por encima de 5 %, son una convención de la industria, no una norma ni una tabla de significancia. Se usan como criterio operativo en la clase. La degradación se declara si el F1 cae más de 0,10 respecto del F1 de la prueba del modelo base (0,424).' },
@@ -969,7 +969,7 @@ W5            0.9565      0.0297     0.3742          0.00` },
         { type: 'question', prompt: '¿Por qué el monitoreo de PSI no detecta W4?', answer: 'Porque en W4 las variables de entrada tienen la misma distribución que la referencia; lo que cambió es la relación entre ellas y el abandono. Eso es concept drift: se detecta con las etiquetas, por ejemplo con la caída de F1 o de AUC, no con indicadores de entrada.' },
         { type: 'question', prompt: '¿Por qué los umbrales de PSI 0,10 y 0,25 se llaman criterio operativo (convención)?', answer: 'Porque son reglas prácticas de la industria, sin una tabla de significancia ni una norma que las respalde. Se pueden ajustar según el tamaño de la muestra, la variable y el costo de una falsa alarma.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, p. 43 (auditoría continua) y p. 88 (etapa VII del caso 2: monitoreo y mejora continua)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 43 (auditoría continua) y p. 88 (etapa VII del caso 2: monitoreo y mejora continua)' },
             { label: 'Profundización: Siddiqi, N. (2006). Credit risk scorecards. Wiley (origen del PSI); Rabanser, S., Günnemann, S. y Lipton, Z. (2019). Failing loudly. NeurIPS 32; Breck, E. et al. (2017). The ML test score. IEEE Big Data, 1123–1132' },
             { label: 'Elaboración didáctica: ventanas W1 a W5, indicadores y umbrales ilustrativos (tests/fixtures/c05/expected.json)' }
           ] }
@@ -1074,7 +1074,7 @@ W5       0.290  rendimiento no calculable sin etiquetas              sí        
     sections: {
       fundamentos: [
         { type: 'h', text: 'El caso y sus evidencias' },
-        { type: 'p', text: 'El caso integrador es **Elaboración didáctica**: un comité del operador ficticio de telecomunicaciones debe decidir qué hacer cuando el modelo de abandono se usa con datos defectuosos y cuando una ventana de producción muestra una caída de rendimiento. El comité no calcula métricas nuevas: cita las de los experimentos y el monitoreo ya vistos y las de la cadena de registros. La fuente institucional respalda el enfoque: un modelo de gobernanza combina roles, políticas y auditoría continua (Libro institucional, pp. 41, 43 y 44), y los casos de estudio cierran con una etapa de evaluación y mejora (pp. 87–89).' },
+        { type: 'p', text: 'El caso integrador es **Elaboración didáctica**: un comité del operador ficticio de telecomunicaciones debe decidir qué hacer cuando el modelo de abandono se usa con datos defectuosos y cuando una ventana de producción muestra una caída de rendimiento. El comité no calcula métricas nuevas: cita las de los experimentos y el monitoreo ya vistos y las de la cadena de registros. La fuente institucional respalda el enfoque: un modelo de gobernanza combina roles, políticas y auditoría continua («Adquisición, gestión y gobernanza de datos», pp. 41, 43 y 44), y los casos de estudio cierran con una etapa de evaluación y mejora (pp. 87–89).' },
         { type: 'table', caption: 'Evidencias que el comité examina', headers: ['Evidencia', 'Qué muestra', 'Cifra citada'], rows: [
             ['E6 (entrenamiento con antigüedad en días en crm_b)', 'La unidad errónea cambia decisiones', '64 de 400 predicciones cambian; accuracy sin cambio neto'],
             ['I2 (inferencia con la misma unidad errónea)', 'El daño se ve en el orden de riesgo, no en la accuracy', 'AUC de 0,753 a 0,573'],
@@ -1112,7 +1112,7 @@ W5       0.290  rendimiento no calculable sin etiquetas              sí        
         { type: 'question', prompt: '¿Qué hace que una decisión sea «autorizada»?', answer: 'Que la tome quien tiene la autoridad para ello (por ejemplo, el Owner del dato o el comité), con evidencia y registro. Una decisión tomada por un analista sin esa autoridad, aunque sea técnicamente razonable, no es una decisión autorizada.' },
         { type: 'question', prompt: '¿Qué prueba la cadena de hashes sobre las decisiones y qué no prueba?', answer: 'Prueba que los registros no se alteraron respecto de lo que se selló. No prueba que la decisión fuera correcta ni que la evidencia citada fuera verdadera. La corrección de la decisión se evalúa con auditoría; la veracidad, con los controles de calidad.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 41, 43, 44 y 46 (roles, políticas, auditoría, trazabilidad y linaje) y pp. 87–89 (etapas finales de los casos 1 a 3)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 41, 43, 44 y 46 (roles, políticas, auditoría, trazabilidad y linaje) y pp. 87–89 (etapas finales de los casos 1 a 3)' },
             { label: 'Elaboración didáctica: caso integrador, máquina de estados y registro de decisiones (tests/fixtures/c05/dataset.json y expected.json)' }
           ] }
       ]
@@ -1128,7 +1128,7 @@ W5       0.290  rendimiento no calculable sin etiquetas              sí        
     sections: {
       fundamentos: [
         { type: 'h', text: 'Roles, políticas y auditoría en el libro' },
-        { type: 'p', text: 'El libro nombra al Data Owner y al Data Steward (Libro institucional, p. 41) y los define como el propietario del dato y el administrador de los datos (p. 44). Plantea además políticas éticas de IA y auditoría continua (p. 43), la caracterización de anomalías y la auditoría de datos (p. 44) y la trazabilidad y el linaje como principios del flujo de información (p. 46). El Data Custodian y la matriz RACI se reutilizan de la Clase 02 y son **Profundización**; su aplicación al caso es **Elaboración didáctica**.' },
+        { type: 'p', text: 'El libro nombra al Data Owner y al Data Steward («Adquisición, gestión y gobernanza de datos», p. 41) y los define como el propietario del dato y el administrador de los datos (p. 44). Plantea además políticas éticas de IA y auditoría continua (p. 43), la caracterización de anomalías y la auditoría de datos (p. 44) y la trazabilidad y el linaje como principios del flujo de información (p. 46). El Data Custodian y la matriz RACI se reutilizan de la Clase 02 y son **Profundización**; su aplicación al caso es **Elaboración didáctica**.' },
         { type: 'table', caption: 'Matriz RACI del caso (R responsable, A quien rinde cuentas, C consultado, I informado)', headers: ['Actividad', 'Owner', 'Steward', 'Custodian', 'Comité de calidad', 'Oficial de gobierno'], rows: [
             ['Abrir y clasificar un incidente de calidad', 'I', 'R', 'C', 'I', 'I'],
             ['Decidir corregir en origen', 'A', 'C', 'C', 'I', 'R'],
@@ -1178,7 +1178,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
         { type: 'question', prompt: 'Un registro de la cadena es válido según los hashes. ¿Qué más debe revisar un auditor?', answer: 'Que el actor tuviera la autoridad según la matriz de responsabilidades, que la decisión cite una evidencia verificable y que la evidencia sea veraz. La validez de los hashes solo prueba que el registro no cambió desde que se selló.' },
         { type: 'question', prompt: '¿Por qué conviene separar a quien opera un control de quien lo audita?', answer: 'Porque quien opera tiene interés en que el control se vea correcto. Una auditoría independiente reduce el riesgo de que los errores o las manipulaciones pasen sin ser vistos y aumenta la credibilidad de la evidencia.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, pp. 41, 43, 44 y 46 (Owner y Steward; políticas éticas de IA y auditoría continua; anomalías y auditoría de datos; trazabilidad y linaje)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 41, 43, 44 y 46 (Owner y Steward; políticas éticas de IA y auditoría continua; anomalías y auditoría de datos; trazabilidad y linaje)' },
             { label: 'Elaboración didáctica: matriz RACI del caso y clasificación de evidencias' },
             { label: 'Profundización: Data Custodian y RACI (Clase 02)' }
           ] }
@@ -1223,7 +1223,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
         { type: 'references', items: [
             { label: 'Acción Formativa 2 «Temas avanzados en la adquisición, gestión y gobernanza de datos», pp. 2–4 (foro sin incidencia en la calificación; situación; pregunta orientadora; criterios; lecturas)' },
             { label: 'Ruta de aprendizaje general, p. 8 (acción formativa sin incidencia) y p. 11 (uso transparente de IA)' },
-            { label: 'Libro institucional, 2.6 Temas avanzados (pp. 71–90), lectura requerida por la acción formativa' }
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, 2.6 Temas avanzados (pp. 71–90), lectura requerida por la acción formativa' }
           ] }
       ]
     }
@@ -1258,7 +1258,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
         { type: 'list', items: [
             '**Parte de tu estrategia, no de la tecnología.** Ubica primero qué control, qué registro, qué decisión o qué indicador de tu propuesta podría beneficiarse; después elige la tecnología.',
             '**Explica el cómo y el límite.** Una explicación sólida dice qué haría la tecnología y qué no garantiza (una alerta no es un error confirmado; un hash prueba integridad, no veracidad; la inmutabilidad depende de supuestos).',
-            '**Cita de dónde viene cada idea.** Distingue lo que apoya el libro (Libro institucional, pp. 83–85 y 89–90) de tu propia elaboración, y declara el uso de IA si la usaste (Ruta de aprendizaje general, p. 11).',
+            '**Cita de dónde viene cada idea.** Distingue lo que apoya el libro («Adquisición, gestión y gobernanza de datos», pp. 83–85 y 89–90) de tu propia elaboración, y declara el uso de IA si la usaste (Ruta de aprendizaje general, p. 11).',
             '**Mantén el alcance:** una tecnología, la estrategia que propusiste, sin necesidad de código. Lo que sí necesitas es coherencia con tu escenario.'
           ] },
         { type: 'callout', tone: 'tip', title: 'Una comprobación antes de entregar', text: 'Lee tu explicación del paso 9 y pregúntate: ¿se entiende sin haber visto la clase? ¿está atada a tu escenario? ¿dice qué no garantiza? Si alguna respuesta es no, todavía no está lista.' },
@@ -1328,7 +1328,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
             { label: 'Actividad 2.1, pp. 2–5 (pasos 1 a 10 e ítem 11), p. 6 (evidencia y recursos) y pp. 7–8 (rúbrica)' },
             { label: 'Ruta de aprendizaje general, pp. 8–11 (ponderaciones) y p. 11 (uso transparente de IA)' },
             { label: 'Calendario del curso (curso.js): entrega 19 de enero de 2027; cuestionario final 20 a 22 de enero de 2027' },
-            { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro institucional)' }
+            { label: 'Elaboración didáctica de la Clase 05 (no proviene del libro «Adquisición, gestión y gobernanza de datos»)' }
           ] }
       ]
     }
@@ -1413,7 +1413,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
         { type: 'question', prompt: '¿Qué precisiones conceptuales debes recordar al hablar de IA y Blockchain en la Actividad 2.1?', answer: 'Que una alerta de IA no es un error confirmado y requiere supervisión humana; que un hash prueba integridad frente a un valor previo y no veracidad; que una cadena local no es una blockchain distribuida; y que la inmutabilidad de una blockchain es práctica y depende de supuestos.' },
         { type: 'references', items: [
             { label: 'Elaboración didáctica: cifras de los experimentos, el monitoreo, los detectores y la cadena (tests/fixtures/c05/expected.json)' },
-            { label: 'Libro institucional, pp. 71–90 (2.6 Temas avanzados)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 71–90 (2.6 Temas avanzados)' },
             { label: 'Actividad 2.1 (pp. 2–8), Acción Formativa 2 (pp. 2–4) y Ruta de aprendizaje general (pp. 8–11)' }
           ] }
       ]
@@ -1441,7 +1441,7 @@ registros: 8 | actores distintos: 5 | primer hash_anterior: 000000... (64 ceros)
       aplicacion: [
         { type: 'list', items: [
             '**Antes de la actividad:** ejecuta el notebook y comprueba que obtienes las cifras de la clase (por ejemplo, la matriz del modelo base con accuracy 0,715 y recall 0,328), y luego aplica el procedimiento a tu propio conjunto.',
-            '**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro institucional.',
+            '**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro «Adquisición, gestión y gobernanza de datos».',
             '**Privacidad:** los datos de la clase son sintéticos; no subas datos personales reales a servicios externos.',
             '**Uso de IA:** si te apoyas en una herramienta de IA para estudiar o redactar, declara su uso en tus trabajos (Ruta de aprendizaje general, p. 11).'
           ] },
@@ -1548,7 +1548,7 @@ abandono
             ['3 · Cadena con anclaje externo', 'Nivel 2 más un par (índice, hash) fuera del control del operador', 'Reencadenamiento y truncamiento: el anclaje no coincide (no y no)', 'Que el dato fuera verdadero; que quien controla el anclaje lo cambie'],
             ['4 · Blockchain distribuida', 'Red de nodos, consenso y firmas digitales', 'Reescritura del pasado, bajo supuestos de red y mayoría honesta', 'Veracidad del dato de entrada; privacidad; la ausencia de responsables']
           ] },
-        { type: 'p', text: 'Los niveles 1 a 3 son lo que la clase puede mostrar en una página. El nivel 4 añade lo que el libro atribuye a Blockchain (Libro institucional, p. 83; Tabla 9, p. 85): descentralización y verificación, con la precisión de que la inmutabilidad es práctica y depende de supuestos. La **firma digital** (Profundización) vincula un registro a una clave y permite atribuir autoría, algo que un hash por sí mismo no hace.' },
+        { type: 'p', text: 'Los niveles 1 a 3 son lo que la clase puede mostrar en una página. El nivel 4 añade lo que el libro atribuye a Blockchain («Adquisición, gestión y gobernanza de datos», p. 83; Tabla 9, p. 85): descentralización y verificación, con la precisión de que la inmutabilidad es práctica y depende de supuestos. La **firma digital** (Profundización) vincula un registro a una clave y permite atribuir autoría, algo que un hash por sí mismo no hace.' },
         { type: 'callout', tone: 'warning', title: 'Qué no es esta página', text: 'La cadena de la simulación es local: no hay red, consenso ni firma digital. Sirve para entender el mecanismo, no para obtener las garantías de una blockchain distribuida.' }
       ],
       aplicacion: [
@@ -1594,7 +1594,7 @@ Ambos pasan la verificación: el hash prueba que el contenido no cambió desde q
         { type: 'question', prompt: 'Un registro falso se selló con hashes válidos. ¿Qué detectó la verificación?', answer: 'Nada: los hashes coinciden porque el contenido es el mismo que se selló. La verificación prueba integridad frente a un valor previo, no que el contenido sea cierto. La verdad se controla en el origen y con auditoría.' },
         { type: 'question', prompt: '¿Qué añade una firma digital que un hash no tiene?', answer: 'Vincula el registro a una clave, de modo que se puede atribuir la autoría y comprobar que lo firmó quien tenía la clave. Un hash por sí solo no identifica a nadie: cualquiera puede calcularlo.' },
         { type: 'references', items: [
-            { label: 'Libro institucional, p. 83 y Tabla 9 (p. 85) (Blockchain: registro que no puede alterarse; integridad e inmutabilidad)' },
+            { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 83 y Tabla 9 (p. 85) (Blockchain: registro que no puede alterarse; integridad e inmutabilidad)' },
             { label: 'Profundización: National Institute of Standards and Technology (2015). Secure Hash Standard (SHS), FIPS PUB 180-4; Nakamoto, S. (2008). Bitcoin: A peer-to-peer electronic cash system' },
             { label: 'Elaboración didáctica: niveles de integridad verificable y escalera de escenarios (tests/fixtures/c05/expected.json)' }
           ] }

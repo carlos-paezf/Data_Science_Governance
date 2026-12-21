@@ -25,7 +25,7 @@ El criterio de Data Profiling se trabajó en la Clase 01; aquí se retoma como p
 
 ### Convenciones y límites
 
-- **Citas institucionales.** Se indican por documento y página del visor, por ejemplo «Libro institucional, p. 41» o «Ruta S1, p. 3». El libro es *Adquisición, gestión y gobernanza de datos*; «Ruta S1» es la descripción de la Actividad 1.1. El contenido está redactado con palabras propias.
+- **Citas institucionales.** Se indican por documento y página del visor, por ejemplo «“Adquisición, gestión y gobernanza de datos”, p. 41» o «Ruta S1, p. 3». El libro es *Adquisición, gestión y gobernanza de datos*; «Ruta S1» es la descripción de la Actividad 1.1. El contenido está redactado con palabras propias.
 - **Ampliación de literatura externa.** Todo lo que la fuente institucional no define se rotula así: ELT, imputación, Data Custodian y la matriz RACI. No son requisito institucional ni norma universal, y no forman parte de la rúbrica.
 - **Datos sintéticos.** Todos los ejemplos usan datos ficticios. Ningún resultado procede del CSV real de Telco Customer Churn en Kaggle, que debes descargar y analizar por tu cuenta.
 - **Código verificado.** Cada fragmento y cada salida de esta guía se ejecutaron con Python y Pandas sobre los datos declarados abajo; puedes recalcularlos. Las consultas SQL usan el dialecto de SQLite.
@@ -166,11 +166,11 @@ Una institución ficticia quiere anticipar la deserción de sus estudiantes. Los
 ===
 ## 03–04. Procesar datos: transformar, evaluar calidad y gobernar
 
-**Resultado de aprendizaje:** situar la transformación en el flujo de procesamiento y diferenciar tres ejes. Referencia: diapositivas 3 y 4; Libro institucional, p. 13, 22-26 y 41.
+**Resultado de aprendizaje:** situar la transformación en el flujo de procesamiento y diferenciar tres ejes. Referencia: diapositivas 3 y 4; «Adquisición, gestión y gobernanza de datos», p. 13, 22-26 y 41.
 
 ### Gestión, procesamiento y gobernanza
 
-El libro entiende la gestión de datos como el conjunto de prácticas que permite que los datos sean localizables, accesibles, interoperables y reutilizables (Libro institucional, p. 22), y la organiza en tres componentes: almacenamiento, recuperación y procesamiento (p. 23-25). El procesamiento convierte datos crudos en información significativa mediante limpieza, integración y análisis (p. 24). Su Tabla 2 (p. 25) incluye el procesamiento por lotes, con ejemplos como cargas nocturnas y reportes diarios (`batch`), y su Figura 8 (p. 26) muestra el esquema entrada, transformación o procesamiento y salida, con una realimentación que mejora la calidad. La Tabla 1 (p. 13) ubica en la etapa de procesamiento la limpieza, la depuración, la transformación, la integración y la agregación, con herramientas como Pandas y ETL/ELT.
+El libro entiende la gestión de datos como el conjunto de prácticas que permite que los datos sean localizables, accesibles, interoperables y reutilizables («Adquisición, gestión y gobernanza de datos», p. 22), y la organiza en tres componentes: almacenamiento, recuperación y procesamiento (p. 23-25). El procesamiento convierte datos crudos en información significativa mediante limpieza, integración y análisis (p. 24). Su Tabla 2 (p. 25) incluye el procesamiento por lotes, con ejemplos como cargas nocturnas y reportes diarios (`batch`), y su Figura 8 (p. 26) muestra el esquema entrada, transformación o procesamiento y salida, con una realimentación que mejora la calidad. La Tabla 1 (p. 13) ubica en la etapa de procesamiento la limpieza, la depuración, la transformación, la integración y la agregación, con herramientas como Pandas y ETL/ELT.
 
 Una advertencia terminológica: el numeral 1.6 del libro se titula «Gestión de Datos» (p. 40), pero su contenido trata la **gobernanza**. En esta guía, **gestión** designa almacenar, recuperar y procesar; **gobernanza** designa el sistema de reglas, responsables y controles.
 
@@ -184,7 +184,7 @@ FLOW: Entrada (datos crudos) | Transformación o procesamiento | Salida (dato ut
 | Calidad de datos | ¿Es adecuado para el propósito y cómo se mide? | Se define por propósito; se evalúa con dimensiones e indicadores | Cuantificar completitud, consistencia y exactitud con umbrales | Clase 01 a nivel conceptual; Clase 03 en forma sistemática |
 | Gobernanza organizacional | ¿Quién decide, con qué reglas y quién responde? | El propietario del dato y la estructura organizacional | Quién autoriza el uso, con qué propósito, cada cuánto se actualiza y quién valida | Clase 02 (estándar, política, procedimiento, roles); Clase 05 en profundidad |
 
-Tres ideas se desprenden de la tabla. Primera: una transformación puede ejecutarse sin gobernanza, pero entonces no queda justificada ni es repetible. Segunda: la gobernanza no corrige datos; define reglas y responsables. Tercera: la calidad no se arregla solo limpiando, porque hay defectos de origen (el sistema deja escribir texto libre) y de significado (nadie definió qué es «cliente activo»). El libro afirma que calidad y gobernanza no son lo mismo y que deben trabajar juntas (Libro institucional, p. 41).
+Tres ideas se desprenden de la tabla. Primera: una transformación puede ejecutarse sin gobernanza, pero entonces no queda justificada ni es repetible. Segunda: la gobernanza no corrige datos; define reglas y responsables. Tercera: la calidad no se arregla solo limpiando, porque hay defectos de origen (el sistema deja escribir texto libre) y de significado (nadie definió qué es «cliente activo»). El libro afirma que calidad y gobernanza no son lo mismo y que deben trabajar juntas («Adquisición, gestión y gobernanza de datos», p. 41).
 
 ### Un mismo problema, tres preguntas
 
@@ -215,7 +215,7 @@ Tomemos las cadenas vacías de TotalCharges en la tabla de trabajo.
 
 ### ETL: extraer, transformar, cargar
 
-El libro define ETL como el proceso que extrae datos de fuentes internas o externas, los transforma (limpia, quita duplicados, corrige inconsistencias y los lleva a un modelo común) y los carga en el destino (Libro institucional, p. 60-62; glosario, p. 95), y lo presenta como el proceso tradicional. También indica que el perfilamiento y la limpieza se hacen antes de cargar (p. 21-22) y que la validación puede aplicarse durante el ETL (p. 58). En esta clase ETL se usa como **patrón de procesamiento**; el almacén de datos, la integración y la federación pertenecen a la Clase 04.
+El libro define ETL como el proceso que extrae datos de fuentes internas o externas, los transforma (limpia, quita duplicados, corrige inconsistencias y los lleva a un modelo común) y los carga en el destino («Adquisición, gestión y gobernanza de datos», p. 60-62; glosario, p. 95), y lo presenta como el proceso tradicional. También indica que el perfilamiento y la limpieza se hacen antes de cargar (p. 21-22) y que la validación puede aplicarse durante el ETL (p. 58). En esta clase ETL se usa como **patrón de procesamiento**; el almacén de datos, la integración y la federación pertenecen a la Clase 04.
 
 FLOW: Extraer de la fuente | Transformar fuera del destino | Cargar el resultado | Analizar
 
@@ -223,7 +223,7 @@ Un ETL típico es por lotes (`batch`): una carga nocturna toma lo nuevo (`extrac
 
 ### ELT: cargar primero, transformar después
 
-**Ampliación de literatura externa.** El libro institucional no define ELT: solo aparece como etiqueta junto a ETL (Libro institucional, p. 13 y 26). La descripción que sigue procede de la literatura de ingeniería de datos, por ejemplo Reis y Housley (2022) y el capítulo sobre integración e interoperabilidad de DAMA International (2017, cap. 8). En ELT los datos se extraen y se cargan casi sin cambios en el destino, y la transformación se ejecuta allí, normalmente con el motor del propio destino (por ejemplo, con SQL). No es una norma ni una versión «mejor» de ETL: es otra decisión de diseño con ventajas y costos.
+**Ampliación de literatura externa.** El libro «Adquisición, gestión y gobernanza de datos» no define ELT: solo aparece como etiqueta junto a ETL («Adquisición, gestión y gobernanza de datos», p. 13 y 26). La descripción que sigue procede de la literatura de ingeniería de datos, por ejemplo Reis y Housley (2022) y el capítulo sobre integración e interoperabilidad de DAMA International (2017, cap. 8). En ELT los datos se extraen y se cargan casi sin cambios en el destino, y la transformación se ejecuta allí, normalmente con el motor del propio destino (por ejemplo, con SQL). No es una norma ni una versión «mejor» de ETL: es otra decisión de diseño con ventajas y costos.
 
 FLOW: Extraer de la fuente | Cargar el dato crudo | Transformar dentro del destino | Analizar
 
@@ -303,11 +303,11 @@ La comprobación de que este resultado coincide con el de la limpieza con Pandas
 ===
 ## 08. Limpieza de datos: decidir antes de borrar
 
-**Resultado de aprendizaje:** tratar la limpieza como una decisión justificada. Referencia: diapositiva 8; Libro institucional, p. 21-22, 44, 57-58, 70 y 93.
+**Resultado de aprendizaje:** tratar la limpieza como una decisión justificada. Referencia: diapositiva 8; «Adquisición, gestión y gobernanza de datos», p. 21-22, 44, 57-58, 70 y 93.
 
 ### Qué es limpiar
 
-La limpieza de datos (`limpieza-datos`, en inglés Data Cleansing) consiste en corregir o eliminar registros duplicados, incompletos, incoherentes o erróneos para mejorar la calidad del conjunto (Libro institucional, glosario, p. 93). El libro la ubica antes de cargar el dato en el destino (p. 21-22) y la incluye entre las actividades de un procedimiento de datos, donde se corrigen o eliminan registros inconsistentes, incompletos o redundantes (p. 44). Pero ni el libro ni esta guía la reducen a borrar: **limpiar es decidir**. Cada operación cambia la población, la distribución o el significado del dato, y por eso necesita una razón.
+La limpieza de datos (`limpieza-datos`, en inglés Data Cleansing) consiste en corregir o eliminar registros duplicados, incompletos, incoherentes o erróneos para mejorar la calidad del conjunto («Adquisición, gestión y gobernanza de datos», glosario, p. 93). El libro la ubica antes de cargar el dato en el destino (p. 21-22) y la incluye entre las actividades de un procedimiento de datos, donde se corrigen o eliminan registros inconsistentes, incompletos o redundantes (p. 44). Pero ni el libro ni esta guía la reducen a borrar: **limpiar es decidir**. Cada operación cambia la población, la distribución o el significado del dato, y por eso necesita una razón.
 
 FLOW: Diagnosticar | Decidir | Aplicar en una copia | Validar | Registrar
 
@@ -315,7 +315,7 @@ FLOW: Diagnosticar | Decidir | Aplicar en una copia | Validar | Registrar
 
 - **Conservar el original.** El dato crudo es evidencia. Se trabaja sobre una copia y se conserva el crudo.
 - **Decidir con el propósito.** Un faltante en una columna que no se usará no merece el mismo tratamiento que uno en la variable objetivo.
-- **No inferir de forma arbitraria.** El libro advierte, a propósito de los datos maestros, contra completar atributos con inferencias arbitrarias y pide reglas con valores justificados (Libro institucional, p. 70, en el contexto de datos maestros; se usa aquí como principio general). El principio sirve aquí: toda corrección necesita una regla.
+- **No inferir de forma arbitraria.** El libro advierte, a propósito de los datos maestros, contra completar atributos con inferencias arbitrarias y pide reglas con valores justificados («Adquisición, gestión y gobernanza de datos», p. 70, en el contexto de datos maestros; se usa aquí como principio general). El principio sirve aquí: toda corrección necesita una regla.
 - **Un faltante, un duplicado o un atípico no se elimina automáticamente** sin entender el contexto.
 - **Registrar.** Lo que no queda registrado no se puede explicar ni repetir (sección 11).
 
@@ -358,18 +358,18 @@ Un orden razonable aplica primero las operaciones que no cambian el número de f
 
 ### Atípicos y valores extremos
 
-El libro menciona los atípicos como un defecto detectable con comparaciones o métodos estadísticos (Libro institucional, p. 57) que pueden volver inestables los modelos (p. 59). Un valor extremo no es automáticamente un error: en la tabla de trabajo, el cargo mensual más alto (99.65) puede ser un plan legítimo. Sin una referencia (catálogo de planes, rango permitido) no hay evidencia para tocarlo. El tratamiento formal de atípicos con indicadores pertenece a la Clase 03.
+El libro menciona los atípicos como un defecto detectable con comparaciones o métodos estadísticos («Adquisición, gestión y gobernanza de datos», p. 57) que pueden volver inestables los modelos (p. 59). Un valor extremo no es automáticamente un error: en la tabla de trabajo, el cargo mensual más alto (99.65) puede ser un plan legítimo. Sin una referencia (catálogo de planes, rango permitido) no hay evidencia para tocarlo. El tratamiento formal de atípicos con indicadores pertenece a la Clase 03.
 
 **Pregunta de repaso:** ¿Por qué no basta con `dropna()` para «limpiar»? **Respuesta:** porque elimina filas sin preguntar por qué faltan, cambia la población analizada y esconde el defecto de origen. Primero se diagnostica y se decide; borrar es una opción entre varias.
 
 ===
 ## 09. Faltantes, duplicados e inconsistencias
 
-**Resultado de aprendizaje:** reconocer tres familias de defectos y decidir un tratamiento para cada una. Referencia: diapositiva 9; Libro institucional, p. 41, 57-58, 62, 66 y 70.
+**Resultado de aprendizaje:** reconocer tres familias de defectos y decidir un tratamiento para cada una. Referencia: diapositiva 9; «Adquisición, gestión y gobernanza de datos», p. 41, 57-58, 62, 66 y 70.
 
 ### Faltantes
 
-Un faltante es la ausencia de un valor esperado (`valores-faltantes`). El libro lo trata como un defecto de completitud, medible con el porcentaje de faltantes por columna y la proporción de registros incompletos (Libro institucional, p. 57). Antes de tratar un faltante conviene preguntar de qué tipo es.
+Un faltante es la ausencia de un valor esperado (`valores-faltantes`). El libro lo trata como un defecto de completitud, medible con el porcentaje de faltantes por columna y la proporción de registros incompletos («Adquisición, gestión y gobernanza de datos», p. 57). Antes de tratar un faltante conviene preguntar de qué tipo es.
 
 | Tipo | Ejemplo en la tabla de trabajo | Cómo se ve | Tratamiento posible |
 |---|---|---|---|
@@ -415,7 +415,7 @@ Son dos situaciones distintas. C07 tiene tenure igual a -3: una antigüedad nega
 
 ### Imputar, con cautela
 
-**Ampliación de literatura externa.** La imputación (`imputacion`) es reemplazar un faltante por un valor estimado, por ejemplo la media o la mediana. El libro institucional no describe métodos de imputación; solo advierte contra inferencias arbitrarias (p. 70, en el contexto de datos maestros; se usa aquí como principio general). La documentación oficial de Pandas explica `fillna` y el tratamiento de datos faltantes. Veamos qué cambia al imputar la mediana en la columna de cargos mensuales de la tabla sin el duplicado exacto.
+**Ampliación de literatura externa.** La imputación (`imputacion`) es reemplazar un faltante por un valor estimado, por ejemplo la media o la mediana. El libro «Adquisición, gestión y gobernanza de datos» no describe métodos de imputación; solo advierte contra inferencias arbitrarias (p. 70, en el contexto de datos maestros; se usa aquí como principio general). La documentación oficial de Pandas explica `fillna` y el tratamiento de datos faltantes. Veamos qué cambia al imputar la mediana en la columna de cargos mensuales de la tabla sin el duplicado exacto.
 
 ```python
 base = crudo.drop_duplicates()
@@ -510,11 +510,11 @@ Los números cuadran con el perfil: gender tiene cinco escrituras distintas y un
 ===
 ## 10. Tipos, formatos y categorías: estandarización mínima
 
-**Resultado de aprendizaje:** aplicar estandarización mínima sobre una copia. Referencia: diapositiva 10; Libro institucional, p. 43, 58-59, 66-67 y 94.
+**Resultado de aprendizaje:** aplicar estandarización mínima sobre una copia. Referencia: diapositiva 10; «Adquisición, gestión y gobernanza de datos», p. 43, 58-59, 66-67 y 94.
 
 ### Qué significa estandarizar aquí
 
-En esta clase, **estandarización** (`estandarizacion-datos`) significa fijar reglas y formatos comunes para que el dato se interprete de manera uniforme: formato de fechas, unidades, nomenclatura de columnas y codificación de categorías (Libro institucional, p. 59 y glosario, p. 94). No significa la puntuación z (restar la media y dividir por la desviación estándar), que en aprendizaje automático también se llama «estandarizar». Y no hay que confundirla con la **normalización**, un término con varios sentidos en el libro (relacional, de valores y escalado numérico, p. 27-28, 58-59 y 95). La validación, la normalización y la estandarización como técnicas formales con indicadores se estudian en la Clase 03; aquí se trata solo el mínimo.
+En esta clase, **estandarización** (`estandarizacion-datos`) significa fijar reglas y formatos comunes para que el dato se interprete de manera uniforme: formato de fechas, unidades, nomenclatura de columnas y codificación de categorías («Adquisición, gestión y gobernanza de datos», p. 59 y glosario, p. 94). No significa la puntuación z (restar la media y dividir por la desviación estándar), que en aprendizaje automático también se llama «estandarizar». Y no hay que confundirla con la **normalización**, un término con varios sentidos en el libro (relacional, de valores y escalado numérico, p. 27-28, 58-59 y 95). La validación, la normalización y la estandarización como técnicas formales con indicadores se estudian en la Clase 03; aquí se trata solo el mínimo.
 
 | Operación mínima | Pandas | Precaución |
 |---|---|---|
@@ -604,7 +604,7 @@ Churn              object
 
 ### Fechas y nomenclatura (caso de la IES)
 
-El libro ilustra que fechas escritas de varias maneras se unifican al formato ISO 8601 (AAAA-MM-DD) (Libro institucional, p. 59, 67 y glosario p. 94). Para la IES ficticia, dos oficinas registran la fecha de ingreso de forma distinta y el programa con variantes.
+El libro ilustra que fechas escritas de varias maneras se unifican al formato ISO 8601 (AAAA-MM-DD) («Adquisición, gestión y gobernanza de datos», p. 59, 67 y glosario p. 94). Para la IES ficticia, dos oficinas registran la fecha de ingreso de forma distinta y el programa con variantes.
 
 ```python
 ies = pd.DataFrame({
@@ -639,11 +639,11 @@ La conversión usa dos formatos declarados y los combina. Una cadena como `01/02
 ===
 ## 11. Registro de transformaciones e impacto
 
-**Resultado de aprendizaje:** justificar qué cambió, por qué y con qué impacto. Referencia: diapositiva 11; Libro institucional, p. 44, 66-67.
+**Resultado de aprendizaje:** justificar qué cambió, por qué y con qué impacto. Referencia: diapositiva 11; «Adquisición, gestión y gobernanza de datos», p. 44, 66-67.
 
 ### Por qué registrar
 
-El libro señala que las reglas de negocio aplicadas durante la transformación deben documentarse y versionarse para poder rastrearse, porque afectan la precisión, la integridad y la consistencia (Libro institucional, p. 66-67). Un registro de transformaciones (`registro-transformaciones`) convierte la limpieza en algo explicable y repetible; es la forma operativa de la trazabilidad (`trazabilidad`) y alimenta el linaje (`linaje`) del dato ajustado.
+El libro señala que las reglas de negocio aplicadas durante la transformación deben documentarse y versionarse para poder rastrearse, porque afectan la precisión, la integridad y la consistencia («Adquisición, gestión y gobernanza de datos», p. 66-67). Un registro de transformaciones (`registro-transformaciones`) convierte la limpieza en algo explicable y repetible; es la forma operativa de la trazabilidad (`trazabilidad`) y alimenta el linaje (`linaje`) del dato ajustado.
 
 ### Qué contiene una entrada
 
@@ -908,11 +908,11 @@ Las validaciones de esta sección son mínimas y específicas de este ejemplo. L
 ===
 ## 14–16. Consultas y análisis descriptivo
 
-**Resultado de aprendizaje:** formular consultas correctas e interpretarlas con numerador y denominador. Referencia: diapositivas 14 a 16 y simulación «Consultas»; Libro institucional, p. 24, 33-34, 37, 65-66 y 94-96; Ruta S1, p. 3 y 5-6.
+**Resultado de aprendizaje:** formular consultas correctas e interpretarlas con numerador y denominador. Referencia: diapositivas 14 a 16 y simulación «Consultas»; «Adquisición, gestión y gobernanza de datos», p. 24, 33-34, 37, 65-66 y 94-96; Ruta S1, p. 3 y 5-6.
 
 ### Una consulta es una pregunta precisa
 
-Una consulta descriptiva (`consulta-descriptiva`) recupera y resume datos para responder una pregunta concreta. El libro describe la consulta como el método de recuperación más directo, con SQL para seleccionar, filtrar y agrupar, y muestra un ejemplo con Pandas sobre clientes ficticios (Libro institucional, p. 33-34 y 37). Toda consulta se descompone en cuatro decisiones.
+Una consulta descriptiva (`consulta-descriptiva`) recupera y resume datos para responder una pregunta concreta. El libro describe la consulta como el método de recuperación más directo, con SQL para seleccionar, filtrar y agrupar, y muestra un ejemplo con Pandas sobre clientes ficticios («Adquisición, gestión y gobernanza de datos», p. 33-34 y 37). Toda consulta se descompone en cuatro decisiones.
 
 | Parte | Pregunta | SQL | Pandas |
 |---|---|---|---|
@@ -923,7 +923,7 @@ Una consulta descriptiva (`consulta-descriptiva`) recupera y resume datos para r
 
 A la tabla se suma una quinta decisión que suele olvidarse: el **denominador**. Una cifra sin su base («el 33 %») no se puede interpretar. La documentación oficial de Pandas incluye una guía de equivalencias con SQL que conviene tener a mano.
 
-La agregación (sumar, promediar, contar por grupos) se usa aquí solo de forma descriptiva. El libro advierte que agrupar poblaciones o períodos distintos puede producir sesgo y que se necesitan criterios de agrupación y trazabilidad (Libro institucional, p. 65-66); su papel como técnica de integración se estudia en la Clase 04.
+La agregación (sumar, promediar, contar por grupos) se usa aquí solo de forma descriptiva. El libro advierte que agrupar poblaciones o períodos distintos puede producir sesgo y que se necesitan criterios de agrupación y trazabilidad («Adquisición, gestión y gobernanza de datos», p. 65-66); su papel como técnica de integración se estudia en la Clase 04.
 
 ### Preparación
 
@@ -1168,11 +1168,11 @@ Una interpretación completa tiene cuatro partes: la afirmación con su cifra, e
 ===
 ## 17–18. Gobernanza de datos: concepto, pilares y marcos
 
-**Resultado de aprendizaje:** explicar qué es la gobernanza y cómo se relaciona con la calidad, los metadatos y la seguridad. Referencia: diapositivas 17 y 18; Libro institucional, p. 11, 40-43 y 95.
+**Resultado de aprendizaje:** explicar qué es la gobernanza y cómo se relaciona con la calidad, los metadatos y la seguridad. Referencia: diapositivas 17 y 18; «Adquisición, gestión y gobernanza de datos», p. 11, 40-43 y 95.
 
 ### Qué es la gobernanza de datos
 
-El libro describe la gobernanza de datos (`gobernanza-datos`) como un sistema de políticas y prácticas que orienta cómo se usa la información, con un marco ético y estratégico: no se trata solo de cumplir normas, sino de que los datos se mantengan y sean confiables (Libro institucional, p. 40; glosario, p. 95). Se distingue de la gestión técnica y se despliega en tres niveles:
+El libro describe la gobernanza de datos (`gobernanza-datos`) como un sistema de políticas y prácticas que orienta cómo se usa la información, con un marco ético y estratégico: no se trata solo de cumplir normas, sino de que los datos se mantengan y sean confiables («Adquisición, gestión y gobernanza de datos», p. 40; glosario, p. 95). Se distingue de la gestión técnica y se despliega en tres niveles:
 
 | Nivel | Qué cubre | Pregunta guía |
 |---|---|---|
@@ -1186,7 +1186,7 @@ FLOW: Reglas | Responsables | Controles | Confianza
 
 ### Tres pilares y su relación con la calidad
 
-El libro identifica tres componentes de los marcos de gobernanza (Libro institucional, p. 41).
+El libro identifica tres componentes de los marcos de gobernanza («Adquisición, gestión y gobernanza de datos», p. 41).
 
 | Pilar | Qué aporta | Ejemplo en la IES ficticia |
 |---|---|---|
@@ -1194,13 +1194,13 @@ El libro identifica tres componentes de los marcos de gobernanza (Libro instituc
 | Gestión de metadatos | Origen, significado, estructura y reglas de uso, base de la trazabilidad (`metadatos`) | Un diccionario que defina «estudiante activo» |
 | Seguridad | Control de accesos y protección frente a pérdida o manipulación (`seguridad-datos`) | Quién puede ver notas y datos de bienestar |
 
-Calidad y gobernanza **no son lo mismo y deben trabajar juntas** (Libro institucional, p. 41). La calidad mide si el dato es adecuado; la gobernanza decide quién define el umbral, quién actúa cuando no se cumple y dónde queda registrado. Un porcentaje de duplicados sin un responsable que actúe es un indicador sin consecuencias; un responsable sin indicador decide sin evidencia.
+Calidad y gobernanza **no son lo mismo y deben trabajar juntas** («Adquisición, gestión y gobernanza de datos», p. 41). La calidad mide si el dato es adecuado; la gobernanza decide quién define el umbral, quién actúa cuando no se cumple y dónde queda registrado. Un porcentaje de duplicados sin un responsable que actúe es un indicador sin consecuencias; un responsable sin indicador decide sin evidencia.
 
 ### Marcos y principios FAIR
 
 Un marco de gobernanza (`marco-gobernanza`) organiza principios, procesos, roles y tecnologías. La Tabla 4 del libro (p. 42) los agrupa en tres niveles: normativo (principios como FAIR y estándares como ISO 8000 para calidad e ISO/IEC 11179 para metadatos), metodológico y organizacional (marcos de gobernanza analítica y modelos de madurez) y tecnológico y operativo (plataformas en la nube que integran calidad y gobernanza). No hay un marco único: se elige y se adapta según el contexto.
 
-Los principios FAIR (`principios-fair`; Libro institucional, p. 42-43; Wilkinson et al., 2016) describen datos que son localizables, accesibles, interoperables y reutilizables.
+Los principios FAIR (`principios-fair`; «Adquisición, gestión y gobernanza de datos», p. 42-43; Wilkinson et al., 2016) describen datos que son localizables, accesibles, interoperables y reutilizables.
 
 | Principio | Idea | Aplicación a la IES ficticia |
 |---|---|---|
@@ -1222,7 +1222,7 @@ La AF1 plantea si una institución con datos dispersos y sin políticas unificad
 ===
 ## 19–20. Estándares, políticas y procedimientos
 
-**Resultado de aprendizaje:** redactar los elementos mínimos de gobernanza de un conjunto. Referencia: diapositivas 19 y 20; Libro institucional, p. 41, 43-44, 96; Ruta S1, p. 3 y 5-6.
+**Resultado de aprendizaje:** redactar los elementos mínimos de gobernanza de un conjunto. Referencia: diapositivas 19 y 20; «Adquisición, gestión y gobernanza de datos», p. 41, 43-44, 96; Ruta S1, p. 3 y 5-6.
 
 ### Tres instrumentos, tres preguntas
 
@@ -1232,7 +1232,7 @@ La AF1 plantea si una institución con datos dispersos y sin políticas unificad
 | Política de datos (`politica-datos`) | ¿Quién puede acceder y para qué? | Reglas de acceso, uso, protección y criterios | Solo la oficina de permanencia ve datos identificables |
 | Procedimiento (`procedimiento-datos`) | ¿Qué pasos se siguen y cada cuánto? | Pasos del ciclo, frecuencia de actualización, validaciones | Actualización mensual con verificación de clave única |
 
-El libro presenta los estándares como directrices para organizar los datos de forma consistente (formatos como ISO 8601, códigos maestros, glosarios y reglas de validación sobre integridad, longitud, obligatoriedad y consistencia) (Libro institucional, p. 43). Las políticas son documentos formales sobre cómo proteger y gestionar los datos, incluido **quién puede acceder y con qué criterios** (p. 43 y glosario, p. 96). Los procedimientos guían las actividades del ciclo: caracterización, limpieza, transformación, almacenamiento y retención, eliminación segura y auditoría periódica (p. 44).
+El libro presenta los estándares como directrices para organizar los datos de forma consistente (formatos como ISO 8601, códigos maestros, glosarios y reglas de validación sobre integridad, longitud, obligatoriedad y consistencia) («Adquisición, gestión y gobernanza de datos», p. 43). Las políticas son documentos formales sobre cómo proteger y gestionar los datos, incluido **quién puede acceder y con qué criterios** (p. 43 y glosario, p. 96). Los procedimientos guían las actividades del ciclo: caracterización, limpieza, transformación, almacenamiento y retención, eliminación segura y auditoría periódica (p. 44).
 
 El estándar de la sección 10 (catálogo de valores) y la bitácora de la sección 11 son, respectivamente, un estándar de datos y un registro de procedimiento en pequeño.
 
@@ -1308,11 +1308,11 @@ El siguiente ejemplo de cuatro a seis líneas usa la IES ficticia y **no es una 
 ===
 ## 21. Ciclo de gobernanza
 
-**Resultado de aprendizaje:** entender la gobernanza como un proceso continuo. Referencia: diapositiva 21; Libro institucional, p. 44-45 (Figura 12).
+**Resultado de aprendizaje:** entender la gobernanza como un proceso continuo. Referencia: diapositiva 21; «Adquisición, gestión y gobernanza de datos», p. 44-45 (Figura 12).
 
 ### Un ciclo, no un documento
 
-El libro presenta el ciclo de gobernanza (`ciclo-gobernanza`) con cuatro fases, tomadas de Shah et al. (2021) (Libro institucional, p. 44-45).
+El libro presenta el ciclo de gobernanza (`ciclo-gobernanza`) con cuatro fases, tomadas de Shah et al. (2021) («Adquisición, gestión y gobernanza de datos», p. 44-45).
 
 FLOW: Establecimiento | Implementación | Monitoreo | Mejora continua
 
@@ -1327,7 +1327,7 @@ El libro indica que se asigna primero el propietario del dato y después el admi
 
 ### Monitorear con indicadores simples
 
-El libro cita el porcentaje de duplicados y de nulos entre las métricas de calidad que acompañan a la gobernanza (Libro institucional, p. 41). Un monitoreo mínimo sobre la tabla ajustada puede ser este.
+El libro cita el porcentaje de duplicados y de nulos entre las métricas de calidad que acompañan a la gobernanza («Adquisición, gestión y gobernanza de datos», p. 41). Un monitoreo mínimo sobre la tabla ajustada puede ser este.
 
 ```python
 monitor = pd.DataFrame({
@@ -1359,15 +1359,15 @@ Hoy la tabla no tiene duplicados exactos y tiene un 11.1 % de nulos en cuatro co
 ===
 ## 22–23. Roles: Data Owner y Data Steward
 
-**Resultado de aprendizaje:** distinguir las responsabilidades de los dos roles institucionales y asignarlas en un caso. Referencia: diapositivas 22 y 23 y simulación «Caso de gobernanza con roles»; Libro institucional, p. 40-41 y 44; Ruta S1, p. 3 y 6.
+**Resultado de aprendizaje:** distinguir las responsabilidades de los dos roles institucionales y asignarlas en un caso. Referencia: diapositivas 22 y 23 y simulación «Caso de gobernanza con roles»; «Adquisición, gestión y gobernanza de datos», p. 40-41 y 44; Ruta S1, p. 3 y 6.
 
 ### Los dos roles de la fuente institucional
 
-La fuente institucional exige dos roles: **Data Owner** y **Data Steward** (Libro institucional, p. 41 y 44; Ruta S1, p. 3 y 6). El libro presenta al propietario de los datos (`data-owner`) como responsable del uso estratégico del activo, y al administrador de datos (`data-steward`) como quien gestiona las operaciones (p. 44). Además pide especificar quiénes son propietarios o administradores y quién decide, quién gestiona y quién audita (p. 40). Cuidado con la traducción: «administrador de datos» no es el administrador de la base de datos (DBA), que cuida el motor y su infraestructura.
+La fuente institucional exige dos roles: **Data Owner** y **Data Steward** («Adquisición, gestión y gobernanza de datos», p. 41 y 44; Ruta S1, p. 3 y 6). El libro presenta al propietario de los datos (`data-owner`) como responsable del uso estratégico del activo, y al administrador de datos (`data-steward`) como quien gestiona las operaciones (p. 44). Además pide especificar quiénes son propietarios o administradores y quién decide, quién gestiona y quién audita (p. 40). Cuidado con la traducción: «administrador de datos» no es el administrador de la base de datos (DBA), que cuida el motor y su infraestructura.
 
 | Aspecto | Data Owner | Data Steward |
 |---|---|---|
-| Según la fuente (Libro institucional, p. 44) | Responsable del uso estratégico del activo | Gestiona las operaciones |
+| Según la fuente («Adquisición, gestión y gobernanza de datos», p. 44) | Responsable del uso estratégico del activo | Gestiona las operaciones |
 | Elaboración didáctica: idea central | Responde por el valor y el uso del dato como activo | Gestiona el dato día a día según las reglas y coordina la implementación con el equipo técnico |
 | Elaboración didáctica: decide | Qué se puede hacer con el dato, quién accede, prioridades y definiciones de negocio | Cómo aplicar las reglas en la operación |
 | Elaboración didáctica: hace | Aprueba estándares y políticas; resuelve conflictos de significado | Aplica el estándar, valida formatos, coordina la corrección de duplicados, mantiene el glosario |
@@ -1511,7 +1511,7 @@ De nueve clientes quedan seis, y la tasa de abandono baja de 33.3 % a 16.7 %. La
 
 ### Política de acceso con datos personales
 
-Un conjunto puede contener datos personales directos (nombre, documento) o indirectos (combinaciones que identifican a alguien). La Ley 1581 de 2012 (Colombia) regula la protección de datos personales; esta guía la menciona de forma general y no ofrece asesoría legal. El libro la cita al hablar de seguridad y de eliminación segura (Libro institucional, p. 16, 41 y 44). Una política de acceso razonable aplica ideas sencillas.
+Un conjunto puede contener datos personales directos (nombre, documento) o indirectos (combinaciones que identifican a alguien). La Ley 1581 de 2012 (Colombia) regula la protección de datos personales; esta guía la menciona de forma general y no ofrece asesoría legal. El libro la cita al hablar de seguridad y de eliminación segura («Adquisición, gestión y gobernanza de datos», p. 16, 41 y 44). Una política de acceso razonable aplica ideas sencillas.
 
 - **Minimización.** Si la pregunta es una tasa agregada, no hace falta recopilar el documento de identidad (`proteccion-datos-personales`).
 - **Seudonimización.** Usar una clave técnica en lugar del identificador personal cuando se necesite vincular registros.
@@ -1571,7 +1571,7 @@ El libro describe herramientas de catálogo, calidad, linaje y seguridad (Tabla 
 
 ### Documentos institucionales consultados
 
-Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. *Adquisición, gestión y gobernanza de datos*. Ediciones USTA Tunja. Se citan por página del visor PDF: gestión y procesamiento (p. 13, 22-26), recuperación y consulta (p. 24, 33-34, 37), ETL y transformación (p. 60-62, 66-67, 93-95), limpieza (p. 21-22, 44, 57-58, 70, 93), estandarización (p. 43, 59, 94), gobernanza (p. 11, 40-45, 95-96) y herramientas (p. 46-48).
+Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). *Adquisición, gestión y gobernanza de datos*. Ediciones USTA Tunja. Se citan por página del visor PDF: gestión y procesamiento (p. 13, 22-26), recuperación y consulta (p. 24, 33-34, 37), ETL y transformación (p. 60-62, 66-67, 93-95), limpieza (p. 21-22, 44, 57-58, 70, 93), estandarización (p. 43, 59, 94), gobernanza (p. 11, 40-45, 95-96) y herramientas (p. 46-48).
 
 Universidad Santo Tomás. *Descripción de la Actividad 1.1 (Ruta S1)*. Pasos, entregables y rúbrica (p. 1-6).
 

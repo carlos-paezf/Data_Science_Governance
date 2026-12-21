@@ -260,7 +260,7 @@ AcademicRegistry.define('02', { questions: [
       }
     ],
     "answer": 0,
-    "justification": "ETL ordena las fases: extraer de la fuente, transformar y cargar en el destino. La fuente institucional lo presenta con brevedad (Libro institucional, p. 61–62); lo relevante es dónde y cuándo se aplican las reglas. El «área de preparación» (staging) donde a veces se transforma es un término de literatura externa; el libro institucional no lo menciona.",
+    "justification": "ETL ordena las fases: extraer de la fuente, transformar y cargar en el destino. La fuente institucional lo presenta con brevedad («Adquisición, gestión y gobernanza de datos», p. 61–62); lo relevante es dónde y cuándo se aplican las reglas. El «área de preparación» (staging) donde a veces se transforma es un término de literatura externa; el libro «Adquisición, gestión y gobernanza de datos» no lo menciona.",
     "concept": "etl"
   },
   {
@@ -359,7 +359,7 @@ AcademicRegistry.define('02', { questions: [
     "prompt": "¿Qué afirmación describe correctamente la relación entre la fuente institucional del curso y el término ELT?",
     "options": [
       {
-        "text": "El libro institucional define ELT en detalle y lo recomienda de forma explícita sobre ETL en todos los casos, según lo aclara la propia bibliografía",
+        "text": "El libro «Adquisición, gestión y gobernanza de datos» define ELT en detalle y lo recomienda de forma explícita sobre ETL en todos los casos, según lo aclara la propia bibliografía",
         "feedback": "La fuente no define ELT ni recomienda un patrón sobre otro."
       },
       {
@@ -504,7 +504,7 @@ AcademicRegistry.define('02', { questions: [
       }
     ],
     "answer": 1,
-    "justification": "Estandarizar es unificar formato, unidad, nomenclatura y codificación (Libro institucional, p. 59). `strip` y `lower` reducen 6 variantes a 4; «month to month» necesita una regla adicional (por ejemplo, un mapeo explícito a Month-to-month, One year y Two year, las etiquetas del conjunto ajustado). Verificado con Python.",
+    "justification": "Estandarizar es unificar formato, unidad, nomenclatura y codificación («Adquisición, gestión y gobernanza de datos», p. 59). `strip` y `lower` reducen 6 variantes a 4; «month to month» necesita una regla adicional (por ejemplo, un mapeo explícito a Month-to-month, One year y Two year, las etiquetas del conjunto ajustado). Verificado con Python.",
     "concept": "estandarizacion-datos"
   },
   {
@@ -599,7 +599,7 @@ AcademicRegistry.define('02', { questions: [
       }
     ],
     "answer": 2,
-    "justification": "La imputación (ampliación de literatura externa; el libro institucional solo advierte contra inferencias arbitrarias, p. 70, en el contexto de datos maestros; se usa aquí como principio general) no es un trámite automático: la causa del faltante guía el tratamiento. Antes de aplicar la regla de C09, la media de las 7 celdas válidas de `TotalCharges` es ≈ 991,44; con C09 en 0 hay 8 valores y la media es ≈ 867,51 (verificado con Python). C05 sigue como NaN. Ninguna media describe a un cliente nuevo.",
+    "justification": "La imputación (ampliación de literatura externa; el libro «Adquisición, gestión y gobernanza de datos» solo advierte contra inferencias arbitrarias, p. 70, en el contexto de datos maestros; se usa aquí como principio general) no es un trámite automático: la causa del faltante guía el tratamiento. Antes de aplicar la regla de C09, la media de las 7 celdas válidas de `TotalCharges` es ≈ 991,44; con C09 en 0 hay 8 valores y la media es ≈ 867,51 (verificado con Python). C05 sigue como NaN. Ninguna media describe a un cliente nuevo.",
     "concept": "imputacion"
   },
   {
@@ -843,7 +843,7 @@ AcademicRegistry.define('02', { questions: [
       },
       {
         "text": "Sustituir a la calidad de datos para que ya no haya necesidad de medirla ni de valorarla",
-        "feedback": "Calidad y gobernanza no son lo mismo y deben trabajar juntas (Libro institucional, p. 41)."
+        "feedback": "Calidad y gobernanza no son lo mismo y deben trabajar juntas («Adquisición, gestión y gobernanza de datos», p. 41)."
       },
       {
         "text": "Acelerar las consultas que se ejecutan sobre el almacén de datos de la organización",
@@ -938,7 +938,7 @@ AcademicRegistry.define('02', { questions: [
       }
     ],
     "answer": 2,
-    "justification": "Un estándar de datos fija formatos y codificación (Libro institucional, p. 43; Ruta S1, p. 3). La política regula acceso y uso; el procedimiento define cómo y cuándo se gestiona. Los ejemplos son ilustrativos y no resuelven la Actividad 1.1.",
+    "justification": "Un estándar de datos fija formatos y codificación («Adquisición, gestión y gobernanza de datos», p. 43; Ruta S1, p. 3). La política regula acceso y uso; el procedimiento define cómo y cuándo se gestiona. Los ejemplos son ilustrativos y no resuelven la Actividad 1.1.",
     "concept": "estandar-datos"
   },
   {
@@ -1025,7 +1025,7 @@ AcademicRegistry.define('02', { questions: [
       }
     ],
     "answer": 0,
-    "justification": "La política de acceso y uso define quién accede, a qué y con qué propósito (Libro institucional, p. 43). Con datos personales se aplica el mínimo necesario y se deja registro. La Ley 1581 de 2012 se menciona de forma general; esto no constituye asesoría legal.",
+    "justification": "La política de acceso y uso define quién accede, a qué y con qué propósito («Adquisición, gestión y gobernanza de datos», p. 43). Con datos personales se aplica el mínimo necesario y se deja registro. La Ley 1581 de 2012 se menciona de forma general; esto no constituye asesoría legal.",
     "concept": "proteccion-datos-personales"
   },
   {
@@ -1063,7 +1063,7 @@ AcademicRegistry.define('02', { questions: [
     "slide": "roles-owner-steward",
     "difficulty": "basica",
     "type": "conceptual",
-    "prompt": "Según la fuente institucional (Libro institucional, p. 44), ¿cómo se describe al Data Owner?",
+    "prompt": "Según la fuente institucional («Adquisición, gestión y gobernanza de datos», p. 44), ¿cómo se describe al Data Owner?",
     "options": [
       {
         "text": "El analista que escribe las consultas del tablero y prepara los informes para la dirección",
@@ -1083,7 +1083,7 @@ AcademicRegistry.define('02', { questions: [
       }
     ],
     "answer": 2,
-    "justification": "El Data Owner es el propietario del dato y responde por su uso estratégico. El Data Steward gestiona las operaciones del dato (Libro institucional, p. 41 y 44; Ruta S1, p. 3 y 6).",
+    "justification": "El Data Owner es el propietario del dato y responde por su uso estratégico. El Data Steward gestiona las operaciones del dato («Adquisición, gestión y gobernanza de datos», p. 41 y 44; Ruta S1, p. 3 y 6).",
     "concept": "data-owner"
   },
   {
@@ -1112,7 +1112,7 @@ AcademicRegistry.define('02', { questions: [
       }
     ],
     "answer": 0,
-    "justification": "El Data Steward (administrador de datos) gestiona operaciones del dato según las reglas del owner (Libro institucional, p. 44). No debe confundirse con el DBA, que administra bases de datos.",
+    "justification": "El Data Steward (administrador de datos) gestiona operaciones del dato según las reglas del owner («Adquisición, gestión y gobernanza de datos», p. 44). No debe confundirse con el DBA, que administra bases de datos.",
     "concept": "data-steward"
   },
   {

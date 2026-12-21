@@ -28,7 +28,7 @@ Los conceptos de las clases 01 y 02 se mencionan por su identificador en la bibl
 
 ### Convenciones y límites
 
-- **Contenido institucional.** Se cita por documento y página del visor, por ejemplo «Libro institucional, p. 57» o «Actividad 2.1, p. 3». El libro es *Adquisición, gestión y gobernanza de datos*. Está redactado con palabras propias.
+- **Contenido institucional.** Se cita por documento y página del visor, por ejemplo «“Adquisición, gestión y gobernanza de datos”, p. 57» o «Actividad 2.1, p. 3». El libro es *Adquisición, gestión y gobernanza de datos*. Está redactado con palabras propias.
 - **Elaboración propia.** Las fórmulas con numerador y denominador explícitos, la categoría «no evaluable», la regla de consistencia entre `tenure` y `TotalCharges`, los umbrales, la criticidad, el Quality Gate, el plan corregir/aislar/rechazar/investigar y el monitoreo por lotes son desarrollos didácticos de esta clase. Se rotulan como tales.
 - **Ampliación de literatura externa.** Lo que el libro no define se rotula así: validez, unicidad y oportunidad, los tipos de integridad (entidad, referencial, dominio y semántica), las restricciones SQL, la normalización relacional y las características de ISO/IEC 25012 distintas de las tres que el libro cita. No son requisito institucional ni forman parte de la rúbrica.
 - **Nomenclatura.** El libro llama **«precisión (Accuracy)»** a lo que esta guía llama **exactitud (Accuracy)**: qué tanto el dato representa el valor verdadero. No debe confundirse con *Precision* (repetibilidad de las mediciones), que se distingue en la sección de contingencia.
@@ -172,7 +172,7 @@ El perfilamiento (`data-profiling`) de la Clase 01 describe el lote: cuántos nu
 
 FLOW: Perfilar (Clase 01) | Transformar (Clase 02) | Medir y decidir (Clase 03) | Integrar y escalar (Clases 04–05)
 
-El libro sitúa la calidad e integridad como un eje del curso: la precisión, la integridad y la consistencia son dimensiones básicas, y la validación, la normalización y la estandarización son técnicas críticas para asegurarlas; una mala calidad produce hallazgos erróneos y sesgos en los modelos (Libro institucional, pp. 54-55). Además, la calidad no es opcional ni gratuita: sus costos justifican medirla (p. 60).
+El libro sitúa la calidad e integridad como un eje del curso: la precisión, la integridad y la consistencia son dimensiones básicas, y la validación, la normalización y la estandarización son técnicas críticas para asegurarlas; una mala calidad produce hallazgos erróneos y sesgos en los modelos («Adquisición, gestión y gobernanza de datos», pp. 54-55). Además, la calidad no es opcional ni gratuita: sus costos justifican medirla (p. 60).
 
 ### Por qué un conteo de nulos no basta
 
@@ -206,11 +206,11 @@ La lectura correcta es que el correo no existe en dos de los 13 registros, aunqu
 ===
 ## 03–04. Calidad, integridad y adecuación al propósito
 
-**Resultado de aprendizaje:** distinguir calidad, integridad, confiabilidad y exactitud, y diferenciar perfilar, limpiar, validar y evaluar. Referencia: diapositivas 3 y 4; Libro institucional, pp. 41, 54-56, 58 y 95.
+**Resultado de aprendizaje:** distinguir calidad, integridad, confiabilidad y exactitud, y diferenciar perfilar, limpiar, validar y evaluar. Referencia: diapositivas 3 y 4; «Adquisición, gestión y gobernanza de datos», pp. 41, 54-56, 58 y 95.
 
 ### Calidad es adecuación al propósito
 
-El libro afirma que la calidad de los datos depende del uso para un propósito específico (Libro institucional, p. 56, que cita a Nicholson et al., 2025). Dos usuarios pueden juzgar de forma opuesta el mismo conjunto. El concepto `adecuacion-proposito` (*fitness for use*) resume esa idea: no existe «calidad en abstracto», sino calidad para algo. Un ejemplo con el lote de trabajo muestra por qué.
+El libro afirma que la calidad de los datos depende del uso para un propósito específico («Adquisición, gestión y gobernanza de datos», p. 56, que cita a Nicholson et al., 2025). Dos usuarios pueden juzgar de forma opuesta el mismo conjunto. El concepto `adecuacion-proposito` (*fitness for use*) resume esa idea: no existe «calidad en abstracto», sino calidad para algo. Un ejemplo con el lote de trabajo muestra por qué.
 
 ```python
 tel = int(lote["telefono"].notna().sum())
@@ -221,18 +221,18 @@ print("telefono presente:", tel, "de", len(lote))
 telefono presente: 8 de 13
 ```
 
-El teléfono está presente en 8 de 13 registros, es decir, 61,5 %. Si el propósito es analizar el abandono de clientes, un teléfono ausente no afecta el análisis y la columna es **opcional**. Si el propósito fuera una campaña de llamadas, el mismo faltante sería grave. Por eso la clase mide solo los atributos **obligatorios** según la política (Libro institucional, p. 57), y declara cuáles son antes de calcular.
+El teléfono está presente en 8 de 13 registros, es decir, 61,5 %. Si el propósito es analizar el abandono de clientes, un teléfono ausente no afecta el análisis y la columna es **opcional**. Si el propósito fuera una campaña de llamadas, el mismo faltante sería grave. Por eso la clase mide solo los atributos **obligatorios** según la política («Adquisición, gestión y gobernanza de datos», p. 57), y declara cuáles son antes de calcular.
 
 ### Integridad y confiabilidad
 
 | Concepto | Qué afirma | Fuente |
 |---|---|---|
-| Calidad (`calidad-datos`, `adecuacion-proposito`) | Los datos son adecuados para el uso previsto | Libro institucional, p. 56 |
-| Integridad (`integridad-datos`) | Los datos no se alteran indebidamente y permanecen completos y confiables en el tiempo | Libro institucional, glosario p. 95 |
+| Calidad (`calidad-datos`, `adecuacion-proposito`) | Los datos son adecuados para el uso previsto | «Adquisición, gestión y gobernanza de datos», p. 56 |
+| Integridad (`integridad-datos`) | Los datos no se alteran indebidamente y permanecen completos y confiables en el tiempo | «Adquisición, gestión y gobernanza de datos», glosario p. 95 |
 | Confiabilidad (`confiabilidad-datos`) | Se puede confiar en el dato para decidir porque es correcto, coherente y rastreable | Elaboración didáctica propia, apoyada en pp. 41 y 95 |
-| Exactitud (`exactitud-datos`) | El dato representa el valor verdadero | Libro institucional, p. 57 (lo llama precisión, Accuracy) |
+| Exactitud (`exactitud-datos`) | El dato representa el valor verdadero | «Adquisición, gestión y gobernanza de datos», p. 57 (lo llama precisión, Accuracy) |
 
-La integridad se vigila con reglas y restricciones (Libro institucional, pp. 43-44); la calidad se mide con indicadores. Un dato puede ser íntegro y aun así inexacto: el cargo mensual de C04 (42,30) es un número bien formado y consistente con el resto de la fila, pero el contrato firmado dice 45,30. Ninguna restricción de formato lo detecta; solo una **fuente de referencia** lo hace.
+La integridad se vigila con reglas y restricciones («Adquisición, gestión y gobernanza de datos», pp. 43-44); la calidad se mide con indicadores. Un dato puede ser íntegro y aun así inexacto: el cargo mensual de C04 (42,30) es un número bien formado y consistente con el resto de la fila, pero el contrato firmado dice 45,30. Ninguna restricción de formato lo detecta; solo una **fuente de referencia** lo hace.
 
 ### Perfilar, limpiar, validar y evaluar
 
@@ -247,18 +247,18 @@ Las cuatro se complementan y no se reemplazan. Validar produce la lista de incum
 
 ### Calidad y gobernanza
 
-El libro precisa que calidad y gobernanza no son lo mismo, pero se trabajan conjuntamente: el marco de gobernanza define las métricas de calidad (por ejemplo, porcentaje de duplicados, latencia o porcentaje de nulos) y los procesos de mejora continua, y asigna los roles de Data Owner y Data Steward (Libro institucional, p. 41, que cita a Bernardo et al., 2024). Medir sin que alguien responda por el resultado produce tableros que nadie atiende.
+El libro precisa que calidad y gobernanza no son lo mismo, pero se trabajan conjuntamente: el marco de gobernanza define las métricas de calidad (por ejemplo, porcentaje de duplicados, latencia o porcentaje de nulos) y los procesos de mejora continua, y asigna los roles de Data Owner y Data Steward («Adquisición, gestión y gobernanza de datos», p. 41, que cita a Bernardo et al., 2024). Medir sin que alguien responda por el resultado produce tableros que nadie atiende.
 
 **Pregunta de repaso:** ¿puede un dato ser íntegro y no ser exacto? **Respuesta:** sí. La integridad exige que no esté alterado indebidamente y que cumpla las restricciones del modelo; la exactitud exige que coincida con la realidad. C04 tiene un cargo mensual bien formado y coherente, pero distinto del contrato verificado.
 
 ===
 ## 05–09. Dimensiones de calidad y el modelo ISO/IEC 25012
 
-**Resultado de aprendizaje:** definir y calcular exactitud, completitud y consistencia con regla, numerador y denominador, reconocer validez, unicidad y oportunidad como profundización, y situar ISO/IEC 25012 como modelo y no como fórmula. Referencia: diapositivas 5 a 9; Libro institucional, pp. 54-58.
+**Resultado de aprendizaje:** definir y calcular exactitud, completitud y consistencia con regla, numerador y denominador, reconocer validez, unicidad y oportunidad como profundización, y situar ISO/IEC 25012 como modelo y no como fórmula. Referencia: diapositivas 5 a 9; «Adquisición, gestión y gobernanza de datos», pp. 54-58.
 
 ### Qué es una dimensión
 
-Una dimensión de calidad (`dimension-calidad`) es un aspecto de la calidad que se puede describir y medir de forma independiente. El libro presenta como las tres «más comúnmente aceptadas» la **precisión (Accuracy)**, la **completitud** y la **consistencia**, aclara que no son las únicas y que una primera verificación se hace conforme a ISO/IEC 25012 (Libro institucional, p. 56, que cita a Pontes y Albuquerque, 2021). Para una visión más amplia de las dimensiones, véase Batini y Scannapieco (2016). En esta guía se escribe **exactitud (Accuracy)** para la primera, para no confundirla con *Precision* (sección de contingencia).
+Una dimensión de calidad (`dimension-calidad`) es un aspecto de la calidad que se puede describir y medir de forma independiente. El libro presenta como las tres «más comúnmente aceptadas» la **precisión (Accuracy)**, la **completitud** y la **consistencia**, aclara que no son las únicas y que una primera verificación se hace conforme a ISO/IEC 25012 («Adquisición, gestión y gobernanza de datos», p. 56, que cita a Pontes y Albuquerque, 2021). Para una visión más amplia de las dimensiones, véase Batini y Scannapieco (2016). En esta guía se escribe **exactitud (Accuracy)** para la primera, para no confundirla con *Precision* (sección de contingencia).
 
 | Dimensión | Pregunta que responde | Estatus en la clase |
 |---|---|---|
@@ -296,7 +296,7 @@ La última llamada devuelve `None`: con denominador cero no hay indicador, y esa
 
 ### Exactitud (Accuracy)
 
-El libro la llama «precisión (Accuracy)»: qué tanto el dato representa el valor verdadero; se evalúa comparando con una **fuente verificable** o con métodos estadísticos de detección de atípicos (Libro institucional, p. 57).
+El libro la llama «precisión (Accuracy)»: qué tanto el dato representa el valor verdadero; se evalúa comparando con una **fuente verificable** o con métodos estadísticos de detección de atípicos («Adquisición, gestión y gobernanza de datos», p. 57).
 
 | Elemento | Contenido |
 |---|---|
@@ -376,7 +376,7 @@ La interpretación honesta combina las dos cifras: de lo que pudimos comprobar (
 
 ### Completitud (Completeness)
 
-La completitud se evalúa a nivel de campo y de registro, y **solo sobre los atributos obligatorios** según la política; los indicadores que menciona el libro son el porcentaje de faltantes por columna, la proporción de registros incompletos y el grado de obligatoriedad (Libro institucional, p. 57).
+La completitud se evalúa a nivel de campo y de registro, y **solo sobre los atributos obligatorios** según la política; los indicadores que menciona el libro son el porcentaje de faltantes por columna, la proporción de registros incompletos y el grado de obligatoriedad («Adquisición, gestión y gobernanza de datos», p. 57).
 
 | Elemento | Contenido |
 |---|---|
@@ -446,7 +446,7 @@ Las dos cifras responden preguntas distintas: casi 94 % de las celdas está pres
 
 ### Consistencia (Consistency)
 
-La consistencia exige coherencia entre datos y entre sistemas, sin contradicciones. El libro da ejemplos (fechas distintas en dos sistemas, una fecha de salida anterior a la de entrada) y técnicas: reglas de integridad lógica, comparación entre sistemas y diccionarios o catálogos (Libro institucional, pp. 57-58).
+La consistencia exige coherencia entre datos y entre sistemas, sin contradicciones. El libro da ejemplos (fechas distintas en dos sistemas, una fecha de salida anterior a la de entrada) y técnicas: reglas de integridad lógica, comparación entre sistemas y diccionarios o catálogos («Adquisición, gestión y gobernanza de datos», pp. 57-58).
 
 | Elemento | Contenido |
 |---|---|
@@ -553,7 +553,7 @@ unicidad (claves distintas / registros): 12 / 13 = 92.3
 
 ### ISO/IEC 25012: un modelo, no una fórmula
 
-ISO/IEC 25012:2008 es un **modelo de calidad de datos** que define 15 características y las clasifica según su perspectiva. Es la referencia que menciona el libro para la primera verificación (Libro institucional, p. 56). Se nombran a continuación sin atribuirles fórmulas, umbrales ni certificaciones.
+ISO/IEC 25012:2008 es un **modelo de calidad de datos** que define 15 características y las clasifica según su perspectiva. Es la referencia que menciona el libro para la primera verificación («Adquisición, gestión y gobernanza de datos», p. 56). Se nombran a continuación sin atribuirles fórmulas, umbrales ni certificaciones.
 
 | Perspectiva | Características |
 |---|---|
@@ -572,11 +572,11 @@ El libro cita tres: exactitud, completitud y consistencia. Las demás son **ampl
 ===
 ## 10–11. Indicadores: regla, numerador, denominador y no evaluables
 
-**Resultado de aprendizaje:** construir un indicador de calidad con todos sus elementos y tratar los registros que no se pueden evaluar sin ocultarlos. Referencia: diapositivas 10 y 11; Libro institucional, pp. 41 y 57.
+**Resultado de aprendizaje:** construir un indicador de calidad con todos sus elementos y tratar los registros que no se pueden evaluar sin ocultarlos. Referencia: diapositivas 10 y 11; «Adquisición, gestión y gobernanza de datos», pp. 41 y 57.
 
 ### Anatomía de un indicador
 
-Una regla de calidad (`regla-calidad`) es una condición verificable sobre un dato. Un indicador de calidad (`indicador-calidad`) resume cuántos registros la cumplen. El libro menciona indicadores como el porcentaje de nulos por columna o la proporción de registros incompletos, y señala que el marco de gobernanza define las métricas (Libro institucional, pp. 41 y 57). La **ficha** que usa la clase para cada indicador es de elaboración didáctica propia.
+Una regla de calidad (`regla-calidad`) es una condición verificable sobre un dato. Un indicador de calidad (`indicador-calidad`) resume cuántos registros la cumplen. El libro menciona indicadores como el porcentaje de nulos por columna o la proporción de registros incompletos, y señala que el marco de gobernanza define las métricas («Adquisición, gestión y gobernanza de datos», pp. 41 y 57). La **ficha** que usa la clase para cada indicador es de elaboración didáctica propia.
 
 | Elemento | Pregunta | Ejemplo (consistencia) |
 |---|---|---|
@@ -891,11 +891,11 @@ La diapositiva 14 permite activar anomalías, elegir una regla, mover el umbral 
 ===
 ## 15–16. Integridad de datos: claves y restricciones
 
-**Resultado de aprendizaje:** reconocer los cuatro tipos de integridad, expresarlos como restricciones en SQL (SQLite) y detectarlos con consultas y con pandas. Referencia: diapositivas 15 y 16; Libro institucional, pp. 43-44 y 95.
+**Resultado de aprendizaje:** reconocer los cuatro tipos de integridad, expresarlos como restricciones en SQL (SQLite) y detectarlos con consultas y con pandas. Referencia: diapositivas 15 y 16; «Adquisición, gestión y gobernanza de datos», pp. 43-44 y 95.
 
 ### Integridad de datos
 
-El glosario del libro define la integridad como la propiedad de que los datos no se alteren indebidamente y se mantengan completos y confiables en el tiempo (Libro institucional, p. 95). Entre las medidas, el libro menciona reglas de validación de longitud, obligatoriedad y consistencia, y auditoría periódica con trazabilidad (pp. 43-44). La integridad (`integridad-datos`) es, entonces, una propiedad que se **protege** con reglas; la calidad es una propiedad que se **mide** con indicadores. Ambas se solapan, pero no son lo mismo.
+El glosario del libro define la integridad como la propiedad de que los datos no se alteren indebidamente y se mantengan completos y confiables en el tiempo («Adquisición, gestión y gobernanza de datos», p. 95). Entre las medidas, el libro menciona reglas de validación de longitud, obligatoriedad y consistencia, y auditoría periódica con trazabilidad (pp. 43-44). La integridad (`integridad-datos`) es, entonces, una propiedad que se **protege** con reglas; la calidad es una propiedad que se **mide** con indicadores. Ambas se solapan, pero no son lo mismo.
 
 ### Cuatro tipos de integridad
 
@@ -1307,17 +1307,17 @@ Corregir tres valores y aislar tres filas deja pendientes que dependen de person
 ===
 ## 20–21. Validar, normalizar y estandarizar
 
-**Resultado de aprendizaje:** distinguir tres técnicas de aseguramiento de calidad (validación, normalización y estandarización), reconocer los tres sentidos de «normalizar» y aplicar cada técnica con código. Referencia: diapositivas 20 y 21; Libro institucional, pp. 58-59.
+**Resultado de aprendizaje:** distinguir tres técnicas de aseguramiento de calidad (validación, normalización y estandarización), reconocer los tres sentidos de «normalizar» y aplicar cada técnica con código. Referencia: diapositivas 20 y 21; «Adquisición, gestión y gobernanza de datos», pp. 58-59.
 
 ### Las tres técnicas del libro
 
-El libro presenta la validación, la normalización y la estandarización como técnicas críticas para asegurar la calidad (Libro institucional, pp. 54-55 y 58-59). Son acciones distintas, con preguntas distintas:
+El libro presenta la validación, la normalización y la estandarización como técnicas críticas para asegurar la calidad («Adquisición, gestión y gobernanza de datos», pp. 54-55 y 58-59). Son acciones distintas, con preguntas distintas:
 
 | Técnica | Pregunta | Qué hace | Fuente |
 |---|---|---|---|
-| Validación | ¿El dato cumple los requisitos? | Comprueba formato, integridad y lógica: campos completos, fechas correctas, rangos, duplicados; por ejemplo, una edad negativa o un código ausente del catálogo maestro | Libro institucional, p. 58 |
-| Normalización | ¿Los valores equivalentes se escriben igual? | Unifica variantes de un mismo valor, por ejemplo «Dado de alta» y «D» | Libro institucional, p. 58 |
-| Estandarización | ¿Todos los datos siguen un mismo estándar? | Fija formatos (ISO 8601 para fechas), catálogos oficiales, unidades y nomenclatura de columnas | Libro institucional, p. 59 |
+| Validación | ¿El dato cumple los requisitos? | Comprueba formato, integridad y lógica: campos completos, fechas correctas, rangos, duplicados; por ejemplo, una edad negativa o un código ausente del catálogo maestro | «Adquisición, gestión y gobernanza de datos», p. 58 |
+| Normalización | ¿Los valores equivalentes se escriben igual? | Unifica variantes de un mismo valor, por ejemplo «Dado de alta» y «D» | «Adquisición, gestión y gobernanza de datos», p. 58 |
+| Estandarización | ¿Todos los datos siguen un mismo estándar? | Fija formatos (ISO 8601 para fechas), catálogos oficiales, unidades y nomenclatura de columnas | «Adquisición, gestión y gobernanza de datos», p. 59 |
 
 Identificadores en la biblioteca: `validacion-datos`, `normalizacion-datos` y `estandarizacion-datos`. La validación **señala**; la normalización y la estandarización **transforman**. Por eso la primera produce una lista de incumplimientos y las otras producen datos ajustados con bitácora.
 
@@ -1649,11 +1649,11 @@ F007 y F008 requieren acciones propias (aislar y rechazar); arreglar clientes no
 ===
 ## 24–25. Monitoreo histórico, incidencias y roles
 
-**Resultado de aprendizaje:** vigilar la calidad a lo largo de varios lotes, distinguir una hipótesis de una causa confirmada y asignar responsables a la incidencia. Referencia: diapositivas 24 y 25 (simulación `#monitorSim`); Libro institucional, pp. 41 y 43-44.
+**Resultado de aprendizaje:** vigilar la calidad a lo largo de varios lotes, distinguir una hipótesis de una causa confirmada y asignar responsables a la incidencia. Referencia: diapositivas 24 y 25 (simulación `#monitorSim`); «Adquisición, gestión y gobernanza de datos», pp. 41 y 43-44.
 
 ### Medir una vez no basta
 
-Un lote puede pasar y el siguiente fallar. El monitoreo de calidad (`monitoreo-calidad`) repite la medición en cada lote y compara con los umbrales y con la historia. El libro vincula la calidad con procesos de mejora continua definidos por el marco de gobernanza y menciona la auditoría periódica y la trazabilidad (Libro institucional, pp. 41 y 43-44). El diseño del tablero de ocho lotes semanales (S1 a S8) y sus umbrales es de **elaboración didáctica propia** y sintético.
+Un lote puede pasar y el siguiente fallar. El monitoreo de calidad (`monitoreo-calidad`) repite la medición en cada lote y compara con los umbrales y con la historia. El libro vincula la calidad con procesos de mejora continua definidos por el marco de gobernanza y menciona la auditoría periódica y la trazabilidad («Adquisición, gestión y gobernanza de datos», pp. 41 y 43-44). El diseño del tablero de ocho lotes semanales (S1 a S8) y sus umbrales es de **elaboración didáctica propia** y sintético.
 
 Para cada lote se registran cuatro conteos: registros, correos presentes, facturas con clave evaluadas y válidas, y contratos válidos. Los indicadores se calculan con los conteos, no se declaran.
 
@@ -1734,7 +1734,7 @@ Una incidencia de calidad (`incidencia-calidad`) es el registro de un incumplimi
 
 ### Roles
 
-El libro asigna el trabajo de calidad a los roles de gobernanza, en particular Data Owner y Data Steward (Libro institucional, p. 41). La asignación concreta de este caso es didáctica. El Data Custodian es una **ampliación de literatura externa** introducida en la Clase 02.
+El libro asigna el trabajo de calidad a los roles de gobernanza, en particular Data Owner y Data Steward («Adquisición, gestión y gobernanza de datos», p. 41). La asignación concreta de este caso es didáctica. El Data Custodian es una **ampliación de literatura externa** introducida en la Clase 02.
 
 | Rol | Responsabilidad en el caso | Concepto |
 |---|---|---|
@@ -1954,7 +1954,7 @@ Cada término remite, entre paréntesis, al identificador del concepto en la bib
 
 ### Documentos institucionales consultados
 
-Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (s. f.). *Adquisición, gestión y gobernanza de datos* (V1). Ediciones USTA Tunja. Se cita por página del visor PDF: eje de calidad e integridad (pp. 54-55), calidad por propósito y dimensiones (pp. 56-58), validación, normalización y estandarización (pp. 58-59), costos de la mala calidad (p. 60), marco de gobernanza y roles (p. 41), reglas de validación y auditoría (pp. 43-44) y glosario (pp. 93-95).
+Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). *Adquisición, gestión y gobernanza de datos*. Ediciones USTA Tunja. Se cita por página del visor PDF: eje de calidad e integridad (pp. 54-55), calidad por propósito y dimensiones (pp. 56-58), validación, normalización y estandarización (pp. 58-59), costos de la mala calidad (p. 60), marco de gobernanza y roles (p. 41), reglas de validación y auditoría (pp. 43-44) y glosario (pp. 93-95).
 
 Universidad Santo Tomás. (s. f.). *Actividad 2.1* (descripción de la actividad, pp. 2-8). Aula virtual.
 

@@ -29,7 +29,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 1,
-    "justification": "La integración introduce preguntas que una sola tabla no plantea: qué entidad representa cada fila, qué clave la identifica en cada fuente y a qué grano queda la tabla resultante. (Libro institucional, pp. 66–70; elaboración didáctica sobre el caso sintético.)",
+    "justification": "La integración introduce preguntas que una sola tabla no plantea: qué entidad representa cada fila, qué clave la identifica en cada fuente y a qué grano queda la tabla resultante. («Adquisición, gestión y gobernanza de datos», pp. 66–70; elaboración didáctica sobre el caso sintético.)",
     "concept": "integracion-datos"
   },
   {
@@ -116,7 +116,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 2,
-    "justification": "Consolidar mueve o copia datos a un repositorio; federar y virtualizar dejan los datos en origen y resuelven la consulta en el momento. Es una decisión de gobierno y de arquitectura, no de herramienta. (Libro institucional, pp. 60–61.)",
+    "justification": "Consolidar mueve o copia datos a un repositorio; federar y virtualizar dejan los datos en origen y resuelven la consulta en el momento. Es una decisión de gobierno y de arquitectura, no de herramienta. («Adquisición, gestión y gobernanza de datos», pp. 60–61.)",
     "concept": "federacion-datos"
   },
   {
@@ -203,7 +203,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 3,
-    "justification": "La compatibilidad semántica trata del significado (unidad, definición, moneda, periodo). Se descubre con diccionario de datos y revisión, no con errores del motor, porque los tipos coinciden. (Libro institucional, pp. 66–70; elaboración didáctica.)",
+    "justification": "La compatibilidad semántica trata del significado (unidad, definición, moneda, periodo). Se descubre con diccionario de datos y revisión, no con errores del motor, porque los tipos coinciden. («Adquisición, gestión y gobernanza de datos», pp. 66–70; elaboración didáctica.)",
     "concept": "compatibilidad-semantica"
   },
   {
@@ -232,7 +232,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 1,
-    "justification": "El linaje registra el origen y las transformaciones; la trazabilidad permite seguir una fila del resultado hasta su fuente. Informar 13 válidas, 1 rechazada y 1 pendiente evita ocultar pérdidas y facilita auditar. (Libro institucional, pp. 66–70.)",
+    "justification": "El linaje registra el origen y las transformaciones; la trazabilidad permite seguir una fila del resultado hasta su fuente. Informar 13 válidas, 1 rechazada y 1 pendiente evita ocultar pérdidas y facilita auditar. («Adquisición, gestión y gobernanza de datos», pp. 66–70.)",
     "concept": "linaje"
   },
   {
@@ -526,7 +526,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 3,
-    "justification": "OLTP está optimizado para transacciones cortas y consistentes; OLAP para consultas agregadas sobre grandes volúmenes e historia. Mezclarlos puede degradar ambos. (Libro institucional, pp. 60–62; elaboración didáctica.)",
+    "justification": "OLTP está optimizado para transacciones cortas y consistentes; OLAP para consultas agregadas sobre grandes volúmenes e historia. Mezclarlos puede degradar ambos. («Adquisición, gestión y gobernanza de datos», pp. 60–62; elaboración didáctica.)",
     "concept": "olap"
   },
   {
@@ -555,7 +555,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 0,
-    "justification": "El data lake conserva datos crudos de múltiples formatos y pospone la estructura; sin gobierno (catálogo, metadatos, calidad) puede degradarse. El warehouse modela antes de cargar. (Libro institucional, pp. 60–62.)",
+    "justification": "El data lake conserva datos crudos de múltiples formatos y pospone la estructura; sin gobierno (catálogo, metadatos, calidad) puede degradarse. El warehouse modela antes de cargar. («Adquisición, gestión y gobernanza de datos», pp. 60–62.)",
     "concept": "data-lake"
   },
   {
@@ -584,7 +584,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 2,
-    "justification": "El data sharing concede acceso controlado a los datos en origen; el data exchange suele implicar entrega o publicación de conjuntos; la sincronización mantiene dos copias alineadas. El mecanismo se elige según control, frescura y propiedad. (Libro institucional, pp. 67–68.)",
+    "justification": "El data sharing concede acceso controlado a los datos en origen; el data exchange suele implicar entrega o publicación de conjuntos; la sincronización mantiene dos copias alineadas. El mecanismo se elige según control, frescura y propiedad. («Adquisición, gestión y gobernanza de datos», pp. 67–68.)",
     "concept": "data-sharing"
   },
   {
@@ -1052,7 +1052,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 2,
-    "justification": "Cualquier transformación que aprenda parámetros (mínimo, máximo, media) debe ajustarse con entrenamiento y aplicarse a prueba; hacerlo con todo mezcla información que el modelo no tendría en producción. (Libro institucional, p. 59, para el escalado antes de entrenar; fuga de información: profundización, Kaufman et al., 2012.)",
+    "justification": "Cualquier transformación que aprenda parámetros (mínimo, máximo, media) debe ajustarse con entrenamiento y aplicarse a prueba; hacerlo con todo mezcla información que el modelo no tendría en producción. («Adquisición, gestión y gobernanza de datos», p. 59, para el escalado antes de entrenar; fuga de información: profundización, Kaufman et al., 2012.)",
     "concept": "fuga-informacion"
   },
   {
@@ -1110,7 +1110,7 @@ AcademicRegistry.define('04', { questions: [
       }
     ],
     "answer": 0,
-    "justification": "En el aprendizaje supervisado se conoce la variable objetivo para los ejemplos de entrenamiento; en el no supervisado (clustering) no hay etiqueta y se busca estructura. (Libro institucional, pp. 34–39.)",
+    "justification": "En el aprendizaje supervisado se conoce la variable objetivo para los ejemplos de entrenamiento; en el no supervisado (clustering) no hay etiqueta y se busca estructura. («Adquisición, gestión y gobernanza de datos», pp. 34–39.)",
     "concept": "aprendizaje-supervisado"
   },
   {

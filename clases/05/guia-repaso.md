@@ -27,7 +27,7 @@ Los conceptos de las clases anteriores se mencionan por su identificador en la b
 
 ### Convenciones y límites
 
-- **Contenido institucional.** Se cita por documento y página del visor, por ejemplo «Libro institucional, p. 83» o «Actividad 2.1, pp. 4-5». El libro es *Adquisición, gestión y gobernanza de datos*; en esta clase se apoya sobre todo en la sección 2.6 (pp. 71-90). Está redactado con palabras propias.
+- **Contenido institucional.** Se cita por documento y página del visor, por ejemplo «“Adquisición, gestión y gobernanza de datos”, p. 83» o «Actividad 2.1, pp. 4-5». El libro es *Adquisición, gestión y gobernanza de datos*; en esta clase se apoya sobre todo en la sección 2.6 (pp. 71-90). Está redactado con palabras propias.
 - **Elaboración didáctica.** El operador ficticio de telecomunicaciones, los datos sintéticos, los experimentos E0 a E7 e I1 a I3, las ventanas de monitoreo, la cadena de evidencias, el caso integrador, los umbrales ilustrativos y la distinción entre anomalía y error son desarrollos propios de esta clase. Se rotulan como tales.
 - **Profundización de literatura externa.** La detección de errores de etiquetado, la fuga de información, Isolation Forest, z-score e IQR como detectores, data drift y concept drift, PSI y KS, las funciones hash (FIPS 180-4), las firmas digitales y el consenso no están desarrollados en el libro. Se rotulan «Profundización» y no forman parte de la rúbrica.
 - **Dos sentidos de «Accuracy».** El libro llama «precisión (Accuracy)» a la dimensión de calidad de la Clase 03. En clasificación, *accuracy* es la proporción de predicciones correctas. No son lo mismo, y la *precision* de clasificación tampoco es la precisión de medida.
@@ -102,7 +102,7 @@ La tasa de abandono del entrenamiento (0,3183) es la que reproduce el archivo de
 
 ## 01. Conexión con las clases anteriores
 
-**Resultado de aprendizaje:** situar la Clase 05 dentro de la secuencia de cinco clases y formular las preguntas nuevas que añade. Referencia: diapositivas 1 y 2; Libro institucional, sección 2.6 (pp. 71-90) y pp. 41, 43-44 y 46.
+**Resultado de aprendizaje:** situar la Clase 05 dentro de la secuencia de cinco clases y formular las preguntas nuevas que añade. Referencia: diapositivas 1 y 2; «Adquisición, gestión y gobernanza de datos», sección 2.6 (pp. 71-90) y pp. 41, 43-44 y 46.
 
 ### Del dato integrado al dato gobernado
 
@@ -118,10 +118,10 @@ Cada clase respondió una pregunta y dejó un instrumento que la Clase 05 vuelve
 
 ### Cuatro preguntas nuevas
 
-- **Primera. ¿Cómo llegan y se gestionan los datos cuando hay escala?** El libro presenta el *web scraping*, la integración de API y el *streaming* como técnicas avanzadas de adquisición, y el Big Data, la nube y el Data Lake como técnicas avanzadas de gestión (Libro institucional, pp. 71-83). La pregunta de gobernanza es qué controles y qué trazas se conservan cuando la captura es automática.
+- **Primera. ¿Cómo llegan y se gestionan los datos cuando hay escala?** El libro presenta el *web scraping*, la integración de API y el *streaming* como técnicas avanzadas de adquisición, y el Big Data, la nube y el Data Lake como técnicas avanzadas de gestión («Adquisición, gestión y gobernanza de datos», pp. 71-83). La pregunta de gobernanza es qué controles y qué trazas se conservan cuando la captura es automática.
 - **Segunda. ¿Cuánto condiciona la calidad el rendimiento de un modelo?** El libro asocia la mala calidad con sesgos en los modelos (p. 55) y la incompletitud con ruido y errores en los modelos predictivos (p. 57). La clase lo convierte en un experimento controlado y lee sus resultados con honestidad: algunos defectos dañan mucho, otros casi nada, y una métrica puede ocultar el daño que otra muestra.
 - **Tercera. ¿Cómo se detecta y se demuestra un cambio?** Con reglas, métodos estadísticos o IA para detectar anomalías; con hashes y encadenamiento para detectar alteraciones; con PSI y KS para detectar cambios de distribución. Ninguna de esas señales es, por sí sola, una conclusión.
-- **Cuarta. ¿Quién decide, con qué evidencia y dónde queda registrado?** Los roles de propietario y administrador de datos (Libro institucional, pp. 41 y 44), la auditoría (pp. 43-44) y la trazabilidad (p. 46) se integran en un caso en el que un comité decide.
+- **Cuarta. ¿Quién decide, con qué evidencia y dónde queda registrado?** Los roles de propietario y administrador de datos («Adquisición, gestión y gobernanza de datos», pp. 41 y 44), la auditoría (pp. 43-44) y la trazabilidad (p. 46) se integran en un caso en el que un comité decide.
 
 ### Qué conserva y qué cambia
 
@@ -137,17 +137,17 @@ Cada clase respondió una pregunta y dejó un instrumento que la Clase 05 vuelve
 
 ## 02. Adquisición y gestión avanzada
 
-**Resultado de aprendizaje:** explicar las técnicas avanzadas de adquisición y de gestión de datos, y los controles que las hacen gobernables. Referencia: diapositivas 3 y 4; Libro institucional, pp. 71-83 (Figura 16, p. 72; Tabla 7, p. 73; Tabla 8, p. 81); la simulación de adquisición es elaboración didáctica.
+**Resultado de aprendizaje:** explicar las técnicas avanzadas de adquisición y de gestión de datos, y los controles que las hacen gobernables. Referencia: diapositivas 3 y 4; «Adquisición, gestión y gobernanza de datos», pp. 71-83 (Figura 16, p. 72; Tabla 7, p. 73; Tabla 8, p. 81); la simulación de adquisición es elaboración didáctica.
 
 ### Tres técnicas de adquisición
 
-El libro presenta las técnicas avanzadas de adquisición como una forma de reducir el error humano y acceder a datos relevantes de manera oportuna (Libro institucional, pp. 71-72). Tres de ellas organizan la clase.
+El libro presenta las técnicas avanzadas de adquisición como una forma de reducir el error humano y acceder a datos relevantes de manera oportuna («Adquisición, gestión y gobernanza de datos», pp. 71-72). Tres de ellas organizan la clase.
 
 | Técnica | Qué es | Qué exige desde la gobernanza |
 |---|---|---|
-| *Web scraping* (`web-scraping`) | Extracción automatizada de información de páginas web (Libro institucional, p. 72) | El libro advierte retos que deben preverse desde el diseño y aspectos éticos y legales (p. 76). En gobernanza es una fuente sin contrato de datos: conviene registrar la URL, la fecha de captura y la versión del script. Elaboración didáctica |
-| Integración de API (`integracion-api`) | Acceso directo y más confiable a datos estructurados entre aplicaciones (Libro institucional, p. 73) | Más confiable no es infalible: versión de la API, paginación, límites de uso, credenciales y validación de lo recibido. Retomar una petición debe ser seguro (`idempotencia`). Elaboración didáctica |
-| *Data streaming* (`data-streaming`) | Procesamiento de flujos de datos para el monitoreo en tiempo real (Libro institucional, p. 73 y Tabla 7) | En un flujo el dato no espera a ser revisado: los controles deben ejecutarse sobre la marcha y dejar traza por ventana. Elaboración didáctica |
+| *Web scraping* (`web-scraping`) | Extracción automatizada de información de páginas web («Adquisición, gestión y gobernanza de datos», p. 72) | El libro advierte retos que deben preverse desde el diseño y aspectos éticos y legales (p. 76). En gobernanza es una fuente sin contrato de datos: conviene registrar la URL, la fecha de captura y la versión del script. Elaboración didáctica |
+| Integración de API (`integracion-api`) | Acceso directo y más confiable a datos estructurados entre aplicaciones («Adquisición, gestión y gobernanza de datos», p. 73) | Más confiable no es infalible: versión de la API, paginación, límites de uso, credenciales y validación de lo recibido. Retomar una petición debe ser seguro (`idempotencia`). Elaboración didáctica |
+| *Data streaming* (`data-streaming`) | Procesamiento de flujos de datos para el monitoreo en tiempo real («Adquisición, gestión y gobernanza de datos», p. 73 y Tabla 7) | En un flujo el dato no espera a ser revisado: los controles deben ejecutarse sobre la marcha y dejar traza por ventana. Elaboración didáctica |
 
 La captura por CDC (`captura-cambios-cdc`), que lee los cambios de una fuente en lugar de comparar tablas completas, y herramientas como Kafka o Flink se mencionan solo como profundización: el libro no las desarrolla.
 
@@ -236,7 +236,7 @@ La diferencia es la de los dos tardíos: en flujo se reportan aparte y el result
 
 ### Big Data, nube y Data Lake
 
-El libro parte de tres desafíos de la gestión contemporánea: volumen, variedad y velocidad (`big-data`), y presenta la computación en la nube (`computacion-nube`) como una forma de gestión que reduce gastos operativos y mejora la colaboración (Libro institucional, pp. 79-80). El Data Lake guarda los datos en su formato original (Tabla 8, p. 81; `data-lake`, de la Clase 01). Las **capas lógicas** (datos crudos, procesados y listos para el análisis) aparecen en el ejemplo c (p. 83); la Tabla 8 no las menciona. Los nombres «bronce, plata y oro», «landing» o «curated» son profundización: terminología de la industria, no del libro.
+El libro parte de tres desafíos de la gestión contemporánea: volumen, variedad y velocidad (`big-data`), y presenta la computación en la nube (`computacion-nube`) como una forma de gestión que reduce gastos operativos y mejora la colaboración («Adquisición, gestión y gobernanza de datos», pp. 79-80). El Data Lake guarda los datos en su formato original (Tabla 8, p. 81; `data-lake`, de la Clase 01). Las **capas lógicas** (datos crudos, procesados y listos para el análisis) aparecen en el ejemplo c (p. 83); la Tabla 8 no las menciona. Los nombres «bronce, plata y oro», «landing» o «curated» son profundización: terminología de la industria, no del libro.
 
 La razón de las capas es de gobernanza (`capas-data-lake`; elaboración didáctica): lo crudo se conserva sin tocar como evidencia, lo procesado deja registro de las transformaciones (`registro-transformaciones`) y lo que se entrega al análisis ya pasó las puertas de calidad (`quality-gate`). Dos precisiones evitan errores frecuentes:
 
@@ -255,11 +255,11 @@ Automatizar la captura no automatiza la responsabilidad: una tarea que corre sol
 
 ## 03. Calidad para Machine Learning
 
-**Resultado de aprendizaje:** explicar, con evidencia experimental, cómo la calidad del entrenamiento y la de los datos de inferencia condicionan un modelo, y leer los resultados sin atribuirles más de lo que muestran. Referencia: diapositivas 5 a 7 y contingencia (diapositiva 24); Libro institucional, pp. 55, 57 y 65; los experimentos son elaboración didáctica y los errores de etiquetado, los sesgos y la fuga son profundización (Northcutt et al., 2021; Mehrabi et al., 2021; Kaufman et al., 2012).
+**Resultado de aprendizaje:** explicar, con evidencia experimental, cómo la calidad del entrenamiento y la de los datos de inferencia condicionan un modelo, y leer los resultados sin atribuirles más de lo que muestran. Referencia: diapositivas 5 a 7 y contingencia (diapositiva 24); «Adquisición, gestión y gobernanza de datos», pp. 55, 57 y 65; los experimentos son elaboración didáctica y los errores de etiquetado, los sesgos y la fuga son profundización (Northcutt et al., 2021; Mehrabi et al., 2021; Kaufman et al., 2012).
 
 ### Qué dice el libro y qué añade la clase
 
-El libro asocia la mala calidad de los datos con sesgos en los modelos de aprendizaje automático (Libro institucional, p. 55), la incompletitud con ruido y errores en los modelos predictivos (p. 57) y la mala agregación con sesgos (p. 65). La clase convierte esas afirmaciones en un **laboratorio controlado**: un modelo base, una degradación a la vez y la misma prueba. La calidad para ML (`calidad-datos-ml`) incluye problemas que ya conoces con otro nombre.
+El libro asocia la mala calidad de los datos con sesgos en los modelos de aprendizaje automático («Adquisición, gestión y gobernanza de datos», p. 55), la incompletitud con ruido y errores en los modelos predictivos (p. 57) y la mala agregación con sesgos (p. 65). La clase convierte esas afirmaciones en un **laboratorio controlado**: un modelo base, una degradación a la vez y la misma prueba. La calidad para ML (`calidad-datos-ml`) incluye problemas que ya conoces con otro nombre.
 
 | Problema | Concepto | Ejemplo del laboratorio |
 |---|---|---|
@@ -475,7 +475,7 @@ Con 0,3 el recall es 0,7266, a cambio de una precision de 0,4869; con 0,7 la pre
 
 ## 04. IA aplicada a calidad y gobernanza
 
-**Resultado de aprendizaje:** aplicar y comparar reglas, métodos estadísticos e Isolation Forest para detectar anomalías, distinguir una anomalía de un error y diferenciar la automatización determinista de la IA. Referencia: diapositivas 8 a 10; Libro institucional, pp. 34-35 (detección de anomalías como técnica de minería), p. 83 y Tabla 9, p. 85 (IA para validación, clasificación y detección de anomalías), caso 3 (pp. 89-90); z-score, IQR e Isolation Forest son profundización (Chandola et al., 2009; Liu et al., 2008).
+**Resultado de aprendizaje:** aplicar y comparar reglas, métodos estadísticos e Isolation Forest para detectar anomalías, distinguir una anomalía de un error y diferenciar la automatización determinista de la IA. Referencia: diapositivas 8 a 10; «Adquisición, gestión y gobernanza de datos», pp. 34-35 (detección de anomalías como técnica de minería), p. 83 y Tabla 9, p. 85 (IA para validación, clasificación y detección de anomalías), caso 3 (pp. 89-90); z-score, IQR e Isolation Forest son profundización (Chandola et al., 2009; Liu et al., 2008).
 
 ### Anomalía no es error
 
@@ -619,7 +619,7 @@ Sobre un lote **sin ningún error**, los métodos estadísticos igualmente seña
 
 ### Automatización determinista e IA
 
-El libro presenta la IA como tendencia emergente de la gobernanza: automatiza la clasificación, la validación y la detección de inconsistencias (Libro institucional, p. 83 y Tabla 9, p. 85; la IA «automatiza» la validación, p. 90). La clase separa dos cosas que suelen mezclarse:
+El libro presenta la IA como tendencia emergente de la gobernanza: automatiza la clasificación, la validación y la detección de inconsistencias («Adquisición, gestión y gobernanza de datos», p. 83 y Tabla 9, p. 85; la IA «automatiza» la validación, p. 90). La clase separa dos cosas que suelen mezclarse:
 
 | | **Automatización determinista** | **IA** |
 |---|---|---|
@@ -628,7 +628,7 @@ El libro presenta la IA como tendencia emergente de la gobernanza: automatiza la
 | Riesgo típico | No ve lo que nadie previó | Se degrada, hereda sesgos y puede ser opaca |
 | Necesita | Un responsable de las reglas | Datos de calidad, monitoreo, un responsable y registro de decisiones |
 
-Los identificadores son `automatizacion-determinista` e `ia-gobernanza`. Las dos requieren **supervisión humana** (`supervision-humana`), que es un criterio didáctico de la clase y no una cita del libro. No significa revisar todo: significa decidir en qué puntos interviene una persona (alto impacto, baja confianza, casos nuevos), con criterios y autoridad definidos. Sin ella, una alerta se confunde con una conclusión; con ella mal diseñada aparece la fatiga de alertas. La clasificación de incidencias de calidad (`clasificacion-incidencias`; Libro institucional, p. 83) es un buen uso: la IA propone una categoría y una persona la confirma.
+Los identificadores son `automatizacion-determinista` e `ia-gobernanza`. Las dos requieren **supervisión humana** (`supervision-humana`), que es un criterio didáctico de la clase y no una cita del libro. No significa revisar todo: significa decidir en qué puntos interviene una persona (alto impacto, baja confianza, casos nuevos), con criterios y autoridad definidos. Sin ella, una alerta se confunde con una conclusión; con ella mal diseñada aparece la fatiga de alertas. La clasificación de incidencias de calidad (`clasificacion-incidencias`; «Adquisición, gestión y gobernanza de datos», p. 83) es un buen uso: la IA propone una categoría y una persona la confirma.
 
 ### Uso transparente de la IA
 
@@ -643,7 +643,7 @@ Si usas IA como apoyo en tus trabajos, la Ruta de aprendizaje general (p. 11) pi
 
 ## 05. Hashes, cadenas y Blockchain
 
-**Resultado de aprendizaje:** explicar qué es un hash, cómo se encadenan registros, cómo se verifica una cadena y qué garantiza y qué no una Blockchain. Referencia: diapositivas 11 y 12 y contingencia (diapositiva 25); Libro institucional, p. 83, Figura 18 (p. 84), Tabla 9 (p. 85), caso 3 (p. 89) y glosario (p. 92); funciones hash, cadenas de hashes, firma digital y consenso son profundización (NIST, 2015; Haber y Stornetta, 1991; Nakamoto, 2008; Narayanan et al., 2016).
+**Resultado de aprendizaje:** explicar qué es un hash, cómo se encadenan registros, cómo se verifica una cadena y qué garantiza y qué no una Blockchain. Referencia: diapositivas 11 y 12 y contingencia (diapositiva 25); «Adquisición, gestión y gobernanza de datos», p. 83, Figura 18 (p. 84), Tabla 9 (p. 85), caso 3 (p. 89) y glosario (p. 92); funciones hash, cadenas de hashes, firma digital y consenso son profundización (NIST, 2015; Haber y Stornetta, 1991; Nakamoto, 2008; Narayanan et al., 2016).
 
 ### Qué es una función hash
 
@@ -787,7 +787,7 @@ La cadena sigue siendo válida: nada en el mecanismo evalúa si 9999 filas afect
 
 ### Cadena local y Blockchain distribuida
 
-El libro presenta Blockchain como una forma descentralizada de gestionar y registrar datos, transparente y verificable, cuyos bloques encadenados y protegidos criptográficamente permiten rastrear cada transacción o modificación (Libro institucional, pp. 83-84), y afirma que asegura integridad e inmutabilidad (Tabla 9, p. 85). El glosario la define (p. 92) y el caso 3 la combina con IA en la trazabilidad de alimentos (p. 89). La clase conserva esa idea y la precisa.
+El libro presenta Blockchain como una forma descentralizada de gestionar y registrar datos, transparente y verificable, cuyos bloques encadenados y protegidos criptográficamente permiten rastrear cada transacción o modificación («Adquisición, gestión y gobernanza de datos», pp. 83-84), y afirma que asegura integridad e inmutabilidad (Tabla 9, p. 85). El glosario la define (p. 92) y el caso 3 la combina con IA en la trazabilidad de alimentos (p. 89). La clase conserva esa idea y la precisa.
 
 | | **Cadena de hashes local** | **Blockchain distribuida** |
 |---|---|---|
@@ -817,7 +817,7 @@ Para el paso 9 de la Actividad 2.1, Blockchain es una de las dos tecnologías po
 
 ## 06. Monitoreo y auditoría
 
-**Resultado de aprendizaje:** interpretar PSI, KS, nulos y rendimiento, distinguir data drift, concept drift, problema de calidad y degradación, y explicar qué hace una auditoría de datos. Referencia: diapositivas 14 y 15; Libro institucional, pp. 43-44 (auditoría continua y auditoría de datos) y p. 46 (trazabilidad y linaje); PSI, KS, data drift y concept drift son profundización (Siddiqi, 2006; Rabanser et al., 2019; Gama et al., 2014; Breck et al., 2017).
+**Resultado de aprendizaje:** interpretar PSI, KS, nulos y rendimiento, distinguir data drift, concept drift, problema de calidad y degradación, y explicar qué hace una auditoría de datos. Referencia: diapositivas 14 y 15; «Adquisición, gestión y gobernanza de datos», pp. 43-44 (auditoría continua y auditoría de datos) y p. 46 (trazabilidad y linaje); PSI, KS, data drift y concept drift son profundización (Siddiqi, 2006; Rabanser et al., 2019; Gama et al., 2014; Breck et al., 2017).
 
 ### Cuatro cosas que pueden cambiar
 
@@ -1013,7 +1013,7 @@ Cada indicador se separa de su interpretación. La clase usa una tabla de decisi
 
 ### Auditoría de datos
 
-La auditoría de datos (`auditoria-datos`) es una verificación independiente: revisa si los controles existen, se ejecutan y dejan evidencia. El libro vincula la auditoría continua con las políticas éticas de IA (Libro institucional, p. 43) y menciona la caracterización de anomalías y la auditoría de datos al describir los roles (p. 44); la trazabilidad y el linaje se tratan en p. 46. Una auditoría **no corrige**: verifica y reporta hallazgos para que los responsables decidan. Se apoya en evidencias (registro de auditoría, linaje, reportes de calidad, registro de decisiones) y en muestreo, y es lo que descubre los falsos negativos que los controles automáticos no vieron. Un buen **registro de auditoría** (`registro-auditoria`) lleva fecha, actor (rol), objeto y evento, no se edita (las correcciones se agregan como registros nuevos) y se puede encadenar con hashes, como en la sección 05.
+La auditoría de datos (`auditoria-datos`) es una verificación independiente: revisa si los controles existen, se ejecutan y dejan evidencia. El libro vincula la auditoría continua con las políticas éticas de IA («Adquisición, gestión y gobernanza de datos», p. 43) y menciona la caracterización de anomalías y la auditoría de datos al describir los roles (p. 44); la trazabilidad y el linaje se tratan en p. 46. Una auditoría **no corrige**: verifica y reporta hallazgos para que los responsables decidan. Se apoya en evidencias (registro de auditoría, linaje, reportes de calidad, registro de decisiones) y en muestreo, y es lo que descubre los falsos negativos que los controles automáticos no vieron. Un buen **registro de auditoría** (`registro-auditoria`) lleva fecha, actor (rol), objeto y evento, no se edita (las correcciones se agregan como registros nuevos) y se puede encadenar con hashes, como en la sección 05.
 
 ### Ejercicios y preguntas
 
@@ -1025,7 +1025,7 @@ La auditoría de datos (`auditoria-datos`) es una verificación independiente: r
 
 ## 07. Caso integrador y gobierno
 
-**Resultado de aprendizaje:** proponer controles, responsables y acciones de auditoría en un caso integrador, y entender la Acción Formativa 2. Referencia: diapositivas 16 a 18; Libro institucional, pp. 41 y 44 (roles), pp. 43-44 (auditoría) y p. 46; Acción Formativa 2, pp. 2-3; el caso integrador y su máquina de estados son elaboración didáctica.
+**Resultado de aprendizaje:** proponer controles, responsables y acciones de auditoría en un caso integrador, y entender la Acción Formativa 2. Referencia: diapositivas 16 a 18; «Adquisición, gestión y gobernanza de datos», pp. 41 y 44 (roles), pp. 43-44 (auditoría) y p. 46; Acción Formativa 2, pp. 2-3; el caso integrador y su máquina de estados son elaboración didáctica.
 
 ### El caso
 

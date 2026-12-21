@@ -228,7 +228,7 @@ test.describe('Clase 04 · comparador de arquitecturas', () => {
       const t = await text(page, '#archSim');
       expect(t).toContain('Consumidores');
       expect(t).toContain('Controles de gobierno');
-      expect(t).toMatch(/Fuente: (Libro institucional|Profundización)/);
+      expect(t).toMatch(/Fuente: («Adquisición, gestión y gobernanza de datos»|Profundización)/);
       expect(await page.locator('#archSim .c4-layer').count()).toBeGreaterThanOrEqual(4);
     }
     await botones.filter({ hasText: /^Data Lakehouse/ }).click();

@@ -20,7 +20,7 @@
     contingencia: 'Contingencia: eliminar filas, datos personales y linaje'
   };
   const guia = seccion => ({ label: 'Guía de repaso, Clase 02: ' + seccion });
-  const libro = pags => ({ label: 'Libro institucional, ' + pags });
+  const libro = pags => ({ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, ' + pags });
   const ruta = pags => ({ label: 'Ruta S1, ' + pags });
   const pandasDoc = (nombre, ruta) => ({ label: 'Documentación de Pandas: ' + nombre, href: 'https://pandas.pydata.org/docs/' + ruta });
   const DAMA = { label: 'DAMA International (2017). DAMA-DMBOK: Data Management Body of Knowledge (2.ª ed.). Technics Publications' };
@@ -252,7 +252,7 @@
     {
       id: 'data-owner', name: 'Propietario de los datos (Data Owner)', english: 'Data owner', aliases: ['data owner', 'propietario de datos', 'dueño del dato', 'responsable del dato', 'propietario de los datos'],
       category: 'Roles y responsabilidades', topic: 'roles',
-      definition: 'Rol responsable del uso estratégico de un activo de datos (Libro institucional, p. 44).',
+      definition: 'Rol responsable del uso estratégico de un activo de datos («Adquisición, gestión y gobernanza de datos», p. 44).',
       explanation: 'Según la fuente institucional, es el responsable del uso estratégico del activo y es uno de sus dos roles. Elaboración didáctica de la clase (no es texto de la fuente): se lo asocia con decidir el propósito, el acceso y los estándares aplicables, y con responder por esas decisiones; no ejecuta la operación diaria. Su ámbito suele ser un dominio concreto (matrícula, facturación), no «todos los datos». Un rol no es una persona única ni un cargo fijo: lo importante es que alguien esté nombrado. Error frecuente: confundir al propietario con quien guarda el archivo o con quien tiene más permisos; poder leer un dato no implica ser su propietario. Se complementa con el Data Steward, que gestiona la operación.',
       example: 'En la institución ficticia, la vicerrectoría académica es propietaria del conjunto de matrícula: aprueba quién lo consulta, para qué y qué significa «estudiante activo». No corrige los duplicados.',
       related: ['data-steward', 'politica-datos', 'control-acceso', 'gobernanza-datos', 'metadatos'],
@@ -262,7 +262,7 @@
     {
       id: 'data-steward', name: 'Administrador de datos (Data Steward)', english: 'Data steward', aliases: ['data steward', 'administrador de datos', 'steward', 'responsable operativo del dato'],
       category: 'Roles y responsabilidades', topic: 'roles',
-      definition: 'Rol que gestiona las operaciones sobre los datos (Libro institucional, p. 44).',
+      definition: 'Rol que gestiona las operaciones sobre los datos («Adquisición, gestión y gobernanza de datos», p. 44).',
       explanation: 'Según la fuente institucional, es quien gestiona las operaciones y es el segundo de sus dos roles. Elaboración didáctica de la clase (no es texto de la fuente): coordina lo decidido por el propietario, valida formatos, atiende duplicados, mantiene el glosario y el catálogo de códigos, avisa de los problemas y, con el equipo técnico, gestiona la implementación (en el modelo externo, ese equipo se nombra Data Custodian). «Administrador de datos» no equivale a administrador de base de datos (DBA), cuyo foco es el motor técnico. Error frecuente: asignarle decisiones de acceso o de significado que son del propietario, o esperar que corrija el origen sin autorización. Trabaja con el propietario y con quienes transforman los datos.',
       example: 'En la institución ficticia, una coordinadora de registro académico actúa como steward: detecta que `ING-SIS` aparece escrito de cuatro formas, propone el código oficial al propietario y valida cada semana que no haya identificadores repetidos.',
       related: ['data-owner', 'estandar-datos', 'calidad-datos', 'metadatos', 'procedimiento-datos', 'limpieza-datos'],

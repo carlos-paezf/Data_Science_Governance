@@ -61,11 +61,11 @@ add('Conexión', 'Cuatro clases construyeron el dato; ahora se pregunta quién r
   flow(proc('Clase 01', 'Adquirir y perfilar', 0), proc('Clase 02', 'Transformar y gobernar', 0), proc('Clase 03', 'Medir la calidad', 0), proc('Clase 04', 'Integrar y modelar', 0), proc('Clase 05', 'Gobernar con IA y verificar', 1)) +
   `<div class="chips"><div class="chip4"><b>Línea base E0</b>regresión logística de la Clase 04, 400 clientes de prueba</div><div class="chip4 amber"><b>F1 ${D(ex_('E0').f1)} · recall ${D(ex_('E0').recall)}</b>punto de comparación de los experimentos</div><div class="chip4 green"><b>Pregunta de hoy</b>¿qué cambia si el dato llega mal, y quién lo ve?</div></div>` +
   take('Un modelo es tan confiable como los datos que lo alimentan y las personas que responden por ellos.') +
-  src('Libro institucional, pp. 41–46 (roles, políticas y trazabilidad). Caso sintético de un operador de telecomunicaciones ficticio y relación entre clases: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 41–46 (roles, políticas y trazabilidad). Caso sintético de un operador de telecomunicaciones ficticio y relación entre clases: elaboración didáctica.'));
 
 // 3 sim adquisición
 add('Adquisición · interactivo', 'Procesa un flujo de lecturas por evento o por lote: ventanas de 5 minutos, tolerancia de 2 y un hash por lote.',
-  `<div id="acqSim"></div>` + simNote('Simulación pedagógica con 24 lecturas ficticias; no es Kafka ni Flink. Data Streaming: Libro institucional, pp. 72–73 (Figura 16, Tabla 7); ETL: glosario, pp. 92–95. ELT y CDC: profundización. Ventana de 5 min con tolerancia de 2 min y hash de lote: elaboración didáctica.'), { cls: SIM });
+  `<div id="acqSim"></div>` + simNote('Simulación pedagógica con 24 lecturas ficticias; no es Kafka ni Flink. Data Streaming: «Adquisición, gestión y gobernanza de datos», pp. 72–73 (Figura 16, Tabla 7); ETL: glosario, pp. 92–95. ELT y CDC: profundización. Ventana de 5 min con tolerancia de 2 min y hash de lote: elaboración didáctica.'), { cls: SIM });
 
 // 4 gestión
 add('Gestión avanzada', 'Big Data, nube y Data Lake: más volumen, variedad y velocidad exigen capas, versiones y responsables.',
@@ -75,11 +75,11 @@ add('Gestión avanzada', 'Big Data, nube y Data Lake: más volumen, variedad y v
     tile('green', 'Data Lake', '<p>Los datos se guardan en su formato original</p>' + ex('Sin estructura inicial; se da forma al leer'))) +
   `<div class="lane"><div class="flowline">${proc('Capa cruda', 'datos tal como llegan', 0)}${arrow}${proc('Capa procesada', 'limpios y estandarizados', 0)}${arrow}${proc('Lista para análisis', 'integrados y con linaje', 1)}</div></div>` +
   take('Más capacidad exige más control: versión, linaje y responsables en cada capa.') +
-  src('Libro institucional, pp. 79–83 (Big Data, nube y Data Lake; Tabla 8, p. 81; capas lógicas, ejemplo c, p. 83). Bronce, plata y oro, versionado: profundización. Relación con la trazabilidad: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 79–83 (Big Data, nube y Data Lake; Tabla 8, p. 81; capas lógicas, ejemplo c, p. 83). Bronce, plata y oro, versionado: profundización. Relación con la trazabilidad: elaboración didáctica.'));
 
 // 5 sim laboratorio ML
 add('Calidad para ML · interactivo', 'Compara un modelo entrenado con datos degradados y datos de producción degradados, y separa el efecto del ruido.',
-  `<div id="mlQualityLab"></div>` + simNote('Simulación pedagógica con 1 000 clientes ficticios; regresión logística precalculada con scikit-learn. Calidad y modelos: Libro institucional, pp. 55 y 57. Experimentos, umbral y regla 2·EE: elaboración didáctica. Fuga de información: profundización (Kaufman et al., 2012).'), { cls: SIM });
+  `<div id="mlQualityLab"></div>` + simNote('Simulación pedagógica con 1 000 clientes ficticios; regresión logística precalculada con scikit-learn. Calidad y modelos: «Adquisición, gestión y gobernanza de datos», pp. 55 y 57. Experimentos, umbral y regla 2·EE: elaboración didáctica. Fuga de información: profundización (Kaufman et al., 2012).'), { cls: SIM });
 
 // 6 problemas de calidad
 {
@@ -93,7 +93,7 @@ add('Calidad para ML · interactivo', 'Compara un modelo entrenado con datos deg
   add('Calidad para ML', 'Cada problema deja una huella distinta: unos mueven el recall, otros el AUC y otros solo el ruido.',
     mini('std-table dense', ['Experimento', 'Accuracy ± EE', 'Recall', 'F1', 'AUC', 'Cambian vs E0'], rows) +
     take('La accuracy sola no basta: mira recall, AUC y cuántas predicciones cambian.') +
-    src('Libro institucional, pp. 55 y 57 (calidad y modelos). Experimentos: elaboración didáctica; etiquetas ruidosas: profundización (Northcutt et al., 2021). «≈ ruido»: |Δ accuracy| menor que 2·EE; no se interpreta como efecto.'));
+    src('«Adquisición, gestión y gobernanza de datos», pp. 55 y 57 (calidad y modelos). Experimentos: elaboración didáctica; etiquetas ruidosas: profundización (Northcutt et al., 2021). «≈ ruido»: |Δ accuracy| menor que 2·EE; no se interpreta como efecto.'));
 }
 
 // 7 entrenamiento frente a inferencia
@@ -110,7 +110,7 @@ add('Calidad para ML · interactivo', 'Compara un modelo entrenado con datos deg
 
 // 8 sim anomalías
 add('IA y anomalías · interactivo', 'Compara reglas, z, IQR e Isolation Forest sobre el mismo lote y decide tú qué hacer con cada alerta.',
-  `<div id="anomalySim"></div>` + simNote('Simulación pedagógica con 260 eventos de facturación ficticios (10 errores y 10 anomalías legítimas inyectados). Isolation Forest precalculado con scikit-learn: no se entrena en el navegador. Detección de anomalías: Libro institucional, pp. 34–35, 44 y 84. z, IQR e Isolation Forest: profundización (Chandola et al., 2009; Liu et al., 2008).'), { cls: SIM });
+  `<div id="anomalySim"></div>` + simNote('Simulación pedagógica con 260 eventos de facturación ficticios (10 errores y 10 anomalías legítimas inyectados). Isolation Forest precalculado con scikit-learn: no se entrena en el navegador. Detección de anomalías: «Adquisición, gestión y gobernanza de datos», pp. 34–35, 44 y 84. z, IQR e Isolation Forest: profundización (Chandola et al., 2009; Liu et al., 2008).'), { cls: SIM });
 
 // 9 anomalía no es error
 {
@@ -118,7 +118,7 @@ add('IA y anomalías · interactivo', 'Compara reglas, z, IQR e Isolation Forest
   add('IA y anomalías', 'Una anomalía es una observación inusual; un error confirmado exige verificación. Ningún método separa ambas por sí solo.',
     mini('std-table dense', ['Método (lote contaminado)', 'Alertas', 'Errores capturados', 'Legítimas señaladas', 'Falsos positivos'], [fila('Reglas deterministas', 'reglas'), fila('z-score, k = 3', 'z_3'), fila('z-score, k = 2', 'z_2'), fila('IQR, k = 3', 'iqr_3'), fila('IQR, k = 1,5', 'iqr_1.5'), fila('Isolation Forest, c = 0,05', 'if_0.05_0'), fila('Isolation Forest, c = 0,08', 'if_0.08_0')]) +
     take('Una alerta no se corrige sola: se revisa, se confirma o se descarta y se registra.') +
-    src('Elaboración didáctica sobre el caso sintético: diez errores, diez anomalías legítimas, 240 normales. Las reglas no cubren el error de unidad ×1000. Es un diseño didáctico: no concluye que un método sea mejor. Libro institucional, p. 44 (caracterización de anomalías).'));
+    src('Elaboración didáctica sobre el caso sintético: diez errores, diez anomalías legítimas, 240 normales. Las reglas no cubren el error de unidad ×1000. Es un diseño didáctico: no concluye que un método sea mejor. «Adquisición, gestión y gobernanza de datos», p. 44 (caracterización de anomalías).'));
 }
 
 // 10 automatización con supervisión
@@ -130,12 +130,12 @@ add('IA y anomalías · interactivo', 'Compara reglas, z, IQR e Isolation Forest
     panel('amber', 'IA · modelo que aprende de los datos', `<p>Isolation Forest (c = 0,08) aprende qué es inusual, sin saber qué es un error.</p><div class="res-list">${kv('Errores capturados', `${f.recall_errores.num} de ${f.recall_errores.den}`, 'hot')}${kv('Legítimas señaladas', String(f.alertas_sobre_legitimas))}${kv('Falsos positivos', String(f.falsos_positivos_normales))}${kv('Ids inestables entre semillas', X('anomalias', 'if_inestables').join(', '))}</div>`) +
     `</div>` +
     take('Automatizar acelera la detección; decidir, corregir y rendir cuentas sigue siendo humano. Si usas IA en tus trabajos, declara su uso.') +
-    src('Libro institucional, pp. 43–44, 84 y 90 (IA para validación, clasificación y detección de anomalías; auditoría continua). Supervisión humana y comparación: elaboración didáctica. Política de IA: Ruta de aprendizaje general, p. 11.'));
+    src('«Adquisición, gestión y gobernanza de datos», pp. 43–44, 84 y 90 (IA para validación, clasificación y detección de anomalías; auditoría continua). Supervisión humana y comparación: elaboración didáctica. Política de IA: Ruta de aprendizaje general, p. 11.'));
 }
 
 // 11 sim cadena
 add('Blockchain y trazabilidad · interactivo', 'Edita un registro y mira cuándo la verificación lo detecta, cuándo solo lo detecta el anclaje y qué no prueba un hash.',
-  `<div id="chainSim"></div>` + simNote('Simulación pedagógica con 8 registros ficticios; SHA-256 propio sin Web Crypto, sin red, consenso ni firma. Registro y trazabilidad con Blockchain: Libro institucional, pp. 83–85 (Figura 18, Tabla 9). Hashes, encadenamiento y anclaje: profundización (NIST, 2015; Haber y Stornetta, 1991).'), { cls: SIM });
+  `<div id="chainSim"></div>` + simNote('Simulación pedagógica con 8 registros ficticios; SHA-256 propio sin Web Crypto, sin red, consenso ni firma. Registro y trazabilidad con Blockchain: «Adquisición, gestión y gobernanza de datos», pp. 83–85 (Figura 18, Tabla 9). Hashes, encadenamiento y anclaje: profundización (NIST, 2015; Haber y Stornetta, 1991).'), { cls: SIM });
 
 // 12 alcance de blockchain
 add('Blockchain y trazabilidad', 'Una cadena local de hashes detecta cambios; una Blockchain añade red y consenso, y ambas tienen supuestos.',
@@ -146,14 +146,14 @@ add('Blockchain y trazabilidad', 'Una cadena local de hashes detecta cambios; un
   `<tr><td>Firma digital de quien registra</td><td class="crit">no</td><td>según el diseño</td><td>claves y gestión de identidades</td></tr>` +
   `<tr><td>«Inmutabilidad»</td><td>práctica, con anclaje externo</td><td>práctica, con costo de reescritura</td><td>supuestos de red, consenso y anclajes</td></tr></tbody></table>` +
   take('Un hash prueba que el dato no cambió; no prueba que sea verdad.') +
-  src('Libro institucional, p. 83 y Tabla 9, p. 85: lo afirma como registro que asegura integridad e inmutabilidad; la clase lo cita y lo precisa. Consenso, firma digital y límites: profundización (Nakamoto, 2008; Narayanan et al., 2016).'));
+  src('«Adquisición, gestión y gobernanza de datos», p. 83 y Tabla 9, p. 85: lo afirma como registro que asegura integridad e inmutabilidad; la clase lo cita y lo precisa. Consenso, firma digital y límites: profundización (Nakamoto, 2008; Narayanan et al., 2016).'));
 
 // 13 descanso
 S.push({ brk: true, section: 'Pausa', sub: 'Pausa para descansar. Al volver: monitoreo de datos y del modelo, y el caso integrador.', body: `<div class="timer"><div id="timerDisplay" role="timer">10:00</div><div id="timerLive" class="sr-live" role="status" aria-live="polite"></div><div class="timer-bar"><div id="timerFill"></div></div><div class="controls centered"><button class="primary" id="timerStart">Iniciar descanso</button><button id="timerReset">Reiniciar</button></div></div>` });
 
 // 14 sim monitor
 add('Monitoreo · interactivo', 'Compara cinco ventanas de producción con la referencia de entrenamiento: PSI, KS, nulos y rendimiento del modelo E0.',
-  `<div id="monitorSim"></div>` + simNote('Simulación pedagógica; las ventanas están construidas para ilustrar. PSI y KS: profundización (Siddiqi, 2006; Rabanser et al., 2019). Umbrales 0,10, 0,25 y 5 %: criterio operativo (convención), no norma. Auditoría continua y monitoreo: Libro institucional, pp. 43–44.'), { cls: SIM });
+  `<div id="monitorSim"></div>` + simNote('Simulación pedagógica; las ventanas están construidas para ilustrar. PSI y KS: profundización (Siddiqi, 2006; Rabanser et al., 2019). Umbrales 0,10, 0,25 y 5 %: criterio operativo (convención), no norma. Auditoría continua y monitoreo: «Adquisición, gestión y gobernanza de datos», pp. 43–44.'), { cls: SIM });
 
 // 15 tipos de deriva
 {
@@ -174,7 +174,7 @@ add('Monitoreo · interactivo', 'Compara cinco ventanas de producción con la re
 
 // 16 sim comité
 add('Caso integrador · interactivo', 'Asigna responsables y decisiones a cuatro incidencias tomadas de las simulaciones (datos sintéticos); el registro queda con hash.',
-  `<div id="caseSim"></div>` + simNote('Caso integrador: elaboración didáctica, sin respuesta correcta ni calificación. Owner y Steward: Libro institucional, pp. 41 y 44; Custodian: profundización; auditoría: pp. 43–44. Insumo para la Acción Formativa 2 (foro sin incidencia en la calificación).'), { cls: SIM });
+  `<div id="caseSim"></div>` + simNote('Caso integrador: elaboración didáctica, sin respuesta correcta ni calificación. Owner y Steward: «Adquisición, gestión y gobernanza de datos», pp. 41 y 44; Custodian: profundización; auditoría: pp. 43–44. Insumo para la Acción Formativa 2 (foro sin incidencia en la calificación).'), { cls: SIM });
 
 // 17 roles y evidencias
 add('Caso integrador', 'Cada decisión se apoya en una evidencia, un responsable y un registro que se puede verificar después.',
@@ -185,7 +185,7 @@ add('Caso integrador', 'Cada decisión se apoya en una evidencia, un responsable
   `<tr><td class="hotb">Data Scientist <span class="ext">· caso didáctico</span></td><td>¿El modelo se comporta como se esperaba?</td><td>Métricas, monitoreo, experimentos</td></tr>` +
   `<tr><td class="hotb">Auditoría</td><td>¿Se puede verificar lo que se hizo?</td><td>Registro encadenado y anclaje</td></tr></tbody></table>` +
   take('Quien detecta, quien decide y quien verifica no tienen por qué ser la misma persona.') +
-  src('Libro institucional, pp. 41 y 44 (Data Owner y Data Steward), pp. 43–44 (auditoría continua). Data Custodian: profundización (Clase 02). Data Scientist en el caso y matriz de preguntas: elaboración didáctica.'));
+  src('«Adquisición, gestión y gobernanza de datos», pp. 41 y 44 (Data Owner y Data Steward), pp. 43–44 (auditoría continua). Data Custodian: profundización (Clase 02). Data Scientist en el caso y matriz de preguntas: elaboración didáctica.'));
 
 // 18 AF2
 add('Acción Formativa 2', 'La AF2 es un foro sin incidencia en la calificación; el caso de hoy es un insumo para discutir, no una respuesta modelo.',
@@ -254,7 +254,7 @@ add('Recursos · consulta autónoma', 'Lecturas y herramientas para continuar.',
     `<div class="row2" style="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)"><div class="code-col"><div class="codebox"><div class="code-label"><span>SHA-256 · vectores de prueba</span></div><pre class="editor-code" data-language="text">${'«abc»  ' + abc.slice(0, 32) + '\n        ' + abc.slice(32) + '\n«Gobernanza de datos»  ' + gob.slice(0, 20) + '\n        ' + gob.slice(20)}</pre></div></div>` +
     `<div class="res-list">${kv('Detecta cambios frente a un valor previo', 'sí', 'hot')}${kv('Prueba que el dato es verdadero', 'no')}${kv('Red, consenso y firma digital', 'no, en una cadena local')}${kv('Quién lo puede rehacer', 'quien controla todo el registro')}</div></div>` +
     take('Para fiarse de un registro hace falta un anclaje fuera de él y responsables que lo verifiquen.') +
-    src('Libro institucional, pp. 83–85 (Blockchain para trazabilidad). Funciones hash, encadenamiento y anclaje: profundización (NIST, 2015). Vectores calculados con el motor y contrastados con la referencia.'));
+    src('«Adquisición, gestión y gobernanza de datos», pp. 83–85 (Blockchain para trazabilidad). Funciones hash, encadenamiento y anclaje: profundización (NIST, 2015). Vectores calculados con el motor y contrastados con la referencia.'));
 }
 
 if (S.length !== 25) throw new Error('slides ' + S.length);

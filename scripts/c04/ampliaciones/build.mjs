@@ -27,7 +27,7 @@ const miss = ids.filter(x => !all[x]), extra = Object.keys(all).filter(x => !ids
 if (miss.length || extra.length) throw new Error('faltan ' + miss + ' sobran ' + extra);
 let out = `/* Clase 04 · ampliaciones de las 27 diapositivas. Contrato: docs/fases/02/contratos.md §2.3. Plan: docs/fases/03c/plan-academico.md.
    Las cifras provienen del lote sintético (tests/fixtures/c04/dataset.json y expected.json). El código se ejecutó sobre ese lote
-   (Python 3.13, pandas 2.3, SQLite 3.49, scikit-learn 1.8) y las salidas de cada bloque son las reales. Rotulado: «Libro institucional, p. N»
+   (Python 3.13, pandas 2.3, SQLite 3.49, scikit-learn 1.8) y las salidas de cada bloque son las reales. Rotulado: «“Adquisición, gestión y gobernanza de datos”, p. N»
    solo con páginas del plan; «Elaboración didáctica» y «Profundización» para lo demás. Simulaciones pedagógicas, sin cifras universales de costo o latencia. */
 AcademicRegistry.define('04', { expansions: {
 `;

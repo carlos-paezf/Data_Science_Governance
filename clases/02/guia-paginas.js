@@ -12,9 +12,9 @@ AcademicRegistry.define("02", { guidePages: {
   "17–18. Gobernanza de datos: concepto, pilares y marcos": 33,
   "19–20. Estándares, políticas y procedimientos": 36,
   "21. Ciclo de gobernanza": 39,
-  "22–23. Roles: Data Owner y Data Steward": 40,
+  "22–23. Roles: Data Owner y Data Steward": 41,
   "24. Orientaciones para la Actividad 1.1": 43,
   "Contingencia: eliminar filas, datos personales y linaje": 46,
-  "Glosario": 48,
-  "Referencias": 50
+  "Glosario": 49,
+  "Referencias": 51
 } });

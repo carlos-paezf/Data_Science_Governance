@@ -33,7 +33,7 @@ AcademicRegistry.define('05', { questions: [
       }
     ],
     "answer": 1,
-    "justification": "El libro institucional asocia la mala calidad con sesgos en los modelos de ML (p. 55) y la incompletitud con ruido y errores en los modelos predictivos (p. 57). Un modelo aprende de los datos que recibe, con sus defectos. Elaboración didáctica sobre el escenario sintético del operador ficticio.",
+    "justification": "El libro «Adquisición, gestión y gobernanza de datos» asocia la mala calidad con sesgos en los modelos de ML (p. 55) y la incompletitud con ruido y errores en los modelos predictivos (p. 57). Un modelo aprende de los datos que recibe, con sus defectos. Elaboración didáctica sobre el escenario sintético del operador ficticio.",
     "concept": "calidad-datos-ml"
   },
   {
@@ -149,7 +149,7 @@ AcademicRegistry.define('05', { questions: [
       }
     ],
     "answer": 2,
-    "justification": "El linaje (Clase 01) y el registro de transformaciones (Clase 02) permiten reconstruir la ruta de un dato. En un modelo, esa trazabilidad es indispensable para explicar una predicción o un fallo. Libro institucional, p. 46 (trazabilidad y linaje).",
+    "justification": "El linaje (Clase 01) y el registro de transformaciones (Clase 02) permiten reconstruir la ruta de un dato. En un modelo, esa trazabilidad es indispensable para explicar una predicción o un fallo. «Adquisición, gestión y gobernanza de datos», p. 46 (trazabilidad y linaje).",
     "concept": "linaje"
   },
   {
@@ -158,7 +158,7 @@ AcademicRegistry.define('05', { questions: [
     "slide": "adquisicion-avanzada",
     "difficulty": "basica",
     "type": "conceptual",
-    "prompt": "¿Cuál de estos retos del web scraping señala el libro institucional?",
+    "prompt": "¿Cuál de estos retos del web scraping señala el libro «Adquisición, gestión y gobernanza de datos»?",
     "options": [
       {
         "text": "Un cambio en la estructura HTML del sitio puede romper el script de extracción",
@@ -178,7 +178,7 @@ AcademicRegistry.define('05', { questions: [
       }
     ],
     "answer": 0,
-    "justification": "El libro institucional (p. 76, recuadro «¿Sabías qué?») señala la variabilidad del HTML, las tablas parecidas, el contenido cargado con JavaScript, los datos incompletos y los aspectos éticos y legales.",
+    "justification": "El libro «Adquisición, gestión y gobernanza de datos» (p. 76, recuadro «¿Sabías qué?») señala la variabilidad del HTML, las tablas parecidas, el contenido cargado con JavaScript, los datos incompletos y los aspectos éticos y legales.",
     "concept": "web-scraping"
   },
   {
@@ -236,7 +236,7 @@ AcademicRegistry.define('05', { questions: [
       }
     ],
     "answer": 1,
-    "justification": "El libro institucional (p. 73) describe las integraciones de API como acceso directo y confiable a datos estructurados entre aplicaciones, con protocolos como REST o GraphQL. Confiable no significa exento de validación.",
+    "justification": "El libro «Adquisición, gestión y gobernanza de datos» (p. 73) describe las integraciones de API como acceso directo y confiable a datos estructurados entre aplicaciones, con protocolos como REST o GraphQL. Confiable no significa exento de validación.",
     "concept": "integracion-api"
   },
   {
@@ -274,7 +274,7 @@ AcademicRegistry.define('05', { questions: [
     "slide": "gestion-avanzada",
     "difficulty": "basica",
     "type": "conceptual",
-    "prompt": "¿Qué tres desafíos centrales asocia el libro institucional a la gestión de datos en Big Data?",
+    "prompt": "¿Qué tres desafíos centrales asocia el libro «Adquisición, gestión y gobernanza de datos» a la gestión de datos en Big Data?",
     "options": [
       {
         "text": "Veracidad, validez y valor",
@@ -294,7 +294,7 @@ AcademicRegistry.define('05', { questions: [
       }
     ],
     "answer": 1,
-    "justification": "El libro institucional (p. 79) indica que la gestión contemporánea enfrenta tres desafíos centrales: volumen, variedad y velocidad, propios del Big Data.",
+    "justification": "El libro «Adquisición, gestión y gobernanza de datos» (p. 79) indica que la gestión contemporánea enfrenta tres desafíos centrales: volumen, variedad y velocidad, propios del Big Data.",
     "concept": "big-data"
   },
   {
@@ -1060,7 +1060,7 @@ AcademicRegistry.define('05', { questions: [
       }
     ],
     "answer": 1,
-    "justification": "Libro institucional: «nunca puede ser alterada» (p. 83) e «integridad e inmutabilidad» (Tabla 9, p. 85). La clase lo cita y lo precisa: es una inmutabilidad práctica, con supuestos, y no prueba veracidad.",
+    "justification": "«Adquisición, gestión y gobernanza de datos»: «nunca puede ser alterada» (p. 83) e «integridad e inmutabilidad» (Tabla 9, p. 85). La clase lo cita y lo precisa: es una inmutabilidad práctica, con supuestos, y no prueba veracidad.",
     "concept": "inmutabilidad"
   },
   {
