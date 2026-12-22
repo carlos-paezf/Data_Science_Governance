@@ -65,6 +65,10 @@
     const presentationTimer = new global.AcademicTimer({ classId, topicId: 'presentacion', durationMs: data.presentationMinutes * 60000 });
     const topicTimers = new Map(data.topics.map(t => [t.id, new global.AcademicTimer({ classId, topicId: t.id, durationMs: t.minutes * 60000 })]));
     let activeTopic = topicOfSlide(0);
+    // Refrescar la página reinicia todos los contadores y los deja detenidos; la duración configurada se conserva.
+    // Llegar por un enlace o volver con el historial no es refrescar: ahí se mantiene el tiempo guardado.
+    const [navigation] = global.performance.getEntriesByType('navigation');
+    if (navigation && navigation.type === 'reload') [presentationTimer, ...topicTimers.values()].forEach(timer => timer.reset());
 
     const hud = el('div', null, 'v3-timers');
     const hudPresentation = el('button');

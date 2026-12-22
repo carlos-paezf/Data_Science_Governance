@@ -179,34 +179,44 @@ test.describe('Contadores', () => {
     expect((await storageJson(page, 'academic-timer:v1:01:presentacion')).running).toBe(true);
   });
 
-  test('15a · un contador en marcha persiste tras recargar y sigue contando', async ({ page }) => {
-    await setup(page);
-    await startFirst(page);
-    await page.clock.fastForward(10 * 60000);
-    await expect(hud(page).nth(0)).toContainText('80:00');
+  // 15a y 15b usan el reloj real: page.clock sustituye performance y oculta el tipo de navegación (reload).
+  // El tiempo transcurrido se siembra en localStorage.
+  const ready = page => page.waitForFunction(() => Boolean(window.AcademicPresentation && window.AcademicPresentation.current));
+  const seed = (page, id, durationMin, remainingMin, running) => page.evaluate(([key, d, r, on]) => localStorage.setItem(key, JSON.stringify({ durationMs: d * 60000, remainingMs: r * 60000, running: on, startedAt: on ? Date.now() : null })), [`academic-timer:v1:01:${id}`, durationMin, remainingMin, running]);
+
+  test('15a · refrescar la página reinicia y detiene el contador de la presentación y los de todos los temas', async ({ page }) => {
+    await openDeck(page);
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight'); // diapositiva 6, tema acq
+    await seed(page, 'presentacion', 90, 83, true);
+    await seed(page, 'fund', 12, 7, false);
+    await seed(page, 'acq', 8, 6, true);
     await page.reload();
-    await page.locator('#count').waitFor();
-    await page.waitForFunction(() => Boolean(window.AcademicPresentation && window.AcademicPresentation.current));
-    const saved = await storageJson(page, 'academic-timer:v1:01:presentacion');
-    expect(saved.running).toBe(true);
-    // El valor mostrado no puede haber vuelto a 90:00 (el estado persistió)
-    const text = await hud(page).nth(0).innerText();
-    expect(text).not.toContain('90:00');
-    await page.keyboard.press('t');
-    await expect(page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary')).toHaveText('Pausar');
+    await ready(page);
+    // La diapositiva se conserva por la URL; los tiempos vuelven a su duración y quedan detenidos.
+    await expect(page.locator('#count')).toHaveText('06 / 24');
+    await expect(hud(page).nth(0)).toContainText('90:00');
+    await expect(hud(page).nth(1)).toContainText('08:00');
+    expect(await runningTopics(page)).toEqual([]);
+    for (const id of ['presentacion', 'fund', 'acq']) {
+      const t = await storageJson(page, `academic-timer:v1:01:${id}`);
+      expect(t.running, id).toBe(false);
+      expect(t.remainingMs, id).toBe(t.durationMs);
+    }
+    // El control automático sigue funcionando después de refrescar.
+    await page.keyboard.press('ArrowRight');
+    expect(await runningTopics(page)).toEqual(['acq']);
   });
 
-  test('15b · un contador pausado conserva exactamente su valor tras recargar', async ({ page }) => {
-    await setup(page);
-    await startFirst(page);
-    await page.clock.fastForward(7 * 60000);
-    await page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary').click();
-    await expect(page.locator('#timerDialog .timer-row').nth(0).getByRole('timer')).toHaveText('83:00');
-    await page.reload();
-    await page.locator('#count').waitFor();
+  test('15b · salir por un enlace y volver no es refrescar: el tiempo se conserva', async ({ page }) => {
+    await openDeck(page);
+    await seed(page, 'presentacion', 90, 83, false);
+    await page.goto('biblioteca/index.html');
+    await openDeck(page);
     await expect(hud(page).nth(0)).toContainText('83:00');
-    await page.keyboard.press('t');
-    await expect(page.locator('#timerDialog .timer-row').nth(0).locator('.timer-actions .primary')).toHaveText('Continuar');
+    await page.goto('biblioteca/index.html');
+    await page.goBack();
+    await ready(page);
+    await expect(hud(page).nth(0)).toContainText('83:00');
   });
 
   test('16 · tiempo negativo: prefijo «−» y clase overtime en HUD y diálogo', async ({ page }) => {
@@ -272,8 +282,8 @@ test.describe('Contadores', () => {
     await expect(row.getByRole('timer')).toHaveText('240:00');
   });
 
-  test('17c · la duración personalizada persiste tras recargar', async ({ page }) => {
-    await setup(page);
+  test('17c · la duración personalizada persiste tras refrescar', async ({ page }) => {
+    await openDeck(page);
     await page.keyboard.press('t');
     const row = page.locator('#timerDialog .timer-row').nth(1);
     await row.getByLabel('Duración (minutos)').fill('3');
