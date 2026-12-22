@@ -8,7 +8,7 @@ const ntest = () => fx('ml.experimentos.E0.accuracy_frac.den');
 export default {
   'actividad-21': {
     kind: 'academic',
-    context: "Orientación del paso 9 de la Actividad 2.1: explicar cómo una tecnología emergente, Inteligencia Artificial o Blockchain, podría fortalecer la estrategia de calidad, integración y gobernanza que propusiste. La clase orienta con preguntas y con un mapa conceptual; no resuelve la actividad, no exige implementar y no añade criterios a la rúbrica.",
+    context: "El paso 9 de la Actividad 2.1 pide explicar cómo una tecnología emergente, Inteligencia Artificial o Blockchain, podría fortalecer la estrategia de calidad, integración y gobernanza que propusiste. Las preguntas y el mapa conceptual ayudan a prepararlo sin resolverlo, sin exigir implementación y sin añadir criterios a la rúbrica.",
     concepts: ['ia-gobernanza', 'blockchain', 'uso-transparente-ia', 'supervision-humana', 'deteccion-anomalias', 'cadena-hashes', 'monitoreo-modelos', 'auditoria-datos', 'trazabilidad', 'registro-auditoria'],
     guide: { section: G.g8 },
     sections: {
@@ -55,13 +55,13 @@ export default {
 
   'ruta-actividad': {
     kind: 'academic',
-    context: "Mapa de la Actividad 2.1 completa, de los pasos 1 a 10 y el ítem 11 de criterios técnicos, con la clase donde se orienta cada paso. Incluye una matriz de mapeo para el paso 9 (aspectos a) a d) frente a IA y Blockchain, límites y evidencia), que no contiene respuestas redactadas: sirve para ubicar conceptos de la clase y decidir qué explicar.",
+    context: "La Actividad 2.1 va de los pasos 1 a 10 más el ítem 11 de criterios técnicos, y cada paso tiene una clase donde se orienta. Para el paso 9, una matriz cruza los aspectos a) a d) con IA y Blockchain, sus límites y la evidencia, sin respuestas redactadas.",
     concepts: ['ia-gobernanza', 'blockchain', 'uso-transparente-ia', 'quality-gate', 'integracion-datos', 'auditoria-datos', 'monitoreo-modelos', 'trazabilidad', 'evidencia'],
     guide: { section: G.g8 },
     sections: {
       fundamentos: [
         h("Pasos 1 a 10 y criterios técnicos"),
-        p("La Actividad 2.1 es una carpeta individual de la Sección Formativa 2, con un peso del 50 % (Actividad 2.1, p. 2). La clase consolida la orientación de los pasos 3 a 5 (Clase 03), 6 a 8 (Clase 04) y 9 y 10 (Clase 05); los pasos 1 y 2 son preparatorios. El mapa de dónde se trabaja cada paso es **Elaboración didáctica**."),
+        p("La Actividad 2.1 es una carpeta individual de la Sección Formativa 2, con un peso del 50 % (Actividad 2.1, p. 2). La clase consolida la orientación de los pasos 3 a 5 (Clase 03), 6 a 8 (Clase 04) y 9 y 10 (Clase 05); los pasos 1 y 2 son preparatorios. La ubicación de cada paso en las clases es una orientación del curso."),
         table("La ruta completa de la actividad", ['Paso', 'Qué pide (Actividad 2.1)', 'Dónde se orienta'], [
           ['1', 'Elegir un escenario y justificar la elección (pp. 2–3)', 'Preparatorio; se apoya en el perfilado de la Clase 01'],
           ['2', 'Proponer un dataset público y describir origen, propósito, tipo de fuente y relación con el escenario (p. 3)', 'Preparatorio'],
@@ -111,7 +111,7 @@ export default {
 
   'repaso-cinco-clases': {
     kind: 'academic',
-    context: "Síntesis de las cinco clases del curso en un mapa: qué idea central aporta cada una, qué conceptos clave quedan y cómo se encadenan. Sirve de repaso autónomo antes del cuestionario final y enlaza con la página de repaso global, que filtra las preguntas formativas por clase y tema.",
+    context: "Las cinco clases forman una cadena: cada una aporta una idea y unos conceptos que la siguiente usa. Recorrerla sirve de repaso autónomo antes del cuestionario final, junto con la página de repaso global, que filtra las preguntas formativas por clase y tema.",
     concepts: ['calidad-datos', 'gobernanza-datos', 'dimension-calidad', 'integracion-datos', 'calidad-datos-ml', 'trazabilidad', 'monitoreo-calidad', 'monitoreo-modelos'],
     guide: { section: G.g8 },
     sections: {
@@ -120,7 +120,7 @@ export default {
         p("Cada clase añadió una capa a la anterior. La **Clase 01** trató de dónde vienen los datos y cómo se exploran; la **Clase 02**, cómo se transforman y quién responde por ellos; la **Clase 03**, cuándo son suficientemente buenos y cómo se controla; la **Clase 04**, cómo se integran y se usan para modelar; y la **Clase 05**, cómo se gobiernan cuando alimentan modelos, se automatizan los controles y hay que demostrar qué pasó."),
         table("Mapa de las cinco clases", ['Clase', 'Idea central', 'Conceptos clave', 'Conecta con'], [
           ['01 · Adquisición y exploración', 'Los datos tienen origen, ciclo de vida y forma de llegar', 'Evidencia, metadatos, trazabilidad, lote y flujo, evento tardío, perfilado, valores faltantes', 'Clase 05: captura automática y registro de lotes'],
-          ['02 · Transformación y gobernanza', 'Transformar con registro y gobernar con roles', 'ETL y ELT, limpieza, imputación, políticas, Owner, Steward, Custodian (ampliación externa de la Clase 02, no exigida por la actividad), RACI', 'Clase 05: responsables de los controles'],
+          ['02 · Transformación y gobernanza', 'Transformar con registro y gobernar con roles', 'ETL y ELT, limpieza, imputación, políticas, Owner, Steward, Custodian (visto en la Clase 02; la actividad no lo exige), RACI', 'Clase 05: responsables de los controles'],
           ['03 · Calidad e integridad', 'La calidad se mide y se controla con reglas', 'Dimensiones, reglas, indicadores, umbrales, quality gate, integridad, cuarentena, remediación, monitoreo', 'Clase 05: calidad para ML e indicadores de monitoreo'],
           ['04 · Integración y arquitectura', 'Integrar bien exige claves, cardinalidad y arquitectura', 'Joins, arquitecturas, esquema en estrella, fuente de verdad, clasificación, matriz de confusión', 'Clase 05: el modelo como consumidor del dato'],
           ['05 · Gobernanza avanzada e IA', 'Gobernar con evidencia, supervisión y verificación', 'Calidad para ML, anomalía frente a error, hash y cadena, drift y PSI, comité de gobernanza', 'Actividad 2.1 y cuestionario final']
@@ -132,7 +132,7 @@ export default {
         h("Un repaso en cinco preguntas, una por clase"),
         list([
           "**Clase 01:** ¿cómo distingues un evento tardío de un duplicado y qué haces con cada uno?",
-          "**Clase 02:** ¿qué cambia si una transformación no se registra? ¿quién responde: Owner, Steward o, como ampliación externa no exigida por la actividad, Custodian?",
+          "**Clase 02:** ¿qué cambia si una transformación no se registra? ¿quién responde: Owner, Steward o Custodian (este último no lo exige la actividad)?",
           "**Clase 03:** ¿qué regla de calidad, qué indicador y qué umbral usarías para decidir si un lote pasa un quality gate?",
           "**Clase 04:** ¿qué cardinalidad esperas al unir clientes y facturas y qué comprobarías después de unir?",
           "**Clase 05:** ¿qué diferencia hay entre un cambio de datos, un problema de calidad y una degradación del modelo?"
@@ -224,13 +224,13 @@ export default {
 
   'contingencia-fuga': {
     kind: 'academic',
-    context: "Una variable que llega del futuro: el experimento E7 añade una variable que se genera a partir del abandono, lo que produce una mejora espectacular y poco creíble. Esta ampliación explica qué es una fuga por una variable futura, cómo se detecta, por qué no es la fuga de escalado o imputación de la Clase 04 y qué hacer.",
+    context: "El experimento E7 añade una variable que llega del futuro, porque se genera a partir del abandono, y produce una mejora espectacular y poco creíble. Es una fuga distinta de la de escalado o imputación de la Clase 04.",
     concepts: ['fuga-informacion', 'conjunto-prueba-referencia', 'calidad-datos-ml', 'regresion-logistica', 'degradacion-inferencia', 'variable-objetivo', 'particion-entrenamiento-prueba'],
     guide: { section: G.gc },
     sections: {
       fundamentos: [
         h("La mejora que no debía creerse"),
-        p("La **fuga de información** ocurre cuando el modelo usa durante el entrenamiento información que no estará disponible al predecir. En el experimento E7 se añade la variable `llamadas_retencion_30d`: las llamadas de retención que el operador hace en los 30 días posteriores a la salida del cliente. Se genera a partir de la etiqueta, y por eso la media en entrenamiento es " + llamadas(0) + " entre quienes se quedan y " + llamadas(1) + " entre quienes abandonan. Es un escenario de **Elaboración didáctica**; la fuga se define en la literatura (Kaufman et al., 2012), **Profundización**, y en la Clase 01 como concepto del curso."),
+        p("La **fuga de información** ocurre cuando el modelo usa durante el entrenamiento información que no estará disponible al predecir. En el experimento E7 se añade la variable `llamadas_retencion_30d`: las llamadas de retención que el operador hace en los 30 días posteriores a la salida del cliente. Se genera a partir de la etiqueta, y por eso la media en entrenamiento es " + llamadas(0) + " entre quienes se quedan y " + llamadas(1) + " entre quienes abandonan. El escenario es sintético. El concepto, visto en la Clase 01, está formalizado en la literatura (Kaufman et al., 2012)."),
         table("E7 frente a la línea base E0 (prueba de " + ntest() + " filas)", ['Métrica', 'E0', 'E7'], [
           ['Accuracy', m('E0', 'accuracy', 3), m('E7', 'accuracy', 3)],
           ['Recall', m('E0', 'recall', 3), m('E7', 'recall', 3)],
@@ -261,7 +261,7 @@ export default {
         q("¿Qué diferencia hay entre esta fuga y la fuga de escalado de la Clase 04?", "En la fuga de escalado o imputación, el preprocesamiento usa estadísticas del conjunto completo; con una regresión logística el efecto es pequeño (las medianas difieren muy poco). En la fuga por variable futura, el modelo usa información que no existe al predecir y el efecto es enorme."),
         q("¿Qué preguntas ayudan a detectar una variable que llega del futuro?", "¿Existe esta variable en el momento de decidir? ¿Cómo y cuándo se obtiene? ¿El rendimiento mejora de forma poco creíble con ella? ¿Su coeficiente domina el modelo? ¿Qué pasa al retirarla? Todas se responden con un diccionario de datos y la fecha de captura de cada variable."),
         refs([
-          'Profundización: Kaufman, S., Rosset, S., Perlich, C. y Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15',
+          'Kaufman, S., Rosset, S., Perlich, C. y Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15',
           'Clase 04 del curso: variables para el modelo sin fuga (fuga de escalado y de partición)',
           'Elaboración didáctica: experimento E7 (tests/fixtures/c05/expected.json y experimentos.json)'
         ])
@@ -271,7 +271,7 @@ export default {
 
   'contingencia-hash': {
     kind: 'academic',
-    context: "Un hash no es una blockchain. Esta ampliación compara cuatro niveles (un hash suelto, una cadena local de hashes, una cadena con anclaje externo y una blockchain distribuida) según lo que detecta cada uno y lo que no, y muestra con código que un dato falso puede registrarse con hashes válidos.",
+    context: "Un hash no es una blockchain: un hash suelto, una cadena local de hashes, una cadena con anclaje externo y una blockchain distribuida detectan cosas distintas. Ninguno impide por sí mismo que un dato falso quede registrado con hashes válidos.",
     concepts: ['funcion-hash', 'cadena-hashes', 'firma-digital', 'blockchain', 'consenso-distribuido', 'inmutabilidad', 'anclaje-externo', 'reencadenamiento', 'integridad-datos'],
     guide: { section: G.gc },
     sections: {
@@ -283,7 +283,7 @@ export default {
           ['3 · Cadena con anclaje externo', 'Nivel 2 más un par (índice, hash) fuera del control del operador', 'Reencadenamiento y truncamiento: el anclaje no coincide (' + sv('cadena.escenarios.d_reencadena.anclaje_coincide') + ' y ' + sv('cadena.escenarios.trunca_cola.anclaje_coincide') + ')', 'Que el dato fuera verdadero; que quien controla el anclaje lo cambie'],
           ['4 · Blockchain distribuida', 'Red de nodos, consenso y firmas digitales', 'Reescritura del pasado, bajo supuestos de red y mayoría honesta', 'Veracidad del dato de entrada; privacidad; la ausencia de responsables']
         ]),
-        p("Los niveles 1 a 3 son lo que la clase puede mostrar en una página. El nivel 4 añade lo que el libro atribuye a Blockchain (" + LIB('p. 83; Tabla 9, p. 85') + "): descentralización y verificación, con la precisión de que la inmutabilidad es práctica y depende de supuestos. La **firma digital** (Profundización) vincula un registro a una clave y permite atribuir autoría, algo que un hash por sí mismo no hace."),
+        p("Los niveles 1 a 3 se pueden mostrar en una sola página. El nivel 4 añade la descentralización y la verificación propias de Blockchain (" + LIB('p. 83; Tabla 9, p. 85') + "), con una inmutabilidad que es práctica y depende de supuestos. La **firma digital** vincula un registro a una clave y permite atribuir autoría, algo que un hash por sí mismo no hace."),
         callout('warning', "Qué no es esta página", "La cadena de la simulación es local: no hay red, consenso ni firma digital. Sirve para entender el mecanismo, no para obtener las garantías de una blockchain distribuida.")
       ],
       aplicacion: [
@@ -302,7 +302,7 @@ export default {
         q("¿Qué añade una firma digital que un hash no tiene?", "Vincula el registro a una clave, de modo que se puede atribuir la autoría y comprobar que lo firmó quien tenía la clave. Un hash por sí solo no identifica a nadie: cualquiera puede calcularlo."),
         refs([
           LIB('p. 83 y Tabla 9 (p. 85) (Blockchain: registro que no puede alterarse; integridad e inmutabilidad)'),
-          'Profundización: National Institute of Standards and Technology (2015). Secure Hash Standard (SHS), FIPS PUB 180-4; Nakamoto, S. (2008). Bitcoin: A peer-to-peer electronic cash system',
+          'National Institute of Standards and Technology (2015). Secure Hash Standard (SHS), FIPS PUB 180-4; Nakamoto, S. (2008). Bitcoin: A peer-to-peer electronic cash system',
           'Elaboración didáctica: niveles de integridad verificable y escalera de escenarios (tests/fixtures/c05/expected.json)'
         ])
       ]

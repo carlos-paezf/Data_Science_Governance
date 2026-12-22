@@ -251,7 +251,7 @@
       category: 'Calidad para ML', topic: 'calidad-ml',
       definition: 'Conjunto de prueba que no se modifica entre experimentos, de modo que las diferencias de rendimiento se atribuyen a lo que cambió en el entrenamiento y no a la prueba.',
       explanation: 'Elaboración didáctica del laboratorio. Si al comparar dos modelos también cambia el conjunto con que se evalúan, no se sabe qué produjo la diferencia. La prueba de referencia debe construirse con datos de calidad conocida, estar separada del entrenamiento (sin filas comunes) y no usarse para ajustar nada. Complementa la partición entrenamiento-prueba de la Clase 04 y es el punto fijo del experimento; no garantiza que el modelo funcione en producción, donde el dato puede cambiar.',
-      example: 'La cartera ficticia se divide una sola vez en filas de entrenamiento y de prueba. En todos los experimentos solo se altera el entrenamiento; las mismas filas de prueba, con sus etiquetas verificadas, sirven para comparar todas las versiones del modelo.',
+      example: 'La cartera ficticia se divide una sola vez en filas de entrenamiento y de prueba. Los defectos se introducen en el entrenamiento, salvo en E2, que aplica ruido también a la prueba; las mismas filas de prueba, con sus etiquetas verificadas, sirven para comparar todas las versiones del modelo.',
       related: ['particion-entrenamiento-prueba', 'fuga-informacion', 'degradacion-entrenamiento', 'error-etiquetado', 'matriz-confusion', 'calidad-datos-ml'],
       slides: ['laboratorio-calidad-ml', 'contingencia-fuga'], guideSection: G.ml,
       references: [guia(G.ml), DID]

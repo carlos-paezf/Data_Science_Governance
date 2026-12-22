@@ -68,7 +68,7 @@
     {
       id: 'virtualizacion-datos', name: 'Virtualización de datos', english: 'Data virtualization', aliases: ['data virtualization', 'capa virtual de datos', 'vistas virtualizadas', 'capa semántica virtual'],
       category: 'Integración', topic: 'arquitecturas',
-      definition: 'Capa lógica que expone datos de varias fuentes como si fueran una sola, sin moverlos, y que aplica traducciones y reglas de acceso al consultarlos. Es profundización de literatura externa.',
+      definition: 'Capa lógica que expone datos de varias fuentes como si fueran una sola, sin moverlos, y que aplica traducciones y reglas de acceso al consultarlos.',
       explanation: 'El libro (pp. 60–61) menciona vistas unificadas «o virtualizadas» al describir la federación, y la Actividad 2.1 (paso 7) nombra la virtualización entre las opciones de estrategia. La clase la trata como una forma de federación con énfasis en la capa de acceso: ofrece un punto único de consulta y de control, pero cada consulta depende de las fuentes subyacentes. Los matices de producto o de rendimiento son profundización y no se cuantifican aquí.',
       example: 'Una vista virtual llamada clientes_integrados traduce id_cliente entero a C01 y el código de tipo R/B a Hogar/Empresa en el momento de consultar, de modo que el analista ve un esquema único aunque el CRM y el ERP no cambian.',
       related: ['federacion-datos', 'mapeo-columnas', 'compatibilidad-esquema', 'data-lakehouse', 'metadatos'],
@@ -240,7 +240,7 @@
     {
       id: 'data-lakehouse', name: 'Data Lakehouse', english: 'Data lakehouse', aliases: ['lakehouse', 'arquitectura lakehouse', 'lago y almacén unificados'],
       category: 'Arquitecturas', topic: 'arquitecturas',
-      definition: 'Arquitectura que busca combinar el almacenamiento flexible de un Data Lake con la gestión y el rendimiento de consulta de un Data Warehouse sobre una misma base de datos. Es profundización de literatura externa.',
+      definition: 'Arquitectura que busca combinar el almacenamiento flexible de un Data Lake con la gestión y el rendimiento de consulta de un Data Warehouse sobre una misma base de datos.',
       explanation: 'El libro «Adquisición, gestión y gobernanza de datos» solo la cita en la bibliografía (p. 91, Janssen et al., 2024) y desarrolla el Data Lake (pp. 80–81) y el Data Warehouse (pp. 61–62); el resto es profundización (Armbrust et al., 2021). La clase la incluye en el comparador de arquitecturas como idea de integración de ambas, con capas, consumidores y controles de gobierno. El comparador es pedagógico: no mide infraestructura real y no ofrece cifras universales de costo o latencia.',
       example: 'Supuesto didáctico: si el operador ficticio quisiera servir con una misma capa de datos tanto los informes de facturación como el entrenamiento de modelos con los tickets de soporte, el comparador le permite revisar capas, consumidores y controles de gobierno; la decisión real dependería de sus requisitos, no de este caso sintético.',
       related: ['data-lake', 'data-warehouse', 'virtualizacion-datos', 'etl', 'elt'],
@@ -362,7 +362,7 @@
     {
       id: 'medida-aditiva', name: 'Medida aditiva', english: 'Additive measure', aliases: ['aditividad', 'additive measure', 'medida semiaditiva', 'medida no aditiva', 'se puede sumar'],
       category: 'Modelado', topic: 'modelado',
-      definition: 'Medida que puede sumarse correctamente a lo largo de todas las dimensiones; si solo puede sumarse en algunas, es semiaditiva, y si no puede sumarse, no aditiva. Es profundización de literatura externa.',
+      definition: 'Medida que puede sumarse correctamente a lo largo de todas las dimensiones; si solo puede sumarse en algunas, es semiaditiva, y si no puede sumarse, no aditiva.',
       explanation: 'El valor de una factura es aditivo por cliente, por periodo y por plan. Un conteo de clientes distintos no lo es: sumar subtotales cuenta varias veces a quien aparece en varios grupos. Un precio de lista o un porcentaje tampoco se suman: se promedian o se recalculan. Es profundización (Kimball y Ross, 2013); en el libro (pp. 64–65) solo se advierte del sesgo de una agregación mal hecha.',
       example: 'Clientes distintos con factura: 5 en 2026-10 y 8 en 2026-11, pero 9 en total, no 13, porque algunos pagan en ambos periodos. La suma de valor, en cambio, sí es aditiva: 395 600 + 1 011 200 = 1 406 800.',
       related: ['tabla-hechos', 'agregacion-datos', 'duplicacion-metricas', 'grano-hecho', 'granularidad'],

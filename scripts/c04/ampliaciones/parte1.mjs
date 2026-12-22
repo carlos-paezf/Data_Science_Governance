@@ -3,12 +3,12 @@ import { p, h, list, table, flow, callout, q, refs, formula, code, G } from './h
 export default {
   'introduccion': {
     kind: 'administrative',
-    context: "La sesión pasa de medir la calidad de los datos a integrarlos desde varias fuentes, almacenarlos en arquitecturas analíticas y prepararlos para clasificar y agrupar. Esta diapositiva presenta el recorrido, los tiempos y lo que se espera al terminar.",
+    context: "Tras medir la calidad de los datos quedan tres problemas: reunir fuentes que viven en sistemas distintos, decidir dónde almacenarlas para analizarlas y prepararlas para clasificar y agrupar.",
     concepts: ['integracion-datos', 'consolidacion-datos', 'federacion-datos', 'aprendizaje-supervisado', 'k-means'],
     guide: { section: G.g1 },
     sections: {
       fundamentos: [
-        p("La Clase 03 respondió **¿qué tan buenos son los datos para su propósito?** La Clase 04 plantea la pregunta siguiente: **¿cómo reúno datos que viven en sistemas distintos sin contradecirme, dónde los dejo para analizarlos y qué puedo aprender de ellos con técnicas de minería de datos?** La fuente institucional define la integración como reunir los datos de la organización en un lugar, con buena calidad, sin contradicciones y disponibles, y distingue la consolidación (copiar y transformar, por ejemplo con ETL) de la federación (consultar sin mover) («Adquisición, gestión y gobernanza de datos», pp. 60–61). Después trata la fusión de datos, la agregación, los métodos de federación y los datos maestros (pp. 64–70), y presenta la minería de datos y el aprendizaje automático como usos de los datos integrados (pp. 34–36)."),
+        p("La Clase 03 respondió **¿qué tan buenos son los datos para su propósito?** La Clase 04 plantea la pregunta siguiente: **¿cómo reúno datos que viven en sistemas distintos sin contradecirme, dónde los dejo para analizarlos y qué puedo aprender de ellos con técnicas de minería de datos?** Integrar es reunir los datos de la organización en un lugar, con buena calidad, sin contradicciones y disponibles, ya sea por consolidación (copiar y transformar, por ejemplo con ETL) o por federación (consultar sin mover) («Adquisición, gestión y gobernanza de datos», pp. 60–61). Sobre esa base vienen la fusión de datos, la agregación, los métodos de federación y los datos maestros (pp. 64–70). Los datos ya integrados alimentan la minería de datos y el aprendizaje automático (pp. 34–36)."),
         table("Recorrido de la sesión (90 minutos en los contadores)", ['Tema', 'Minutos', 'Qué se trabaja'], [
           ['Conexión con la Clase 03', '4', 'De medir la calidad a integrar fuentes'],
           ['Integración, consolidación y federación', '8', 'Dos formas de integrar; esquema, semántica y linaje'],
@@ -35,7 +35,7 @@ export default {
         h("Cómo se trabaja"),
         list([
           "**Un caso sintético:** un operador ficticio de telecomunicaciones con tres sistemas (CRM de clientes, ERP de facturas y soporte de tickets), un catálogo de planes y promociones, y una tabla analítica de 40 clientes (28 de entrenamiento y 12 de prueba). Ningún dato es real; todas las cifras salen del mismo lote.",
-          "**Fuente y rótulos:** lo que viene del libro se cita con su página («Adquisición, gestión y gobernanza de datos», pp. 60–70 para integración y federación). Lo que construyó la clase para enseñar (cardinalidad, UNION frente a JOIN, nulos, política de K-Means, Gini, fuga) se rotula **Elaboración didáctica**; la literatura externa (Lakehouse, modelado dimensional, CART, k-means, fuga) se rotula **Profundización**.",
+          "**Fuentes:** las citas entre paréntesis remiten al libro («Adquisición, gestión y gobernanza de datos», pp. 60–70 para integración y federación) o al autor indicado. En las referencias, «Elaboración didáctica» señala lo construido para la clase (cardinalidad, UNION frente a JOIN, nulos, política de K-Means, Gini, fuga).",
           "**Simulaciones pedagógicas:** el simulador de JOIN, el laboratorio de integración, el comparador de arquitecturas, el laboratorio dimensional, el laboratorio de agregación, K-Means y el árbol son modelos didácticos sobre el caso; no son infraestructura real y no producen cifras universales de costo o latencia.",
           "**Actividad 2.1:** pesa el 50 % (Ruta de aprendizaje general, pp. 8–9). La clase orienta los pasos 6 a 8 (integrar, definir una estrategia y aplicar una técnica de clustering o de clasificación supervisada) sin resolverlos ni añadir criterios a la rúbrica. La fecha de entrega del 19 de enero de 2027 y la del cuestionario final (20 a 22 de enero de 2027) provienen del calendario del curso, no de los documentos institucionales."
         ]),
@@ -48,13 +48,13 @@ export default {
 
   'puente-clases': {
     kind: 'academic',
-    context: "Medir la calidad (Clase 03) es la condición previa para integrar: unir fuentes sin validarlas arrastra y multiplica sus defectos. Esta diapositiva conecta lo medido con lo que la integración exige: claves comparables, semántica compatible y granularidad conocida.",
+    context: "Unir fuentes sin validarlas arrastra y multiplica sus defectos. Por eso la calidad medida en la Clase 03 es la condición previa para integrar, y a ella se suman claves comparables, semántica compatible y granularidad conocida.",
     concepts: ['calidad-datos', 'validacion-datos', 'integracion-datos', 'duplicados', 'valores-faltantes', 'registro-huerfano', 'integridad-referencial'],
     guide: { section: G.g1 },
     sections: {
       fundamentos: [
         h("De la calidad dentro de una tabla a la coherencia entre tablas"),
-        p("La Clase 03 midió la calidad **dentro** de un lote: completitud, consistencia, exactitud, claves e integridad referencial. La integración plantea un problema nuevo: los defectos ya no están solo en una tabla, sino **entre** fuentes que se diseñaron por separado. El libro describe la meta como reunir los datos con buena calidad, sin contradicciones y disponibles («Adquisición, gestión y gobernanza de datos», pp. 60–61); una contradicción entre sistemas es, en el fondo, un fallo de consistencia que ninguna de las dos tablas muestra por sí sola."),
+        p("La Clase 03 midió la calidad **dentro** de un lote: completitud, consistencia, exactitud, claves e integridad referencial. La integración plantea un problema nuevo: los defectos ya no están solo en una tabla, sino **entre** fuentes que se diseñaron por separado. La meta es reunir los datos con buena calidad, sin contradicciones y disponibles («Adquisición, gestión y gobernanza de datos», pp. 60–61), y una contradicción entre sistemas es un fallo de consistencia que ninguna de las dos tablas muestra por sí sola."),
         table("Qué defecto de calidad se vuelve problema de integración (caso de la Clase 04, datos sintéticos)", ['Defecto (Clase 03)', 'Dónde aparece en el caso', 'Qué provoca al integrar'], [
           ['Duplicados (unicidad)', 'El CRM trae C07 dos veces con nombres distintos (Laura Vega y Laura Vega Ríos) y el mismo correo', 'Un JOIN por `customer_id` duplica las facturas de C07 (relación N:1 donde se esperaba 1:1)'],
           ['Valores faltantes (completitud)', 'La factura F15 llega con el valor vacío; la factura F14 llega sin cliente', 'F15 entra a la suma como faltante; F14 no puede unirse a nadie'],
@@ -62,7 +62,7 @@ export default {
           ['Consistencia entre sistemas', 'C05 es «Empresa» en el CRM y «Hogar» en el ERP (tipo R)', 'Dos valores para el mismo atributo: hay que decidir cuál es la fuente de verdad'],
           ['Exactitud de la identidad', 'El ticket T07 trae un correo que no coincide con ningún cliente del CRM, con la referencia C08', 'Las dos pistas no se confirman entre sí: el ticket queda pendiente, no se asigna']
         ]),
-        p("Esta tabla es **elaboración didáctica**: el caso sintético se diseñó con esos defectos sembrados. La regla de trabajo es la misma de la Clase 03: primero perfilar y medir cada fuente, después integrar y, al final, validar el resultado con conteos y sumas que se puedan reconciliar con el origen."),
+        p("El caso sintético trae estos defectos sembrados a propósito. La regla de trabajo es la de la Clase 03: primero perfilar y medir cada fuente, después integrar y, al final, validar el resultado con conteos y sumas que se puedan reconciliar con el origen."),
         code('perfil_py', "Antes de integrar se perfilan las tres fuentes con unas pocas comprobaciones: claves duplicadas, nulos, vacíos, huérfanos y correos sin cliente. Cada hallazgo coincide con un defecto sembrado del caso y es el punto de partida del laboratorio de integración.")
       ],
       aplicacion: [
@@ -90,13 +90,13 @@ export default {
 
   'integracion-federacion': {
     kind: 'academic',
-    context: "Integrar puede significar copiar los datos a un lugar común (consolidación) o dejarlos donde están y consultarlos de forma unificada (federación y virtualización). Cada camino cambia la frescura, el costo, la autonomía de las fuentes y el control de la calidad.",
+    context: "Los datos se pueden copiar a un lugar común (consolidación) o dejar donde están y consultar de forma unificada (federación y virtualización). La elección cambia la frescura, el costo, la autonomía de las fuentes y el control de la calidad.",
     concepts: ['integracion-datos', 'consolidacion-datos', 'federacion-datos', 'virtualizacion-datos', 'fuente-heterogenea', 'etl', 'data-warehouse'],
     guide: { section: G.g2 },
     sections: {
       fundamentos: [
         h("Dos caminos para el mismo objetivo"),
-        p("El libro presenta la integración como la reunión de los datos de la organización en un lugar, con buena calidad y disponibles, y nombra el Data Warehouse y el Data Lake como centros de información. La **consolidación** se logra con procesos ETL que extraen, transforman y cargan los datos en un repositorio común. La **federación** deja los datos en sus fuentes y los consulta mediante vistas unificadas o virtualizadas; es útil cuando replicar no es factible por seguridad, costo o rendimiento, y respeta la autonomía de cada sistema fuente («Adquisición, gestión y gobernanza de datos», pp. 60–61)."),
+        p("Integrar es reunir los datos de la organización en un lugar, con buena calidad y disponibles, con el Data Warehouse y el Data Lake como centros de información. La **consolidación** se logra con procesos ETL que extraen, transforman y cargan los datos en un repositorio común. La **federación** deja los datos en sus fuentes y los consulta mediante vistas unificadas o virtualizadas; es útil cuando replicar no es factible por seguridad, costo o rendimiento, y respeta la autonomía de cada sistema fuente («Adquisición, gestión y gobernanza de datos», pp. 60–61). Se llama **virtualización** a la capa que presenta esa vista unificada sin copiar los datos."),
         table("Consolidación y federación frente a frente", ['Aspecto', 'Consolidación (copia)', 'Federación y virtualización (consulta sin mover)'], [
           ['Dónde viven los datos', 'En un repositorio común (Data Warehouse, Data Lake)', 'En cada sistema fuente'],
           ['Frescura', 'La del último ETL: puede estar atrasada', 'La del origen en el momento de la consulta'],
@@ -106,9 +106,8 @@ export default {
           ['Autonomía de las fuentes', 'Se copian sus datos', 'Se respeta: no se replica nada'],
           ['Riesgo típico', 'Datos desactualizados y duplicación de almacenamiento', 'Rendimiento y dependencia de la disponibilidad de todas las fuentes']
         ]),
-        callout('info', "Rótulo de la fuente", "Las definiciones de integración, consolidación y federación y sus ventajas provienen del libro (pp. 60–61). La tabla comparativa por aspectos es **elaboración didáctica**. **Virtualización** se usa aquí como la capa que presenta la vista unificada sin copiar los datos (el libro habla de «vistas unificadas o virtualizadas»); su detalle técnico es profundización."),
         h("ETL como mecanismo de la consolidación"),
-        p("El libro describe el ETL como extraer los datos de las fuentes, limpiarlos (duplicados, inconsistencias), normalizarlos a un modelo común y cargarlos («Adquisición, gestión y gobernanza de datos», p. 62). Es el mismo proceso de la Clase 02, ahora con **varias** fuentes. La frase decisiva es «a un modelo común»: sin un esquema y una semántica compartidos, copiar tres tablas en un mismo lugar no las integra; solo las junta."),
+        p("El ETL extrae los datos de las fuentes, los limpia (duplicados, inconsistencias), los normaliza a un modelo común y los carga («Adquisición, gestión y gobernanza de datos», p. 62). Es el mismo proceso de la Clase 02, ahora con **varias** fuentes. Sin un esquema y una semántica compartidos, copiar tres tablas en un mismo lugar solo las junta; la integración ocurre al llevarlas a ese modelo común."),
         flow("Camino de la consolidación", ["Extraer de cada fuente (CRM, ERP, soporte)", "Limpiar y validar claves, tipos y duplicados", "Mapear al modelo común (nombres, formatos, valores)", "Cargar en el repositorio con trazabilidad", "Consultar el repositorio"]),
         flow("Camino de la federación", ["Declarar la vista unificada sobre las fuentes", "Una consulta llega a la vista", "La vista lee cada fuente en el momento", "Se combinan y mapean los resultados", "Se devuelve el resultado sin haber copiado nada"])
       ],
@@ -131,7 +130,7 @@ export default {
           "«Adquisición, gestión y gobernanza de datos», pp. 60–61 (integración, consolidación, federación)",
           "«Adquisición, gestión y gobernanza de datos», p. 62 (ETL: extraer, limpiar, normalizar a un modelo común y cargar)",
           "Elaboración didáctica: tabla comparativa y ejemplo de vista en SQLite",
-          "Profundización: virtualización de datos como capa de acceso (documentación del producto que se use)"
+          "Virtualización de datos como capa de acceso (documentación del producto que se use)"
         ])
       ]
     }
@@ -139,7 +138,7 @@ export default {
 
   'compatibilidad-linaje': {
     kind: 'academic',
-    context: "Para unir fuentes hay que resolver tres compatibilidades: la de esquema (nombres, tipos y formatos de clave), la semántica (qué significa cada valor) y la de identidad (si dos filas hablan de la misma entidad). El linaje registra cada decisión para poder explicarla y revertirla.",
+    context: "Dos fuentes pueden diferir en el esquema (nombres, tipos y formatos de clave), en la semántica (qué significa cada valor) o en la identidad (si dos filas hablan de la misma entidad). El linaje registra cómo se resolvió cada diferencia para poder explicarlo y revertirlo.",
     concepts: ['compatibilidad-esquema', 'compatibilidad-semantica', 'mapeo-columnas', 'clave-integracion', 'fuente-heterogenea', 'linaje', 'trazabilidad', 'metadatos'],
     guide: { section: G.g2 },
     sections: {
@@ -150,10 +149,10 @@ export default {
           ['Semántica', '¿Un mismo valor significa lo mismo?', 'ERP `tipo` R/B frente a CRM `segmento` Hogar/Empresa', 'Tabla de equivalencias (R = Hogar, B = Empresa) y una fuente de verdad para el segmento: el CRM'],
           ['Identidad', '¿Dos filas con la misma clave son la misma entidad?', 'T07 trae un correo que no coincide con ningún cliente del CRM, con la referencia C08', 'No asumir: dejar el ticket pendiente por conflicto de identidad']
         ]),
-        p("Los tres niveles son **elaboración didáctica** sobre la idea del libro de que la fusión exige claves de unión comunes (un identificador, un código, una fecha o un atributo compartido) («Adquisición, gestión y gobernanza de datos», p. 64). Un `mapeo de columnas` es la tabla que dice, por cada columna destino, de qué columna fuente sale y con qué transformación."),
+        p("La fusión exige claves de unión comunes: un identificador, un código, una fecha o un atributo compartido («Adquisición, gestión y gobernanza de datos», p. 64). Tener esa clave no basta, y por eso se revisan los tres niveles. Un `mapeo de columnas` es la tabla que dice, por cada columna destino, de qué columna fuente sale y con qué transformación."),
         callout('warning', "Igualdad de ID no es identidad semántica", "Que dos filas tengan el mismo identificador solo dice que **pueden** hablar de la misma entidad; que tengan identificadores distintos no prueba que sean entidades distintas. Por eso el caso vincula los tickets por un atributo fuerte (el correo, «Adquisición, gestión y gobernanza de datos», p. 70) y trata como conflicto la contradicción entre el correo y la referencia del ticket."),
         h("Linaje: por qué cada decisión se registra"),
-        p("El **linaje** responde de dónde viene cada valor y qué transformaciones sufrió; la **trazabilidad** permite recorrer ese camino en ambos sentidos. En la integración cada decisión (mapear, descartar un duplicado, rechazar una factura, conservar el segmento del CRM) debe quedar en un registro con la fuente, el registro afectado, la decisión y el motivo. Así, una cifra de la tabla integrada se puede explicar hasta su origen y la decisión se puede revisar si resultó equivocada. El libro insiste en la trazabilidad de las agregaciones y en que las reglas de negocio se documenten y versionen («Adquisición, gestión y gobernanza de datos», pp. 66–67).")
+        p("El **linaje** responde de dónde viene cada valor y qué transformaciones sufrió; la **trazabilidad** permite recorrer ese camino en ambos sentidos. En la integración cada decisión (mapear, descartar un duplicado, rechazar una factura, conservar el segmento del CRM) debe quedar en un registro con la fuente, el registro afectado, la decisión y el motivo. Así, una cifra de la tabla integrada se puede explicar hasta su origen y la decisión se puede revisar si resultó equivocada. La misma exigencia vale para las agregaciones, que deben ser trazables, y para las reglas de negocio, que se documentan y versionan («Adquisición, gestión y gobernanza de datos», pp. 66–67).")
       ],
       aplicacion: [
         p("El fragmento siguiente muestra el primer obstáculo de esquema: la clave del ERP es numérica (y como hay un nulo, pandas la guarda como `float64`) y la del CRM es texto. El `merge` directo falla de forma explícita; el mapeo acordado la vuelve comparable y deja a la vista qué claves del ERP no existen en el CRM."),
@@ -181,13 +180,13 @@ export default {
 
   'fusion-joins': {
     kind: 'academic',
-    context: "El simulador de JOIN permite elegir un escenario, un tipo de unión y la semántica de nulos (SQL o pandas), y muestra el resultado, los conteos y la expansión de sumas. Esta ampliación explica cómo se calcula cada tipo, por qué el número de filas depende de la cardinalidad y qué controles usar en SQL y en pandas.",
+    context: "Cada tipo de unión decide qué filas sobreviven al emparejar dos tablas por una clave, y la cardinalidad determina cuántas salen. El simulador muestra el resultado, los conteos y la expansión de sumas según el escenario, el tipo de unión y la semántica de nulos (SQL o pandas).",
     concepts: ['fusion-datos', 'clave-integracion', 'inner-join', 'left-join', 'right-join', 'full-outer-join', 'cross-join', 'cardinalidad-relacion', 'registro-huerfano'],
     guide: { section: G.g3 },
     sections: {
       fundamentos: [
         h("La fusión de datos y los tipos de unión"),
-        p("La fusión de datos combina fuentes mediante claves de unión (un identificador, un código, una fecha o un atributo común); el libro describe el **Inner Join** (solo coincidencias), el **Left Join** y el **Outer Join** (todos los registros) («Adquisición, gestión y gobernanza de datos», pp. 64–65). El simulador añade **Right Join** y **Cross Join**, que son elaboración didáctica. Todos parten de la misma idea: se compara la clave de cada fila de la izquierda con la de cada fila de la derecha y se decide qué filas conservar."),
+        p("La fusión de datos combina fuentes mediante claves de unión (un identificador, un código, una fecha o un atributo común) y puede hacerse con **Inner Join** (solo coincidencias), **Left Join** u **Outer Join** (todos los registros) («Adquisición, gestión y gobernanza de datos», pp. 64–65). El simulador incluye además **Right Join** y **Cross Join**. Todos parten de la misma idea: se compara la clave de cada fila de la izquierda con la de cada fila de la derecha y se decide qué filas conservar."),
         table("Qué conserva cada tipo (L = tabla izquierda, R = tabla derecha)", ['Tipo', 'Conserva', 'Filas sin pareja'], [
           ['INNER', 'Solo los pares que coinciden', 'Se descartan las de L y las de R'],
           ['LEFT', 'Todas las filas de L; sus parejas de R si existen', 'Las de L salen con campos de R vacíos; las de R se descartan'],

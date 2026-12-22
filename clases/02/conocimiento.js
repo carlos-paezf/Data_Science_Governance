@@ -76,7 +76,7 @@
     {
       id: 'elt', name: 'ELT (extraer, cargar, transformar)', english: 'Extract, Load, Transform', aliases: ['ELT', 'extract load transform', 'carga primero', 'transformación en destino'],
       category: 'Transformación', topic: 'etl',
-      definition: 'Variante en la que los datos se cargan primero al destino y se transforman allí, normalmente con la capacidad de cómputo del propio almacén. Ampliación de literatura externa.',
+      definition: 'Variante en la que los datos se cargan primero al destino y se transforman allí, normalmente con la capacidad de cómputo del propio almacén.',
       explanation: 'Ampliación de literatura externa: la fuente institucional solo menciona la etiqueta «ETL/ELT» sin definir ELT, por lo que no figura en la fuente institucional ni es requisito del curso. En ELT el dato crudo se conserva en el destino, lo que permite rehacer transformaciones cuando cambia una regla sin volver a extraer. A cambio, exige un destino con capacidad de cómputo y gobernar bien el acceso al dato crudo, que puede contener información sensible o sin validar. No es «mejor» que ETL: la elección depende del volumen, la capacidad del destino, la necesidad de conservar el crudo y los controles de seguridad. Un error común es presentarlo como sustituto universal de ETL.',
       example: 'Con el mismo lote sintético de 10 filas, un ELT carga las 10 al destino y luego una consulta de transformación produce una vista de 9. Si mañana se decide conservar el duplicado de C03 para auditoría, el crudo sigue disponible sin volver a extraer.',
       related: ['etl', 'transformacion-datos', 'data-lake', 'data-warehouse', 'linaje', 'control-acceso'],
@@ -96,7 +96,7 @@
     {
       id: 'imputacion', name: 'Imputación de valores', english: 'Imputation', aliases: ['imputar', 'imputation', 'rellenar faltantes', 'fillna', 'relleno de valores', 'sustitución de faltantes'],
       category: 'Transformación', topic: 'limpieza',
-      definition: 'Sustitución de valores faltantes por valores estimados (constante, promedio, mediana, moda o regla de negocio) para conservar los registros. Ampliación de literatura externa.',
+      definition: 'Sustitución de valores faltantes por valores estimados (constante, promedio, mediana, moda o regla de negocio) para conservar los registros.',
       explanation: 'Ampliación de literatura externa: no figura en la fuente institucional, que no describe métodos de imputación y solo advierte, a propósito de atributos incompletos y en el contexto de datos maestros, contra las inferencias arbitrarias (se usa aquí como principio general); por eso toda imputación debe regirse por una regla justificada. Imputar conserva filas pero introduce valores que no fueron observados: reduce la variabilidad si se usa la media y puede sesgar si el faltante no es aleatorio. Antes de imputar hay que preguntarse por qué falta el dato. Alternativas: dejarlo como faltante, marcarlo con un indicador o excluirlo del cálculo concreto. Debe registrarse qué columna, cuántos valores y con qué regla.',
       example: 'En el lote sintético, tras quitar el duplicado y convertir a número, `TotalCharges` tiene 2 faltantes: C09 (cadena " ", `tenure` = 0: aún no ha facturado) y C05 (cadena vacía, `tenure` = 8). Solo C09 recibe 0 por una regla de negocio documentada; C05 no se imputa y queda como faltante (1 de 9). Imputar la media o la mediana en C05 inventaría un cargo no observado.',
       related: ['valores-faltantes', 'limpieza-datos', 'regla-semantica', 'registro-transformaciones', 'estadistica-descriptiva'],
@@ -282,7 +282,7 @@
     {
       id: 'data-custodian', name: 'Custodio de datos (Data Custodian)', english: 'Data custodian', aliases: ['data custodian', 'custodio de datos', 'custodio', 'custodio técnico', 'responsable técnico del dato'],
       category: 'Roles y responsabilidades', topic: 'roles',
-      definition: 'Rol de la literatura externa encargado de la operación técnica del almacenamiento, respaldo y seguridad de los datos. Ampliación de literatura externa.',
+      definition: 'Rol encargado de la operación técnica del almacenamiento, respaldo y seguridad de los datos, que la bibliografía de DAMA International distingue del propietario y del administrador.',
       explanation: 'Ampliación de literatura externa: no figura en la fuente institucional, que solo define Data Owner y Data Steward, ni es criterio de la rúbrica. Aparece en algunas guías, como DAMA-DMBOK, para separar la ejecución técnica (infraestructura, copias de seguridad, permisos) de la administración funcional del dato. Con solo los dos roles de la fuente, el steward coordina y gestiona la implementación con el equipo técnico; el modelo externo nombra a ese equipo Data Custodian. Los nombres y límites entre custodio y steward varían entre organizaciones y autores; no es una norma universal. Se incluye para que el estudiante reconozca el término, no para exigirlo en la actividad.',
       example: 'En la institución ficticia, el área de TI custodia la base de matrícula: mantiene los respaldos y aplica los permisos que autoriza el propietario. Decidir qué columnas se comparten no le corresponde.',
       related: ['data-owner', 'data-steward', 'matriz-raci', 'seguridad-datos', 'almacenamiento'],
@@ -292,7 +292,7 @@
     {
       id: 'matriz-raci', name: 'Matriz RACI', english: 'RACI matrix', aliases: ['RACI', 'responsable aprobador consultado informado', 'matriz de responsabilidades', 'responsible accountable consulted informed'],
       category: 'Roles y responsabilidades', topic: 'roles',
-      definition: 'Tabla que asigna a cada tarea un rol Responsable, Aprobador (accountable), Consultado e Informado. Ampliación de literatura externa.',
+      definition: 'Tabla que asigna a cada tarea un rol Responsable, Aprobador (accountable), Consultado e Informado.',
       explanation: 'Ampliación de literatura externa: no figura en la fuente institucional y no se evalúa. Es una herramienta de gestión organizacional que obliga a nombrar un único aprobador por tarea y evita que varias personas crean que otra se encarga. Puede usarse para repartir tareas entre propietario, steward y custodio, pero no es la única forma ni una exigencia de la actividad. Error frecuente: llenar la matriz con muchas «R» y ninguna «A», o dejar tareas sin asignar.',
       example: 'Fila sintética: tarea «autorizar acceso al tablero de deserción»; propietario = A, steward = R, TI = C, coordinadores = I.',
       related: ['data-owner', 'data-steward', 'data-custodian', 'politica-datos', 'gobernanza-datos'],
