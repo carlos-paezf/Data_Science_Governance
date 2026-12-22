@@ -4,7 +4,7 @@ AcademicRegistry.define('01', { expansions: {
 
   'introduccion': {
     kind: 'academic',
-    context: 'La sesión abre con una premisa que atraviesa todo el curso: antes de elegir un algoritmo hay que saber qué representa cada registro, de dónde viene y bajo qué condiciones puede usarse. El proyecto de abandono de clientes (churn) en una telecomunicadora será el hilo conductor.',
+    context: 'Antes de elegir un algoritmo hay que saber qué representa cada registro, de dónde viene y bajo qué condiciones puede usarse. El curso trabaja esa premisa sobre un proyecto de abandono de clientes (churn) en una telecomunicadora.',
     concepts: ['dato', 'adquisicion', 'unidad-analisis', 'metadatos'],
     guide: { section: '01–03. El problema antes que la tecnología' },
     sections: {
@@ -18,7 +18,7 @@ AcademicRegistry.define('01', { expansions: {
           ['Gobernanza', '¿Quién decide y con qué reglas?', 'Definir quién autoriza usar el cargo mensual y por cuánto tiempo']
         ] },
         { type: 'h', text: 'Qué significa adquirir datos' },
-        { type: 'p', text: 'Adquirir no es solo descargar un archivo: es conectar una necesidad de negocio con registros observables, condiciones de uso y responsables. Por eso la clase recorre el camino que va del origen al perfilamiento: de dónde sale el dato, cómo se representa, cómo se transporta, dónde se guarda y qué diagnóstico mínimo hay que hacer antes de transformarlo.' },
+        { type: 'p', text: 'Descargar un archivo es apenas una parte de adquirir datos: hay que conectar una necesidad de negocio con registros observables, condiciones de uso y responsables. La clase recorre por eso el camino del origen al perfilamiento, de dónde sale el dato, cómo se representa, cómo se transporta, dónde se guarda y qué diagnóstico mínimo hay que hacer antes de transformarlo.' },
         { type: 'flow', caption: 'Hilo de la sesión', steps: ['Necesidad de negocio', 'Requisitos de datos', 'Fuentes y mecanismos', 'Almacenamiento y consulta', 'Perfilamiento'] }
       ],
       aplicacion: [
@@ -28,7 +28,7 @@ AcademicRegistry.define('01', { expansions: {
           '**Ventaja de partir del dato:** se detectan pronto límites de cobertura, definiciones ambiguas y restricciones de uso.',
           '**Limitación:** el perfilamiento inicial no sustituye la validación con el responsable del sistema de origen; revela síntomas, no causas.'
         ] },
-        { type: 'callout', tone: 'warning', title: 'Error frecuente', text: 'Empezar por la herramienta o el algoritmo ("usemos un bosque aleatorio") y descubrir tarde que la variable de interés se define distinto en dos sistemas. El costo de corregir la definición crece con cada etapa posterior.' },
+        { type: 'callout', tone: 'warning', title: 'Empezar por el algoritmo', text: 'Empezar por la herramienta o el algoritmo ("usemos un bosque aleatorio") y descubrir tarde que la variable de interés se define distinto en dos sistemas. El costo de corregir la definición crece con cada etapa posterior.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Ante cualquier conjunto de datos nuevo, escribe antes de analizar: entidad, período, atributo, unidad, origen y propósito. Si alguno no se puede completar, esa es la primera tarea de adquisición.' }
       ],
       repaso: [
@@ -41,7 +41,7 @@ AcademicRegistry.define('01', { expansions: {
 
   'problema-requisitos': {
     kind: 'academic',
-    context: 'Tras fijar el hilo conductor, esta diapositiva muestra cómo una necesidad empresarial se convierte en una pregunta analítica y luego en requisitos de datos verificables. El corte temporal es el requisito que más errores silenciosos evita.',
+    context: 'Una necesidad empresarial solo se puede atender cuando se convierte en una pregunta analítica y esta en requisitos de datos verificables. Entre ellos, el corte temporal es el que más errores silenciosos evita.',
     concepts: ['unidad-analisis', 'granularidad', 'requerimiento-datos', 'fuga-informacion', 'metadatos'],
     guide: { section: '01–03. El problema antes que la tecnología' },
     sections: {
@@ -69,8 +69,8 @@ AcademicRegistry.define('01', { expansions: {
       aplicacion: [
         { type: 'h', text: 'Aplicación al caso de la telecomunicadora' },
         { type: 'p', text: 'Si la pregunta es "qué clientes podrían abandonar en octubre", el equipo arma una tabla con una fila por cliente activo al 30 de septiembre. Las columnas son atributos observables a esa fecha; la columna objetivo vale 1 si existe una cancelación entre el 1 y el 31 de octubre. Quien incluya "llamadas a retención en octubre" obtendrá un rendimiento excelente en validación y un desempeño nulo en producción, porque esa llamada solo existe después de que el cliente decidió irse.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: fuga por construcción', text: 'Calcular un promedio "de los últimos 3 meses" tomando la fecha de hoy y no la fecha de corte de cada observación. El resultado incorpora meses posteriores al corte y el modelo parece mejor de lo que será.' },
-        { type: 'callout', tone: 'warning', title: 'Error frecuente: unidad equivocada', text: 'Responder "cuántos clientes se fueron" contando filas de una tabla de facturas. Un cliente con tres facturas aparece tres veces; el indicador queda inflado sin que ninguna validación técnica lo detecte.' },
+        { type: 'callout', tone: 'error', title: 'Fuga por construcción', text: 'Calcular un promedio "de los últimos 3 meses" tomando la fecha de hoy y no la fecha de corte de cada observación. El resultado incorpora meses posteriores al corte y el modelo parece mejor de lo que será.' },
+        { type: 'callout', tone: 'warning', title: 'Unidad equivocada', text: 'Responder "cuántos clientes se fueron" contando filas de una tabla de facturas. Un cliente con tres facturas aparece tres veces; el indicador queda inflado sin que ninguna validación técnica lo detecte.' },
         { type: 'list', items: [
           '**Ventaja:** definir unidad y corte al inicio vuelve reproducible la tabla analítica y comparable entre meses.',
           '**Limitación:** un corte mensual rígido pierde señales intra-mes; si la decisión es semanal, el requisito de frecuencia cambia.',
@@ -87,7 +87,7 @@ AcademicRegistry.define('01', { expansions: {
 
   'ruta-aprendizaje': {
     kind: 'administrative',
-    context: 'Esta diapositiva organiza el recorrido de cinco encuentros y las dos actividades calificables. Las fechas proceden del calendario del curso de este portal; confírmalas en el aula virtual.',
+    context: 'El curso se reparte en cinco encuentros y tiene dos actividades calificables. Las fechas proceden del calendario del curso de este portal; confírmalas en el aula virtual.',
     concepts: ['evidencia'],
     guide: { section: '01–03. El problema antes que la tecnología' },
     sections: {
@@ -117,7 +117,7 @@ AcademicRegistry.define('01', { expansions: {
 
   'dato-evidencia': {
     kind: 'academic',
-    context: 'Con el problema delimitado, hace falta precisar qué es un dato y qué le falta para sustentar una decisión. La diapositiva recorre la cadena dato, información, conocimiento y evidencia mediante un único valor: 85.',
+    context: 'Con el problema delimitado, falta precisar qué es un dato y qué necesita para sustentar una decisión. Un único valor, 85, permite recorrer la cadena de dato, información, conocimiento y evidencia.',
     concepts: ['dato', 'informacion', 'conocimiento', 'evidencia', 'metadatos', 'trazabilidad'],
     guide: { section: '04. Dato, información, conocimiento y evidencia' },
     sections: {
@@ -139,8 +139,8 @@ AcademicRegistry.define('01', { expansions: {
       aplicacion: [
         { type: 'h', text: 'Del valor a la hipótesis en el caso de churn' },
         { type: 'p', text: 'Imagina que el cliente C02 tiene `MonthlyCharges = 85` (USD) y abandonó el servicio, mientras otros clientes con cargos menores permanecieron. Esa observación genera una hipótesis: los cargos altos podrían asociarse a mayor abandono. Para pasar de hipótesis a evidencia hay que comparar muchos clientes, controlar antigüedad y tipo de contrato, y documentar el método.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: asociación no es causalidad', text: 'Que los clientes con cargo alto abandonen más no demuestra que el cargo cause el abandono. Puede estar explicado por el tipo de contrato (mensual frente a anual), la antigüedad, la oferta de la competencia u otras variables no observadas. Distingue siempre observación (C02 abandonó), asociación (el cargo y el abandono varían juntos) e inferencia causal (modificar el cargo reduciría el abandono).' },
-        { type: 'callout', tone: 'warning', title: 'Error frecuente: comparar valores sin unidad común', text: 'Un 85 en USD y un 85 en pesos colombianos no son comparables. Se necesita una unidad común y una regla de conversión con fecha o tasa pertinente; sin ella, la media o la comparación carecen de sentido.' },
+        { type: 'callout', tone: 'error', title: 'Asociación no es causalidad', text: 'Que los clientes con cargo alto abandonen más no demuestra que el cargo cause el abandono. Puede estar explicado por el tipo de contrato (mensual frente a anual), la antigüedad, la oferta de la competencia u otras variables no observadas. Distingue siempre observación (C02 abandonó), asociación (el cargo y el abandono varían juntos) e inferencia causal (modificar el cargo reduciría el abandono).' },
+        { type: 'callout', tone: 'warning', title: 'Comparar valores sin unidad común', text: 'Un 85 en USD y un 85 en pesos colombianos no son comparables. Se necesita una unidad común y una regla de conversión con fecha o tasa pertinente; sin ella, la media o la comparación carecen de sentido.' },
         { type: 'list', items: [
           '**Ventaja de documentar metadatos:** reduce interpretaciones divergentes y acelera la incorporación de nuevas personas al análisis.',
           '**Limitación:** un diccionario desactualizado es peor que ninguno, porque da falsa seguridad; necesita responsable y versión.'
@@ -156,12 +156,12 @@ AcademicRegistry.define('01', { expansions: {
 
   'ciclo-vida': {
     kind: 'academic',
-    context: 'Después de saber qué es un dato, se observa cómo vive dentro de la organización. El ciclo de seis etapas es un modelo didáctico para ubicar responsabilidades; no es una norma universal ni un flujo estrictamente lineal.',
+    context: 'Dentro de la organización, un dato pasa por etapas con responsables distintos. El ciclo de seis etapas sirve para ubicarlos; es un modelo didáctico, sin valor de norma universal ni de flujo estrictamente lineal.',
     concepts: ['ciclo-vida-dato', 'adquisicion', 'almacenamiento', 'calidad-datos', 'trazabilidad'],
     guide: { section: '05. Ciclo de vida del dato' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'El **ciclo de vida del dato** describe las etapas por las que pasa un dato desde que se captura hasta que se archiva o elimina. El libro «Adquisición, gestión y gobernanza de datos» ubica la adquisición al inicio y la gestión como el conjunto de prácticas que permiten localizar, acceder, procesar y reutilizar datos. La clase usa una secuencia simplificada de seis etapas.' },
+        { type: 'p', text: 'El **ciclo de vida del dato** describe las etapas por las que pasa un dato desde que se captura hasta que se archiva o elimina. La adquisición ocurre al inicio, y la gestión reúne las prácticas que permiten localizar, acceder, procesar y reutilizar los datos («Adquisición, gestión y gobernanza de datos»). Aquí se usa una secuencia simplificada de seis etapas.' },
         { type: 'flow', caption: 'Seis etapas y tres procesos transversales', steps: ['Adquirir', 'Almacenar', 'Procesar', 'Analizar', 'Usar', 'Disponer'] },
         { type: 'table', caption: 'Etapas ilustradas con una venta', headers: ['Etapa', 'Qué ocurre', 'Ejemplo de una venta'], rows: [
           ['Adquisición', 'Capturar o extraer información', 'Recibir T001 del sistema de ventas'],
@@ -189,7 +189,7 @@ AcademicRegistry.define('01', { expansions: {
           '**Usar:** el área comercial decide a qué clientes ofrecer un plan alternativo.',
           '**Disponer:** una política de retención define cuánto tiempo se conserva el histórico y si se archiva o se anonimiza.'
         ] },
-        { type: 'callout', tone: 'warning', title: 'Error frecuente: disposición igual a borrar', text: 'La disposición puede ser archivar, anonimizar o eliminar con autorización, según la finalidad y las obligaciones aplicables. Conservar todo indefinidamente tampoco es una regla apropiada. Y si se elimina una venta sin guardar su evidencia, una auditoría posterior queda limitada.' },
+        { type: 'callout', tone: 'warning', title: 'Disposición no equivale a borrado', text: 'La disposición puede ser archivar, anonimizar o eliminar con autorización, según la finalidad y las obligaciones aplicables. Conservar todo indefinidamente tampoco es una regla apropiada. Y si se elimina una venta sin guardar su evidencia, una auditoría posterior queda limitada.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Cuando un indicador sea inexplicable, ubica en qué etapa se introdujo la diferencia (¿llegó incompleto?, ¿se transformó mal?, ¿se agregó a otra granularidad?) antes de corregirlo en la capa donde lo notaste.' },
         { type: 'list', items: [
           '**Ventaja del modelo:** da un lenguaje común para asignar responsables por etapa.',
@@ -206,12 +206,12 @@ AcademicRegistry.define('01', { expansions: {
 
   'adquisicion': {
     kind: 'academic',
-    context: 'La adquisición abre el ciclo de vida. Esta diapositiva explica que capturar datos es la última parte de un proceso que empieza con requerimientos y fuentes, y que se cierra dejando evidencia verificable.',
+    context: 'La adquisición abre el ciclo de vida. La captura llega al final de un proceso que empieza con los requerimientos y las fuentes, y que debe dejar evidencia verificable.',
     concepts: ['adquisicion', 'requerimiento-datos', 'data-contract', 'fuente-datos', 'granularidad', 'trazabilidad'],
     guide: { section: '06. Adquisición de datos: requerimientos, fuentes y viabilidad' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'La **adquisición de datos** determina dónde obtener la información y por qué se necesita. El material institucional (§ 1.4.1) la estructura en tres decisiones previas a la captura técnica: identificar requerimientos, identificar fuentes y evaluar viabilidad y calidad.' },
+        { type: 'p', text: 'La **adquisición de datos** determina dónde obtener la información y por qué se necesita. Antes de la captura técnica hay tres decisiones: identificar requerimientos, identificar fuentes y evaluar viabilidad y calidad («Adquisición, gestión y gobernanza de datos», § 1.4.1).' },
         { type: 'flow', caption: 'Proceso de adquisición', steps: ['Requerimientos', 'Identificar fuentes', 'Evaluar viabilidad', 'Capturar', 'Registrar evidencia'] },
         { type: 'list', items: [
           '**Requerimientos:** propósito, variables, granularidad, rango temporal, cobertura, frecuencia, disponibilidad y restricciones de uso. Los funcionales dicen qué información hace falta; los no funcionales fijan seguridad, oportunidad, confiabilidad y capacidad.',
@@ -243,7 +243,7 @@ AcademicRegistry.define('01', { expansions: {
         ] },
         { type: 'h', text: 'Granularidad y fechas' },
         { type: 'p', text: 'Si `clientes` tiene una fila por cliente y `facturas` una por factura, y C01 tiene tres facturas, unir ambas tablas produce tres filas de C01. Es correcto si el resultado tiene granularidad de factura; es un error contarlas como tres clientes. Además hay tres fechas distintas: **ocurrencia** (cuándo sucedió el hecho), **registro** (cuándo se guardó) y **adquisición** (cuándo se recibió). Una venta del día 1 registrada el día 3 queda fuera de una extracción que solo filtre por fecha de venta del día 3.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: cambio silencioso de unidad', text: 'Si el proveedor cambia MonthlyCharges de USD a COP sin cambiar el nombre, una validación de tipo sigue pasando. Hacen falta unidad declarada, versión del contrato y un control que impida mezclar importes no comparables. La respuesta no es convertir automáticamente sin evidencia.' },
+        { type: 'callout', tone: 'error', title: 'Cambio silencioso de unidad', text: 'Si el proveedor cambia MonthlyCharges de USD a COP sin cambiar el nombre, una validación de tipo sigue pasando. Hacen falta unidad declarada, versión del contrato y un control que impida mezclar importes no comparables. La respuesta no es convertir automáticamente sin evidencia.' },
         { type: 'callout', tone: 'warning', title: 'Evidencia no es verdad', text: 'Un conteo idéntico no prueba igualdad (dos conjuntos pueden tener el mismo número de filas y valores distintos), y una huella criptográfica compara bytes entre copias pero no certifica que los datos sean verdaderos.' },
         { type: 'callout', tone: 'tip', title: 'Minimización', text: 'Para una tasa agregada de abandono normalmente no se necesita el documento de identidad; puede bastar una clave técnica o seudonimizada. Que un atributo esté disponible no justifica recopilarlo.' }
       ],
@@ -257,13 +257,13 @@ AcademicRegistry.define('01', { expansions: {
 
   'fuentes': {
     kind: 'academic',
-    context: 'Identificadas las necesidades, se evalúa de dónde pueden provenir los datos. La diapositiva distingue familias de fuentes y, sobre todo, separa fuente, mecanismo, formato y destino, capas que a menudo se confunden al diagnosticar errores.',
+    context: 'Identificadas las necesidades, hay que evaluar de dónde pueden venir los datos. Al diagnosticar errores se suelen confundir fuente, mecanismo, formato y destino, cuatro capas que conviene separar además de clasificar las fuentes.',
     concepts: ['fuente-datos', 'trazabilidad', 'linaje', 'metadatos', 'api', 'json'],
     guide: { section: '07. Fuentes de datos: procedencia y confiabilidad' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Familias de fuentes' },
-        { type: 'p', text: 'El material institucional (§ 1.4.2) presenta cuatro familias. Son una clasificación útil pero con categorías que se superponen: un sensor de la empresa es IoT e interno a la vez. El criterio interno/externo describe la relación con la organización; IoT y redes sociales describen mecanismos o contextos de generación.' },
+        { type: 'p', text: 'Las fuentes suelen agruparse en cuatro familias («Adquisición, gestión y gobernanza de datos», § 1.4.2). La clasificación es útil, aunque sus categorías se superponen: un sensor de la empresa es IoT e interno a la vez. El criterio interno/externo describe la relación con la organización; IoT y redes sociales describen mecanismos o contextos de generación.' },
         { type: 'table', headers: ['Familia', 'Qué aporta', 'Ejemplos', 'Riesgo típico'], rows: [
           ['Interna', 'Operación propia', 'ERP, CRM, facturas, ventas', 'Silos y definiciones distintas'],
           ['Externa', 'Contexto fuera de la empresa', 'Datos abiertos, proveedores', 'Licencias, cobertura, actualización'],
@@ -285,7 +285,7 @@ AcademicRegistry.define('01', { expansions: {
           ['Costo de acceso', '¿Cuánto cuesta obtenerlo en tiempo y recursos?', 'API con límite de solicitudes frente a exportación manual mensual']
         ] },
         { type: 'p', text: 'En redes sociales, quienes publican comentarios no representan necesariamente a todos los clientes (sesgo de selección). En IoT, un sensor mal calibrado produce valores perfectamente formateados pero inexactos. En datos abiertos, la fecha de publicación no siempre coincide con la fecha de observación. Una fuente pública, además, no garantiza libre reutilización para todos los fines.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: confundir copias con confirmación independiente', text: 'Dos copias del mismo CRM no confirman un dato de forma independiente si ambas derivan de la misma fuente y comparten sus errores. El linaje (mapa de dependencias) y la trazabilidad (registro de la extracción) permiten reconocer esa dependencia y decidir qué fuente prevalece cuando discrepan.' },
+        { type: 'callout', tone: 'error', title: 'Copias que no son confirmación independiente', text: 'Dos copias del mismo CRM no confirman un dato de forma independiente si ambas derivan de la misma fuente y comparten sus errores. El linaje (mapa de dependencias) y la trazabilidad (registro de la extracción) permiten reconocer esa dependencia y decidir qué fuente prevalece cuando discrepan.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Cuando dos fuentes discrepen, define una política de precedencia por atributo y conserva evidencia de la discrepancia; no la resuelvas silenciosamente en la transformación.' }
       ],
       repaso: [
@@ -298,7 +298,7 @@ AcademicRegistry.define('01', { expansions: {
 
   'formatos': {
     kind: 'academic',
-    context: 'Con la fuente identificada, queda decidir cómo se representa el dato. La diapositiva compara datos estructurados, semiestructurados y no estructurados, y muestra con un JSON concreto cómo aplanar un objeto anidado puede cambiar la granularidad y distorsionar una suma.',
+    context: 'Con la fuente identificada, queda decidir cómo se representa el dato: estructurado, semiestructurado o no estructurado. La forma tiene consecuencias, porque aplanar un JSON anidado puede cambiar la granularidad y distorsionar una suma.',
     concepts: ['datos-estructurados', 'datos-semiestructurados', 'datos-no-estructurados', 'json', 'csv', 'granularidad', 'unidad-analisis'],
     guide: { section: '08. Estructurados, semiestructurados y no estructurados' },
     sections: {
@@ -334,7 +334,7 @@ filas = df.explode("servicios")       # 2 filas: granularidad cliente-servicio
 
 print("cargo de origen:", df["cargo"].sum())
 print("suma tras aplanar:", filas["cargo"].sum())`, explanation: '`pd.DataFrame([cliente])` crea una sola fila con la lista de servicios en una celda. `explode("servicios")` genera una fila por elemento de la lista y repite los demás campos, incluido `cargo`. La suma de `cargo` sobre la tabla original refleja la realidad (70); sobre la tabla aplanada cuenta el mismo cargo una vez por servicio (140). La salida muestra la multiplicación de granularidad: el dato no cambió, cambió la unidad de la fila.', output: 'cargo de origen: 70\nsuma tras aplanar: 140' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: sumar un atributo de nivel superior tras aplanar', text: 'Sumar `cargo` sobre filas cliente-servicio da 140, el doble del cargo de origen (70). Con muchos clientes, el ingreso por abandono se sobreestima sin error técnico alguno. Se evita separando en dos tablas (clientes con una fila por cliente y servicios con una fila por cliente-servicio, unidas por `id`), o agregando a la unidad correcta antes de sumar, por ejemplo `filas.drop_duplicates("id")["cargo"].sum()` o `groupby("id")["cargo"].first().sum()`.' },
+        { type: 'callout', tone: 'error', title: 'Sumar un atributo de nivel superior tras aplanar', text: 'Sumar `cargo` sobre filas cliente-servicio da 140, el doble del cargo de origen (70). Con muchos clientes, el ingreso por abandono se sobreestima sin error técnico alguno. Se evita separando en dos tablas (clientes con una fila por cliente y servicios con una fila por cliente-servicio, unidas por `id`), o agregando a la unidad correcta antes de sumar, por ejemplo `filas.drop_duplicates("id")["cargo"].sum()` o `groupby("id")["cargo"].first().sum()`.' },
         { type: 'list', items: [
           '**Ventaja del JSON:** representa jerarquías y listas sin forzar columnas vacías; es el formato habitual de las API.',
           '**Limitación:** campos opcionales o tipos inconsistentes entre registros exigen validar contra un esquema antes de cargar.',
@@ -358,12 +358,12 @@ AcademicRegistry.define('01', { expansions: {
 /* ------------------------------------------------------------------ 09 */
 mecanismos: {
   kind: 'academic',
-  context: 'Del sistema de origen al repositorio: qué contrato ofrece cada mecanismo de adquisición y qué debe controlarse antes de aceptar sus datos.',
+  context: 'Cada vía entre el sistema de origen y el repositorio promete cosas distintas, y por eso cada una exige sus propios controles antes de aceptar los datos.',
   concepts: ['csv', 'json', 'consulta-sql', 'api', 'paginacion', 'evento', 'extraccion-incremental', 'idempotencia', 'fuente-datos', 'adquisicion'],
   guide: { section: '09. Mecanismos de adquisición (I): archivos y SQL' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'Un **mecanismo de adquisición** es la vía concreta por la que los datos pasan de un sistema de origen a un repositorio de destino: un archivo entregado, una consulta autorizada, una llamada a un servicio o un mensaje emitido por un sistema. La elección depende del **contrato** disponible (qué promete el origen sobre estructura, frecuencia y alcance), del volumen, de la seguridad, del impacto sobre el sistema que produce los datos y de la necesidad de reproducir la extracción. Importa separar dos decisiones que suelen confundirse: el mecanismo (cómo se obtiene) y el modo de procesamiento (por lotes o por flujo, diapositiva 11). Un CSV puede alimentar un proceso casi continuo y una API puede consultarse una vez al mes.' },
+      { type: 'p', text: 'Un **mecanismo de adquisición** es la vía concreta por la que los datos pasan de un sistema de origen a un repositorio de destino: un archivo entregado, una consulta autorizada, una llamada a un servicio o un mensaje emitido por un sistema. La elección depende del **contrato** disponible (qué promete el origen sobre estructura, frecuencia y alcance), del volumen, de la seguridad, del impacto sobre el sistema que produce los datos y de la necesidad de reproducir la extracción. Hay que separar dos decisiones que suelen confundirse: el mecanismo (cómo se obtiene) y el modo de procesamiento (por lotes o por flujo, diapositiva 11). Un CSV puede alimentar un proceso casi continuo y una API puede consultarse una vez al mes.' },
       { type: 'h', text: 'Archivos CSV' },
       { type: 'p', text: 'CSV (valores separados por delimitador) es texto plano: cada línea es un registro y la primera suele contener los nombres de columna. No lleva tipos, ni esquema, ni garantías: el lector debe conocer el **delimitador**, la **codificación**, las comillas, el separador decimal y la convención para valores faltantes. Un identificador como `00123` debe leerse como texto; si se interpreta como entero se pierden los ceros iniciales y dos claves distintas pueden colisionar. La extensión `.csv` solo promete un formato aproximado, no que el contenido cumpla el contrato.' },
       { type: 'flow', caption: 'Ruta de un archivo hasta el repositorio', steps: ['Exportación', 'Archivo CSV', 'Parser y validación', 'DataFrame o repositorio'] },
@@ -437,7 +437,7 @@ def extraer(url, token, fecha):
       ] },
       { type: 'callout', tone: 'warning', title: 'HTTP 200 no certifica el esquema ni la cobertura', text: 'El código 200 indica que el servicio atendió la solicitud, no que `items` tenga los campos esperados, que cubra todo el rango pedido ni que no falten páginas. Una lista vacía puede ser legítima o un síntoma de filtros mal aplicados; solo la validación contra el contrato y el conteo esperado lo distinguen.' },
       { type: 'h', text: 'Eventos' },
-      { type: 'p', text: 'Un **evento** representa algo que ocurrió: una venta creada, un pago confirmado. Un productor lo emite, un canal o cola lo almacena o distribuye y un consumidor lo procesa. Un evento de cambio no es necesariamente el estado completo de una entidad, por lo que necesita identidad y contexto suficientes para interpretarse. Como el sistema de entrega puede reenviar mensajes y la secuencia de llegada puede diferir de la de ocurrencia, la identidad del evento y la **idempotencia** (repetir una operación sin efectos adicionales indeseados) son requisitos de diseño, no detalles.' },
+      { type: 'p', text: 'Un **evento** representa algo que ocurrió: una venta creada, un pago confirmado. Un productor lo emite, un canal o cola lo almacena o distribuye y un consumidor lo procesa. Un evento de cambio no es necesariamente el estado completo de una entidad, por lo que necesita identidad y contexto suficientes para interpretarse. Como el sistema de entrega puede reenviar mensajes y la secuencia de llegada puede diferir de la de ocurrencia, la identidad del evento y la **idempotencia** (repetir una operación sin efectos adicionales indeseados) deben preverse desde el diseño.' },
       { type: 'code', language: 'json', source: `{
   "event_id": "evt-0001",
   "type": "pago_confirmado",
@@ -475,7 +475,7 @@ WHERE EXCLUDED.actualizado_en >= pagos_dw.actualizado_en;`, explanation: 'Sintax
         ['Eventos', 'Baja espera entre ocurrencia y consumo', 'Reentrega, desorden y mayor complejidad de operación']
       ] },
       { type: 'list', items: ['Si el origen ofrece una API estable, se prefiere sobre consultar su base interna.', 'Si el volumen es histórico y la entrega es esporádica, un archivo con conteo y suma de control es suficiente.', 'Si la consulta compite con operaciones críticas, se usa una réplica o una ventana de baja carga.', 'Si se requiere reaccionar a cambios, se evalúan eventos, asumiendo reentrega e idempotencia.'] },
-      { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'Reportar «se descargaron 500 filas» como evidencia de completitud (una extracción parcial puede entregar exactamente 500); tratar un error 5xx como conjunto vacío; leer identificadores con ceros como números; asumir que un cursor es un número y construir la página siguiente; guardar solo la fecha como marca de agua con `>`; suponer que un evento llega una sola vez y en orden.' },
+      { type: 'callout', tone: 'error', title: 'Atajos que dañan una extracción', text: 'Reportar «se descargaron 500 filas» como evidencia de completitud (una extracción parcial puede entregar exactamente 500); tratar un error 5xx como conjunto vacío; leer identificadores con ceros como números; asumir que un cursor es un número y construir la página siguiente; guardar solo la fecha como marca de agua con `>`; suponer que un evento llega una sola vez y en orden.' },
       { type: 'p', text: '**Interpretación del resultado.** Con el CSV de ejemplo, `(3, 3)` indica tres filas y tres columnas; el `1` revela un importe ausente que debe atenderse según regla, no imputarse en silencio; la lista de claves como texto confirma que no se perdieron ceros. En la extracción paginada, tres registros solo son «todos» si el cursor terminó en `null` y el conteo coincide con el declarado por el servicio o con una referencia independiente.' }
     ],
     repaso: [
@@ -490,12 +490,12 @@ WHERE EXCLUDED.actualizado_en >= pagos_dw.actualizado_en;`, explanation: 'Sintax
 /* ------------------------------------------------------------------ 10 */
 calidad: {
   kind: 'academic',
-  context: 'Calidad por diseño: incorporar controles desde la adquisición, distinguiendo lo técnico de lo semántico y dejando evidencia y responsable para cada regla.',
+  context: 'Un defecto que entra en la adquisición se arrastra a todo lo derivado, así que los controles técnicos y semánticos empiezan ahí, cada uno con evidencia y responsable.',
   concepts: ['calidad-datos', 'validacion-esquema', 'regla-semantica', 'data-contract', 'trazabilidad'],
   guide: { section: '10. Calidad por diseño y buenas prácticas' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'La **calidad por diseño** consiste en incorporar controles desde la adquisición, en lugar de comprobar la calidad solo al final. Su fundamento es económico y causal: un defecto detectado en el origen se corrige una vez; el mismo defecto detectado en un tablero ya se propagó a transformaciones, modelos y decisiones, y obliga a reprocesar todo lo derivado. La idea no es impedir toda anomalía sino **prevenir, detectar y gestionar** incidencias en cada etapa, con decisiones explícitas sobre qué hacer con lo que falla.' },
+      { type: 'p', text: 'La **calidad por diseño** consiste en incorporar controles desde la adquisición, en lugar de comprobar la calidad solo al final. La razón es de costo y de causa: un defecto detectado en el origen se corrige una vez; el mismo defecto detectado en un tablero ya se propagó a transformaciones, modelos y decisiones, y obliga a reprocesar todo lo derivado. La idea no es impedir toda anomalía sino **prevenir, detectar y gestionar** incidencias en cada etapa, con decisiones explícitas sobre qué hacer con lo que falla.' },
       { type: 'flow', caption: 'Calidad incorporada al flujo de adquisición', steps: ['Capturar', 'Validar contrato', 'Aceptar o aislar', 'Registrar evidencia', 'Publicar'] },
       { type: 'p', text: 'Cada paso tiene una función. **Validar contrato** compara lo recibido con lo acordado (columnas, tipos, obligatoriedad). **Aceptar o aislar** decide el destino: los registros válidos avanzan y los dudosos van a una zona de cuarentena en lugar de borrarse. **Registrar evidencia** deja constancia de la regla aplicada, el número de registros afectados y el responsable. Solo después se **publica**, de modo que quien consume sabe qué garantías tiene el dato.' },
       { type: 'h', text: 'Controles técnicos y semánticos' },
@@ -519,7 +519,7 @@ calidad: {
         ['Exactitud', '¿El valor refleja la realidad?', 'Contraste de una muestra con una referencia fiable, como la facturación'],
         ['Oportunidad', '¿Está disponible y vigente cuando se necesita?', 'Días entre el cierre y la carga, frente al máximo acordado (por ejemplo, 5 días naturales)']
       ] },
-      { type: 'p', text: 'La oportunidad se vincula con el SLA de frescura del contrato de datos. Dos precisiones adicionales son necesarias hoy. Primero, una **anomalía** es una señal que exige investigación, no un error demostrado: un cargo excepcionalmente alto puede ser legítimo. Segundo, **exactitud** solo se evalúa contra una referencia fiable (por ejemplo, contrastar un cargo con la facturación), algo que un control de formato nunca hace.' },
+      { type: 'p', text: 'La oportunidad se vincula con el SLA de frescura del contrato de datos. Dos precisiones completan el cuadro. Una **anomalía** es una señal que exige investigación, no un error demostrado: un cargo excepcionalmente alto puede ser legítimo. Y la **exactitud** solo se evalúa contra una referencia fiable (por ejemplo, contrastar un cargo con la facturación), algo que un control de formato nunca hace.' },
       { type: 'h', text: 'Trazabilidad y prácticas de adquisición' },
       { type: 'p', text: 'Para que los controles sean auditables se registran procedencia, momento de extracción, versión del esquema, número de registros, reglas aplicadas, incidencias y responsables. Se conserva el dato original (o una referencia reproducible, cuando la política lo permita) separado del dato tratado. El perfilamiento **diagnostica**; la limpieza **actúa** según una política. Imputar un faltante mejora la completitud, pero no demuestra que el valor imputado sea exacto.' }
     ],
@@ -537,7 +537,7 @@ pagos = pd.DataFrame({
 print(pagos["id"].duplicated().sum())
 print(pagos["importe"].isna().sum())
 print((pagos["importe"] < 0).sum())
-print(((pagos["importe"] < 0) & (pagos["tipo"] != "devolucion")).sum())`, explanation: 'La primera línea cuenta claves repetidas (unicidad); la segunda, importes ausentes (completitud); la tercera, todos los negativos (un control técnico ingenuo); la cuarta aplica la regla semántica: negativos cuyo tipo no es devolución. La diferencia entre la tercera y la cuarta es precisamente la lección de la diapositiva: V2 es un negativo legítimo y V3 es un defecto.', output: `0
+print(((pagos["importe"] < 0) & (pagos["tipo"] != "devolucion")).sum())`, explanation: 'La primera línea cuenta claves repetidas (unicidad); la segunda, importes ausentes (completitud); la tercera, todos los negativos (un control técnico ingenuo); la cuarta aplica la regla semántica: negativos cuyo tipo no es devolución. La diferencia entre la tercera y la cuarta es lo que importa del ejemplo: V2 es un negativo legítimo y V3 es un defecto.', output: `0
 1
 2
 1` },
@@ -549,7 +549,7 @@ print(((pagos["importe"] < 0) & (pagos["tipo"] != "devolucion")).sum())`, explan
         '**Criterio de aplicación:** priorizar reglas según el riesgo para la decisión que consumirá el dato; las reglas que afectan indicadores críticos (ingresos, abandono) merecen bloqueo de publicación, las demás pueden generar solo advertencias.',
         '**Criterio de destino:** aceptar, corregir, poner en cuarentena o rechazar dependen del propósito y de la evidencia; ninguna decisión es válida sin registro.'
       ] },
-      { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'Validar solo el formato y declarar «datos de calidad»; borrar anomalías sin investigarlas; imputar sin registrar qué se imputó; mezclar en el mismo repositorio datos brutos y tratados; asignar reglas sin responsable, de modo que nadie decide cuando fallan.' }
+      { type: 'callout', tone: 'error', title: 'Prácticas que dejan el control sin efecto', text: 'Validar solo el formato y declarar «datos de calidad»; borrar anomalías sin investigarlas; imputar sin registrar qué se imputó; mezclar en el mismo repositorio datos brutos y tratados; asignar reglas sin responsable, de modo que nadie decide cuando fallan.' }
     ],
     repaso: [
       { type: 'question', prompt: 'Un archivo de pagos contiene un importe de -5. ¿Debe rechazarse siempre?', answer: 'No. Pasa los controles técnicos de tipo y puede ser una devolución o un ajuste válido. La decisión depende de una regla semántica ligada al tipo de operación: si el registro es una devolución, es válido; si es una venta, se aísla para revisión. Rechazar todos los negativos eliminaría datos legítimos y distorsionaría los ingresos.' },
@@ -562,7 +562,7 @@ print(((pagos["importe"] < 0) & (pagos["tipo"] != "devolucion")).sum())`, explan
 /* ------------------------------------------------------------------ 11 */
 'batch-streaming': {
   kind: 'academic',
-  context: 'Dos políticas de procesamiento sobre la misma entrada: cuándo se dispara el cómputo, qué latencia y qué complejidad implica, y cómo se gestionan tiempo, estado y fallos.',
+  context: 'Una misma entrada se puede procesar por lotes o por flujo. De esa elección dependen el momento del cómputo, la latencia, la complejidad y el manejo del tiempo, el estado y los fallos.',
   concepts: ['batch', 'streaming', 'microbatch', 'conjunto-acotado-no-acotado', 'disparador', 'latencia', 'throughput', 'lag', 'backpressure', 'ventana-temporal', 'tiempo-evento', 'watermark', 'evento-tardio', 'gestion-estado', 'checkpoint-recuperacion', 'semantica-entrega', 'idempotencia'],
   guide: { section: '11. Batch, streaming y microbatch' },
   sections: {
@@ -641,7 +641,7 @@ print(total)`, explanation: 'El segundo `T001` simula una reentrega tras un fall
         '**Alerta de fraude en un pago: streaming.** Una transacción sospechosa pierde valor si se detecta horas después. Se usan eventos, estado por cliente (por ejemplo, número de pagos en los últimos minutos) y ventanas deslizantes. Aun así necesita información histórica calculada por lotes (perfil habitual del cliente): la arquitectura suele combinar ambos modos.',
         '**Tablero de ventas actualizado cada 5 minutos: microbatch.** Un disparador por tiempo de 5 min agrupa lo llegado y actualiza el tablero. Con llegadas uniformes la espera media de acumulación es 2,5 min y la máxima 5 min. Si el trabajo solo lee una tabla o un archivo acotado cada 5 minutos, es un batch frecuente programado; se considera microbatch cuando un motor de flujo lee una fuente no acotada por intervalos, con offsets y estado persistentes. En ambos casos la latencia no es de segundos y se puede reprocesar un intervalo completo.'
       ] },
-      { type: 'p', text: 'En los tres casos la decisión no la determina la tecnología disponible, sino el **servicio esperado**: cuánta espera tolera el consumidor, qué ocurre si hay duplicados o pérdidas, y cuánta complejidad operativa puede sostener el equipo.' },
+      { type: 'p', text: 'En los tres casos pesa más el **servicio esperado** que la tecnología disponible: cuánta espera tolera el consumidor, qué ocurre si hay duplicados o pérdidas, y cuánta complejidad operativa puede sostener el equipo.' },
       { type: 'h', text: 'Interpretación de resultados' },
       { type: 'p', text: 'En el cálculo de ventanas, `[(0, 3), (5, 1)]` es la respuesta correcta para «¿cuántos eventos ocurrieron en cada intervalo?», mientras que `[(0, 2), (5, 2)]` responde «¿cuántos recibimos en cada intervalo?». Un tablero que mezcla ambos criterios sin declararlo produce cifras que no se pueden reconciliar. En el cálculo de idempotencia, un total de 150 confirma que la reentrega no alteró el efecto; un 250 sería indicio de at-least-once sin deduplicación.' },
       { type: 'h', text: 'Ventajas y limitaciones' },
@@ -650,7 +650,7 @@ print(total)`, explanation: 'El segundo `T001` simula una reentrega tras un fall
         ['Streaming', 'Baja espera de acumulación; reacción a eventos', 'Estado, tardíos, duplicados, desorden y costo operativo permanente; no es tiempo cero'],
         ['Microbatch', 'Compromiso entre frecuencia y simplicidad', 'La latencia queda acotada por el intervalo; no hay garantía por sí misma']
       ] },
-      { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'Equiparar streaming con «tiempo real instantáneo»; creer que un lote es siempre un archivo diario; medir latencia sin declarar origen y destino; usar el tiempo de recepción cuando el negocio pregunta por el momento en que ocurrió el hecho; suponer exactly-once de extremo a extremo sin precisar su frontera; no definir política para eventos tardíos; calcular una latencia media a partir del throughput.' },
+      { type: 'callout', tone: 'error', title: 'Supuestos que engañan sobre lotes y flujos', text: 'Equiparar streaming con «tiempo real instantáneo»; creer que un lote es siempre un archivo diario; medir latencia sin declarar origen y destino; usar el tiempo de recepción cuando el negocio pregunta por el momento en que ocurrió el hecho; suponer exactly-once de extremo a extremo sin precisar su frontera; no definir política para eventos tardíos; calcular una latencia media a partir del throughput.' },
       { type: 'callout', tone: 'tip', title: 'Criterio práctico', text: 'Antes de elegir, escribe la pregunta del consumidor con su tolerancia: «necesito saber X con un retraso máximo de Y, y puedo/no puedo aceptar duplicados o pérdidas». Si Y se mide en horas, un lote suele bastar.' }
     ],
     repaso: [
@@ -665,7 +665,7 @@ print(total)`, explanation: 'El segundo `T001` simula una reentrega tras un fall
 /* ------------------------------------------------------------------ 12 */
 'simulacion-procesamiento': {
   kind: 'academic',
-  context: 'Cómo leer la simulación interactiva de 12 eventos, qué calcula exactamente su métrica de espera y dónde termina la validez del modelo.',
+  context: 'Con 12 eventos se puede ver cuánto espera cada uno según la política de publicación, siempre dentro de los límites de un modelo idealizado.',
   concepts: ['batch', 'streaming', 'latencia', 'throughput', 'lag', 'microbatch'],
   guide: { section: '12. Simulación: cómo interpretar los eventos en movimiento' },
   sections: {
@@ -734,7 +734,7 @@ print(espera_media(6))`, explanation: 'La función reproduce la fórmula de la p
 2.5` },
       { type: 'p', text: '**Interpretación.** La página muestra «1,5 s» con coma decimal; Python imprime `1.5`. Son el mismo valor. Los tres resultados concuerdan con (B - 1) / 2, lo que valida tanto la fórmula del código como el cálculo manual.' },
       { type: 'callout', tone: 'warning', title: 'Límite del modelo', text: 'Que Streaming tenga espera 0 s en la simulación no significa que un sistema de flujo real tenga latencia cero ni que supere siempre a un lote: el modelo omite cómputo, red, escritura, fallos, capacidad y costo. Úsalo para comprender el efecto de la acumulación, no para predecir tiempos reales.' },
-      { type: 'callout', tone: 'error', title: 'Errores frecuentes de lectura', text: 'Interpretar la Espera media como latencia total; esperar que Batch tenga menos eventos publicados al final (ambos publican 12); creer que la velocidad 2x acorta la espera simulada; olvidar que la media solo incluye eventos ya publicados.' }
+      { type: 'callout', tone: 'error', title: 'Lecturas equivocadas de la simulación', text: 'Interpretar la Espera media como latencia total; esperar que Batch tenga menos eventos publicados al final (ambos publican 12); creer que la velocidad 2x acorta la espera simulada; olvidar que la media solo incluye eventos ya publicados.' }
     ],
     repaso: [
       { type: 'question', prompt: 'Con lote de 4, ¿por qué la espera media del primer lote es 1,5 s y no 3 s?', answer: 'Porque 3 s es solo la espera del primer evento. Los cuatro eventos esperan 3, 2, 1 y 0 s hasta que se completa el lote en t = 4, y la media es (3 + 2 + 1 + 0) / 4 = 1,5 s. Coincide con (B - 1) / 2 = (4 - 1) / 2.' },
@@ -748,7 +748,7 @@ print(espera_media(6))`, explanation: 'La función reproduce la fórmula de la p
 /* ------------------------------------------------------------------ 13 */
 almacenamiento: {
   kind: 'academic',
-  context: 'Dónde se almacenan los datos depende del uso: transaccional u analítico, por filas o columnas, estructurado o bruto; y toda copia analítica exige procedencia y control de acceso.',
+  context: 'El lugar y la forma de almacenar dependen del uso (transaccional o analítico, por filas o columnas, estructurado o bruto), y toda copia analítica exige procedencia y control de acceso.',
   concepts: ['almacenamiento', 'oltp', 'olap', 'data-lake', 'data-warehouse', 'almacenamiento-columnar', 'metadatos', 'linaje'],
   guide: { section: '13. Contexto: almacenamiento y arquitectura' },
   sections: {
@@ -818,7 +818,7 @@ ORDER BY mes, c.region;`, explanation: 'El primer bloque es una transacción: `B
         '**Limitaciones:** introduce desfase entre origen y copia, más componentes que operar, duplicación de datos y la necesidad de gobernarla.',
         '**Criterio:** separar cuando la carga analítica degrade la operación o requiera un modelo distinto; en volúmenes pequeños, una réplica o el propio sistema pueden bastar.'
       ] },
-      { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'Identificar OLAP con un producto concreto; creer que NoSQL significa sin esquema; suponer que Parquet es una base de datos; considerar que un data lake es un depósito sin reglas; copiar datos personales a un repositorio analítico sin revisar permisos ni registrar su procedencia.' }
+      { type: 'callout', tone: 'error', title: 'Confusiones sobre almacenamiento', text: 'Identificar OLAP con un producto concreto; creer que NoSQL significa sin esquema; suponer que Parquet es una base de datos; considerar que un data lake es un depósito sin reglas; copiar datos personales a un repositorio analítico sin revisar permisos ni registrar su procedencia.' }
     ],
     repaso: [
       { type: 'question', prompt: 'Registrar el pago de un cliente y calcular los ingresos mensuales por región de los últimos 24 meses: ¿qué perfil de carga corresponde a cada caso y por qué?', answer: 'Registrar el pago es OLTP: una transacción corta sobre una o pocas filas, con consistencia inmediata y respuesta en milisegundos. El cálculo de ingresos es OLAP: una consulta que escanea muchas filas históricas, usa pocas columnas, agrupa y tolera un corte con desfase. Son patrones de carga, no productos.' },
@@ -832,12 +832,12 @@ ORDER BY mes, c.region;`, explanation: 'El primer bloque es una transacción: `B
 /* ------------------------------------------------------------------ 14 */
 'consulta-prediccion': {
   kind: 'academic',
-  context: 'Tres actividades distintas sobre los mismos datos: consultar lo que ocurrió, explorar patrones y predecir lo que podría ocurrir, con sus propias cautelas.',
+  context: 'Sobre los mismos datos se puede consultar lo que ocurrió, explorar patrones o predecir lo que podría ocurrir, y cada pregunta pide cautelas distintas.',
   concepts: ['consulta-sql', 'granularidad', 'unidad-analisis', 'fuga-informacion', 'estadistica-descriptiva'],
   guide: { section: '14. Recuperar, consultar, descubrir y predecir' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'La **recuperación de datos** permite localizar, acceder y obtener información almacenada mediante consultas y búsquedas. Su eficacia depende de la organización lógica, los metadatos, los controles de acceso y, según la tecnología, los índices y planes de ejecución. A partir de ella, la diapositiva distingue tres actividades que responden preguntas de naturaleza diferente y que no deben confundirse.' },
+      { type: 'p', text: 'La **recuperación de datos** permite localizar, acceder y obtener información almacenada mediante consultas y búsquedas. Su eficacia depende de la organización lógica, los metadatos, los controles de acceso y, según la tecnología, los índices y planes de ejecución. Sobre ella se apoyan tres actividades, consultar, explorar y predecir, que responden preguntas de naturaleza diferente y no deben confundirse.' },
       { type: 'flow', caption: 'De la pregunta a la decisión', steps: ['Pregunta', 'Consulta y recuperación', 'Análisis exploratorio', 'Hipótesis', 'Decisión'] },
       { type: 'table', caption: 'Consultar, descubrir y predecir', headers: ['Actividad', 'Pregunta típica', 'Resultado', 'Cautela principal'], rows: [
         ['Consultar', '¿Cuántos clientes abandonaron?', 'Una cifra o tabla verificable sobre los datos', 'Definir denominador y granularidad'],
@@ -865,7 +865,7 @@ Anual         |       800 |        80 |     10.0` },
     ],
     aplicacion: [
       { type: 'h', text: 'Ejemplo empresarial (ilustrativo): del indicador a la acción de retención' },
-      { type: 'p', text: 'Una operadora ficticia quiere reducir el abandono. El proceso sensato recorre las tres actividades en orden: **consultar** la tasa de abandono por tipo de contrato con su denominador; **explorar** si la diferencia persiste al controlar antigüedad y tarifa, y formular una hipótesis; y solo entonces **predecir** qué clientes tienen mayor riesgo para priorizar una oferta, validando que el modelo se entrene con información disponible antes del evento. Cada paso alimenta al siguiente pero no lo sustituye.' },
+      { type: 'p', text: 'Una operadora ficticia quiere reducir el abandono. Un recorrido razonable pasa por las tres actividades en orden: **consultar** la tasa de abandono por tipo de contrato con su denominador; **explorar** si la diferencia persiste al controlar antigüedad y tarifa, y formular una hipótesis; y solo entonces **predecir** qué clientes tienen mayor riesgo para priorizar una oferta, validando que el modelo se entrene con información disponible antes del evento. Cada paso alimenta al siguiente pero no lo sustituye.' },
       { type: 'code', language: 'python', source: `import pandas as pd
 
 obs = pd.DataFrame({
@@ -888,7 +888,7 @@ True` },
         '**Predecir:** prioriza casos nuevos; exige objetivo definido, evaluación honesta y vigilancia del desempeño, y puede reproducir sesgos de los datos de origen.',
         '**Criterio:** empieza por la decisión que se quiere apoyar; si basta una cifra verificable, no hace falta un modelo.'
       ] },
-      { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'Comparar conteos absolutos entre grupos de distinto tamaño; calcular tasas sobre filas cuando la unidad es el cliente; atribuir causalidad a una diferencia observada; incluir en el modelo variables posteriores al evento; dividir en entrenamiento y prueba al azar cuando el tiempo importa; creer que un indicador matemáticamente correcto garantiza una buena decisión sin revisar significado, denominador, cobertura, vigencia y finalidad.' }
+      { type: 'callout', tone: 'error', title: 'Dónde se tuercen las conclusiones', text: 'Comparar conteos absolutos entre grupos de distinto tamaño; calcular tasas sobre filas cuando la unidad es el cliente; atribuir causalidad a una diferencia observada; incluir en el modelo variables posteriores al evento; dividir en entrenamiento y prueba al azar cuando el tiempo importa; creer que un indicador matemáticamente correcto garantiza una buena decisión sin revisar significado, denominador, cobertura, vigencia y finalidad.' }
     ],
     repaso: [
       { type: 'question', prompt: 'Una consulta muestra más abandonos absolutos en contratos anuales que en mensuales. ¿Se concluye que el contrato anual es peor?', answer: 'No. Hay que dividir por el denominador de cada grupo. Un grupo grande puede acumular más abandonos y tener una tasa menor (por ejemplo, 80 de 800 es 10,0 % y 60 de 200 es 30,0 %). Además, aun con la tasa correcta solo se observa una asociación.' },
@@ -902,7 +902,7 @@ True` },
 /* ------------------------------------------------------------------ 15 */
 descanso: {
   kind: 'administrative',
-  context: 'Pausa de diez minutos para descansar y dejar listo el entorno antes del laboratorio de Data Profiling.',
+  context: 'Antes del laboratorio de Data Profiling hay diez minutos para descansar y dejar listo el entorno.',
   concepts: [],
   guide: { section: '15–16. Descanso y contextualización de Telco Customer Churn' },
   sections: {
@@ -927,7 +927,7 @@ descanso: {
   guide: { section: '15–16. Descanso y contextualización de Telco Customer Churn' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'El dataset **Telco Customer Churn** es el recurso indicado por la Actividad 1.1: describe clientes de una empresa de telecomunicaciones, con sus servicios, contrato, cargos y una marca de abandono. La versión exacta del archivo que descargue cada estudiante es la fuente de verdad para los resultados. Esta ampliación no presenta estadísticas del CSV real: enseña qué hay que definir y verificar **antes** de calcularlas.' },
+      { type: 'p', text: 'El dataset **Telco Customer Churn** es el recurso indicado por la Actividad 1.1: describe clientes de una empresa de telecomunicaciones, con sus servicios, contrato, cargos y una marca de abandono. La versión exacta del archivo que descargue cada estudiante es la fuente de verdad para los resultados. Aquí no hay estadísticas del CSV real, sino lo que hay que definir y verificar **antes** de calcularlas.' },
       { type: 'table', caption: 'Variables de la diapositiva', headers: ['Variable', 'Significado', 'Tipo semántico', 'Qué verificar'], rows: [
         ['`customerID`', 'Identificador del cliente', 'Identificador categórico', 'Que sea único; no promediarlo ni tratarlo como cantidad'],
         ['`tenure`', 'Antigüedad', 'Cuantitativa discreta si se expresa en meses', 'Unidad y sentido temporal'],
@@ -965,7 +965,7 @@ print((churn == "Yes").mean())`, explanation: 'La comparación `churn == "Yes"` 
         '**Limitación:** es un conjunto público de referencia, no una muestra representativa de ninguna empresa concreta; sus conclusiones sirven para practicar el método y no para generalizar.',
         '**Privacidad:** aunque el dataset es público, se trabaja solo con los identificadores que contiene y no se intenta vincularlos con personas.'
       ] },
-      { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'Asumir que cada fila es un cliente único sin verificar `customerID`; calcular el promedio de un identificador numérico; interpretar `tenure` sin confirmar su unidad; usar `Churn` como predictor de sí mismo; reportar una tasa sin declarar denominador y periodo; presentar valores recordados del dataset como resultados propios.' }
+      { type: 'callout', tone: 'error', title: 'Atajos que invalidan la tasa', text: 'Asumir que cada fila es un cliente único sin verificar `customerID`; calcular el promedio de un identificador numérico; interpretar `tenure` sin confirmar su unidad; usar `Churn` como predictor de sí mismo; reportar una tasa sin declarar denominador y periodo; presentar valores recordados del dataset como resultados propios.' }
     ],
     repaso: [
       { type: 'question', prompt: '¿Cómo se comprueba que cada fila del archivo descargado corresponde a un cliente único?', answer: 'Comparando el número de filas con el número de valores distintos de `customerID` y contando repeticiones de la clave. Si coinciden, la clave es única y la fila equivale a un cliente; si no, hay que investigar duplicados o filas con otro significado. La documentación pública indica la expectativa, pero el resultado se reporta a partir del archivo real.' },
@@ -1004,12 +1004,12 @@ const expansions = {};
 /* ---------------------------------------------------------------- 17 */
 expansions['perfilamiento'] = {
   kind: 'academic',
-  context: 'Data profiling: diagnóstico sistemático de estructura, contenido y relaciones antes de cualquier transformación.',
+  context: 'Antes de transformar un conjunto de datos hay que diagnosticar su estructura, su contenido y las relaciones entre registros.',
   concepts: ['data-profiling', 'valores-faltantes', 'duplicados', 'cardinalidad', 'tipo-fisico-semantico', 'evidencia'],
   guide: { section: '17. Data Profiling: diagnosticar antes de transformar' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'El **perfilamiento de datos** (data profiling) es la inspección sistemática de un conjunto de datos para comprender qué contiene, detectar anomalías y definir controles. Su producto no es una tabla limpia sino un **diagnóstico documentado**: qué se observó, con qué regla, qué significa y qué queda por decidir. Por eso puede hacerse sin modificar el conjunto original, y por eso es el primer paso antes de transformar.' },
+      { type: 'p', text: 'El **perfilamiento de datos** (data profiling) es la inspección sistemática de un conjunto de datos para comprender qué contiene, detectar anomalías y definir controles. Su producto no es una tabla limpia sino un **diagnóstico documentado**: qué se observó, con qué regla, qué significa y qué queda por decidir. Como no exige modificar el conjunto original, es el paso que precede a cualquier transformación.' },
       { type: 'flow', caption: 'Secuencia del diagnóstico', steps: ['Cargar', 'Perfil estructural', 'Perfil de contenido', 'Perfil de relaciones', 'Diagnóstico documentado'] },
       { type: 'h', text: 'Tres niveles de perfilamiento' },
       { type: 'table', caption: 'Qué pregunta responde cada nivel (ejemplos sobre la muestra sintética de la clase)', headers: ['Nivel', 'Pregunta', 'Qué se examina', 'Ejemplo en la muestra'], rows: [
@@ -1045,11 +1045,11 @@ expansions['perfilamiento'] = {
         'print(no_convertibles.sum())',
         'print(df.loc[no_convertibles, "MonthlyCharges"].tolist())'
       ), explanation: 'Requiere `import pandas as pd` y el `df` de la muestra (ver la diapositiva 18). La primera línea crea una Series nueva con NaN donde la conversión falla; el original no cambia. La máscara exige que el valor original no fuera nulo y que el convertido sí lo sea, es decir, valores presentes pero no convertibles. `sum()` cuenta los True y la última línea muestra cuáles son.', output: L('2', "[' ', 'abc']") },
-      { type: 'callout', tone: 'warning', title: 'Errores frecuentes', text: 'Reportar solo el conteo sin interpretarlo; calcular un porcentaje sin declarar el denominador; tratar un valor extremo como error sin regla de negocio; corregir en el DataFrame original y perder la evidencia del defecto.' },
+      { type: 'callout', tone: 'warning', title: 'Lo que debilita un hallazgo', text: 'Reportar solo el conteo sin interpretarlo; calcular un porcentaje sin declarar el denominador; tratar un valor extremo como error sin regla de negocio; corregir en el DataFrame original y perder la evidencia del defecto.' },
       { type: 'p', text: 'Ejemplo empresarial (ilustrativo): en una base de facturación de telecomunicaciones, una columna de cargo mensual con textos no numéricos puede dejar fuera de un promedio justamente a los clientes de un plan nuevo; el perfil permite preguntar por qué antes de calcular.' }
     ],
     repaso: [
-      { type: 'question', prompt: 'En la muestra, `df.isna().sum()` indica 0 nulos en MonthlyCharges. ¿Significa que la columna está completa y es utilizable?', answer: 'No. `isna()` solo reconoce los valores que Pandas considera nulos. La columna contiene un espacio y el texto `abc`, que no son nulos pero tampoco numéricos: `pd.to_numeric(..., errors="coerce")` produce 2 NaN y deja 4 valores evaluables (66,67 %). Completitud técnica no equivale a utilidad semántica.' },
+      { type: 'question', prompt: 'En la muestra, `df.isna().sum()` indica 0 nulos en MonthlyCharges. ¿Significa que la columna está completa y es utilizable?', answer: 'No. `isna()` solo reconoce los valores que Pandas considera nulos. La columna contiene un espacio y el texto `abc`, que no son nulos pero tampoco numéricos: `pd.to_numeric(..., errors="coerce")` produce 2 NaN y deja 4 valores evaluables (66,67 %). Que esté completa en sentido técnico no la hace utilizable según su significado.' },
       { type: 'question', prompt: '¿Por qué conviene diagnosticar antes de calcular un promedio o eliminar filas?', answer: 'Porque los valores inválidos, duplicados o ausentes cambian el conjunto evaluable y, con él, el denominador del cálculo. Eliminar filas al inicio oculta el defecto y modifica la población observada; imputar altera la distribución. El diagnóstico documenta primero qué representa cada cifra.' },
       { type: 'question', prompt: 'Un identificador con 4 valores distintos en 6 filas, ¿es válido por tener buena cardinalidad?', answer: 'No se puede afirmar. La cardinalidad describe cuántos valores distintos hay (4), no si cada fila es única ni si son válidos. Aquí C02 se repite tres veces, dos de ellas como repeticiones excedentes de la clave; el nivel de relaciones del perfil es el que detecta la situación.' },
       { type: 'references', items: [
@@ -1064,14 +1064,14 @@ expansions['perfilamiento'] = {
 /* ---------------------------------------------------------------- 18 */
 expansions['carga-inspeccion'] = {
   kind: 'academic',
-  context: 'Carga con Pandas e inspección inicial: dimensiones, primeras filas y resumen de columnas con shape, head e info.',
+  context: 'Un archivo recién cargado todavía es desconocido: shape, head e info dan una primera lectura de su tamaño, sus filas y sus columnas.',
   concepts: ['data-profiling', 'valores-faltantes', 'duplicados', 'tipo-fisico-semantico', 'granularidad'],
   guide: { section: '18. Python y Pandas: carga e inspección inicial' },
   sections: {
     fundamentos: [
       { type: 'p', text: 'Pandas es una biblioteca de análisis de datos tabulares en Python. Un **DataFrame** es una estructura bidimensional con filas, columnas, índice y tipos asociados; una **Series** es un conjunto unidimensional, por ejemplo una columna. El índice de Pandas no es una clave de negocio ni tiene que ser único: la fila 0 no es el cliente 0.' },
       { type: 'h', text: 'Prerrequisito y carga' },
-      { type: 'p', text: 'Todo el código de esta ampliación supone `import pandas as pd` y un DataFrame ya cargado en `df`. Con el archivo real se carga con `pd.read_csv("Telco-Customer-Churn.csv")`, cuyo nombre debe coincidir exactamente con el archivo subido. Para que los resultados sean verificables sin el archivo, aquí se construye en memoria la muestra sintética de seis filas de la clase:' },
+      { type: 'p', text: 'El código que sigue supone `import pandas as pd` y un DataFrame ya cargado en `df`. Con el archivo real se carga con `pd.read_csv("Telco-Customer-Churn.csv")`, cuyo nombre debe coincidir exactamente con el archivo subido. Para que los resultados sean verificables sin el archivo, aquí se construye en memoria la muestra sintética de seis filas de la clase:' },
       { type: 'code', language: 'python', source: L(SAMPLE, '', 'print(df.shape)'), explanation: 'Línea por línea: `import pandas as pd` importa la biblioteca con el alias convencional. `pd.DataFrame(...)` recibe una lista de seis filas y los nombres de las cuatro columnas. `df.shape` es una propiedad, no una función (sin paréntesis), y devuelve una tupla (filas, columnas); `print` la muestra.', output: '(6, 4)' },
       { type: 'p', text: 'La salida `(6, 4)` significa seis filas y cuatro columnas. **No** significa seis clientes: cada fila es una observación y el número de entidades depende de la clave. En esta muestra, `customerID` solo toma cuatro valores distintos.' },
       { type: 'h', text: 'head: primeras filas' },
@@ -1082,7 +1082,7 @@ expansions['carga-inspeccion'] = {
         '2        C02     3.0             85   Yes',
         '3        C03     NaN                   No',
         '4        C04     8.0            abc    No') },
-      { type: 'p', text: 'Dos lecciones de esta salida. Primera, la fila de índice 3 muestra el cargo en blanco: el espacio es invisible y nada indica que no sea un nulo. Segunda, `head()` no es una muestra aleatoria ni demuestra la calidad del resto: la sexta fila (índice 5, C02 con cargo 90), justamente el registro conflictivo, no aparece.' },
+      { type: 'p', text: 'En la fila de índice 3 el cargo se ve en blanco: el espacio es invisible y nada indica que no sea un nulo. Además, `head()` no es una muestra aleatoria ni demuestra la calidad del resto, y en esta salida queda fuera justamente el registro conflictivo, la sexta fila (índice 5, C02 con cargo 90).' },
       { type: 'h', text: 'info: resumen estructural' },
       { type: 'code', language: 'python', source: 'df.info(memory_usage=False)', explanation: '`info()` imprime directamente (no devuelve valor, por lo que no se envuelve en `print`). Lista cada columna con su conteo no nulo y su tipo. El argumento `memory_usage=False` omite la línea de memoria, que varía según la versión de Pandas.', output: L(
         '<class \'pandas.core.frame.DataFrame\'>',
@@ -1143,16 +1143,16 @@ expansions['carga-inspeccion'] = {
 /* ---------------------------------------------------------------- 19 */
 expansions['tipos'] = {
   kind: 'academic',
-  context: 'Tipo físico frente a tipo semántico: qué infiere la herramienta, qué significa el dato y cómo detectar la diferencia.',
+  context: 'El tipo que infiere la herramienta no siempre coincide con lo que el dato significa, y esa diferencia decide qué operaciones tienen sentido.',
   concepts: ['tipo-fisico-semantico', 'valores-faltantes', 'validacion-esquema', 'metadatos', 'calidad-datos'],
   guide: { section: '19. Tipos físicos, tipos semánticos y variables críticas' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'El **tipo físico** indica cómo la herramienta representa un valor (`object`, `int64`, `float64`); el **tipo semántico** indica qué significa en el dominio y qué operaciones tienen sentido. Los dos pueden no coincidir, y los tipos inferidos deben contrastarse con el diccionario de datos. Nota de versión: las salidas con `object` y `float64` de esta ampliación son de pandas 2.x; en pandas 3.x el texto puede mostrarse como `str`.' },
+      { type: 'p', text: 'El **tipo físico** indica cómo la herramienta representa un valor (`object`, `int64`, `float64`); el **tipo semántico** indica qué significa en el dominio y qué operaciones tienen sentido. Los dos pueden no coincidir, y los tipos inferidos deben contrastarse con el diccionario de datos. Nota de versión: las salidas con `object` y `float64` que aparecen aquí son de pandas 2.x; en pandas 3.x el texto puede mostrarse como `str`.' },
       { type: 'h', text: 'Dos desajustes típicos' },
       { type: 'list', items: [
         '**Número que se almacena como texto.** Una columna cuantitativa como MonthlyCharges se infiere `object` cuando contiene espacios, símbolos o palabras. En la muestra, un espacio y `abc` obligan a Pandas a usar `object` para toda la columna. Cualquier columna numérica de cargos acumulados o totales debe revisarse igual tras la carga.',
-        '**Identificador que parece magnitud.** Un código de cliente formado solo por dígitos puede inferirse como entero aunque no tenga sentido aritmético: promediarlo o sumarlo carece de significado. Peor: un código ilustrativo como `00123` leído como entero se convierte en 123 y pierde el cero inicial, con riesgo de colisiones. Para evitarlo puede declararse el tipo en la lectura, por ejemplo `dtype={"customerID": "string"}`.'
+        '**Identificador que parece magnitud.** Un código de cliente formado solo por dígitos puede inferirse como entero aunque no tenga sentido aritmético: promediarlo o sumarlo carece de significado. Además, un código ilustrativo como `00123` leído como entero se convierte en 123: pierde el cero inicial y puede colisionar con otro. Para evitarlo puede declararse el tipo en la lectura, por ejemplo `dtype={"customerID": "string"}`.'
       ] },
       { type: 'table', caption: 'Tipos semánticos y operaciones pertinentes', headers: ['Tipo semántico', 'Ejemplo', 'Operaciones pertinentes'], rows: [
         ['Identificador', 'customerID', 'Unicidad, vínculo, conteo distinto'],
@@ -1164,7 +1164,7 @@ expansions['tipos'] = {
       ] },
       { type: 'p', text: 'En la muestra, `tenure` es semánticamente discreta (meses completos) pero físicamente `float64`, porque el NaN de la fila de C03 impide un entero. El tipo físico es consecuencia de un faltante, no una propiedad del concepto. Además, una variable codificada con 0 y 1 sigue siendo categórica si esos números representan estados; su media puede leerse como proporción solo si la codificación y el denominador están definidos.' },
       { type: 'h', text: 'Variables críticas' },
-      { type: 'p', text: 'Una **variable crítica** es la relevante para el propósito, la identificación de registros, la calidad del análisis o el riesgo del negocio. Para un análisis de abandono: `customerID` funciona como clave; `Churn` define la condición observada; `tenure` y `MonthlyCharges` aportan contexto. Importa que no todos los atributos sean predictores y que su importancia deba evaluarse, no suponerse. Una variable crítica merece reglas de calidad más estrictas porque un defecto en ella invalida la conclusión completa.' }
+      { type: 'p', text: 'Una **variable crítica** es la relevante para el propósito, la identificación de registros, la calidad del análisis o el riesgo del negocio. Para un análisis de abandono: `customerID` funciona como clave; `Churn` define la condición observada; `tenure` y `MonthlyCharges` aportan contexto. No todos los atributos son predictores, y la importancia de cada uno se evalúa, no se supone. Una variable crítica merece reglas de calidad más estrictas porque un defecto en ella invalida la conclusión completa.' }
     ],
     aplicacion: [
       { type: 'h', text: 'Máscara de conversión: separar nulos originales de valores no convertibles' },
@@ -1187,7 +1187,7 @@ expansions['tipos'] = {
         ['" " (un espacio)', '4', 'NaN', 'Presente, no convertible; vacío tras `strip`: posible ausencia semántica'],
         ['abc', '5', 'NaN', 'Presente, no convertible y no vacío: posible error de formato o valor no previsto']
       ] },
-      { type: 'callout', tone: 'tip', title: 'Qué decidir y qué no', text: 'El espacio puede representar ausencia y `abc` un error; ninguna de las dos lecturas se demuestra con estas columnas. El diagnóstico los separa, la regla de negocio decide. Conservar el original permite explicar el origen de cada fallo.' }
+      { type: 'callout', tone: 'tip', title: 'Qué decidir y qué no', text: 'El espacio puede representar ausencia y `abc` un error; ninguna de las dos lecturas se demuestra con estas columnas. El diagnóstico permite separarlos; decidir qué significa cada uno corresponde a la regla de negocio. Conservar el original permite explicar el origen de cada fallo.' }
     ],
     repaso: [
       { type: 'question', prompt: 'Un `customerID` formado solo por dígitos se lee como `int64`. ¿Es una variable cuantitativa?', answer: 'No. Su tipo físico es numérico pero su tipo semántico es identificador: solo tienen sentido la unicidad, el vínculo y el conteo distinto, no la media ni la suma. Además, leerlo como entero puede eliminar ceros iniciales; declarar `dtype="string"` en la lectura lo evita.' },
@@ -1205,7 +1205,7 @@ expansions['tipos'] = {
 /* ---------------------------------------------------------------- 20 */
 expansions['laboratorio-perfilamiento'] = {
   kind: 'academic',
-  context: 'Laboratorio interactivo de nueve pasos sobre una muestra sintética de seis filas: qué calcula cada instrucción y cómo leer su resultado.',
+  context: 'Seis filas sintéticas con defectos puestos a propósito bastan para seguir en nueve pasos qué calcula cada instrucción y cómo leerlo.',
   concepts: ['data-profiling', 'valores-faltantes', 'duplicados', 'cardinalidad', 'estadistica-descriptiva', 'tipo-fisico-semantico', 'unidad-analisis', 'granularidad'],
   guide: { section: '20. Laboratorio interactivo (I): faltantes y conversión' },
   sections: {
@@ -1264,7 +1264,7 @@ expansions['laboratorio-perfilamiento'] = {
         'print(inferior, superior)',
         'print(cargos[(cargos < inferior) | (cargos > superior)].tolist())'
       ), explanation: '`quantile` interpola por defecto y omite los NaN, así que Q1 y Q3 se calculan sobre los cuatro valores convertibles. La máscara final selecciona los cargos fuera de los límites. Verificado con pandas 2.3.3.', output: L('81.25 86.25 5.0', '73.75 93.75', '[70.0]') },
-      { type: 'p', text: '**Paso 9: el denominador cambia la respuesta. `value_counts()` da No 3 y Yes 3; por filas, la proporción Yes es 3/6 = 50 %. Retirando solo el duplicado exacto quedarían cinco filas con dos Yes (40 %). Si se confirmara una única observación válida por cliente y C02 fuera el único con Yes, serían cuatro clientes con proporción 25 %. Cada cifra responde a una unidad y a una política distintas; el informe debe declarar numerador, denominador, tratamiento y limitaciones.' },
+      { type: 'p', text: '**Paso 9: el denominador cambia la respuesta.** `value_counts()` da No 3 y Yes 3; por filas, la proporción Yes es 3/6 = 50 %. Retirando solo el duplicado exacto quedarían cinco filas con dos Yes (40 %). Si se confirmara una única observación válida por cliente y C02 fuera el único con Yes, serían cuatro clientes con proporción 25 %. Cada cifra responde a una unidad y a una política distintas; el informe debe declarar numerador, denominador, tratamiento y limitaciones.' },
       { type: 'callout', tone: 'tip', title: 'Cómo estudiar con la simulación', text: 'Avance de uno en uno. Antes del paso 3 decida si cero nulos implica que todos los cargos están disponibles. Antes del paso 4 anticipe qué ocurrirá con `abc`. Compruebe que la conversión produce una Series nueva y no limpia el original.' }
     ],
     repaso: [
@@ -1283,13 +1283,13 @@ expansions['laboratorio-perfilamiento'] = {
 /* ---------------------------------------------------------------- 21 */
 expansions['actividad'] = {
   kind: 'academic',
-  context: 'Orientación formativa para preparar la evidencia de carga y perfilamiento de la Actividad 1.1, sin resolverla ni sustituir su rúbrica oficial.',
+  context: 'La Actividad 1.1 pide evidencia de carga y perfilamiento; prepararla no equivale a resolverla, y la rúbrica oficial sigue siendo la referencia.',
   concepts: ['data-profiling', 'evidencia', 'trazabilidad', 'unidad-analisis', 'valores-faltantes', 'duplicados'],
   guide: { section: '21. Actividad 1.1: orientación y criterios de evaluación' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'La Actividad 1.1, «Del dato crudo al dato gobernado», integra varios componentes; esta clase prepara directamente el de **carga y perfilamiento** y la segunda sesión aborda el resto. Esta ampliación es una orientación formativa: indica qué tipo de evidencia conviene ir documentando, no cuáles son las respuestas ni cómo se califica. El documento oficial de la actividad y su rúbrica son la única referencia para los criterios, pesos y requisitos de entrega, y deben consultarse en su versión vigente.' },
-      { type: 'p', text: 'El principio que une la clase y la actividad es que **una colección de salidas sin explicación no es un diagnóstico**. Lo que convierte un resultado en evidencia es la relación entre lo observado, la regla con que se obtuvo, su interpretación y la decisión pendiente (véase la diapositiva 17).' },
+      { type: 'p', text: 'La Actividad 1.1, «Del dato crudo al dato gobernado», integra varios componentes; esta clase prepara directamente el de **carga y perfilamiento** y la segunda sesión aborda el resto. Lo que sigue es una orientación formativa sobre la evidencia que conviene ir documentando; no da las respuestas ni dice cómo se califica. El documento oficial de la actividad y su rúbrica son la única referencia para los criterios, pesos y requisitos de entrega, y deben consultarse en su versión vigente.' },
+      { type: 'p', text: 'Para la clase y para la actividad vale lo mismo: **una colección de salidas sin explicación no es un diagnóstico**. Lo que convierte un resultado en evidencia es la relación entre lo observado, la regla con que se obtuvo, su interpretación y la decisión pendiente (véase la diapositiva 17).' },
       { type: 'h', text: 'Qué evidencias conviene documentar en el perfilamiento' },
       { type: 'table', headers: ['Aspecto', 'Qué registrar', 'Pregunta que debe poder responderse'], rows: [
         ['Dimensiones', 'Filas y columnas tras la carga, y condiciones de lectura (archivo, delimitador, codificación)', '¿Cuántas observaciones hay y cómo se leyeron?'],
@@ -1321,7 +1321,7 @@ expansions['actividad'] = {
       { type: 'callout', tone: 'warning', title: 'Alcance de esta orientación', text: 'Aquí no se publica una solución ni se reproducen los criterios, pesos o niveles oficiales. Las fechas, formatos y condiciones de entrega deben verificarse en el documento oficial de la actividad, y los materiales entregados no deben incluir datos sensibles. Esta guía no sustituye la actividad calificable.' }
     ],
     repaso: [
-      { type: 'question', prompt: 'Un estudiante ejecuta el código, obtiene las tablas y las pega sin comentarios. ¿Por qué eso no constituye un buen diagnóstico?', answer: 'Porque la evidencia técnica necesita explicación: qué se midió, con qué regla, qué significa para el propósito analítico y qué acción se propone. Que el código se ejecute no demuestra que se haya interpretado. El diagnóstico debe vincularse con el propósito, no ser una colección de salidas.' },
+      { type: 'question', prompt: 'Un estudiante ejecuta el código, obtiene las tablas y las pega sin comentarios. ¿Por qué eso no constituye un buen diagnóstico?', answer: 'Porque la evidencia técnica necesita explicación: qué se midió, con qué regla, qué significa para el propósito analítico y qué acción se propone. Que el código se ejecute no demuestra que se haya interpretado. El diagnóstico se construye alrededor de ese propósito.' },
       { type: 'question', prompt: '¿Por qué conviene documentar un defecto antes de corregirlo?', answer: 'Porque la corrección modifica los datos y borra la señal del problema. Sin el registro previo no se puede justificar el tratamiento, medir su impacto ni reproducir el resultado. Trabajar sobre una copia y conservar el original permite comparar antes y después.' },
       { type: 'question', prompt: 'Al cargar el archivo real, el número de filas supera al de identificadores distintos. ¿Qué debe hacerse antes de reportar una tasa de abandono por cliente?', answer: 'Confirmar la unidad de análisis y la clave: si hay identificadores repetidos, el conteo de filas no equivale al de clientes. Esa relación debe medirse en el archivo real, sin suponerla a partir de la muestra sintética. Hay que declarar numerador, denominador y el tratamiento de las repeticiones.' },
       { type: 'references', items: [
@@ -1335,12 +1335,12 @@ expansions['actividad'] = {
 /* ---------------------------------------------------------------- 22 */
 expansions['sintesis'] = {
   kind: 'academic',
-  context: 'Integración de la clase: de la pregunta al diagnóstico documentado, separando hechos medidos, hipótesis y limitaciones.',
+  context: 'Entre la pregunta de negocio y el diagnóstico documentado, una conclusión solo se sostiene si separa hechos medidos, hipótesis y limitaciones.',
   concepts: ['evidencia', 'trazabilidad', 'ciclo-vida-dato', 'calidad-datos', 'data-profiling', 'fuente-datos', 'adquisicion'],
   guide: { section: '22–23. Cierre, repaso y lecturas' },
   sections: {
     fundamentos: [
-      { type: 'p', text: 'La clase recorre una cadena que conviene poder narrar de principio a fin. **Antes de transformar, se comprende**: identificar origen, propósito, estructura y problemas potenciales para decidir qué conservar, validar o investigar.' },
+      { type: 'p', text: '**Antes de transformar, se comprende**: hay que identificar origen, propósito, estructura y problemas potenciales para decidir qué conservar, validar o investigar. La clase encadena esos pasos, y conviene poder narrarlos de principio a fin.' },
       { type: 'flow', caption: 'Hilo de la clase', steps: ['Pregunta de negocio', 'Fuente', 'Mecanismo de adquisición', 'Calidad por diseño', 'Procesamiento', 'Almacenamiento', 'Perfilamiento', 'Evidencia y decisión'] },
       { type: 'table', headers: ['Eslabón', 'Qué aporta', 'Qué se pierde si se omite'], rows: [
         ['Pregunta', 'Define entidad, periodo, resultado y unidad de análisis', 'No se sabe qué es una fila ni qué cuenta como éxito'],
@@ -1365,7 +1365,7 @@ expansions['sintesis'] = {
       ] }
     ],
     aplicacion: [
-      { type: 'p', text: 'Pasar de la lista de funciones a una conclusión exige un orden. Una buena síntesis de diagnóstico responde, en este orden: qué se observó, con qué evidencia, qué significa para el propósito, qué no se sabe y qué se hará a continuación. No basta con enumerar funciones de Pandas.' },
+      { type: 'p', text: 'Enumerar funciones de Pandas no lleva a una conclusión. Una síntesis de diagnóstico responde, en este orden: qué se observó, con qué evidencia, qué significa para el propósito, qué no se sabe y qué se hará a continuación.' },
       { type: 'callout', tone: 'warning', title: 'No borrar anomalías automáticamente', text: 'Un nulo no es siempre un error: depende de obligatoriedad, aplicabilidad y propósito. Un valor extremo no es automáticamente inválido. Un duplicado de clave puede ser una actualización legítima. Eliminar anomalías de forma automática cambia la población observada y esconde el defecto; cada tratamiento debe justificarse y registrarse, y el original se conserva.' },
       { type: 'p', text: 'Ejemplo ilustrativo de redacción: «En la muestra de seis filas, dos cargos no son numéricos (hecho). Podrían corresponder a una ausencia y a un error de formato (hipótesis). No se calculó la tasa de abandono por cliente porque la clave C02 se repite y la granularidad no está confirmada (limitación). Siguiente paso: consultar la regla de negocio antes de tratar los valores (decisión).»' },
       { type: 'p', text: 'Los temas que siguen se apoyan en este diagnóstico: ETL/ELT, limpieza, estandarización, consultas y gobernanza amplían el perfil hasta convertirlo en un proceso reproducible y argumentado.' }
@@ -1386,7 +1386,7 @@ expansions['sintesis'] = {
 /* ---------------------------------------------------------------- 23 */
 expansions['recursos'] = {
   kind: 'administrative',
-  context: 'Cómo usar la guía, el notebook y los recursos externos de forma complementaria, verificando vigencia y permisos.',
+  context: 'La guía, el notebook y los recursos externos se complementan, siempre que se verifiquen su vigencia y sus permisos.',
   concepts: ['evidencia', 'trazabilidad', 'metadatos'],
   guide: { section: '22–23. Cierre, repaso y lecturas' },
   sections: {
@@ -1403,7 +1403,7 @@ expansions['recursos'] = {
     aplicacion: [
       { type: 'list', items: [
         'Use el dataset oficial para obtener evidencias propias y contrástelas con los ejemplos de los recursos; los ejemplos externos pueden tener otro propósito o criterio.',
-        'Antes de depender de un enlace externo, verifique que sigue disponible y que su contenido corresponde a la versión que necesita. La vigencia de los destinos externos no se comprobó al elaborar esta ampliación.',
+        'Antes de depender de un enlace externo, verifique que sigue disponible y que su contenido corresponde a la versión que necesita. La vigencia de los destinos externos no se comprobó al preparar este material.',
         'Revise los permisos y las condiciones de uso del dataset y del material antes de redistribuirlo o incluirlo en una entrega. No comparta archivos con datos personales o credenciales con servicios externos sin autorización.',
         'Registre qué recurso consultó, en qué fecha y con qué versión: es parte de la procedencia de su trabajo.'
       ] },
@@ -1419,7 +1419,7 @@ expansions['recursos'] = {
 /* ---------------------------------------------------------------- 24 */
 expansions['capacidad-cola'] = {
   kind: 'academic',
-  context: 'Reserva: modelo ideal de cola con tasa de llegada y capacidad de servicio; saturación, retraso y estrategias frente a la sobrecarga.',
+  context: 'Reserva: cuando los eventos llegan más rápido de lo que se atienden, la cola crece; un modelo ideal permite calcular cuánto y comparar respuestas.',
   concepts: ['lag', 'backpressure', 'throughput', 'latencia', 'streaming', 'evento'],
   guide: { section: '24. Reserva: saturación, colas y capacidad' },
   sections: {
@@ -1439,7 +1439,7 @@ expansions['capacidad-cola'] = {
       { type: 'h', text: 'Retraso (lag) y utilización' },
       { type: 'p', text: 'El **lag** es la distancia entre lo recibido y lo procesado, medido en eventos pendientes. También puede expresarse en tiempo: un evento nuevo debe esperar a que se procesen los anteriores. Con 12 pendientes y μ = 6 eventos/s, un evento recién llegado a los 3 s esperaría del orden de 12 / 6 = 2 s adicionales (en el modelo ideal).' },
       { type: 'formula', expression: 'ρ = λ / μ', explanation: 'La utilización compara la llegada con el servicio. En el ejemplo, ρ = 10 / 6 ≈ 1,67. Si ρ > 1 sostenido, la cola crece sin límite; si ρ < 1 puede estabilizarse y vaciarse tras un pico.' },
-      { type: 'p', text: 'Por qué ρ ≥ 1 implica que la cola nunca disminuye, y crece si ρ > 1: si cada segundo llegan al menos tantos eventos como los que se pueden servir, la cola no puede reducirse. Con ρ > 1 el crecimiento es de (λ − μ) por segundo. Con ρ = 1 exactamente el modelo determinista no crece, pero cualquier variabilidad real (ráfagas, tiempos de servicio desiguales) hace que se acumule trabajo, y en la teoría de colas el retraso medio crece sin cota al acercarse ρ a 1 (por ejemplo, en el modelo M/M/1 el número medio en el sistema es ρ/(1 − ρ) para ρ < 1).' }
+      { type: 'p', text: 'Con ρ ≥ 1 la cola nunca disminuye, porque cada segundo llegan al menos tantos eventos como los que se pueden servir. Con ρ > 1 el crecimiento es de (λ − μ) por segundo. Con ρ = 1 exactamente el modelo determinista no crece, pero cualquier variabilidad real (ráfagas, tiempos de servicio desiguales) hace que se acumule trabajo, y en la teoría de colas el retraso medio crece sin cota al acercarse ρ a 1 (por ejemplo, en el modelo M/M/1 el número medio en el sistema es ρ/(1 − ρ) para ρ < 1).' }
     ],
     aplicacion: [
       { type: 'h', text: 'Cómo se recupera una cola' },

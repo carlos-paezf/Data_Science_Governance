@@ -3,7 +3,7 @@
 AcademicRegistry.define('02', {
   topicStudy: {
     conexion: {
-      intro: 'La Clase 01 terminó con un diagnóstico: el Data Profiling mostró qué contiene el conjunto de Telco Customer Churn y qué defectos tiene. Este tema conecta ese diagnóstico con la decisión que viene después: qué hacer con cada hallazgo, quién lo decide y cómo dejarlo documentado. Presenta además el recorrido de la sesión y su relación con la Actividad 1.1.',
+      intro: 'La Clase 01 terminó con un diagnóstico: el Data Profiling mostró qué contiene el conjunto de Telco Customer Churn y qué defectos tiene. Ahora toca decidir qué hacer con cada hallazgo, quién lo decide y cómo dejarlo documentado. Aquí se presentan también el recorrido de la sesión y su relación con la Actividad 1.1.',
       objectives: [
         'Explicar cómo un hallazgo del Data Profiling (un faltante, un duplicado, una etiqueta inconsistente) se convierte en una decisión de tratamiento.',
         'Ubicar la Clase 02 en el ciclo de vida del dato: qué etapa retoma y qué entrega a las clases siguientes.',
@@ -11,7 +11,7 @@ AcademicRegistry.define('02', {
       ]
     },
     fund: {
-      intro: 'Procesar datos es convertir lo adquirido en algo utilizable, pero no todo problema de datos se resuelve igual. Este tema fija la distinción central de la clase: la transformación técnica ejecuta reglas, la calidad de datos evalúa si el dato es adecuado para el propósito y la gobernanza define quién decide y con qué reglas. También aclara por qué se usa «gestión» para el plano técnico y «gobernanza» para el organizacional.',
+      intro: 'Procesar datos es convertir lo adquirido en algo utilizable, pero no todos los problemas de datos se resuelven igual. La transformación técnica ejecuta reglas, la calidad evalúa si el dato es adecuado para el propósito y la gobernanza define quién decide y con qué reglas. Por eso «gestión» nombra el plano técnico y «gobernanza» el organizacional.',
       objectives: [
         'Describir qué ocurre en la etapa de procesamiento del ciclo de vida y qué entrada y salida tiene.',
         'Diferenciar transformación técnica, calidad de datos y gobernanza organizacional con un ejemplo de cada una.',
@@ -20,12 +20,12 @@ AcademicRegistry.define('02', {
       ]
     },
     etl: {
-      intro: 'Una vez claro qué es transformar, hay que ubicar dónde y cuándo ocurre. Este tema presenta ETL como proceso en el que se extrae, se transforma y luego se carga, y lo compara con ELT, una variante de la literatura externa en la que se carga primero y se transforma en el destino. La comparación se apoya en una simulación con un lote pequeño y conecta con el procesamiento por lotes de la Clase 01.',
+      intro: 'La transformación puede ocurrir antes o después de cargar los datos. En ETL se extrae, se transforma y luego se carga; en ELT se carga primero y se transforma en el destino. Una simulación con un lote pequeño permite compararlos y conecta con el procesamiento por lotes de la Clase 01.',
       objectives: [
         'Describir las tres fases de ETL y señalar en cuál se aplican las reglas de limpieza.',
         'Comparar ETL y ELT según el momento y el lugar de la transformación y la conservación del dato crudo.',
         'Predecir qué ocurre en cada enfoque cuando cambia una regla de negocio.',
-        'Reconocer que ELT es una ampliación de literatura externa y que ninguno de los dos enfoques es superior en todos los casos.'
+        'Reconocer que la actividad no exige ELT y que ninguno de los dos enfoques es superior en todos los casos.'
       ]
     },
     limpieza: {
@@ -63,12 +63,12 @@ AcademicRegistry.define('02', {
       ]
     },
     roles: {
-      intro: 'Las reglas de gobernanza solo funcionan si alguien responde por ellas. Este tema distingue el Data Owner, que decide sobre el uso del dato, del Data Steward, que gestiona su operación, y los aplica en un caso ficticio de institución con datos dispersos. Data Custodian y la matriz RACI se mencionan como ampliación de literatura externa, sin ser parte de lo que exige la actividad.',
+      intro: 'Las reglas de gobernanza solo funcionan si alguien responde por ellas. El Data Owner decide sobre el uso del dato y el Data Steward gestiona su operación; ambos se aplican a un caso ficticio de institución con datos dispersos. El Data Custodian y la matriz RACI completan el reparto, aunque la actividad no los exige.',
       objectives: [
         'Diferenciar las responsabilidades del Data Owner y del Data Steward con un ejemplo de cada una.',
         'Asignar al rol correcto decisiones y tareas de un caso (definir estándar, autorizar acceso, corregir duplicados, fijar frecuencia).',
         'Explicar por qué tener permiso para leer un dato no convierte a alguien en su propietario.',
-        'Identificar qué roles de la literatura externa son ampliación y no requisito de la rúbrica.'
+        'Identificar qué roles pide la rúbrica y cuáles, como el Data Custodian, solo completan el reparto.'
       ]
     },
     actividad: {

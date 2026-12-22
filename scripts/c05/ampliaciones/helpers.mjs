@@ -145,4 +145,4 @@ export const G = {
 };
 // Citas reutilizables
 export const LIB = pags => '«Adquisición, gestión y gobernanza de datos», ' + pags;
-export const DID = 'Elaboración didáctica de la Clase 05 (no proviene del libro «Adquisición, gestión y gobernanza de datos»)';
+export const DID = 'Elaboración didáctica de la Clase 05';

@@ -17,13 +17,13 @@ const ntest = () => fx('ml.experimentos.E0.accuracy_frac.den');
 export default {
   'monitor-deriva': {
     kind: 'academic',
-    context: "El monitor compara cinco ventanas de producción con los datos de entrenamiento mediante indicadores que no necesitan etiquetas (PSI, KS, tasa de nulos) y mide el rendimiento del modelo cuando hay etiquetas. Esta ampliación define cada indicador, declara cómo se calculan y qué umbrales se usan como criterio operativo (convención), y lee cada ventana con honestidad.",
+    context: "Un modelo en uso puede vigilarse sin etiquetas, comparando sus entradas con las de entrenamiento (PSI, KS, tasa de nulos), y con etiquetas, midiendo su rendimiento. Los umbrales que disparan alertas son un criterio operativo (convención).",
     concepts: ['monitoreo-modelos', 'data-drift', 'concept-drift', 'psi', 'estadistico-ks', 'alerta-monitoreo', 'monitoreo-calidad', 'degradacion-modelo', 'valores-faltantes'],
     guide: { section: G.g6 },
     sections: {
       fundamentos: [
         h("La referencia y las ventanas"),
-        p("La **referencia** son las " + fx('monitoreo.referencia.n') + " filas de entrenamiento del modelo base, con las variables `consumo_mensual` y `tickets_6m`. Cada **ventana** de producción tiene " + ntest() + " filas del mismo operador. Las cinco ventanas (W1 a W5) están **construidas**, no sorteadas, para ilustrar cinco situaciones; esa construcción es **Elaboración didáctica**. El monitoreo de un modelo y la auditoría continua son prácticas que el libro menciona en sus casos de estudio (" + LIB('p. 88, etapa VII; p. 43') + "); los indicadores concretos son **Profundización** (Rabanser, Günnemann y Lipton, 2019; Siddiqi, 2006; Breck et al., 2017)."),
+        p("La **referencia** son las " + fx('monitoreo.referencia.n') + " filas de entrenamiento del modelo base, con las variables `consumo_mensual` y `tickets_6m`. Cada **ventana** de producción tiene " + ntest() + " filas del mismo operador. Las cinco ventanas (W1 a W5) están **construidas**, no sorteadas, para ilustrar cinco situaciones. Vigilar un modelo se inscribe en el monitoreo, la mejora y la auditoría continuos (" + LIB('p. 88, etapa VII; p. 43') + "). Para medirlo se usan indicadores como los que siguen (Rabanser, Günnemann y Lipton, 2019; Siddiqi, 2006; Breck et al., 2017)."),
         formula("PSI = Σ (o − r) · ln(o / r)", "r y o son las proporciones de la referencia y de la ventana en cada intervalo. Los intervalos salen de los deciles de la referencia (para consumo, " + fx('monitoreo.referencia.n_intervalos.consumo_mensual') + " intervalos; para tickets, que es discreta, " + fx('monitoreo.referencia.n_intervalos.tickets_6m') + ", porque los deciles se repiten). Si una proporción es 0 se sustituye por 0,0001 antes del logaritmo; la clase lo declara."),
         formula("KS = máx | F_ref(x) − F_obs(x) |", "Es la mayor distancia entre las funciones de distribución acumulada de la referencia y de la ventana, calculada sobre los valores no nulos. La clase no publica p-valor."),
         callout('warning', "Criterio operativo (convención)", "Los umbrales PSI < 0,10 (estable), 0,10 a 0,25 (cambio moderado) y > 0,25 (cambio significativo), y la alerta de nulos por encima de 5 %, son una convención de la industria, no una norma ni una tabla de significancia. Se usan como criterio operativo en la clase. La degradación se declara si el F1 cae más de 0,10 respecto del F1 de la prueba del modelo base (" + m('E0', 'f1', 3) + ")."),
@@ -59,7 +59,7 @@ export default {
         q("¿Por qué los umbrales de PSI 0,10 y 0,25 se llaman criterio operativo (convención)?", "Porque son reglas prácticas de la industria, sin una tabla de significancia ni una norma que las respalde. Se pueden ajustar según el tamaño de la muestra, la variable y el costo de una falsa alarma."),
         refs([
           LIB('p. 43 (auditoría continua) y p. 88 (etapa VII del caso 2: monitoreo y mejora continua)'),
-          'Profundización: Siddiqi, N. (2006). Credit risk scorecards. Wiley (origen del PSI); Rabanser, S., Günnemann, S. y Lipton, Z. (2019). Failing loudly. NeurIPS 32; Breck, E. et al. (2017). The ML test score. IEEE Big Data, 1123–1132',
+          'Siddiqi, N. (2006). Credit risk scorecards. Wiley (origen del PSI); Rabanser, S., Günnemann, S. y Lipton, Z. (2019). Failing loudly. NeurIPS 32; Breck, E. et al. (2017). The ML test score. IEEE Big Data, 1123–1132',
           'Elaboración didáctica: ventanas W1 a W5, indicadores y umbrales ilustrativos (tests/fixtures/c05/expected.json)'
         ])
       ]
@@ -68,7 +68,7 @@ export default {
 
   'tipos-deriva': {
     kind: 'academic',
-    context: "Cuatro situaciones se confunden con facilidad: un cambio en la distribución de los datos (data drift), un cambio en la relación entre variables y respuesta (concept drift), un problema de calidad y una degradación del modelo. Esta ampliación las separa con una tabla de decisión de dos señales y las aplica a las ventanas, incluidos los casos en que la regla de F1 no detecta el daño.",
+    context: "Un cambio en la distribución de los datos (data drift), un cambio en la relación entre variables y respuesta (concept drift), un problema de calidad y una degradación del modelo se confunden con facilidad. Dos señales ayudan a separarlos, aunque la regla de F1 no detecta todo el daño.",
     concepts: ['data-drift', 'concept-drift', 'degradacion-modelo', 'calidad-datos-ml', 'alerta-monitoreo', 'monitoreo-modelos', 'f1-score', 'psi', 'degradacion-inferencia'],
     guide: { section: G.g6 },
     sections: {
@@ -80,7 +80,7 @@ export default {
           ['Problema de calidad', 'Valores faltantes, unidades o rangos erróneos', 'Nulos altos o valores fuera de rango', 'W3: nulos en tickets y consumo en otra escala'],
           ['Degradación del modelo', 'El rendimiento medido con etiquetas', 'F1 cae más de 0,10 respecto de la referencia', 'W4']
         ]),
-        p("Estas definiciones siguen la literatura (Gama et al., 2014; Rabanser et al., 2019), por lo que son **Profundización**. La tabla de decisión que las combina es **Elaboración didáctica**: separa cada señal de su interpretación para que la interfaz no mezcle «los datos cambiaron» con «el modelo empeoró»."),
+        p("La distinción entre estos cambios se apoya en la literatura sobre deriva (Gama et al., 2014; Rabanser et al., 2019). La tabla de decisión siguiente, propuesta para la clase, separa cada señal de su interpretación para no mezclar «los datos cambiaron» con «el modelo empeoró»."),
         table("Tabla de decisión: dos señales, cuatro lecturas", ['Alerta de datos', 'Degradación', 'Lectura'], [
           ['No', 'No', 'Sin señales'],
           ['Sí', 'No', 'Cambio en los datos sin efecto observado en el rendimiento (aún)'],
@@ -92,7 +92,7 @@ export default {
       ],
       aplicacion: [
         code('degradacion_py', "Aplica la regla de degradación a cada ventana: calcula precision, recall, F1, la caída respecto del F1 de la prueba y el AUC con las predicciones precalculadas del modelo base, toma la alerta de datos de la tabla de PSI y nulos, y muestra la tasa de positivos predichos, que no necesita etiquetas."),
-        h("Lecturas honestas que el fragmento permite ver"),
+        h("Lo que el fragmento permite ver"),
         list([
           "**W3: la regla de F1 no detecta el daño.** El F1 de W3 (" + W('W3', 'metricas.f1', 3) + ") es mayor que el de la prueba (" + m('E0', 'f1', 3) + "): la caída es " + W('W3', 'caida_f1', 3) + ", así que la regla dice «sin degradación». Pero la precisión baja de " + m('E0', 'precision', 3) + " a " + W('W3', 'metricas.precision', 3) + " y el AUC de " + m('E0', 'auc', 3) + " a " + W('W3', 'metricas.auc', 3) + ". El recall sube porque el modelo señala más clientes; el F1 lo compensa. Igual que en I3, mirar solo F1 no basta.",
           "**W4: concept drift con los mismos datos de entrada.** La caída de F1 es " + W('W4', 'caida_f1', 3) + " (mayor que 0,10) y el AUC baja a " + W('W4', 'metricas.auc', 3) + " con PSI de " + W('W4', 'psi.consumo_mensual', 3) + " y " + W('W4', 'psi.tickets_6m', 3) + ". La tasa de positivos predichos (" + W('W4', 'sin_etiquetas.tasa_positivos_predichos', 3) + ") es idéntica a la de W1: los indicadores sin etiquetas no ven el cambio.",
@@ -113,8 +113,8 @@ export default {
         q("En W3 la regla de degradación por F1 dice «no hay degradación». ¿Por qué esa conclusión es insuficiente?", "Porque el F1 sube al aumentar el recall, mientras la precisión y el AUC caen. El modelo señala más clientes y acierta menos. Una sola métrica puede ocultar un daño que otras sí muestran; por eso se leen varias."),
         q("¿Por qué en W5 no se puede decir si el modelo se degradó?", "Porque no hay etiquetas: las métricas de rendimiento (precision, recall, F1, AUC) necesitan comparar predicciones con la respuesta real. Con solo indicadores de entrada se puede alertar sobre un cambio de datos, pero no afirmar degradación."),
         refs([
-          'Profundización: Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M. y Bouchachia, A. (2014). A survey on concept drift adaptation. ACM Computing Surveys, 46(4), 44',
-          'Profundización: Rabanser, S., Günnemann, S. y Lipton, Z. (2019). Failing loudly: An empirical study of methods for detecting dataset shift. NeurIPS 32',
+          'Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M. y Bouchachia, A. (2014). A survey on concept drift adaptation. ACM Computing Surveys, 46(4), 44',
+          'Rabanser, S., Günnemann, S. y Lipton, Z. (2019). Failing loudly: An empirical study of methods for detecting dataset shift. NeurIPS 32',
           'Elaboración didáctica: tabla de decisión y ventanas W1 a W5 (tests/fixtures/c05/expected.json)'
         ])
       ]
@@ -123,13 +123,13 @@ export default {
 
   'comite-gobernanza': {
     kind: 'academic',
-    context: "El comité de gobernanza es la simulación integradora: recibe evidencias de los experimentos, del monitoreo y de la cadena de registros, formula hipótesis, identifica información faltante, asigna responsables y registra decisiones. Esta ampliación explica la máquina de estados del caso, qué evidencias cita y cómo se verifica el cierre.",
+    context: "Gobernar es decidir con evidencia. El comité de la simulación recibe resultados de los experimentos, del monitoreo y de la cadena de registros, formula hipótesis, identifica lo que falta, asigna responsables y registra cada decisión hasta verificar el cierre.",
     concepts: ['comite-gobernanza', 'registro-decisiones', 'decision-autorizada', 'riesgo-datos', 'registro-auditoria', 'auditoria-datos', 'gobernanza-datos', 'matriz-raci', 'evidencia'],
     guide: { section: G.g7 },
     sections: {
       fundamentos: [
         h("El caso y sus evidencias"),
-        p("El caso integrador es **Elaboración didáctica**: un comité del operador ficticio de telecomunicaciones debe decidir qué hacer cuando el modelo de abandono se usa con datos defectuosos y cuando una ventana de producción muestra una caída de rendimiento. El comité no calcula métricas nuevas: cita las de los experimentos y el monitoreo ya vistos y las de la cadena de registros. La fuente institucional respalda el enfoque: un modelo de gobernanza combina roles, políticas y auditoría continua (" + LIB('pp. 41, 43 y 44') + "), y los casos de estudio cierran con una etapa de evaluación y mejora (pp. 87–89)."),
+        p("En el caso integrador, un comité del operador ficticio de telecomunicaciones debe decidir qué hacer cuando el modelo de abandono se usa con datos defectuosos y cuando una ventana de producción muestra una caída de rendimiento. El comité no calcula métricas nuevas: cita las de los experimentos y el monitoreo ya vistos y las de la cadena de registros. El enfoque combina roles, políticas y auditoría continua (" + LIB('pp. 41, 43 y 44') + ") y termina, como los casos de estudio, con una etapa de evaluación y mejora (pp. 87–89)."),
         table("Evidencias que el comité examina", ['Evidencia', 'Qué muestra', 'Cifra citada'], [
           ['E6 (entrenamiento con antigüedad en días en crm_b)', 'La unidad errónea cambia decisiones', m('E6', 'comparacion.cambios') + ' de ' + ntest() + ' predicciones cambian; accuracy sin cambio neto'],
           ['I2 (inferencia con la misma unidad errónea)', 'El daño se ve en el orden de riesgo, no en la accuracy', 'AUC de ' + m('E0', 'auc', 3) + ' a ' + m('I2', 'auc', 3)],
@@ -167,15 +167,15 @@ export default {
 
   'roles-evidencias': {
     kind: 'academic',
-    context: "Una decisión de gobierno se sostiene con tres cosas: un responsable, una evidencia y un registro verificable. Esta ampliación asigna roles con una matriz RACI para el caso, clasifica las evidencias que sustentan cada decisión, explica cómo se audita una cadena y qué separación de funciones evita conflictos.",
+    context: "Una decisión de gobierno se sostiene con tres cosas: un responsable, una evidencia y un registro verificable. Sin alguno de los tres no se puede auditar quién decidió qué ni sobre qué base, y separar funciones evita que quien opera un control sea quien lo audita.",
     concepts: ['data-owner', 'data-steward', 'data-custodian', 'matriz-raci', 'auditoria-datos', 'registro-auditoria', 'evidencia', 'trazabilidad', 'linaje', 'decision-autorizada', 'registro-decisiones', 'riesgo-datos', 'politica-datos'],
     guide: { section: G.g7 },
     sections: {
       fundamentos: [
-        h("Roles, políticas y auditoría en el libro"),
-        p("El libro nombra al Data Owner y al Data Steward (" + LIB('p. 41') + ") y los define como el propietario del dato y el administrador de los datos (p. 44). Plantea además políticas éticas de IA y auditoría continua (p. 43), la caracterización de anomalías y la auditoría de datos (p. 44) y la trazabilidad y el linaje como principios del flujo de información (p. 46). El Data Custodian y la matriz RACI se reutilizan de la Clase 02 y son **Profundización**; su aplicación al caso es **Elaboración didáctica**."),
+        h("Roles, políticas y auditoría"),
+        p("El Data Owner es el propietario del dato y el Data Steward, el administrador de los datos (" + LIB('pp. 41 y 44') + "). Los acompañan políticas éticas de IA y auditoría continua (p. 43), la caracterización de anomalías y la auditoría de datos (p. 44), y la trazabilidad y el linaje como principios del flujo de información (p. 46). Para el caso se retoman de la Clase 02 el Data Custodian y la matriz RACI."),
         table("Matriz RACI del caso (R responsable, A quien rinde cuentas, C consultado, I informado)", ['Actividad', 'Owner', 'Steward', 'Custodian', 'Comité de calidad', 'Oficial de gobierno'], [
-          ['Abrir y clasificar un incidente de calidad', 'I', 'R', 'C', 'I', 'I'],
+          ['Abrir y clasificar un incidente de calidad', 'A', 'R', 'C', 'I', 'I'],
           ['Decidir corregir en origen', 'A', 'C', 'C', 'I', 'R'],
           ['Ejecutar la remediación de datos', 'I', 'C', 'R', 'I', 'A'],
           ['Aprobar o rechazar un modelo', 'C', 'C', 'I', 'R', 'A'],
@@ -199,16 +199,16 @@ export default {
           "**¿Con qué evidencia?** El registro de una aprobación o de un reentrenamiento debe poder rastrearse hasta un experimento o una ventana.",
           "**¿El registro es verificable?** Se recalculan los hashes y se compara con el anclaje. Esa comprobación demuestra integridad, no que la decisión fuera correcta."
         ]),
-        callout('tip', "Separación de funciones (Elaboración didáctica)", "Quien opera el control no debería ser quien audita su resultado, y quien aprueba un modelo no debería ser el único que verifica su registro. La separación evita conflictos de interés y refuerza el valor de la evidencia ante un tercero.")
+        callout('tip', "Separación de funciones", "Quien opera el control no debería ser quien audita su resultado, y quien aprueba un modelo no debería ser el único que verifica su registro. La separación evita conflictos de interés y refuerza el valor de la evidencia ante un tercero.")
       ],
       repaso: [
-        q("¿Qué roles nombra el libro y en qué páginas?", "El Data Owner y el Data Steward se nombran en la p. 41 y se definen en la p. 44 (propietario del dato y administrador de los datos). El Data Custodian y la matriz RACI son profundización de la clase, rotulados así desde la Clase 02."),
+        q("¿Qué son el Data Owner y el Data Steward, y qué se añade a ellos en el caso?", "El Data Owner es el propietario del dato y el Data Steward, el administrador de los datos (" + LIB('pp. 41 y 44') + "). En el caso se suman el Data Custodian y la matriz RACI, ya usados en la Clase 02."),
         q("Un registro de la cadena es válido según los hashes. ¿Qué más debe revisar un auditor?", "Que el actor tuviera la autoridad según la matriz de responsabilidades, que la decisión cite una evidencia verificable y que la evidencia sea veraz. La validez de los hashes solo prueba que el registro no cambió desde que se selló."),
         q("¿Por qué conviene separar a quien opera un control de quien lo audita?", "Porque quien opera tiene interés en que el control se vea correcto. Una auditoría independiente reduce el riesgo de que los errores o las manipulaciones pasen sin ser vistos y aumenta la credibilidad de la evidencia."),
         refs([
           LIB('pp. 41, 43, 44 y 46 (Owner y Steward; políticas éticas de IA y auditoría continua; anomalías y auditoría de datos; trazabilidad y linaje)'),
           'Elaboración didáctica: matriz RACI del caso y clasificación de evidencias',
-          'Profundización: Data Custodian y RACI (Clase 02)'
+          'Clase 02: Data Custodian y matriz RACI'
         ])
       ]
     }
@@ -216,7 +216,7 @@ export default {
 
   'accion-formativa-2': {
     kind: 'academic',
-    context: "La Acción Formativa 2 es un foro sin incidencia en la calificación que pide analizar cómo aprovechar técnicas avanzadas de adquisición y gestión sin perder calidad, seguridad, trazabilidad ni uso responsable. Esta ampliación resume su situación, su pregunta orientadora y sus tres criterios de participación, los relaciona con los temas de la clase y no ofrece una intervención modelo.",
+    context: "La Acción Formativa 2 es un foro sin incidencia en la calificación que pide analizar cómo aprovechar técnicas avanzadas de adquisición y gestión sin perder calidad, seguridad, trazabilidad ni uso responsable. Los temas de la clase sirven para preparar la participación, pero aquí no hay una intervención modelo.",
     concepts: ['web-scraping', 'integracion-api', 'data-streaming', 'big-data', 'computacion-nube', 'uso-transparente-ia', 'trazabilidad', 'gobernanza-datos', 'politica-datos'],
     guide: { section: G.g8 },
     sections: {
@@ -227,7 +227,7 @@ export default {
         p("La **pregunta orientadora** (AF2, p. 3), resumida: ¿cómo pueden las organizaciones aprovechar las técnicas avanzadas de adquisición y gestión de grandes volúmenes de datos para fortalecer sus decisiones estratégicas, garantizando calidad, seguridad, trazabilidad y uso responsable?"),
         table("Los tres criterios de participación (AF2, p. 3) y dónde se trabajan en la clase", ['Criterio (resumen)', 'Dónde se trabaja'], [
           ['1. Explicar cómo scraping, API y flujos en tiempo real transforman la captura de información estratégica', 'Adquisición avanzada: tres técnicas, riesgos y controles'],
-          ['2. Identificar retos técnicos y éticos de gestionar datos en entornos distribuidos, multicloud y Big Data', 'Gestión avanzada: Big Data, nube, Data Lake por capas; límites éticos y legales del scraping (libro, p. 76)'],
+          ['2. Identificar retos técnicos y éticos de gestionar datos en entornos distribuidos, multicloud y Big Data', 'Gestión avanzada: Big Data, nube, Data Lake por capas; límites éticos y legales del scraping (' + LIB('p. 76') + ')'],
           ['3. Proponer mecanismos de gobernanza para garantizar calidad, trazabilidad, seguridad y uso responsable en proyectos de Ciencia de Datos e IA', 'Calidad para ML, IA con supervisión, hashes y trazabilidad, monitoreo y caso integrador']
         ]),
         callout('warning', "Sin intervención modelo", "La clase no redacta una participación de ejemplo. Tu intervención debe ser propia, argumentada con las lecturas y, si usas herramientas de IA para prepararla, declarar su uso de forma transparente (Ruta de aprendizaje general, p. 11).")

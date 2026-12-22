@@ -3,13 +3,13 @@ import { p, h, list, table, flow, callout, q, refs, formula, code, G } from './h
 export default {
   'cardinalidad': {
     kind: 'academic',
-    context: "La cardinalidad de la relación entre las dos tablas (1:1, 1:N, N:1, N:M) determina cuántas filas devuelve un JOIN y qué pasa con las sumas y los promedios. Esta ampliación enseña a anticipar el resultado antes de ejecutar la unión y a detectar la expansión de filas.",
+    context: "La relación entre dos tablas (1:1, 1:N, N:1, N:M) determina cuántas filas devuelve un JOIN y qué pasa con las sumas y los promedios. Si se identifica antes de unir, la expansión de filas se puede anticipar y detectar.",
     concepts: ['cardinalidad', 'cardinalidad-relacion', 'expansion-filas', 'duplicacion-metricas', 'granularidad', 'clave-primaria', 'clave-foranea', 'duplicados'],
     guide: { section: G.g3 },
     sections: {
       fundamentos: [
         h("Qué mide la cardinalidad y por qué manda sobre el resultado"),
-        p("La cardinalidad de una relación indica cuántas filas de una tabla pueden corresponder a una fila de la otra. Observada sobre los datos y no solo sobre el diseño, se obtiene mirando el máximo de repeticiones de una clave en cada lado: si en ambos lados ninguna clave se repite, la relación es **1:1**; si solo se repite en la derecha, **1:N**; si solo en la izquierda, **N:1**; si se repite en ambos, **N:M**. El libro no desarrolla este análisis; es **elaboración didáctica** para entender la fusión de datos de las pp. 64–65."),
+        p("La cardinalidad de una relación indica cuántas filas de una tabla pueden corresponder a una fila de la otra. Observada sobre los datos y no solo sobre el diseño, se obtiene mirando el máximo de repeticiones de una clave en cada lado: si en ambos lados ninguna clave se repite, la relación es **1:1**; si solo se repite en la derecha, **1:N**; si solo en la izquierda, **N:1**; si se repite en ambos, **N:M**. La fusión de datos combina fuentes por clave («Adquisición, gestión y gobernanza de datos», pp. 64–65), y las repeticiones de esa clave deciden cuántas filas salen."),
         formula("filas(INNER) = Σ_k a_k · b_k", "a_k y b_k son las filas con la clave k en la tabla izquierda y en la derecha. En 1:1 todos los productos valen 1 (o 0) y el resultado no supera a la tabla más pequeña. En 1:N, cada fila del lado «uno» se repite tantas veces como filas del lado «muchos» tenga. En N:M los dos lados se repiten y el resultado puede ser mayor que cualquiera de las dos tablas."),
         table("Escenarios del simulador (datos sintéticos del caso)", ['Escenario', 'Cardinalidad observada', 'Filas L / R', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'CROSS'], [
           ['Clientes y contactos (por `customer_id`)', '1:1', '4 / 4', '3', '4', '4', '5', '16'],
@@ -39,7 +39,7 @@ export default {
         ])
       ],
       repaso: [
-        q("Una tabla de 100 clientes se une por `customer_id` con una tabla de 300 facturas (cada cliente tiene entre 1 y 5). ¿Cuántas filas devuelve un LEFT JOIN desde clientes, como mínimo y como máximo, si todas las facturas tienen cliente?", "Como mínimo 300: cada factura aparece una vez con su cliente, y los clientes sin facturas añaden filas. Si todos los clientes tienen al menos una factura, devuelve exactamente 300; si hay clientes sin facturas, 300 más uno por cada cliente sin facturas. Cada fila del lado «uno» se repite según las del lado «muchos», y por eso sumar una columna de clientes tras el JOIN la inflaría."),
+        q("Una tabla de 100 clientes se une por `customer_id` con una tabla de 300 facturas (cada cliente tiene entre 1 y 5). ¿Cuántas filas devuelve un LEFT JOIN desde clientes si todas las facturas tienen cliente?", "Exactamente 300: cada factura aparece una vez con su cliente y ningún cliente queda sin factura. Si hubiera clientes sin facturas, cada uno añadiría una fila con las columnas de factura vacías. Cada fila del lado «uno» se repite según las del lado «muchos», y por eso sumar una columna de clientes tras el JOIN la inflaría."),
         q("Un analista une facturas con promociones por `plan_cod` y suma `valor`. Obtiene un total mayor que el de la tabla de facturas. ¿Qué pasó y cómo lo comprobaría?", "La relación es N:M: las facturas de un plan se repiten una vez por cada promoción de ese plan, y el valor se suma varias veces. Se comprueba contando filas por `plan_cod` en cada lado antes de unir (o usando `validate` en `merge`) y comparando la suma antes y después de la unión; la diferencia debe explicarse con las repeticiones."),
         q("¿Por qué el número de filas igual antes y después de un JOIN no garantiza que la unión sea correcta?", "Porque pueden perderse filas de unos grupos y duplicarse las de otros en la misma cantidad. En el caso, unir las 13 facturas con las promociones devuelve 13 filas, pero Hogar baja de 457 300 a 137 700 y Empresa sube de 949 500 a 1 899 000. El control debe incluir la reconciliación de sumas por grupo."),
         refs([
@@ -53,7 +53,7 @@ export default {
 
   'union-vs-join': {
     kind: 'academic',
-    context: "Apilar tablas (UNION en SQL, concat en pandas) añade filas con el mismo esquema; unirlas (JOIN, merge) añade columnas según una clave. Confundirlas, o apilar tablas con esquemas distintos, produce resultados que parecen válidos pero no lo son.",
+    context: "Apilar tablas (UNION en SQL, concat en pandas) añade filas con el mismo esquema; unirlas (JOIN, merge) añade columnas según una clave. Confundir las dos operaciones, o apilar esquemas distintos, produce tablas que parecen válidas y no lo son.",
     concepts: ['union-vertical', 'fusion-datos', 'inner-join', 'compatibilidad-esquema', 'duplicados', 'expansion-filas'],
     guide: { section: G.g3 },
     sections: {
@@ -66,7 +66,7 @@ export default {
           ['Número de filas', 'Suma de las filas de las tablas', 'Depende de la cardinalidad'],
           ['Riesgo típico', 'Columnas desalineadas o duplicados exactos', 'Expansión de filas, huérfanos y claves nulas']
         ]),
-        p("En SQL, `UNION ALL` apila **todas** las filas; `UNION` apila y además **elimina las filas repetidas** (compara la fila completa). En pandas, `concat` apila por defecto sin eliminar repetidos (se usa `drop_duplicates` aparte) y alinea las columnas **por nombre**: una columna que no existe en una de las tablas queda vacía en sus filas. Es **elaboración didáctica**; el libro menciona la combinación de fuentes por clave («Adquisición, gestión y gobernanza de datos», pp. 64–65)."),
+        p("En SQL, `UNION ALL` apila **todas** las filas; `UNION` apila y además **elimina las filas repetidas** (compara la fila completa). En pandas, `concat` apila por defecto sin eliminar repetidos (se usa `drop_duplicates` aparte) y alinea las columnas **por nombre**: una columna que no existe en una de las tablas queda vacía en sus filas. Apilar no empareja registros; para eso está la fusión de datos por clave («Adquisición, gestión y gobernanza de datos», pp. 64–65)."),
         callout('error', "UNION puede perder hechos", "Si se eliminan repetidos sin incluir la columna que distingue un hecho de otro (la factura), dos hechos distintos con los mismos valores se tratan como uno. Con las facturas del caso, apilar los dos periodos conservando la factura da 15 filas; omitiéndola con `UNION` da 12: se pierden F02, F04 y F07, que repiten el cliente y el valor de F01, F03 y F06 en otro periodo.")
       ],
       aplicacion: [
@@ -93,13 +93,13 @@ export default {
 
   'claves-nulas': {
     kind: 'academic',
-    context: "Una clave nula no significa lo mismo en SQL y en pandas: SQL nunca empareja NULL con NULL, mientras que `merge` de pandas sí empareja los valores nulos entre sí. El mismo JOIN puede devolver filas distintas según la herramienta. Además, igualdad de identificador no es identidad semántica.",
+    context: "SQL nunca empareja NULL con NULL, mientras que `merge` de pandas sí empareja los valores nulos entre sí, de modo que el mismo JOIN puede devolver filas distintas según la herramienta. Tener el mismo identificador tampoco garantiza ser la misma entidad.",
     concepts: ['semantica-nulos-join', 'valores-faltantes', 'clave-integracion', 'inner-join', 'registro-huerfano', 'integridad-referencial', 'cardinalidad'],
     guide: { section: G.g3 },
     sections: {
       fundamentos: [
         h("Dos semánticas para la misma ausencia"),
-        p("En SQL, `NULL` significa «valor desconocido» y la comparación `NULL = NULL` no es verdadera ni falsa: es **desconocida**; una condición de JOIN solo conserva las filas donde es verdadera, de modo que una clave nula **nunca** coincide con nada, ni siquiera con otra nula. En pandas, `merge` trata los valores nulos (`NaN` o `None`) de la clave como **iguales entre sí**, de modo que dos filas con la clave vacía se emparejan. Es una diferencia documentada de las herramientas y **elaboración didáctica** para esta clase."),
+        p("En SQL, `NULL` significa «valor desconocido» y la comparación `NULL = NULL` no es verdadera ni falsa: es **desconocida**; una condición de JOIN solo conserva las filas donde es verdadera, de modo que una clave nula **nunca** coincide con nada, ni siquiera con otra nula. En pandas, `merge` trata los valores nulos (`NaN` o `None`) de la clave como **iguales entre sí**, de modo que dos filas con la clave vacía se emparejan. Es un comportamiento documentado de cada herramienta."),
         table("Escenario de claves nulas (facturas F12, F13 y F14 con tickets T04 y T08)", ['Tipo', 'Filas con semántica SQL', 'Filas con semántica pandas', 'Por qué cambia'], [
           ['INNER', '1', '2', 'pandas empareja F14 (cliente nulo) con T08 (cliente nulo)'],
           ['LEFT', '3', '3', 'La izquierda se conserva igual; cambia cuántas filas tienen pareja (1 frente a 2)'],
@@ -137,14 +137,14 @@ export default {
 
   'arquitecturas-analiticas': {
     kind: 'academic',
-    context: "El comparador de arquitecturas contrasta Data Warehouse, Data Lake, Lakehouse, federación y virtualización por dónde viven los datos, cuándo se les da estructura, quién los consume y cómo se gobiernan. Es un modelo cualitativo: no mide costo, latencia ni capacidad.",
+    context: "Data Warehouse, Data Lake, Lakehouse, federación y virtualización se diferencian en dónde viven los datos, cuándo se les da estructura, quién los consume y cómo se gobiernan. El comparador es un modelo cualitativo y no mide costo, latencia ni capacidad.",
     concepts: ['data-warehouse', 'data-lake', 'data-lakehouse', 'federacion-datos', 'virtualizacion-datos', 'etl', 'elt', 'olap', 'oltp', 'metadatos'],
     guide: { section: G.g4 },
     sections: {
       fundamentos: [
         h("Qué es cada arquitectura"),
-        p("El libro presenta el **Data Warehouse** como un repositorio integrado, histórico, no volátil y separado de los sistemas transaccionales (Inmon, 1990), alimentado con ETL desde fuentes relacionales, planos, CSV, XML u hojas de cálculo («Adquisición, gestión y gobernanza de datos», pp. 61–62). El **Data Lake** conserva los datos en su formato original, sin estructura inicial, en contraste con el Data Warehouse («Adquisición, gestión y gobernanza de datos», pp. 80–81). La **federación** y la virtualización consultan las fuentes sin copiarlas («Adquisición, gestión y gobernanza de datos», pp. 60–61, 67–69). El **Lakehouse** pretende combinar ambos mundos y solo aparece citado en la bibliografía del libro (Janssen et al., 2024, p. 91): su desarrollo aquí es **profundización** (Armbrust et al., 2021)."),
-        table("Comparador por criterios (descripción cualitativa)", ['Criterio', 'Data Warehouse', 'Data Lake', 'Lakehouse (profundización)', 'Federación / virtualización'], [
+        p("El **Data Warehouse** es un repositorio integrado, histórico, no volátil y separado de los sistemas transaccionales (Inmon, 1990), alimentado con ETL desde fuentes relacionales, planos, CSV, XML u hojas de cálculo («Adquisición, gestión y gobernanza de datos», pp. 61–62). El **Data Lake**, en contraste, conserva los datos en su formato original, sin estructura inicial (pp. 80–81). La **federación** consulta las fuentes sin copiarlas, mediante vistas unificadas o virtualizadas (pp. 60–61, 67–69), y la virtualización es la capa que presenta esa vista. El **Lakehouse** busca combinar la flexibilidad del lago con la gestión del almacén (Armbrust et al., 2021). Entre almacén y lago, esa diferencia se conoce como esquema en la escritura (la estructura se da antes de cargar) frente a esquema en la lectura (se da al usar los datos). Los detalles de implementación dependen de cada plataforma y no se tratan aquí."),
+        table("Comparador por criterios (descripción cualitativa)", ['Criterio', 'Data Warehouse', 'Data Lake', 'Lakehouse', 'Federación / virtualización'], [
           ['Qué almacena', 'Datos integrados y limpios, con historia', 'Datos en formato original (estructurados y no estructurados)', 'Datos del lago con una capa de gestión tipo almacén', 'No almacena: consulta las fuentes'],
           ['Cuándo se da estructura', 'Antes de cargar (esquema en la escritura)', 'Al leer o al usar (esquema en la lectura)', 'Se exige esquema y transacciones sobre el almacenamiento abierto', 'La define la vista unificada'],
           ['Consumidores típicos', 'Informes, tableros, análisis OLAP', 'Ciencia de datos y exploración', 'Informes y ciencia de datos sobre la misma copia', 'Consultas puntuales o cuando no se puede copiar'],
@@ -152,9 +152,8 @@ export default {
           ['Gobierno', 'Catálogo, linaje y accesos más directos', 'Exige metadatos y catálogo para no volverse un «pantano»', 'Catálogo y control unificados (es su propuesta)', 'Permisos de cada fuente más los de la vista'],
           ['Límite principal', 'Rígido ante datos nuevos o sin estructura', 'Sin gobierno, los datos se vuelven difíciles de encontrar y confiar', 'Mayor complejidad; depende de la plataforma elegida', 'Rendimiento y disponibilidad de las fuentes']
         ]),
-        callout('info', "Rótulos", "Las definiciones de Data Warehouse y Data Lake y la idea de federación provienen del libro (pp. 60–62, 67–69, 80–81). La tabla por criterios es **elaboración didáctica**. El Lakehouse y la distinción esquema en la escritura frente a esquema en la lectura son **profundización**; los detalles de implementación dependen de cada plataforma y no se tratan aquí."),
-        h("Capas, no solo cajas"),
-        p("Una arquitectura analítica se entiende por capas: **fuentes**, **ingesta** (ETL o ELT), **almacenamiento**, **gobierno** (metadatos, calidad, linaje, accesos) y **consumo** (informes, análisis, modelos). El ETL transforma antes de cargar; el ELT carga primero y transforma en el destino. Cambiar de arquitectura mueve la responsabilidad de la calidad de una capa a otra, pero no la elimina: el libro advierte que una mala calidad produce hallazgos erróneos («Adquisición, gestión y gobernanza de datos», pp. 54–55).")
+        h("Las capas de una arquitectura analítica"),
+        p("Cualquiera de estas arquitecturas se describe por capas: **fuentes**, **ingesta** (ETL o ELT), **almacenamiento**, **gobierno** (metadatos, calidad, linaje, accesos) y **consumo** (informes, análisis, modelos). El ETL transforma antes de cargar; el ELT carga primero y transforma en el destino. Cambiar de arquitectura mueve la responsabilidad de la calidad de una capa a otra sin eliminarla, y una mala calidad produce hallazgos erróneos («Adquisición, gestión y gobernanza de datos», pp. 54–55).")
       ],
       aplicacion: [
         h("Cómo usar el comparador"),
@@ -168,12 +167,12 @@ export default {
       ],
       repaso: [
         q("¿En qué momento se aplica la estructura en un Data Warehouse y en un Data Lake, y qué riesgo introduce cada uno?", "En el Data Warehouse se aplica antes de cargar (el ETL limpia y mapea al modelo común), de modo que los datos consultables están gobernados; el riesgo es la rigidez frente a datos nuevos o sin estructura. En el Data Lake se conserva el formato original y la estructura se da al usar los datos; el riesgo es que sin metadatos y catálogo nadie sepa qué hay ni si puede confiar en ello."),
-        q("¿Por qué el Lakehouse se rotula como profundización en esta clase?", "Porque el libro solo lo cita en la bibliografía («Adquisición, gestión y gobernanza de datos», p. 91, Janssen et al., 2024) sin desarrollarlo. Su descripción proviene de literatura externa (Armbrust et al., 2021) y se marca así para distinguir qué es contenido institucional y qué es ampliación."),
+        q("¿Qué intenta resolver un Lakehouse y qué se acepta a cambio?", "Intenta ofrecer informes y ciencia de datos sobre una misma copia, combinando el almacenamiento abierto del lago con la gestión del almacén (Armbrust et al., 2021). A cambio hay mayor complejidad y dependencia de la plataforma elegida."),
         q("Una vista federada consulta tres sistemas. ¿Qué dependencia crea que un Data Warehouse no tiene?", "Depende de que todas las fuentes estén disponibles y respondan en el momento de la consulta, y cada consulta analítica carga a esos sistemas. El almacén, en cambio, absorbe esa carga en la ventana del ETL y responde con los datos ya copiados."),
         refs([
           "«Adquisición, gestión y gobernanza de datos», pp. 61–62 (Data Warehouse, ETL, esquema en estrella) y pp. 80–81 (Data Lake)",
           "«Adquisición, gestión y gobernanza de datos», pp. 60–61 y 67–69 (federación); p. 91 (Janssen et al., 2024, solo en referencias)",
-          "Profundización: Armbrust, M., Ghodsi, A., Xin, R., & Zaharia, M. (2021). Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics. CIDR 2021",
+          "Armbrust, M., Ghodsi, A., Xin, R., & Zaharia, M. (2021). Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics. CIDR 2021",
           "Elaboración didáctica: criterios del comparador de arquitecturas (simulación pedagógica)"
         ])
       ]
@@ -182,22 +181,22 @@ export default {
 
   'metodos-federacion': {
     kind: 'academic',
-    context: "El libro describe tres métodos de federación: compartir (acceso bajo reglas), intercambiar (transferir con estándares) y sincronizar (mantener consistentes los datos entre sistemas). Esta ampliación los distingue con ejemplos del caso y explica el riesgo de la desincronización.",
+    context: "Los datos que viven en varios sistemas se pueden compartir (acceso bajo reglas), intercambiar (transferencia con estándares) o sincronizar (mantenerlos consistentes). Cuando la sincronización falla, dos sistemas responden distinto a la misma pregunta.",
     concepts: ['data-sharing', 'data-exchange', 'sincronizacion-datos', 'federacion-datos', 'fuente-verdad', 'metadatos', 'data-owner', 'data-steward'],
     guide: { section: G.g4 },
     sections: {
       fundamentos: [
-        h("Tres métodos, tres preguntas"),
-        table("Métodos de federación («Adquisición, gestión y gobernanza de datos», pp. 67–68) y ejemplos del caso", ['Método', 'Pregunta que responde', 'Qué requiere', 'Ejemplo del caso (elaboración didáctica)'], [
+        h("Compartir, intercambiar y sincronizar"),
+        table("Métodos de federación («Adquisición, gestión y gobernanza de datos», pp. 67–68) y ejemplos del caso", ['Método', 'Pregunta que responde', 'Qué requiere', 'Ejemplo del caso'], [
           ['Compartición (data sharing)', '¿Quién puede acceder a los datos del otro sistema y bajo qué reglas?', 'Acuerdos, catálogos y controles de acceso', 'El área comercial consulta una vista del CRM con ciudad y segmento, sin ver el correo personal'],
           ['Intercambio (data exchange)', '¿Cómo se transfieren los datos de un sistema a otro?', 'Formatos y protocolos estándar y un contrato de datos', 'El ERP entrega cada mes un archivo de facturas con columnas, tipos y periodos acordados'],
           ['Sincronización', '¿Cómo se mantienen consistentes los datos que viven en varios sistemas?', 'Reglas de qué sistema manda, frecuencia y detección de cambios', 'Un cambio de segmento en el CRM se propaga al ERP para que C05 deje de figurar como Hogar']
         ]),
-        p("El libro distingue estos tres métodos y advierte el riesgo de la **desincronización**: cuando los sistemas dejan de coincidir, las decisiones se toman con versiones contradictorias («Adquisición, gestión y gobernanza de datos», pp. 67–68). Los ejemplos son **elaboración didáctica**."),
+        p("El riesgo que acompaña a estos métodos es la **desincronización**: cuando los sistemas dejan de coincidir, las decisiones se toman con versiones contradictorias («Adquisición, gestión y gobernanza de datos», pp. 67–68)."),
         h("La desincronización en el caso"),
         p("El cliente C05 (Sofía León) figura como **Empresa** en el CRM y como tipo **R** (Hogar) en el ERP. Es una desincronización de un atributo compartido. La política del caso es que el CRM es la fuente de verdad del segmento; mientras el ERP no se actualice, cada integración debe resolver el conflicto de la misma forma y registrarlo. Si no, dos informes pueden asignar la misma factura (F08, de 189 900) a segmentos distintos."),
         flow("Ciclo básico de una sincronización", ["Detectar el cambio (fecha de modificación, marca de versión o comparación)", "Decidir qué sistema manda para ese atributo", "Aplicar el cambio al sistema receptor", "Verificar con una reconciliación (conteos y sumas de control)", "Registrar el resultado y los conflictos"]),
-        callout('info', "Límite del libro", "El libro presenta los tres métodos de forma conceptual. Las estrategias concretas (carga completa frente a incremental, resolución de conflictos por «el último gana» o por fuente de verdad) son **elaboración didáctica**; no se atribuyen al libro ni se detallan herramientas.")
+        callout('info', "Estrategias concretas", "Al llevar un método a la práctica hay que decidir, por ejemplo, entre carga completa e incremental, o si un conflicto se resuelve por «el último gana» o por fuente de verdad. Aquí no se detallan herramientas.")
       ],
       aplicacion: [
         h("Qué verificar en cada método"),
@@ -226,13 +225,13 @@ export default {
 
   'eleccion-arquitectura': {
     kind: 'academic',
-    context: "Elegir una arquitectura no es escoger la más moderna sino ajustar frescura, volumen y variedad de datos, historia, sensibilidad, consumidores y capacidades del equipo. Esta ampliación entrena el razonamiento con escenarios y su justificación, la misma forma que pide el paso 7 de la Actividad 2.1.",
+    context: "La arquitectura adecuada depende de la frescura requerida, el volumen y la variedad de los datos, la historia, la sensibilidad, los consumidores y las capacidades del equipo. El paso 7 de la Actividad 2.1 pide justificar esa elección.",
     concepts: ['data-warehouse', 'data-lake', 'data-lakehouse', 'federacion-datos', 'virtualizacion-datos', 'sincronizacion-datos', 'etl', 'elt'],
     guide: { section: G.g4 },
     sections: {
       fundamentos: [
         h("Criterios de decisión"),
-        table("Preguntas que orientan la elección (elaboración didáctica)", ['Criterio', 'Pregunta', 'Empuja hacia'], [
+        table("Preguntas que orientan la elección", ['Criterio', 'Pregunta', 'Empuja hacia'], [
           ['Frescura', '¿Necesito el dato de hace un minuto o el del cierre de ayer?', 'Frescura alta: federación o virtualización. Cierre periódico: almacén con ETL'],
           ['Variedad y estructura', '¿Los datos son tablas estables, o texto, imágenes y archivos sin esquema?', 'Estructurados: Data Warehouse. Variados o sin esquema: Data Lake'],
           ['Historia', '¿Debo conservar versiones pasadas aunque la fuente las borre?', 'Con historia: repositorio propio (almacén o lago)'],
@@ -244,7 +243,7 @@ export default {
         table("Escenarios y una opción defendible (no la única)", ['Escenario', 'Opción', 'Justificación', 'Límite que se acepta'], [
           ['Informes mensuales de facturación y retención con reglas estables y necesidad de historia', 'Data Warehouse con ETL y esquema en estrella', 'Datos estructurados, consumidores de informes, calidad aplicada una vez en la carga', 'Cambios de esquema costosos; datos nuevos sin estructura requieren trabajo previo'],
           ['Registros de llamadas y mensajes de soporte en texto para explorar patrones', 'Data Lake con catálogo de metadatos', 'Variedad y volumen sin esquema fijo; exploración de ciencia de datos', 'Sin gobierno, se vuelve difícil de encontrar y confiar'],
-          ['Informes y modelos de aprendizaje sobre los mismos datos, evitando mantener dos copias', 'Lakehouse (profundización)', 'Intenta unir el almacenamiento abierto del lago con la gestión del almacén', 'Complejidad y dependencia de la plataforma elegida'],
+          ['Informes y modelos de aprendizaje sobre los mismos datos, evitando mantener dos copias', 'Lakehouse', 'Intenta unir el almacenamiento abierto del lago con la gestión del almacén', 'Complejidad y dependencia de la plataforma elegida'],
           ['Datos de un área que no pueden salir del sistema de origen, consultados de forma puntual', 'Federación o virtualización', 'Respeta la autonomía y la seguridad; sin replicación', 'Rendimiento y disponibilidad de las fuentes']
         ]),
         callout('warning', "No hay una respuesta única ni cifras universales", "La elección depende del contexto de cada organización. El comparador de la clase es cualitativo y no incluye costos ni latencias; cualquier cifra de costo o rendimiento que se use para decidir debe provenir de la organización y de la plataforma concreta, no de esta clase.")
@@ -259,7 +258,7 @@ export default {
           "**Riesgos y controles:** qué puede fallar y cómo se detecta (reconciliación, linaje, calidad)."
         ]),
         p("El paso 7 de la Actividad 2.1 pide diseñar una estrategia con Data Warehouse, Data Lake o virtualización, definir mecanismos de federación, sincronización o data sharing, y justificarla técnicamente (Actividad 2.1, p. 4). La ampliación orienta el razonamiento; la estrategia debe responder a **tu** conjunto de datos y a tu fuente adicional."),
-        callout('tip', "Una justificación incluye su límite", "Una respuesta sólida no dice «es la mejor»; dice qué problema resuelve, qué costo acepta y cómo lo controla.")
+        callout('tip', "Una justificación incluye su límite", "Además de qué problema resuelve la opción elegida, di qué costo acepta y cómo lo controla.")
       ],
       repaso: [
         q("Un área de riesgo no puede copiar datos de clientes fuera del sistema de origen por una política de seguridad, pero necesita consultarlos cada día. ¿Qué opción es coherente y qué límite acepta?", "La federación o la virtualización: respeta la autonomía de la fuente y evita replicar los datos. El límite es que el rendimiento y la disponibilidad dependen del sistema de origen, y que cada consulta carga a ese sistema; se mitiga con permisos específicos de la vista y con controles de acceso, no copiando los datos."),
@@ -267,7 +266,7 @@ export default {
         refs([
           "«Adquisición, gestión y gobernanza de datos», pp. 60–62, 67–69 y 80–81 (integración, federación y repositorios)",
           "Actividad 2.1, p. 4 (paso 7: estrategia con Data Warehouse, Data Lake o virtualización)",
-          "Profundización: Armbrust et al. (2021) sobre el Lakehouse",
+          "Armbrust et al. (2021) sobre el Lakehouse",
           "Elaboración didáctica: criterios y escenarios"
         ])
       ]
@@ -276,13 +275,13 @@ export default {
 
   'esquema-estrella': {
     kind: 'academic',
-    context: "El laboratorio dimensional modela las facturas del caso como una tabla de hechos rodeada de dimensiones, declara el grano y distingue las medidas que se pueden sumar de las que no. Esta ampliación explica por qué el grano manda sobre cualquier agregación posterior.",
+    context: "Un modelo dimensional separa las facturas (hechos) de lo que las describe (dimensiones). Qué representa cada fila del hecho, su grano, decide qué medidas se pueden sumar y con qué.",
     concepts: ['modelado-dimensional', 'tabla-hechos', 'tabla-dimension', 'grano-hecho', 'esquema-estrella', 'medida-aditiva', 'agregacion-datos', 'granularidad', 'data-warehouse'],
     guide: { section: G.g5 },
     sections: {
       fundamentos: [
         h("Hechos, dimensiones y grano"),
-        p("El libro describe el esquema en estrella como una **tabla de hechos** con medidas numéricas rodeada de **dimensiones** jerárquicas que permiten distintos niveles de agregación («Adquisición, gestión y gobernanza de datos», pp. 61–62; Figura 13 en la p. 63: `hechos_ventas` con dimensiones de tiempo, cliente, producto, vendedor y tienda). La declaración del **grano** (qué representa exactamente una fila del hecho), la aditividad de las medidas y el modelado dimensional detallado son **profundización** (Kimball & Ross, 2013)."),
+        p("Un esquema en estrella tiene una **tabla de hechos** con medidas numéricas rodeada de **dimensiones** jerárquicas que permiten distintos niveles de agregación («Adquisición, gestión y gobernanza de datos», pp. 61–62); por ejemplo, `hechos_ventas` con dimensiones de tiempo, cliente, producto, vendedor y tienda (Figura 13, p. 63). Al diseñarlo se declara el **grano** (qué representa exactamente una fila del hecho) y se establece qué medidas son aditivas (Kimball & Ross, 2013)."),
         table("Estrella del caso (datos sintéticos)", ['Elemento', 'Contenido', 'Grano o rol'], [
           ['`fact_facturacion`', 'factura, cliente, periodo, plan, `valor`', 'Una fila por factura (cliente × periodo): 13 filas'],
           ['`dim_cliente`', 'customer_id, segmento, ciudad', 'Una fila por cliente consolidado: 10 filas'],
@@ -314,7 +313,7 @@ export default {
         q("Los clientes distintos por periodo son 5 y 8. ¿Por qué el total no es 13?", "Porque el conteo de clientes distintos no es aditivo: algunos clientes facturan en los dos periodos y se cuentan en ambos. El total debe calcularse con un conteo distinto sobre todo el conjunto (9 clientes), no sumando los subtotales."),
         refs([
           "«Adquisición, gestión y gobernanza de datos», pp. 61–63 (esquema en estrella, hechos y dimensiones; Figura 13)",
-          "Profundización: Kimball, R., & Ross, M. (2013). The data warehouse toolkit (3.ª ed.). Wiley (grano y aditividad)",
+          "Kimball, R., & Ross, M. (2013). The data warehouse toolkit (3.ª ed.). Wiley (grano y aditividad)",
           "Elaboración didáctica: estrella de facturación del caso y error de granularidad"
         ])
       ]
@@ -323,21 +322,21 @@ export default {
 
   'datos-maestros': {
     kind: 'academic',
-    context: "Los datos maestros describen entidades centrales de la organización (clientes, productos) que aparecen en varios sistemas. La gestión de datos maestros (MDM) define reglas para crearlos, unificarlos y gobernarlos, un identificador maestro único y una fuente de verdad. Esta ampliación muestra cómo resolverlo con el caso.",
+    context: "Clientes y productos aparecen en varios sistemas, a veces duplicados o con valores distintos. La gestión de datos maestros (MDM) fija reglas para unificarlos, un identificador maestro único y una fuente de verdad.",
     concepts: ['datos-maestros', 'fuente-verdad', 'reconciliacion-entidades', 'clave-integracion', 'duplicados', 'data-steward', 'data-owner', 'metadatos'],
     guide: { section: G.g5 },
     sections: {
       fundamentos: [
-        h("Qué dice el libro"),
-        p("El libro presenta la **gestión de datos maestros (MDM)** como el conjunto de reglas para crear, modificar, validar, unificar y gobernar los datos maestros, con una **fuente de verdad** única y un **identificador maestro único** por cliente aunque aparezca en varios sistemas. Su ejemplo con tres sistemas con duplicados enseña dos reglas: **no corregir atributos incompletos por inferencia arbitraria** y, con un atributo fuerte (el correo), elegir un valor canónico, por ejemplo el nombre más completo o el del sistema más confiable («Adquisición, gestión y gobernanza de datos», pp. 68–70)."),
-        table("Decisiones de reconciliación en el caso (elaboración didáctica sobre las pp. 68–70)", ['Situación', 'Evidencia', 'Decisión', 'Motivo'], [
-          ['C07 aparece dos veces en el CRM', 'Misma clave y mismo correo; nombres «Laura Vega» y «Laura Vega Ríos»', 'Registro canónico con «Laura Vega Ríos»; el otro se conserva como evidencia', 'Atributo fuerte (correo) coincide; se elige el nombre más completo, como describe el libro'],
+        h("Gestión de datos maestros"),
+        p("La **gestión de datos maestros (MDM)** es el conjunto de reglas para crear, modificar, validar, unificar y gobernar los datos maestros, con una **fuente de verdad** única y un **identificador maestro único** por cliente aunque aparezca en varios sistemas. Cuando tres sistemas traen duplicados, aplican dos reglas: **no corregir atributos incompletos por inferencia arbitraria** y, con un atributo fuerte (el correo), elegir un valor canónico, por ejemplo el nombre más completo o el del sistema más confiable («Adquisición, gestión y gobernanza de datos», pp. 68–70)."),
+        table("Decisiones de reconciliación en el caso", ['Situación', 'Evidencia', 'Decisión', 'Motivo'], [
+          ['C07 aparece dos veces en el CRM', 'Misma clave y mismo correo; nombres «Laura Vega» y «Laura Vega Ríos»', 'Registro canónico con «Laura Vega Ríos»; el otro se conserva como evidencia', 'Atributo fuerte (correo) coincide; se elige el nombre más completo (pp. 68–70)'],
           ['C05 es Empresa en el CRM y Hogar en el ERP', 'Dos valores del mismo atributo', 'Se conserva el valor del CRM y se registra el conflicto', 'El CRM es la fuente de verdad del segmento'],
           ['Ticket T07: correo que no está en el CRM, con referencia C08', 'Dos pistas que no se confirman entre sí', 'Pendiente: conflicto de identidad', 'No se infiere la identidad de forma arbitraria'],
           ['Ticket T08 sin cliente ni correo conocido', 'Sin coincidencia', 'Pendiente: sin coincidencia', 'No se inventa un cliente'],
           ['Factura F13 de un cliente inexistente', 'Huérfano', 'Pendiente de revisión', 'Podría ser un cliente nuevo que el CRM aún no tiene']
         ]),
-        callout('warning', "La regla del nombre más largo es una política, no una verdad", "Elegir el nombre más largo funciona en el caso porque un nombre es la versión completa del otro, pero «más largo» no significa «más correcto» (un valor con basura o error de digitación también es más largo). Es una regla de la clase que debe revisar el responsable del dato; el libro habla del valor más completo o del sistema más confiable."),
+        callout('warning', "La regla del nombre más largo es una política, no una verdad", "Elegir el nombre más largo funciona en el caso porque un nombre es la versión completa del otro, pero «más largo» no significa «más correcto» (un valor con basura o error de digitación también es más largo). Es una regla de la clase que debe revisar el responsable del dato; el criterio general admite el valor más completo o el del sistema más confiable."),
         p("Un dato **maestro** es una entidad de referencia (cliente, plan); los datos **transaccionales** (facturas, tickets) la usan y la referencian. Por eso la calidad de los maestros se propaga: una clave maestra duplicada se multiplica en todos los hechos que la referencian.")
       ],
       aplicacion: [
@@ -348,10 +347,10 @@ export default {
           "**Custodio (data steward):** mantiene las reglas, revisa los conflictos y las pendientes, y registra las decisiones.",
           "**Cambios sobre un maestro:** deben pasar por la misma ruta (crear, modificar, validar, unificar) y quedar en el registro de linaje."
         ]),
-        callout('tip', "Pendiente no es fracaso", "Dejar un registro como pendiente de revisión es una decisión de gobierno: evita inventar una identidad y deja una tarea con responsable. Los pendientes se miden y se cierran con el dueño del dato.")
+        callout('tip', "Para qué sirve un pendiente", "Dejar un registro como pendiente de revisión es una decisión de gobierno: evita inventar una identidad y deja una tarea con responsable. Los pendientes se miden y se cierran con el dueño del dato.")
       ],
       repaso: [
-        q("¿Por qué el libro advierte no corregir atributos incompletos «por inferencia arbitraria»?", "Porque una corrección inventada introduce datos que parecen válidos y no lo son, y es difícil de detectar después. Si un atributo está incompleto, la solución es usar un atributo fuerte para vincular el registro, elegir el valor de un sistema confiable o el más completo con una regla documentada, o dejarlo pendiente."),
+        q("¿Por qué no se deben corregir atributos incompletos «por inferencia arbitraria»?", "Porque una corrección inventada introduce datos que parecen válidos y no lo son, y es difícil de detectar después. Si un atributo está incompleto, la solución es usar un atributo fuerte para vincular el registro, elegir el valor de un sistema confiable o el más completo con una regla documentada, o dejarlo pendiente."),
         q("En el caso, ¿por qué T07 queda pendiente en lugar de asignarse al cliente C08, que es el que su referencia declara?", "Porque la referencia (C08) y el correo (que no coincide con ningún cliente del CRM) no se confirman entre sí. Asignarlo por la referencia ignora la evidencia del atributo fuerte; asignarlo por el correo implicaría una persona que no está en el CRM. Sin una fuente de verdad que resuelva la contradicción, la decisión correcta es no asignar y escalar al responsable."),
         q("¿Qué diferencia hay entre un dato maestro y uno transaccional en el caso?", "Los clientes y los planes son datos maestros: entidades de referencia con un identificador estable que varios sistemas comparten. Las facturas y los tickets son transaccionales: eventos que referencian al cliente. Un defecto en el maestro (clave duplicada) se multiplica en las transacciones."),
         refs([
@@ -365,7 +364,7 @@ export default {
 
   'descanso': {
     kind: 'administrative',
-    context: "Pausa de diez minutos entre el bloque de integración y arquitecturas y el laboratorio práctico; sirve para descansar y dejar listo el entorno.",
+    context: "Pausa de diez minutos antes del laboratorio práctico, útil también para dejar listo el entorno.",
     concepts: [],
     sections: {
       fundamentos: [

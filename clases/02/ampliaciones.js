@@ -6,7 +6,7 @@ AcademicRegistry.define('02', { expansions: {
   /* ------------------------------------------------------------------ 1 */
   'introduccion': {
     kind: 'administrative',
-    context: 'La sesión pasa del diagnóstico de la Clase 01 a la decisión: transformar los datos con criterio y fijar quién responde por ellos. Esta diapositiva presenta el recorrido, los tiempos y lo que se espera al terminar.',
+    context: 'El diagnóstico de la Clase 01 muestra los defectos de un conjunto. Falta decidir con criterio cómo transformarlo y quién responde por esas decisiones.',
     concepts: ['transformacion-datos', 'gobernanza-datos', 'data-profiling'],
     guide: { section: '01–02. De la Clase 01 a la transformación' },
     sections: {
@@ -15,7 +15,7 @@ AcademicRegistry.define('02', { expansions: {
         { type: 'table', caption: 'Recorrido de la sesión (90 minutos en los contadores)', headers: ['Tema', 'Minutos', 'Qué se trabaja'], rows: [
           ['Conexión con la Clase 01', '4', 'Del diagnóstico a la decisión'],
           ['Del dato crudo al dato utilizable', '6', 'Procesamiento, transformación y los tres ejes de la clase'],
-          ['ETL y ELT', '10', 'Dónde ocurre la transformación; ELT como complemento externo'],
+          ['ETL y ELT', '10', 'Dónde ocurre la transformación; ELT como contraste'],
           ['Limpieza y estandarización mínima', '18', 'Faltantes, duplicados, tipos, categorías y registro'],
           ['Descanso', '10', 'Pausa y preparación del notebook'],
           ['Laboratorio de transformación y consultas', '19', 'Limpiar una copia y consultar el conjunto ajustado'],
@@ -38,13 +38,13 @@ AcademicRegistry.define('02', { expansions: {
   /* ------------------------------------------------------------------ 2 */
   'puente-clase-01': {
     kind: 'academic',
-    context: 'Un perfilamiento describe el estado de los datos pero no decide qué hacer con ellos. Esta diapositiva convierte cada hallazgo de la Clase 01 en una pregunta de decisión con un responsable.',
+    context: 'Un perfilamiento describe el estado de los datos pero no dice qué hacer con ellos. Cada hallazgo de la Clase 01 abre una pregunta de decisión que alguien debe responder.',
     concepts: ['data-profiling', 'calidad-datos', 'valores-faltantes', 'duplicados', 'tipo-fisico-semantico', 'ciclo-vida-dato'],
     guide: { section: '01–02. De la Clase 01 a la transformación' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'El perfilamiento describe; la transformación decide' },
-        { type: 'p', text: 'El **Data Profiling** de la Clase 01 produce evidencia: cuántos nulos hay, qué tipo de dato tiene cada columna, cuántas filas se repiten. Esa evidencia es un insumo, no una instrucción. La fuente institucional ubica el perfilamiento y la limpieza antes de cargar un conjunto en el sistema de destino («Adquisición, gestión y gobernanza de datos», p. 21–22) y coloca la limpieza dentro de la etapa de procesamiento («Adquisición, gestión y gobernanza de datos», p. 13), pero entre el hallazgo y la corrección hay un paso que no se automatiza: interpretar el hallazgo en función del propósito.' },
+        { type: 'p', text: 'El **Data Profiling** de la Clase 01 produce evidencia: cuántos nulos hay, qué tipo de dato tiene cada columna, cuántas filas se repiten. Esa evidencia es un insumo, no una instrucción. El perfilamiento y la limpieza ocurren antes de cargar un conjunto en el sistema de destino («Adquisición, gestión y gobernanza de datos», p. 21–22), y la limpieza hace parte de la etapa de procesamiento (p. 13). Entre el hallazgo y la corrección queda un paso que no se automatiza: interpretar el hallazgo en función del propósito.' },
         { type: 'flow', caption: 'Del diagnóstico a la decisión', steps: ['Perfilar', 'Interpretar según el propósito', 'Decidir y justificar', 'Transformar una copia', 'Registrar y medir el impacto'] },
         { type: 'table', caption: 'Qué pregunta abre cada hallazgo de la Clase 01', headers: ['Hallazgo del perfilamiento', 'Pregunta de decisión', 'Qué se necesita para responder'], rows: [
           ['Valores faltantes', '¿Falta porque no aplica, porque no se registró o porque se perdió?', 'Conocimiento del proceso de origen'],
@@ -90,13 +90,13 @@ customerID único: False`, explanation: 'Es el diagnóstico mínimo de la Clase 
   /* ------------------------------------------------------------------ 3 */
   'procesamiento-datos': {
     kind: 'academic',
-    context: 'Procesar es convertir datos crudos en datos utilizables para un propósito. Un dato puede estar almacenado y aun así no servir: esta diapositiva muestra qué lo vuelve utilizable.',
+    context: 'Un dato puede estar almacenado y aun así no servir. Procesar es convertir los datos crudos en datos utilizables para un propósito concreto.',
     concepts: ['procesamiento-datos', 'transformacion-datos', 'gestion-datos', 'ciclo-vida-dato', 'batch', 'almacenamiento'],
     guide: { section: '03–04. Procesar datos: transformar, evaluar calidad y gobernar' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué es procesar datos' },
-        { type: 'p', text: 'La fuente institucional describe el **procesamiento** como la etapa que transforma datos crudos en información significativa mediante limpieza, integración y análisis («Adquisición, gestión y gobernanza de datos», p. 24). Se ubica dentro de la **gestión de datos**, que además comprende almacenamiento y recuperación («Adquisición, gestión y gobernanza de datos», p. 22–25). En el ciclo de vida de la Clase 01 es la fase que sigue al almacenamiento y precede al análisis. Su modelo de entrada, transformación y salida incluye una realimentación: lo que se aprende al usar los datos mejora su calidad y coherencia («Adquisición, gestión y gobernanza de datos», p. 25–26).' },
+        { type: 'p', text: 'El **procesamiento** es la etapa que transforma datos crudos en información significativa mediante limpieza, integración y análisis («Adquisición, gestión y gobernanza de datos», p. 24). Hace parte de la **gestión de datos**, que además comprende almacenamiento y recuperación (p. 22–25). En el ciclo de vida de la Clase 01 sigue al almacenamiento y precede al análisis. Su modelo de entrada, transformación y salida incluye una realimentación: lo que se aprende al usar los datos mejora su calidad y coherencia (p. 25–26).' },
         { type: 'p', text: 'En esta clase se trabaja la parte de **limpieza y transformación**. La integración de fuentes y la agregación como técnica de integración pertenecen a la Clase 04 y no se tratan aquí.' },
         { type: 'h', text: 'Crudo no es sinónimo de incorrecto' },
         { type: 'p', text: 'Un dato **crudo** es el que llega tal como lo entregó la fuente. Es evidencia de origen y por eso se conserva. Un dato **utilizable** es el que, para un propósito concreto, tiene tipos correctos, formatos y códigos coherentes, faltantes tratados de forma explícita y un registro de lo que se hizo. Los mismos datos pueden ser utilizables para contar clientes y no serlo para promediar cargos.' },
@@ -134,11 +134,11 @@ Churn             object
         ] },
         { type: 'p', text: 'Cada obstáculo se resuelve con un tipo distinto de operación, y varias exigen una decisión que Pandas no puede tomar por sí solo. Procesar bien consiste en ordenar esas decisiones y dejarlas por escrito, no en ejecutar una receta.' },
         { type: 'callout', tone: 'warning', title: 'Límite', text: 'Que un dato sea utilizable es un juicio relativo al propósito. Al pasar a otra pregunta, por ejemplo calcular ingresos por cliente, pueden aparecer nuevas exigencias. Además, procesar no repara errores de origen: si la fuente registra mal la antigüedad, la transformación solo puede marcar el problema.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Sobrescribir el archivo original con la versión limpia. Se pierde la evidencia de origen y deja de ser posible rehacer el proceso con otra regla.' }
+        { type: 'callout', tone: 'error', title: 'Sobrescribir el original', text: 'Si se sobrescribe el archivo original con la versión limpia, se pierde la evidencia de origen y deja de ser posible rehacer el proceso con otra regla.' }
       ],
       repaso: [
         { type: 'question', prompt: 'En el ejemplo, `crudo["MonthlyCharges"].sum()` no produce un error pero tampoco un total. ¿Qué ocurrió y cómo se evita?', answer: 'La columna es de tipo `object` (texto), por lo que `sum()` concatena las cadenas en lugar de sumar cantidades. No hay error porque concatenar texto es una operación válida. Se evita convirtiendo primero la columna con `pd.to_numeric` y revisando cuántos valores no convertibles quedan como `NaN`, de modo que el cálculo se haga sobre cantidades y no sobre texto.' },
-        { type: 'question', prompt: 'Explica por qué el dato crudo debe conservarse aunque exista una versión limpia.', answer: 'Porque el crudo es la evidencia de origen: permite auditar qué cambió, repetir el proceso con otra regla y detectar errores de transformación. La fuente institucional indica que las reglas aplicadas al transformar deben documentarse para poder rastrearse. Sin crudo, una regla equivocada se vuelve irrecuperable y la versión limpia ya no puede contrastarse con su origen.' },
+        { type: 'question', prompt: 'Explica por qué el dato crudo debe conservarse aunque exista una versión limpia.', answer: 'Porque el crudo es la evidencia de origen: permite auditar qué cambió, repetir el proceso con otra regla y detectar errores de transformación. Las reglas aplicadas al transformar se documentan para poder rastrearlas; sin crudo, una regla equivocada se vuelve irrecuperable y la versión limpia ya no puede contrastarse con su origen.' },
         { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 22–26 (gestión, procesamiento y Figura 8) y p. 13 (Tabla 1)' }, { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 66–67 (reglas de transformación documentadas)' }, { label: 'Documentación oficial de Pandas: pandas.to_numeric', href: 'https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html' }] }
       ]
     }
@@ -147,7 +147,7 @@ Churn             object
   /* ------------------------------------------------------------------ 4 */
   'tres-ejes': {
     kind: 'academic',
-    context: 'Tres palabras se confunden con frecuencia: transformar, medir la calidad y gobernar. Esta diapositiva las separa por la pregunta que responde cada una y por quién decide.',
+    context: 'Transformar datos, medir su calidad y gobernarlos se confunden a menudo, aunque responden preguntas distintas y las deciden personas distintas.',
     concepts: ['transformacion-datos', 'calidad-datos', 'gobernanza-datos', 'estandar-datos', 'data-owner', 'data-steward'],
     guide: { section: '03–04. Procesar datos: transformar, evaluar calidad y gobernar' },
     sections: {
@@ -158,13 +158,13 @@ Churn             object
           ['**Calidad de datos**', '¿Es el dato adecuado para este propósito y cómo se evalúa?', 'Se define según el propósito y se evalúa con criterios', 'Preguntar qué proporción de `TotalCharges` falta y si eso es aceptable'],
           ['**Gobernanza organizacional**', '¿Quién decide, con qué reglas y quién responde?', 'El propietario del dato y la estructura de la organización', 'Definir quién autoriza el uso del conjunto y cada cuánto se actualiza']
         ] },
-        { type: 'p', text: 'La fuente institucional afirma que calidad y gobernanza **no son lo mismo**, aunque deben trabajar juntas («Adquisición, gestión y gobernanza de datos», p. 41). La medición formal de la calidad, con dimensiones e indicadores, se estudia en la Clase 03; aquí basta saber qué ejes existen y qué le corresponde a cada uno.' },
+        { type: 'p', text: 'Calidad y gobernanza **no son lo mismo**, aunque deben trabajar juntas («Adquisición, gestión y gobernanza de datos», p. 41). La medición formal de la calidad, con dimensiones e indicadores, se estudia en la Clase 03; aquí basta saber qué ejes existen y qué le corresponde a cada uno.' },
         { type: 'list', items: [
           'Una transformación puede ejecutarse sin que exista gobernanza, pero entonces no queda justificada ni es repetible.',
           'La gobernanza no corrige datos: define reglas y responsables. Quien corrige es un proceso técnico guiado por esas reglas.',
           'La calidad no se arregla solo con limpiar: hay defectos de origen y de significado que ninguna conversión de tipo repara.'
         ] },
-        { type: 'callout', tone: 'info', title: 'Trampa terminológica', text: 'El numeral 1.6 del libro «Adquisición, gestión y gobernanza de datos» se titula «Gestión de Datos», pero su contenido trata de gobernanza («Adquisición, gestión y gobernanza de datos», p. 40). En esta clase «gestión» designa almacenar, recuperar y procesar; «gobernanza» designa políticas, roles, estándares y responsabilidad.' }
+        { type: 'callout', tone: 'info', title: 'Trampa terminológica', text: 'En «Adquisición, gestión y gobernanza de datos», el numeral 1.6 aparece como «Gestión de Datos», pero trata de gobernanza (p. 40). En esta clase «gestión» designa almacenar, recuperar y procesar; «gobernanza» designa políticas, roles, estándares y responsabilidad.' }
       ],
       aplicacion: [
         { type: 'code', language: 'python', source: `# Requiere el DataFrame \`crudo\` definido en «Del dato crudo al dato utilizable».
@@ -195,12 +195,12 @@ customerID  tenure
           ['El 20 % de `TotalCharges` quedó sin valor tras convertir', 'Calidad de datos', 'Hay que juzgar si es aceptable para el propósito'],
           ['Nadie sabe quién puede autorizar que `MonthlyCharges` se comparta con otra área', 'Gobernanza organizacional', 'Falta un responsable y una política de acceso']
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Tratar un problema de gobernanza con una transformación: si dos áreas definen distinto «cliente activo», ninguna limpieza resuelve el desacuerdo. Hace falta una definición oficial con propietario.' }
+        { type: 'callout', tone: 'error', title: 'Limpiar un desacuerdo de definiciones', text: 'Tratar un problema de gobernanza con una transformación: si dos áreas definen distinto «cliente activo», ninguna limpieza resuelve el desacuerdo. Hace falta una definición oficial con propietario.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Un equipo unifica las etiquetas de `Churn` con `str.lower()` y declara que «ya hay gobernanza de datos». ¿Es correcto? Justifica con los tres ejes.', answer: 'No. `str.lower()` es una transformación técnica. La gobernanza exige además un estándar que diga qué códigos son válidos, un responsable que lo apruebe y un procedimiento que lo mantenga. La transformación puede ejecutarse sin gobernanza, pero entonces no queda justificada ni es repetible: otra persona podría usar otra convención sin que nada lo impida.' },
         { type: 'question', prompt: '¿Por qué decir que «limpiar mejora la calidad» es una afirmación incompleta?', answer: 'Porque la calidad se define respecto de un propósito y tiene causas que no siempre están en el formato. Una limpieza corrige variantes y tipos, pero no repara un dato que la fuente registró mal ni un significado ambiguo. Además, la limpieza puede empeorar la adecuación si elimina filas que representaban casos válidos. Calidad y limpieza se relacionan, pero no son lo mismo («Adquisición, gestión y gobernanza de datos», p. 41).' },
-        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 40–41 (gobernanza y relación con la calidad)' }, { label: 'Ruta S1, p. 5–6 (criterios de la rúbrica)' }, { label: 'Khatri, V. y Brown, C. V. (2010). Designing data governance. Communications of the ACM, 53(1), 148–152 (ampliación de literatura externa)' }] }
+        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 40–41 (gobernanza y relación con la calidad)' }, { label: 'Ruta S1, p. 5–6 (criterios de la rúbrica)' }, { label: 'Khatri, V. y Brown, C. V. (2010). Designing data governance. Communications of the ACM, 53(1), 148–152' }] }
       ]
     }
   },
@@ -208,13 +208,13 @@ customerID  tenure
   /* ------------------------------------------------------------------ 5 */
   'etl-proceso': {
     kind: 'academic',
-    context: 'ETL es el patrón tradicional de procesamiento: se extrae de las fuentes, se transforma fuera del destino y solo entonces se carga. Esta diapositiva descompone cada etapa y muestra qué conserva el destino.',
+    context: 'ETL es el patrón tradicional de procesamiento: los datos se extraen de las fuentes, se transforman fuera del destino y solo entonces se cargan.',
     concepts: ['etl', 'transformacion-datos', 'batch', 'validacion-esquema', 'registro-transformaciones', 'linaje'],
     guide: { section: '05–07. ETL y ELT' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Las tres etapas' },
-        { type: 'p', text: 'La fuente institucional define **ETL** como el proceso tradicional que extrae datos de fuentes internas o externas, los transforma (limpiar, quitar duplicados, corregir inconsistencias, adaptarlos a un modelo común) y los carga en el destino («Adquisición, gestión y gobernanza de datos», p. 61–62 y glosario, p. 95). La validación también puede aplicarse durante el ETL («Adquisición, gestión y gobernanza de datos», p. 58). Un ejemplo de procesamiento por lotes que ofrece la fuente son los ETL nocturnos («Adquisición, gestión y gobernanza de datos», p. 25).' },
+        { type: 'p', text: '**ETL** es el proceso tradicional que extrae datos de fuentes internas o externas, los transforma (limpiar, quitar duplicados, corregir inconsistencias, adaptarlos a un modelo común) y los carga en el destino («Adquisición, gestión y gobernanza de datos», p. 61–62 y glosario, p. 95). La validación también puede aplicarse durante el ETL (p. 58). Los ETL nocturnos son un ejemplo de procesamiento por lotes (p. 25).' },
         { type: 'flow', caption: 'Orden de un proceso ETL', steps: ['Extraer de la fuente', 'Transformar fuera del destino', 'Validar', 'Cargar el resultado'] },
         { type: 'table', caption: 'Qué ocurre en cada etapa y qué puede fallar', headers: ['Etapa', 'Qué hace', 'Riesgo típico'], rows: [
           ['Extraer', 'Lee los datos de la fuente (completos o solo lo nuevo)', 'Perder cambios o leer una fuente a medio actualizar'],
@@ -222,7 +222,7 @@ customerID  tenure
           ['Cargar', 'Escribe el resultado en el destino', 'Sobrescribir datos o cargar parcialmente'],
           ['Validar', 'Comprueba reglas antes o después de cargar', 'Validar tarde y detectar el error en el destino']
         ] },
-        { type: 'p', text: 'La característica distintiva del ETL es que la transformación ocurre **antes** de cargar y, según la literatura externa, en un espacio intermedio o área de preparación (staging; el libro «Adquisición, gestión y gobernanza de datos» no usa ese término). El destino recibe solo el resultado ya transformado. Este documento usa ETL solo como patrón de procesamiento; la arquitectura de almacenes de datos y la integración de varias fuentes se estudian en la Clase 04.' },
+        { type: 'p', text: 'La característica distintiva del ETL es que la transformación ocurre **antes** de cargar, en un espacio intermedio o área de preparación (staging). El destino recibe solo el resultado ya transformado. Aquí ETL se trata únicamente como patrón de procesamiento; la arquitectura de almacenes de datos y la integración de varias fuentes se estudian en la Clase 04.' },
         { type: 'code', language: 'python', source: `# Requiere el DataFrame \`crudo\` definido en «Del dato crudo al dato utilizable».
 destino = {}                          # destino simulado: solo guarda lo ya transformado
 
@@ -263,13 +263,13 @@ print(destino["clientes"]["Churn"].value_counts().to_dict())`, output: `extraíd
           '**Criterio:** usar ETL cuando el destino debe contener únicamente datos ya validados y las reglas son estables y conocidas.'
         ] },
         { type: 'p', text: 'En el ejemplo, la fila C08 tiene un cargo mensual no numérico. El proceso la carga con `NaN` en ese campo en lugar de descartarla; el proceso real debería además enviar el caso a una revisión o cuarentena para que alguien confirme el valor. Decidir qué se carga, qué se rechaza y qué se revisa es una regla de negocio y no de programación.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Transformar dentro de celdas de un cuaderno sin registrar las reglas. El proceso funciona una vez, pero no puede auditarse ni repetirse con el mismo resultado cuando llegue un lote nuevo.' },
+        { type: 'callout', tone: 'error', title: 'Reglas sin registrar', text: 'Si se transforma dentro de las celdas de un cuaderno sin registrar las reglas, el proceso funciona una vez, pero no puede auditarse ni repetirse con el mismo resultado cuando llegue un lote nuevo.' },
         { type: 'callout', tone: 'warning', title: 'Límite', text: 'El ejemplo es un modelo reducido: no incluye reintentos, control de errores, programación ni manejo de grandes volúmenes. Sirve para ver el orden de las etapas, no como diseño de producción.' }
       ],
       repaso: [
         { type: 'question', prompt: 'En el ejemplo de ETL, `"crudo" in destino` es `False`. ¿Qué consecuencia práctica tiene si luego se descubre que `tenure` igual a 0 era válido?', answer: 'El destino solo guarda el resultado transformado, así que no puede reconstruirse desde él la información que la regla descartó o modificó. Habría que volver a extraer el lote desde la fuente (si todavía lo conserva) o recuperar una copia intermedia propia. Por eso un ETL responsable documenta las reglas y decide qué copia del lote se retiene y por cuánto tiempo.' },
         { type: 'question', prompt: 'Indica en qué etapa del ETL ubicarías cada tarea: leer el archivo de facturación, convertir `TotalCharges` a número, escribir la tabla `clientes`, rechazar filas con `tenure` negativo.', answer: 'Leer el archivo es extraer. Convertir a número es transformar. Escribir la tabla es cargar. Rechazar filas con `tenure` negativo es una validación que puede ubicarse en la transformación o inmediatamente antes de cargar; lo importante es que la regla esté definida, registrada y que lo rechazado se pueda revisar en lugar de desaparecer.' },
-        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 61–62 y p. 95 (definición de ETL), p. 58 (validación) y p. 25 (Tabla 2)' }, { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 21–22 (perfilamiento y limpieza antes de cargar)' }, { label: 'Reis, J. y Housley, M. (2022). Fundamentals of Data Engineering. O’Reilly (ampliación de literatura externa)' }] }
+        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 61–62 y p. 95 (definición de ETL), p. 58 (validación) y p. 25 (Tabla 2)' }, { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 21–22 (perfilamiento y limpieza antes de cargar)' }, { label: 'Reis, J. y Housley, M. (2022). Fundamentals of Data Engineering. O’Reilly' }] }
       ]
     }
   },
@@ -277,17 +277,16 @@ print(destino["clientes"]["Churn"].value_counts().to_dict())`, output: `extraíd
   /* ------------------------------------------------------------------ 6 */
   'elt-comparacion': {
     kind: 'academic',
-    context: 'Ampliación de literatura externa: el libro «Adquisición, gestión y gobernanza de datos» no define ELT. Esta diapositiva compara dónde ocurre la transformación en ETL y en ELT sin afirmar que una estrategia sea mejor en general.',
+    context: 'La diferencia entre ETL y ELT está en dónde ocurre la transformación: antes de llegar al destino o dentro de él, después de cargar. Cuál conviene depende del contexto y ninguno es mejor en general.',
     concepts: ['elt', 'etl', 'transformacion-datos', 'data-lake', 'data-warehouse', 'almacenamiento'],
     guide: { section: '05–07. ETL y ELT' },
     sections: {
       fundamentos: [
-        { type: 'callout', tone: 'warning', title: 'Ampliación de literatura externa', text: 'El libro «Adquisición, gestión y gobernanza de datos» solo menciona «ETL/ELT» como etiqueta de herramientas («Adquisición, gestión y gobernanza de datos», p. 13 y p. 26) y define únicamente ETL (p. 61–62, 95). Lo que sigue sobre ELT proviene de literatura externa de ingeniería de datos; no es requisito institucional ni de la Actividad 1.1.' },
         { type: 'h', text: 'Qué cambia en ELT' },
-        { type: 'p', text: 'En **ELT** el orden de las dos últimas etapas se invierte: se **extrae**, se **carga** el dato tal como llegó en el destino y se **transforma** allí, usando la capacidad de cómputo del propio destino (por ejemplo, consultas SQL). La literatura de ingeniería de datos presenta ETL y ELT como patrones de diseño cuya elección depende del contexto, no como una jerarquía (Reis y Housley, 2022; DAMA International, 2017, cap. 8).' },
+        { type: 'p', text: 'ELT aparece junto a ETL como etiqueta de herramientas («Adquisición, gestión y gobernanza de datos», p. 13 y p. 26), mientras que la definición desarrollada corresponde a ETL (p. 61–62, 95). En **ELT** el orden de las dos últimas etapas se invierte: se **extrae**, se **carga** el dato tal como llegó en el destino y se **transforma** allí, usando la capacidad de cómputo del propio destino (por ejemplo, consultas SQL). La literatura de ingeniería de datos presenta ETL y ELT como patrones de diseño cuya elección depende del contexto, no como una jerarquía (Reis y Housley, 2022; DAMA International, 2017, cap. 8). La Actividad 1.1 no exige ELT.' },
         { type: 'flow', caption: 'Orden de un proceso ELT', steps: ['Extraer de la fuente', 'Cargar el crudo en el destino', 'Transformar dentro del destino'] },
-        { type: 'table', caption: 'Comparación por criterio (no hay estrategia superior en general)', headers: ['Criterio', 'ETL', 'ELT (complemento externo)'], rows: [
-          ['Dónde ocurre la transformación', 'Antes del destino, en un espacio intermedio o área de preparación (staging; literatura externa)', 'Dentro del destino, después de cargar'],
+        { type: 'table', caption: 'Comparación por criterio (no hay estrategia superior en general)', headers: ['Criterio', 'ETL', 'ELT'], rows: [
+          ['Dónde ocurre la transformación', 'Antes del destino, en un espacio intermedio o área de preparación (staging)', 'Dentro del destino, después de cargar'],
           ['Qué conserva el destino', 'Solo el resultado transformado', 'El dato crudo y, aparte, el transformado'],
           ['Cuándo conviene', 'Reglas estables; el destino debe recibir solo datos validados; se quiere filtrar o enmascarar campos antes de cargar', 'Destino con capacidad de cómputo; reglas que cambian o se exploran; interesa conservar el crudo para reprocesar'],
           ['Límites principales', 'Difícil rehacer sin volver a extraer; el proceso intermedio es un punto de mantenimiento', 'Se almacena el dato sin tratar (más exposición y más retención que gobernar); depende de las reglas de tipos del destino']
@@ -321,13 +320,13 @@ ajustado: 9
       aplicacion: [
         { type: 'h', text: 'Cómo decidir sin dogmas' },
         { type: 'p', text: 'Una institución de educación superior ficticia reúne datos de matrícula, notas y bienestar en tres sistemas, con códigos distintos. Si el destino tiene capacidad de cómputo y se espera que las reglas de códigos cambien durante el semestre, conservar el crudo y transformar dentro del destino facilita reprocesar. Si, en cambio, los datos incluyen identificadores personales que no deben llegar a los analistas, quizá convenga quitarlos antes de cargar. La decisión pesa volumen, capacidad del destino, sensibilidad y necesidad de reprocesar, y puede combinar ambos patrones.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Afirmar que ELT «reemplaza» a ETL o que «es mejor». La literatura solo respalda que cada patrón responde a condiciones distintas; además, conservar el crudo no elimina la necesidad de gobernarlo (quién accede, cuánto se retiene).' },
+        { type: 'callout', tone: 'error', title: 'Declarar un patrón ganador', text: 'Afirmar que ELT «reemplaza» a ETL o que «es mejor». La literatura solo respalda que cada patrón responde a condiciones distintas; además, conservar el crudo no elimina la necesidad de gobernarlo (quién accede, cuánto se retiene).' },
         { type: 'callout', tone: 'warning', title: 'Límite del modelo', text: 'La comparación es conceptual: no mide rendimiento, costo ni tiempos, que dependen de herramientas concretas que esta clase no entrena.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Alguien dice: «ELT siempre es mejor porque conserva el crudo». Evalúa la afirmación.', answer: 'Es una generalización sin respaldo. Conservar el crudo facilita reprocesar y auditar, pero implica almacenar datos sin tratar, que pueden incluir información sensible, y exige políticas de acceso y retención sobre esa zona. ETL puede ser preferible cuando el destino debe recibir solo datos validados o ya enmascarados. La elección depende del volumen, la capacidad del destino, la estabilidad de las reglas y las exigencias de gobernanza.' },
         { type: 'question', prompt: 'En el ejemplo SQL, `CAST(\'abc\' AS REAL)` produjo 0.0. ¿Qué lección deja sobre transformar dentro del destino?', answer: 'Que la transformación hereda las reglas de conversión del destino, que pueden ser más permisivas que las esperadas: aquí un texto no numérico se convierte en cero en lugar de quedar ausente. Un cero inventado distorsiona promedios y tasas sin generar error. Hay que comprobar el comportamiento del destino, validar los resultados contra el crudo (que ELT conserva) y registrar la regla.' },
-        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 13 y p. 26 (etiqueta ETL/ELT sin definición) y p. 61–62 (ETL)' }, { label: 'Reis, J. y Housley, M. (2022). Fundamentals of Data Engineering. O’Reilly (ampliación de literatura externa)' }, { label: 'DAMA International (2017). DAMA-DMBOK (2.ª ed.), cap. 8, integración e interoperabilidad (ampliación de literatura externa)' }] }
+        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 13 y p. 26 (etiqueta ETL/ELT sin definición) y p. 61–62 (ETL)' }, { label: 'Reis, J. y Housley, M. (2022). Fundamentals of Data Engineering. O’Reilly' }, { label: 'DAMA International (2017). DAMA-DMBOK (2.ª ed.), cap. 8, integración e interoperabilidad' }] }
       ]
     }
   },
@@ -335,13 +334,12 @@ ajustado: 9
   /* ------------------------------------------------------------------ 7 */
   'simulacion-etl-elt': {
     kind: 'academic',
-    context: 'Una simulación conceptual hace visible lo que la teoría describe: dónde se aplica la regla y qué se conserva del dato crudo en el destino. El efecto de cambiar una regla de negocio se ejercita aparte, con código propio. ELT es complemento de literatura externa.',
+    context: 'Una simulación conceptual hace visible dónde se aplica la regla y qué se conserva del dato crudo en el destino. El efecto de cambiar una regla de negocio se ejercita aparte, con código propio.',
     concepts: ['etl', 'elt', 'transformacion-datos', 'registro-transformaciones', 'trazabilidad', 'linaje'],
     guide: { section: '05–07. ETL y ELT' },
     sections: {
       fundamentos: [
-        { type: 'callout', tone: 'info', title: 'Complemento de literatura externa', text: 'ELT no está definido en el libro «Adquisición, gestión y gobernanza de datos». La simulación lo usa como contraste con el ETL que sí define la fuente («Adquisición, gestión y gobernanza de datos», p. 61–62).' },
-        { type: 'p', text: 'La simulación hace recorrer **el mismo lote de 6 registros** por dos carriles, ETL y ELT, a lo largo de 5 etapas. Tiene los controles ejecutar, pausar, avanzar, retroceder y reiniciar. Permite observar dos cosas: **dónde** se aplica la regla de transformación (antes o después de cargar) y **qué se conserva** del dato crudo en el destino: el destino ETL queda sin crudo y el destino ELT conserva el crudo junto al resultado. Es un modelo conceptual: no mide rendimiento, no representa un motor concreto y **no incluye un control para cambiar la regla**. Ese tercer asunto, qué pasa al cambiar una regla de negocio después de cargar, se trabaja como ejercicio mental o con el código de la sección Aplicación, que es propio de esta ampliación y no forma parte de la diapositiva.' },
+        { type: 'p', text: 'La simulación hace recorrer **el mismo lote de 6 registros** por dos carriles a lo largo de 5 etapas: el ETL ya descrito («Adquisición, gestión y gobernanza de datos», p. 61–62) y, como contraste, ELT. Tiene los controles ejecutar, pausar, avanzar, retroceder y reiniciar. Permite observar dos cosas: **dónde** se aplica la regla de transformación (antes o después de cargar) y **qué se conserva** del dato crudo en el destino: el destino ETL queda sin crudo y el destino ELT conserva el crudo junto al resultado. Es un modelo conceptual: no mide rendimiento, no representa un motor concreto y **no incluye un control para cambiar la regla**. Ese tercer asunto, qué pasa al cambiar una regla de negocio después de cargar, se trabaja como ejercicio mental o con el código de la sección Aplicación, que se ejecuta aparte y no forma parte de la diapositiva.' },
         { type: 'table', caption: 'Qué observar y qué no concluir', headers: ['Observación', 'ETL', 'ELT', 'Qué no se puede concluir'], rows: [
           ['Dónde se aplica la regla', 'Antes de cargar', 'Después de cargar, en el destino', 'Que un lugar sea más rápido o barato: no se mide'],
           ['Qué hay en el destino', 'Solo el resultado transformado', 'Crudo y transformado', 'Que tener más datos sea mejor sin política de acceso'],
@@ -371,14 +369,14 @@ filas en el destino ETL v1: 7
 ¿aparece C09 (tenure 0)? False`, explanation: 'Reproduce el cambio de regla con los datos de la clase. El lote ya no tiene la fila repetida (9 filas). La regla v1 considera válida la antigüedad igual o mayor que 1 y deja 7 filas; la regla v2 acepta también 0 y deja 8. Si el destino conservó el lote crudo (comportamiento ELT), basta volver a aplicar la función `validos` con la nueva regla. Si el destino ETL solo guardó la versión v1, el cliente C09, con antigüedad 0, ya no está y no puede recuperarse desde el destino: `"C09" in destino_v1["customerID"].values` es `False`.' },
         { type: 'h', text: 'Cómo leer el resultado' },
         { type: 'p', text: 'El cambio de 7 a 8 filas parece menor, pero ilustra algo importante: quien definió la regla v1 asumió que un cliente con antigüedad 0 no era analizable, y esa suposición eliminó a un cliente nuevo cuyo total acumulado está en blanco por una razón explicable. Si esa decisión no queda registrada, nadie sabrá por qué C09 falta.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: concluir sobre rendimiento', text: 'Decir que un patrón «es más rápido» a partir de la animación. La simulación no mide tiempos ni costos; solo muestra el orden de las operaciones y qué se conserva.' },
-        { type: 'callout', tone: 'warning', title: 'Error frecuente: pensar que ETL no puede reprocesar', text: 'Puede hacerlo si vuelve a extraer desde una fuente que conserve el histórico o si mantiene una copia intermedia del lote. Lo que cambia es dónde está disponible ese material y quién lo gobierna.' },
+        { type: 'callout', tone: 'error', title: 'Sacar conclusiones de rendimiento', text: 'Decir que un patrón «es más rápido» a partir de la animación. La simulación no mide tiempos ni costos; solo muestra el orden de las operaciones y qué se conserva.' },
+        { type: 'callout', tone: 'warning', title: 'Suponer que ETL no puede reprocesar', text: 'Puede hacerlo si vuelve a extraer desde una fuente que conserve el histórico o si mantiene una copia intermedia del lote. Lo que cambia es dónde está disponible ese material y quién lo gobierna.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Al comparar patrones, responde siempre por escrito: dónde ocurre la transformación, qué queda guardado, qué ocurre si la regla cambia y quién autoriza el acceso a cada copia.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Con la regla v1 el destino ETL tiene 7 filas; con la v2 debería tener 8. ¿Cómo se obtienen las 8 filas en ETL y cómo en ELT?', answer: 'En ELT se vuelve a ejecutar la transformación sobre el crudo ya cargado en el destino, sin extraer de nuevo. En ETL hay que volver a extraer el lote desde la fuente, o recuperar una copia intermedia, aplicar la regla v2 y cargar de nuevo. En ambos casos conviene registrar el cambio de regla y su motivo; la diferencia está en qué material permanece disponible y dónde.' },
-        { type: 'question', prompt: 'La simulación muestra que ELT conserva el crudo. ¿Qué responsabilidades de gobernanza se derivan de ello?', answer: 'Hay que decidir quién puede acceder a la zona cruda, durante cuánto tiempo se retiene y cómo se elimina de forma segura, sobre todo si contiene datos personales. La fuente institucional menciona la retención y la eliminación segura entre los procedimientos de datos («Adquisición, gestión y gobernanza de datos», p. 44). Conservar el crudo da trazabilidad, pero también amplía la superficie que debe protegerse.' },
-        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 61–62 (ETL) y p. 44 (procedimientos: retención y eliminación segura)' }, { label: 'Reis, J. y Housley, M. (2022). Fundamentals of Data Engineering. O’Reilly (ampliación de literatura externa)' }] }
+        { type: 'question', prompt: 'La simulación muestra que ELT conserva el crudo. ¿Qué responsabilidades de gobernanza se derivan de ello?', answer: 'Hay que decidir quién puede acceder a la zona cruda, durante cuánto tiempo se retiene y cómo se elimina de forma segura, sobre todo si contiene datos personales. La retención y la eliminación segura hacen parte de los procedimientos de datos («Adquisición, gestión y gobernanza de datos», p. 44). Conservar el crudo da trazabilidad, pero también amplía la superficie que debe protegerse.' },
+        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 61–62 (ETL) y p. 44 (procedimientos: retención y eliminación segura)' }, { label: 'Reis, J. y Housley, M. (2022). Fundamentals of Data Engineering. O’Reilly' }] }
       ]
     }
   },
@@ -386,17 +384,17 @@ filas en el destino ETL v1: 7
   /* ------------------------------------------------------------------ 8 */
   'limpieza-concepto': {
     kind: 'academic',
-    context: 'Limpiar no es sinónimo de borrar: cada defecto abre varias opciones (corregir, completar, marcar, conservar, excluir) y la elección cambia el resultado del análisis.',
+    context: 'Limpiar no es sinónimo de borrar: cada defecto admite varias salidas (corregir, completar, marcar, conservar, excluir) y la elección cambia el resultado del análisis.',
     concepts: ['limpieza-datos', 'imputacion', 'valores-faltantes', 'duplicados', 'registro-transformaciones', 'calidad-datos'],
     guide: { section: '08. Limpieza de datos: decidir antes de borrar' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué es la limpieza' },
-        { type: 'p', text: 'La **limpieza de datos** (Data Cleansing) consiste en corregir o eliminar registros duplicados, incompletos, incoherentes o erróneos para mejorar la calidad del conjunto («Adquisición, gestión y gobernanza de datos», glosario, p. 93). La fuente justifica su necesidad porque datos defectuosos producen análisis erróneos, reprocesos y pérdida de confianza («Adquisición, gestión y gobernanza de datos», p. 21), y en el procedimiento de datos separa la caracterización (evaluar calidad, duplicidad y anomalías) de la limpieza propiamente dicha («Adquisición, gestión y gobernanza de datos», p. 44).' },
-        { type: 'p', text: 'La fuente no indica **cómo** completar un faltante ni **cuándo** eliminar una fila. Sí advierte, a propósito de atributos incompletos, que no deben corregirse con inferencias arbitrarias sino con reglas y un valor justificado («Adquisición, gestión y gobernanza de datos», p. 70, en el contexto de datos maestros; se usa aquí como principio general). Esa idea guía la clase: toda corrección necesita una regla y una razón.' },
+        { type: 'p', text: 'La **limpieza de datos** (Data Cleansing) consiste en corregir o eliminar registros duplicados, incompletos, incoherentes o erróneos para mejorar la calidad del conjunto («Adquisición, gestión y gobernanza de datos», glosario, p. 93). Es necesaria porque los datos defectuosos producen análisis erróneos, reprocesos y pérdida de confianza (p. 21). Dentro del procedimiento de datos, la caracterización (evaluar calidad, duplicidad y anomalías) es un paso distinto de la limpieza propiamente dicha (p. 44).' },
+        { type: 'p', text: 'No hay una regla única para completar un faltante ni para decidir cuándo eliminar una fila. Sí hay un límite: los atributos incompletos no deben corregirse con inferencias arbitrarias, sino con reglas y un valor justificado («Adquisición, gestión y gobernanza de datos», p. 70; se formula para datos maestros y aquí se usa como principio general). Esa idea guía la clase: toda corrección necesita una regla y una razón.' },
         { type: 'table', caption: 'Opciones ante un defecto', headers: ['Opción', 'Qué hace', 'Cuándo puede justificarse', 'Riesgo'], rows: [
           ['Corregir', 'Sustituye por el valor correcto conocido', 'Hay una regla clara o una fuente que confirma', 'Corregir por suposición'],
-          ['Completar (imputar)', 'Rellena con un valor estimado o fijo', 'Existe un fundamento y se documenta (ampliación externa)', 'Inventar información que parece real'],
+          ['Completar (imputar)', 'Rellena con un valor estimado o fijo', 'Existe un fundamento y se documenta', 'Inventar información que parece real'],
           ['Marcar', 'Conserva el dato y añade un indicador', 'No se puede decidir todavía o se quiere transparencia', 'Que nadie use la marca después'],
           ['Conservar', 'Deja el valor tal cual', 'El valor es válido aunque raro', 'Dejar pasar un error real'],
           ['Excluir', 'Quita la fila', 'No pertenece a la población de estudio o es inutilizable', 'Cambiar la población y los porcentajes']
@@ -427,12 +425,12 @@ B. imputar con la media
 C. conservar NaN y marcar
    filas: 9 | marcadas: 2 | tasa de churn: 33.3 %`, explanation: 'La opción A elimina las filas sin `TotalCharges` con `dropna(subset=...)`: quedan 7 filas y la tasa de churn baja de 33,3 % a 28,6 %, porque se pierde C05, que abandonó. La opción B imputa con `fillna(media)`: asigna a C05 un total de 991,4, aunque con antigüedad 8 y un cargo mensual de 70,70 cabría esperar algo cercano a 565,6 (8 × 70,70); la media inventó un valor sin relación con su caso. La opción C conserva `NaN`, añade `total_faltante` y mantiene las 9 filas y la tasa de 33,3 %.' },
         { type: 'p', text: 'Ninguna opción es correcta por sí sola. La C preserva la población y deja visible el problema, lo que ayuda cuando todavía hay que confirmar con un responsable. Si el análisis exigiera `TotalCharges` completo, habría que decidir caso por caso: C09 se explica como cliente nuevo; C05 requiere consultar a quien conoce el sistema de facturación.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Aplicar `dropna()` o `fillna(media)` «para que corra el código». Ambas instrucciones cambian los resultados y casi siempre en silencio: la primera altera la población, la segunda fabrica valores.' },
+        { type: 'callout', tone: 'error', title: 'Limpiar para que corra el código', text: 'Aplicar `dropna()` o `fillna(media)` «para que corra el código» cambia los resultados casi siempre en silencio: la primera instrucción altera la población y la segunda fabrica valores.' },
         { type: 'callout', tone: 'warning', title: 'Relación con la Actividad 1.1', text: 'La rúbrica de limpieza pide explicar qué se limpió y por qué impacta en el análisis (Ruta S1, p. 5). Una decisión sin motivo ni medida del impacto no cumple ese criterio.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Un analista elimina las dos filas con `TotalCharges` vacío y reporta la tasa de churn de las 7 restantes. ¿Qué problemas tiene ese procedimiento?', answer: 'Cambia la población sin justificarlo: se pierde a C05 (abandonó) y a C09 (cliente nuevo), por lo que la tasa pasa de 33,3 % (3 de 9) a 28,6 % (2 de 7). El cambio no proviene de una diferencia real entre clientes sino de la exclusión. Además, el motivo de cada vacío es distinto. Se debería analizar cada caso, considerar marcar en lugar de eliminar y reportar el efecto de la decisión.' },
-        { type: 'question', prompt: '¿Por qué reemplazar el faltante de C05 por la media de la columna no es una decisión neutra?', answer: 'Porque asigna un valor sin relación con el caso: la media arrojó 991,4 para un cliente con antigüedad 8 y cargo mensual de 70,70. Un valor imputado parece observado y, si no se marca, queda mezclado con datos reales. La fuente advierte contra las inferencias arbitrarias («Adquisición, gestión y gobernanza de datos», p. 70, en el contexto de datos maestros; se usa aquí como principio general). Imputar puede ser razonable con una regla justificada y documentada, pero no como atajo.' },
+        { type: 'question', prompt: '¿Por qué reemplazar el faltante de C05 por la media de la columna no es una decisión neutra?', answer: 'Porque asigna un valor sin relación con el caso: la media arrojó 991,4 para un cliente con antigüedad 8 y cargo mensual de 70,70. Un valor imputado parece observado y, si no se marca, queda mezclado con datos reales. Las inferencias arbitrarias están desaconsejadas («Adquisición, gestión y gobernanza de datos», p. 70, formulado para datos maestros y usado aquí como principio general). Imputar puede ser razonable con una regla justificada y documentada, pero no como atajo.' },
         { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 93 (glosario), p. 44 (procedimiento de limpieza), p. 21–22 y p. 70 (inferencias arbitrarias; en el contexto de datos maestros; se usa aquí como principio general)' }, { label: 'Ruta S1, p. 5 (rúbrica de limpieza y estandarización)' }, { label: 'Documentación oficial de Pandas: DataFrame.fillna', href: 'https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html' }] }
       ]
     }
@@ -447,7 +445,7 @@ C. conservar NaN y marcar
     sections: {
       fundamentos: [
         { type: 'h', text: 'Tres familias de defectos' },
-        { type: 'p', text: 'Un **faltante** no siempre se ve como `NaN`: puede ser `None`, una cadena vacía, un espacio, un texto no convertible o un valor centinela. Un **duplicado** puede ser exacto (todas las columnas iguales) o parcial (misma clave, otros campos distintos). Una **inconsistencia** aparece cuando un mismo hecho se escribe de varias formas o cuando los valores se contradicen entre columnas. La fuente institucional los considera defectos de calidad y menciona el porcentaje de nulos y de duplicados como métricas posibles («Adquisición, gestión y gobernanza de datos», p. 41, p. 57–58); su medición formal corresponde a la Clase 03.' },
+        { type: 'p', text: 'Un **faltante** no siempre se ve como `NaN`: puede ser `None`, una cadena vacía, un espacio, un texto no convertible o un valor centinela. Un **duplicado** puede ser exacto (todas las columnas iguales) o parcial (misma clave, otros campos distintos). Una **inconsistencia** aparece cuando un mismo hecho se escribe de varias formas o cuando los valores se contradicen entre columnas. Son defectos de calidad, y el porcentaje de nulos y de duplicados sirve como métrica («Adquisición, gestión y gobernanza de datos», p. 41, p. 57–58); su medición formal corresponde a la Clase 03.' },
         { type: 'table', caption: 'Defectos del conjunto sintético y cómo detectarlos', headers: ['Defecto', 'Dónde', 'Detección en Pandas', 'Cantidad'], rows: [
           ['Nulo explícito', '`gender` de C08', '`isna().sum()`', '1'],
           ['Cadena vacía o de espacios', '`TotalCharges` de C05 y C09', '`str.strip().eq("")`', '2'],
@@ -490,8 +488,8 @@ tenure fuera de rango (< 0): 1`, explanation: '`isna().sum()` solo cuenta el nul
           '**C07 (`tenure` -3):** valor imposible. Corregirlo a 3 sería una suposición: su total de 820,5 con cargo mensual de 99,65 equivale a unos 8,2 meses de cargo, que no coincide con 3. Lo prudente es marcarlo como inválido.',
           '**C03 duplicada:** las dos filas son idénticas, por lo que conservar una es defendible; aun así se registra que se eliminó una copia.'
         ] },
-        { type: 'p', text: 'Un **atípico** (por ejemplo, un cargo muy alto) tampoco se elimina automáticamente: puede ser un cliente legítimo con muchos servicios. La fuente indica que los atípicos se identifican por comparación o métodos estadísticos y que afectan la estabilidad de los modelos («Adquisición, gestión y gobernanza de datos», p. 57 y p. 59), pero no que deban borrarse.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Ejecutar `drop_duplicates(subset=["customerID"])` sin comprobar que las filas sean idénticas. Si difieren en el estado de contrato o en el cargo, se descarta una versión sin saber cuál era la vigente.' },
+        { type: 'p', text: 'Un **atípico** (por ejemplo, un cargo muy alto) tampoco se elimina automáticamente: puede ser un cliente legítimo con muchos servicios. Los atípicos se identifican por comparación o métodos estadísticos y afectan la estabilidad de los modelos («Adquisición, gestión y gobernanza de datos», p. 57 y p. 59), lo que no implica que deban borrarse.' },
+        { type: 'callout', tone: 'error', title: 'Deduplicar solo por la clave', text: 'Ejecutar `drop_duplicates(subset=["customerID"])` sin comprobar que las filas sean idénticas tiene un riesgo: si difieren en el estado de contrato o en el cargo, se descarta una versión sin saber cuál era la vigente.' },
         { type: 'callout', tone: 'warning', title: 'Límite', text: 'Que dos filas sean idénticas prueba que son copias solo si la unidad de análisis admite una fila por cliente. En una tabla de eventos, dos filas iguales pueden ser dos eventos reales.' }
       ],
       repaso: [
@@ -505,14 +503,14 @@ tenure fuera de rango (< 0): 1`, explanation: '`isna().sum()` solo cuenta el nul
   /* ------------------------------------------------------------------ 10 */
   'tipos-estandarizacion': {
     kind: 'academic',
-    context: 'La estandarización mínima unifica tipo, formato, nomenclatura y codificación para que el mismo hecho se escriba de una sola forma. No es la estandarización estadística de la Clase 03.',
+    context: 'La estandarización mínima hace que el mismo hecho se escriba de una sola forma, unificando tipo, formato, nomenclatura y codificación. No es la estandarización estadística de la Clase 03.',
     concepts: ['estandarizacion-datos', 'tipo-fisico-semantico', 'validacion-esquema', 'regla-semantica', 'metadatos', 'estandar-datos'],
     guide: { section: '10. Tipos, formatos y categorías: estandarización mínima' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué significa estandarizar aquí' },
-        { type: 'p', text: 'La fuente define la **estandarización** como el establecimiento de reglas y formatos comunes para que la interpretación sea uniforme: fechas en ISO 8601, unidades homogéneas, nomenclatura de columnas y catálogos de valores («Adquisición, gestión y gobernanza de datos», p. 59 y glosario, p. 94). El libro muestra, por ejemplo, fechas en varios formatos convertidas a un único formato («Adquisición, gestión y gobernanza de datos», p. 67). En esta clase se trabaja solo el **mínimo**: tipos, espacios, mayúsculas y categorías.' },
-        { type: 'callout', tone: 'warning', title: 'Palabras que se confunden', text: '«Normalización» tiene varios sentidos en el libro (relacional, unificación de valores, escalado) y «estandarización» en aprendizaje automático suele significar restar la media y dividir por la desviación típica (puntuación z). Aquí significa formato, unidad, nomenclatura y codificación. La normalización y estandarización formales se estudian en la Clase 03.' },
+        { type: 'p', text: 'La **estandarización** establece reglas y formatos comunes para que la interpretación sea uniforme: fechas en ISO 8601, unidades homogéneas, nomenclatura de columnas y catálogos de valores («Adquisición, gestión y gobernanza de datos», p. 59 y glosario, p. 94); un caso típico es llevar fechas escritas en varios formatos a uno solo (p. 67). En esta clase se trabaja solo el **mínimo**: tipos, espacios, mayúsculas y categorías.' },
+        { type: 'callout', tone: 'warning', title: 'Palabras que se confunden', text: '«Normalización» tiene varios sentidos (relacional, unificación de valores, escalado), y «estandarización» en aprendizaje automático suele significar restar la media y dividir por la desviación típica (puntuación z). Aquí significa formato, unidad, nomenclatura y codificación. La normalización y estandarización formales se estudian en la Clase 03.' },
         { type: 'table', caption: 'Operaciones mínimas y su instrucción en Pandas', headers: ['Problema', 'Ejemplo en el conjunto', 'Instrucción'], rows: [
           ['Espacios sobrantes', '`"male "`, `" 89.10"`', '`str.strip()`'],
           ['Mayúsculas distintas', '`"Female"`, `"female"`', '`str.lower()`'],
@@ -557,7 +555,7 @@ MonthlyCharges sin valor: 1 | TotalCharges sin valor: 2`, explanation: 'Las cate
           '**No todo texto es una categoría:** `customerID` es un identificador; ponerlo en minúsculas podría romper el vínculo con otros sistemas.'
         ] },
         { type: 'p', text: 'El resultado es una tabla más coherente, no una tabla más correcta. La estandarización garantiza que `"Yes"`, `"yes"` y `"YES"` se cuenten juntos, pero no dice si la etiqueta es verdadera. Para el cálculo de una tasa de abandono ese paso es indispensable: con las etiquetas sin unificar, filtrar `Churn == "No"` habría contado 5 clientes en lugar de los 6 que realmente tienen esa categoría.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Convertir a número con `errors="coerce"` y seguir adelante sin contar los `NaN` resultantes. Los valores no convertibles desaparecen del análisis sin dejar rastro.' },
+        { type: 'callout', tone: 'error', title: 'Coerción sin conteo', text: 'Si se convierte a número con `errors="coerce"` y no se cuentan los `NaN` resultantes, los valores no convertibles desaparecen del análisis sin dejar rastro.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Antes de aplicar un diccionario de reemplazos, lista los valores distintos de la columna. Todo valor que no tenga reglas debe quedar a la vista y no mezclado al azar con los demás.' }
       ],
       repaso: [
@@ -571,13 +569,13 @@ MonthlyCharges sin valor: 1 | TotalCharges sin valor: 2`, explanation: 'Las cate
   /* ------------------------------------------------------------------ 11 */
   'bitacora-impacto': {
     kind: 'academic',
-    context: 'Una transformación que no queda registrada no se puede auditar ni repetir. Esta diapositiva muestra qué debe contener el registro de transformaciones y cómo medir el impacto de cada paso.',
+    context: 'Una transformación sin registro no se puede auditar ni repetir. El registro anota cada paso y permite medir su impacto.',
     concepts: ['registro-transformaciones', 'trazabilidad', 'linaje', 'metadatos', 'transformacion-datos', 'calidad-datos'],
     guide: { section: '11. Registro de transformaciones e impacto' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué cambió, por qué y con qué impacto' },
-        { type: 'p', text: 'La fuente institucional señala que las reglas de negocio aplicadas durante la transformación deben **documentarse y versionarse** para que sea posible rastrearlas, ya que afectan la precisión, la integridad y la consistencia del dato («Adquisición, gestión y gobernanza de datos», p. 66–67). También ubica entre los procedimientos de datos las actividades de limpieza y transformación («Adquisición, gestión y gobernanza de datos», p. 44). El **registro de transformaciones** es la evidencia que permite responder tres preguntas: qué cambió, por qué y con qué impacto.' },
+        { type: 'p', text: 'Las reglas de negocio aplicadas durante la transformación deben **documentarse y versionarse** para poder rastrearlas, porque afectan la precisión, la integridad y la consistencia del dato («Adquisición, gestión y gobernanza de datos», p. 66–67). La limpieza y la transformación figuran además entre los procedimientos de datos (p. 44). El **registro de transformaciones** es la evidencia que responde qué cambió, por qué y con qué impacto.' },
         { type: 'table', caption: 'Campos mínimos de un registro', headers: ['Campo', 'Pregunta que contesta', 'Ejemplo'], rows: [
           ['Paso y columna', '¿Qué se tocó?', '`to_numeric` sobre `MonthlyCharges`'],
           ['Regla', '¿Qué se aplicó?', 'No convertible pasa a `NaN`'],
@@ -628,7 +626,7 @@ print(pd.DataFrame(pasos).to_string(index=False))`, output: `                   
           '**Ejemplo de entrada bien escrita:** «Paso: marcar `tenure` negativo como `NaN`. Columna: `tenure`. Celdas: 1 (C07). Motivo: la antigüedad no puede ser negativa y la corrección a 3 sería una suposición. Impacto: el promedio de `tenure` deja de incluir el -3. Pendiente: confirmar con el Data Steward».',
           '**Ejemplo mal escrito:** «Se limpiaron los datos». No dice qué, cuántos ni por qué.'
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Reconstruir el registro de memoria al final del trabajo. El registro se escribe a medida que se transforma, porque después ya no se recuerdan las alternativas descartadas.' },
+        { type: 'callout', tone: 'error', title: 'Registro reconstruido de memoria', text: 'El registro se escribe a medida que se transforma. Si se reconstruye al final del trabajo, las alternativas descartadas ya no se recuerdan.' },
         { type: 'callout', tone: 'warning', title: 'Límite', text: 'Este registro manual sirve para un notebook o una actividad. En organizaciones grandes el linaje se apoya en herramientas, pero sin reglas escritas y responsables esas herramientas solo registran qué ocurrió, no por qué.' },
         { type: 'callout', tone: 'tip', title: 'Relación con la Actividad 1.1', text: 'La rúbrica de limpieza pide justificar qué se limpió y cuál es el impacto (Ruta S1, p. 5). Un registro con antes y después aporta esa justificación; no sustituye tu propio análisis del conjunto real.' }
       ],
@@ -663,7 +661,7 @@ print(pd.DataFrame(pasos).to_string(index=False))`, output: `                   
   /* ------------------------------------------------------------------ 13 */
   'laboratorio-transformacion': {
     kind: 'academic',
-    context: 'El laboratorio interactivo de la presentación aplica paso a paso las operaciones de limpieza sobre una copia de un conjunto sintético con defectos, y muestra indicadores antes y después junto con el registro de operaciones.',
+    context: 'El laboratorio interactivo de la presentación aplica paso a paso las operaciones de limpieza sobre una copia de un conjunto sintético con defectos y muestra, antes y después, los indicadores y el registro de operaciones.',
     concepts: ['limpieza-datos', 'estandarizacion-datos', 'registro-transformaciones', 'valores-faltantes', 'duplicados', 'imputacion', 'tipo-fisico-semantico'],
     guide: { section: '13. Laboratorio: del dato crudo al dato ajustado' },
     sections: {
@@ -791,7 +789,7 @@ celdas sin valor (después): {'gender': 1, 'tenure': 1, 'MonthlyCharges': 1, 'To
         ] },
         { type: 'callout', tone: 'error', title: 'Error frecuente: eliminar para limpiar', text: 'Quitar automáticamente C05, C07 y C08 por tener faltantes o valores inválidos. Se perdería población, se alterarían las tasas y se ocultaría el motivo. Un faltante, un duplicado o un atípico solo se elimina cuando se entiende su contexto y la decisión queda registrada.' },
         { type: 'callout', tone: 'warning', title: 'Alternativa justificada a `fillna`', text: 'Rellenar C09 con 0.0 es un supuesto razonable por ser cliente nuevo, pero sigue siendo un supuesto; la alternativa es dejar `NaN` y marcar el caso. Para C05 no hay fundamento y por eso queda sin valor.' },
-        { type: 'p', text: 'Con tu propio conjunto de la Actividad 1.1, el procedimiento es el mismo, pero los hallazgos, las decisiones y su justificación deben salir de tu análisis; esta ampliación no los resuelve.' }
+        { type: 'p', text: 'Con tu propio conjunto de la Actividad 1.1 el procedimiento es el mismo, pero los hallazgos, las decisiones y su justificación deben salir de tu análisis; los ejemplos de aquí no los resuelven.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Tras la limpieza, la tasa de churn pasó de 40,0 % a 33,3 %. Explica con numerador y denominador qué cambió y por qué no significa que el abandono real haya bajado.', answer: 'Antes había 4 abandonos de 10 filas; después, 3 de 9. El cambio se debe a que la fila repetida de C03 (que abandonó) se contaba dos veces. El abandono real no cambió: lo que se corrigió fue una duplicación en el registro. Interpretar la baja como mejora de negocio sería confundir una corrección de datos con un cambio en el fenómeno.' },
@@ -810,13 +808,13 @@ AcademicRegistry.define('02', { expansions: {
 
   'consultas-recuperacion': {
     kind: 'academic',
-    context: 'Una consulta recupera del conjunto ajustado solo lo necesario para responder una pregunta. Esta diapositiva descompone la consulta en cuatro operaciones (seleccionar, filtrar, ordenar, agrupar y medir) y fija primero la limpieza que se aplicó antes de consultar.',
+    context: 'Una consulta recupera del conjunto ajustado solo lo necesario para responder una pregunta. Sus operaciones básicas son seleccionar, filtrar, ordenar y agrupar para medir, y sus cifras solo son comparables si se fija antes qué limpieza se aplicó.',
     concepts: ['consulta-descriptiva', 'consulta-sql', 'estadistica-descriptiva', 'valores-faltantes', 'segmentacion'],
     guide: { section: '14–16. Consultas y análisis descriptivo' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Recuperar es una etapa de la gestión de datos' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» sitúa la recuperación junto al almacenamiento y el procesamiento: consultar, filtrar y acceder a los datos es lo que permite localizarlos y reutilizarlos («Adquisición, gestión y gobernanza de datos», p. 24 y p. 33). De los tres métodos de recuperación que menciona (consulta, minería de datos y aprendizaje automático, p. 33–34), esta clase usa solo el primero, en su forma descriptiva: un lenguaje como SQL sirve para seleccionar, filtrar y agrupar (p. 34), y el ejemplo con Pandas del libro calcula un promedio sobre un subconjunto (p. 36–37). La minería y el aprendizaje automático quedan fuera de la sesión.' },
+        { type: 'p', text: 'Recuperar datos (consultar, filtrar y acceder a ellos) permite localizarlos y reutilizarlos, y por eso acompaña al almacenamiento y al procesamiento («Adquisición, gestión y gobernanza de datos», p. 24 y p. 33). De los tres métodos de recuperación, que son la consulta, la minería de datos y el aprendizaje automático (p. 33–34), esta clase usa solo el primero en su forma descriptiva: un lenguaje como SQL sirve para seleccionar, filtrar y agrupar (p. 34), y con Pandas se puede, por ejemplo, calcular un promedio sobre un subconjunto (p. 36–37). La minería y el aprendizaje automático quedan fuera de la sesión.' },
         { type: 'table', caption: 'Las cuatro operaciones básicas de una consulta descriptiva', headers: ['Operación', 'Pregunta que responde', 'Pandas', 'SQL'], rows: [
           ['Selección de columnas', '¿Qué atributos necesito?', 'df[["a", "b"]]', 'SELECT a, b'],
           ['Filtrado de filas', '¿Qué filas forman la población de la pregunta?', 'df[df["a"] == v]', 'WHERE a = v'],
@@ -960,7 +958,7 @@ Two year        2         0          0.0   70.975      2`, explanation: 'Es la m
 
   'simulacion-consultas': {
     kind: 'academic',
-    context: 'La simulación permite construir una consulta eligiendo filtro, grupo y medida, y ver su equivalente en SQL y Pandas junto con el denominador de cada cifra. Esta ampliación explica el patrón general, qué verificar y qué límites tiene el ejercicio.',
+    context: 'Construir una consulta es elegir filtro, grupo y medida. La simulación muestra cada elección en SQL y en Pandas, junto con el denominador de cada cifra, de modo que se ve qué población sostiene el resultado.',
     concepts: ['consulta-descriptiva', 'consulta-sql', 'segmentacion', 'cardinalidad', 'estadistica-descriptiva'],
     guide: { section: '14–16. Consultas y análisis descriptivo' },
     sections: {
@@ -977,7 +975,7 @@ Two year        2         0          0.0   70.975      2`, explanation: 'Es la m
         { type: 'flow', caption: 'Orden lógico en que el motor evalúa una consulta', steps: ['Tabla de origen', 'Filtro de filas', 'Grupos', 'Medidas por grupo', 'Orden y presentación'] },
         { type: 'h', text: 'Qué simula y qué no' },
         { type: 'p', text: 'La simulación trabaja con una tabla sintética pequeña y un dialecto de consulta simplificado: no ejecuta SQL real ni mide el rendimiento de un motor. Sirve para entrenar la formulación y la lectura de resultados; no reemplaza ejecutar tus propias consultas sobre el conjunto de la actividad ni sustituye validar el resultado con las filas de origen.' },
-        { type: 'p', text: 'Los valores de esta ampliación se pueden recalcular con el conjunto ajustado de la diapositiva anterior. Si tu resultado difiere, revisa primero que partas de la misma limpieza (9 filas, duplicado exacto eliminado, `tenure` negativo en NaN) antes de sospechar de la consulta.' }
+        { type: 'p', text: 'Las cifras de estos ejemplos se pueden recalcular con el conjunto ajustado de la diapositiva anterior. Si tu resultado difiere, revisa primero que partas de la misma limpieza (9 filas, duplicado exacto eliminado, `tenure` negativo en NaN) antes de sospechar de la consulta.' }
       ],
       aplicacion: [
         { type: 'h', text: 'Una función que obliga a mostrar el denominador' },
@@ -1042,13 +1040,13 @@ filas en el ajustado: 5`, explanation: 'El crudo tiene 10 filas y 6 de ellas son
 
   'interpretar-resultados': {
     kind: 'academic',
-    context: 'Una cifra no es una conclusión. Esta ampliación enseña a leer un resultado con su numerador y su denominador, a distinguir conteos de tasas y de participaciones, y a declarar qué población quedó fuera y qué no puede afirmarse.',
+    context: 'Una cifra no es una conclusión. Para leerla hay que conocer su numerador y su denominador, saber si es un conteo, una tasa o una participación, y declarar qué población quedó fuera y qué no puede afirmarse.',
     concepts: ['consulta-descriptiva', 'segmentacion', 'estadistica-descriptiva', 'valores-faltantes', 'evidencia'],
     guide: { section: '14–16. Consultas y análisis descriptivo' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Interpretar es acotar lo que la cifra permite decir' },
-        { type: 'p', text: 'Interpretar un resultado consiste en traducirlo a una afirmación con población, denominador y alcance explícitos. El libro advierte, al tratar la agregación, que mezclar poblaciones o períodos introduce sesgo y que los criterios de agrupación deben ser claros y trazables («Adquisición, gestión y gobernanza de datos», p. 65–66); aquí ese aviso se aplica a la lectura descriptiva. La rúbrica de la actividad espera consultas bien formuladas, resultados coherentes e interpretación; su nivel más alto pide además comparaciones, segmentaciones o hallazgos (Ruta S1, p. 5–6).' },
+        { type: 'p', text: 'Interpretar un resultado consiste en traducirlo a una afirmación con población, denominador y alcance explícitos. Al agregar, mezclar poblaciones o períodos introduce sesgo, por lo que los criterios de agrupación deben ser claros y trazables («Adquisición, gestión y gobernanza de datos», p. 65–66); la misma precaución vale al leer un resultado descriptivo. La rúbrica de la actividad espera consultas bien formuladas, resultados coherentes e interpretación; su nivel más alto pide además comparaciones, segmentaciones o hallazgos (Ruta S1, p. 5–6).' },
         { type: 'formula', expression: 'tasa del segmento = observaciones que cumplen la condición ÷ observaciones del segmento', explanation: 'En el conjunto ajustado, la tasa de abandono del contrato mensual es 3 ÷ 5 = 0,6 (60 %): el numerador son los 3 clientes con Churn igual a Yes y el denominador los 5 clientes de ese contrato. La tasa global es 3 ÷ 9 = 0,333 (33,3 %).' },
         { type: 'table', caption: 'Cuatro cifras que parecen la misma pregunta y no lo son', headers: ['Cifra', 'Numerador', 'Denominador', 'Lectura correcta'], rows: [
           ['Conteo', 'Clientes con contrato mensual que abandonaron (3)', 'No aplica', 'Cuántos casos hay; no permite comparar segmentos de distinto tamaño'],
@@ -1096,7 +1094,7 @@ Yes        2  62.28
 tramo
 0-12   5          3
 13+    3          0
-sin tramo (tenure NaN): 1`, explanation: 'Las tres primeras líneas muestran que un mismo 3 puede ser numerador de una tasa (3 de 5) o de una participación (3 de 3) según el denominador elegido. `col.count()` devuelve los valores presentes (8), distinto de `len(col)` (9): el promedio de 57,83 resume 8 clientes. Al separar por abandono, el promedio de quienes abandonaron (62,28) descansa en solo 2 cargos, porque C08 no tiene cargo. `pd.cut` crea dos tramos de antigüedad; la fila de C07, con antigüedad NaN, no cae en ningún tramo y por eso 5 + 3 suman 8 y no 9. Nota: la segmentación 0–12 / 13 o más es una decisión declarada de esta ampliación; difiere de los tramos 0–11 / 12–35 / 36 o más que usan la simulación, la guía y el notebook, y cambiar los cortes puede cambiar la lectura.' },
+sin tramo (tenure NaN): 1`, explanation: 'Las tres primeras líneas muestran que un mismo 3 puede ser numerador de una tasa (3 de 5) o de una participación (3 de 3) según el denominador elegido. `col.count()` devuelve los valores presentes (8), distinto de `len(col)` (9): el promedio de 57,83 resume 8 clientes. Al separar por abandono, el promedio de quienes abandonaron (62,28) descansa en solo 2 cargos, porque C08 no tiene cargo. `pd.cut` crea dos tramos de antigüedad; la fila de C07, con antigüedad NaN, no cae en ningún tramo y por eso 5 + 3 suman 8 y no 9. Nota: la segmentación 0–12 / 13 o más es una decisión propia de este ejemplo; difiere de los tramos 0–11 / 12–35 / 36 o más que usan la simulación, la guía y el notebook, y cambiar los cortes puede cambiar la lectura.' },
         { type: 'table', caption: 'De la cifra a la afirmación acotada (datos sintéticos)', headers: ['Cifra', 'Afirmación defendible', 'Lo que no se puede afirmar'], rows: [
           ['Tasa global 3/9 = 33,3 %', 'En estas 9 filas, uno de cada tres clientes abandonó.', 'Que esa sea la tasa de la empresa o de otra población.'],
           ['Contrato mensual 3/5 = 60 %; otros 0/4', 'Los abandonos observados se concentran en el contrato mensual.', 'Que el tipo de contrato cause el abandono.'],
@@ -1104,7 +1102,7 @@ sin tramo (tenure NaN): 1`, explanation: 'Las tres primeras líneas muestran que
           ['Antigüedad 0–12 meses: 3/5; 13 o más: 0/3', 'Los abandonos observados ocurren en clientes de antigüedad baja.', 'Una comparación que incluya al cliente sin antigüedad válida (C07), excluido por el dato faltante.']
         ] },
         { type: 'p', text: 'Contrato y antigüedad aparecen mezclados en estos datos: los cinco clientes de contrato mensual tienen antigüedad entre 0 y 10 meses, mientras que los de contratos de uno y dos años con antigüedad registrada superan los 20. Cuando dos variables se mueven juntas, una tasa por contrato y una tasa por antigüedad describen en parte el mismo grupo de clientes; no se pueden sumar como si fueran hallazgos independientes. Una comparación más fina exigiría cruzar ambas variables, con tan pocas filas que dejaría celdas de uno o dos casos.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: comparar conteos de segmentos de distinto tamaño', text: 'Decir que el contrato mensual «tiene más abandonos» porque aporta 3 casos y los demás 0 ignora que también tiene más clientes (5 frente a 2 y 2). Una comparación entre segmentos usa tasas, y las tasas se acompañan de su denominador.' },
+        { type: 'callout', tone: 'error', title: 'Comparar conteos de segmentos de distinto tamaño', text: 'Decir que el contrato mensual «tiene más abandonos» porque aporta 3 casos y los demás 0 ignora que también tiene más clientes (5 frente a 2 y 2). Una comparación entre segmentos usa tasas, y las tasas se acompañan de su denominador.' },
         { type: 'callout', tone: 'warning', title: 'Alcance de los datos', text: 'Las cifras de esta clase pertenecen a un conjunto sintético de nueve filas. No describen Telco Customer Churn ni ninguna empresa real, y no deben copiarse a un informe propio; en tu trabajo, cada cifra se recalcula con tu conjunto y se interpreta con su propio denominador.' }
       ],
       repaso: [
@@ -1118,13 +1116,13 @@ sin tramo (tenure NaN): 1`, explanation: 'Las tres primeras líneas muestran que
 
   'gobernanza-concepto': {
     kind: 'academic',
-    context: 'La gobernanza define quién decide sobre los datos, con qué reglas y quién responde por ellas. Esta diapositiva fija la definición institucional, sus tres niveles y la diferencia con la gestión, la calidad y la transformación técnica, usando una institución de educación superior ficticia.',
+    context: 'La gobernanza define quién decide sobre los datos, con qué reglas y quién responde por ellas. Eso la separa de la gestión, de la calidad y de la transformación técnica, como se ve en el caso de una institución de educación superior ficticia.',
     concepts: ['gobernanza-datos', 'gestion-datos', 'calidad-datos', 'transformacion-datos', 'trazabilidad'],
     guide: { section: '17–18. Gobernanza de datos: concepto, pilares y marcos' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Definición y tres niveles' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» entiende la gobernanza como el sistema de políticas y prácticas que orienta cómo se usa la información, dentro de un marco ético y estratégico; los datos deben ser confiables y estar mantenidos, no solo cumplir la ley («Adquisición, gestión y gobernanza de datos», p. 40). El glosario la resume como el conjunto de políticas, roles, estándares y procesos para una gestión segura, ética y consistente (p. 95). El mismo apartado describe tres niveles que conviene distinguir.' },
+        { type: 'p', text: 'La gobernanza es el sistema de políticas y prácticas que orienta cómo se usa la información dentro de un marco ético y estratégico: los datos deben ser confiables y estar mantenidos, además de cumplir la ley («Adquisición, gestión y gobernanza de datos», p. 40). En forma resumida, es el conjunto de políticas, roles, estándares y procesos para una gestión segura, ética y consistente (p. 95). Dentro de ella conviene distinguir tres niveles.' },
         { type: 'table', caption: 'Tres niveles de la gobernanza («Adquisición, gestión y gobernanza de datos», p. 40)', headers: ['Nivel', 'Pregunta que plantea', 'Ejemplo en la institución ficticia'], rows: [
           ['Propiedades de los datos', '¿Qué características se espera que tengan los datos?', 'El estado de matrícula toma valores de un catálogo único'],
           ['Responsabilidad', '¿Quién decide, quién gestiona y quién audita?', 'Una persona nombrada autoriza el acceso a notas; otra coordina su corrección'],
@@ -1137,7 +1135,7 @@ sin tramo (tenure NaN): 1`, explanation: 'Las tres primeras líneas muestran que
           ['Gestión de datos', '¿Cómo se almacenan, recuperan y procesan?', 'Equipos operativos y técnicos («Adquisición, gestión y gobernanza de datos», p. 22–25)', 'Guardar el extracto del periodo y consultarlo'],
           ['Gobernanza', '¿Quién decide, con qué reglas y quién responde?', 'El propietario del dato y la estructura organizacional', 'Definir quién autoriza que Bienestar vea notas']
         ] },
-        { type: 'p', text: 'El libro afirma que calidad y gobernanza no son lo mismo, aunque deben trabajar juntas («Adquisición, gestión y gobernanza de datos», p. 41). Una transformación puede ejecutarse sin gobernanza, pero entonces queda sin justificación ni repetibilidad; la gobernanza, por su parte, no corrige datos: fija reglas y responsables para que las correcciones sean consistentes. Una nota terminológica evita confusiones al leer la fuente: el numeral 1.6 del libro se titula «Gestión de Datos», pero su contenido es de gobernanza (p. 40); en esta clase «gestión» designa almacenar, recuperar y procesar, y «gobernanza» designa las reglas y responsabilidades.' }
+        { type: 'p', text: 'Calidad y gobernanza no son lo mismo, aunque deben trabajar juntas («Adquisición, gestión y gobernanza de datos», p. 41). Una transformación puede ejecutarse sin gobernanza, pero entonces queda sin justificación ni repetibilidad; la gobernanza, por su parte, no corrige datos: fija reglas y responsables para que las correcciones sean consistentes. En cuanto a los nombres, el numeral 1.6 del texto del curso se titula «Gestión de Datos» y su contenido es de gobernanza (p. 40); en esta clase «gestión» designa almacenar, recuperar y procesar, y «gobernanza» designa las reglas y responsabilidades.' }
       ],
       aplicacion: [
         { type: 'h', text: 'Escenario: una institución con datos dispersos (ficticia)' },
@@ -1158,30 +1156,29 @@ sin tramo (tenure NaN): 1`, explanation: 'Las tres primeras líneas muestran que
       ],
       repaso: [
         { type: 'question', prompt: 'Un equipo afirma: «ya tenemos gobernanza, porque limpiamos los datos cada semana». ¿Qué responderías usando la distinción de la clase?', answer: 'Limpiar es una transformación técnica: corrige defectos puntuales. La gobernanza define las reglas que dicen qué es correcto, las políticas de acceso y los responsables que aprueban y responden. Limpiar cada semana sin regla aprobada ni propietario conduce a correcciones inconsistentes entre equipos y a defectos que reaparecen; es un síntoma de falta de gobernanza, no una prueba de su existencia.' },
-        { type: 'question', prompt: '¿Qué tres niveles distingue el libro «Adquisición, gestión y gobernanza de datos» dentro de la gobernanza y a cuál pertenece la pregunta «¿quién autoriza el acceso?»?', answer: 'Los niveles son las propiedades de los datos, la responsabilidad y la transparencia («Adquisición, gestión y gobernanza de datos», p. 40). La pregunta pertenece al nivel de responsabilidad, que identifica quién decide, quién gestiona y quién audita. Las propiedades describen cómo deben ser los datos, y la transparencia exige que los procesos sean visibles y rastreables; ninguno de los dos responde por sí solo quién tiene la autoridad de decidir.' },
-        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 11, p. 40–41 y p. 95 (gobernanza: definición, niveles y glosario)' }, { label: 'Khatri, V. y Brown, C. V. (2010). Designing data governance. Communications of the ACM, 53(1), 148–152 (complemento de literatura externa)' }, { label: 'Guía de repaso y apoyo, 17–18. Gobernanza de datos: concepto, pilares y marcos' }] }
+        { type: 'question', prompt: '¿Qué tres niveles tiene la gobernanza y a cuál pertenece la pregunta «¿quién autoriza el acceso?»?', answer: 'Los niveles son las propiedades de los datos, la responsabilidad y la transparencia («Adquisición, gestión y gobernanza de datos», p. 40). La pregunta pertenece al nivel de responsabilidad, que identifica quién decide, quién gestiona y quién audita. Las propiedades describen cómo deben ser los datos, y la transparencia exige que los procesos sean visibles y rastreables; ninguno de los dos responde por sí solo quién tiene la autoridad de decidir.' },
+        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 11, p. 40–41 y p. 95 (gobernanza: definición, niveles y glosario)' }, { label: 'Khatri, V. y Brown, C. V. (2010). Designing data governance. Communications of the ACM, 53(1), 148–152' }, { label: 'Guía de repaso y apoyo, 17–18. Gobernanza de datos: concepto, pilares y marcos' }] }
       ]
     }
   },
 
   'pilares-marcos': {
     kind: 'academic',
-    context: 'Ampliación complementaria: la gobernanza se apoya en tres componentes (calidad, metadatos y seguridad) y se organiza con marcos que van desde principios generales hasta implementaciones tecnológicas. Se explica cómo ubicar una necesidad en su pilar y qué aporta un marco sin convertirlo en receta.',
+    context: 'La gobernanza se apoya en tres componentes (calidad, metadatos y seguridad) y puede organizarse con marcos que van de principios generales a implementaciones tecnológicas. Ubicar una necesidad en su componente ayuda a decidir qué hacer sin convertir el marco en receta.',
     concepts: ['marco-gobernanza', 'principios-fair', 'metadatos', 'calidad-datos', 'seguridad-datos'],
     guide: { section: '17–18. Gobernanza de datos: concepto, pilares y marcos' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Tres componentes de un marco de gobernanza' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» presenta un marco de gobernanza con tres componentes clave («Adquisición, gestión y gobernanza de datos», p. 41): la calidad de datos, la gestión de metadatos y la seguridad. Los componentes no compiten: la calidad necesita metadatos que expliquen qué significa cada campo, y la seguridad necesita saber qué datos son sensibles, quién los usa y para qué.' },
+        { type: 'p', text: 'Un marco de gobernanza tiene tres componentes clave: la calidad de datos, la gestión de metadatos y la seguridad («Adquisición, gestión y gobernanza de datos», p. 41). No compiten entre sí: la calidad necesita metadatos que expliquen qué significa cada campo, y la seguridad necesita saber qué datos son sensibles, quién los usa y para qué.' },
         { type: 'table', caption: 'Componentes de un marco de gobernanza', headers: ['Componente', 'Qué aporta', 'Ejemplo en la institución ficticia', 'Dónde se profundiza'], rows: [
           ['Calidad de datos', 'Métricas como porcentaje de duplicados o de nulos y mejora continua', 'Seguir cuántos registros de matrícula incumplen el formato', 'Clase 03 (dimensiones e indicadores)'],
           ['Metadatos', 'Origen, significado, estructura y reglas de uso; base de la trazabilidad y la reutilización', 'Un diccionario que explica qué es «promedio acumulado» y quién lo calcula', 'Clase 01 (concepto) y esta clase (estándares)'],
           ['Seguridad', 'Control de accesos y prevención de pérdida o manipulación', 'Solo el equipo de permanencia ve notas por estudiante', 'Diapositivas 20 y 28 de esta clase']
         ] },
         { type: 'h', text: 'Marcos en tres niveles' },
-        { type: 'p', text: 'La Tabla 4 del libro ordena los marcos en tres niveles («Adquisición, gestión y gobernanza de datos», p. 42): el normativo o de principios (por ejemplo, los principios FAIR y las normas ISO 8000 de calidad e ISO 11179 de metadatos), el metodológico u organizacional (marcos de gobernanza de analítica y modelos de madurez) y el tecnológico u operativo (marcos de las plataformas en la nube que integran calidad y gobernanza). Un marco es una guía para decidir; no es un producto que se compra ni un requisito que el libro imponga.' },
-        { type: 'p', text: 'Los principios FAIR proponen que los datos sean localizables, accesibles, interoperables y reutilizables (Wilkinson et al., 2016; «Adquisición, gestión y gobernanza de datos», p. 22 y p. 42–43). Se aplican a una institución así: localizable es poder encontrar el conjunto por un identificador y una descripción; accesible, saber bajo qué condiciones se obtiene; interoperable, usar formatos y códigos compartidos; reutilizable, documentar procedencia y licencia o condiciones de uso.' },
-        { type: 'callout', tone: 'info', title: 'Ampliación de literatura externa', text: 'El libro «Adquisición, gestión y gobernanza de datos» no cita DAMA-DMBOK ni otros marcos de la industria. Khatri y Brown (2010) proponen organizar las decisiones de gobernanza en cinco dominios (principios, calidad, metadatos, acceso y ciclo de vida del dato), y DAMA International (2017, cap. 3) trata el gobierno de datos como función que coordina esas decisiones. Son lecturas complementarias, no requisitos del curso.' }
+        { type: 'p', text: 'Los marcos se ordenan en tres niveles («Adquisición, gestión y gobernanza de datos», Tabla 4, p. 42): el normativo o de principios (por ejemplo, los principios FAIR y las normas ISO 8000 de calidad e ISO 11179 de metadatos), el metodológico u organizacional (marcos de gobernanza de analítica y modelos de madurez) y el tecnológico u operativo (marcos de las plataformas en la nube que integran calidad y gobernanza). Un marco es una guía para decidir; no es un producto que se compra ni un requisito obligatorio. Khatri y Brown (2010) proponen además organizar las decisiones de gobernanza en cinco dominios (principios, calidad, metadatos, acceso y ciclo de vida del dato), y DAMA International (2017, cap. 3) trata el gobierno de datos como la función que coordina esas decisiones. Ambas son lecturas complementarias, no requisitos del curso.' },
+        { type: 'p', text: 'Los principios FAIR proponen que los datos sean localizables, accesibles, interoperables y reutilizables (Wilkinson et al., 2016; «Adquisición, gestión y gobernanza de datos», p. 22 y p. 42–43). Se aplican a una institución así: localizable es poder encontrar el conjunto por un identificador y una descripción; accesible, saber bajo qué condiciones se obtiene; interoperable, usar formatos y códigos compartidos; reutilizable, documentar procedencia y licencia o condiciones de uso.' }
       ],
       aplicacion: [
         { type: 'h', text: 'Ubicar una necesidad en su componente' },
@@ -1216,7 +1213,7 @@ campos con metadatos completos: 0 de 4`, explanation: 'El diccionario es un conj
           '**Costo:** documentar metadatos es trabajo continuo; un diccionario sin dueño envejece en pocos meses.'
         ] },
         { type: 'callout', tone: 'error', title: 'Error frecuente: elegir un marco antes de definir el problema', text: 'Adoptar un marco por su nombre o por la herramienta que lo implementa, sin haber decidido qué decisiones sobre los datos hay que ordenar, produce documentación abundante y poca práctica. Primero se identifica qué falla (definiciones, accesos, calidad); después se escoge el nivel de marco que ayuda.' },
-        { type: 'callout', tone: 'warning', title: 'Gobernar no equivale a comprar una herramienta', text: 'La Tabla 4 incluye marcos tecnológicos, pero el libro subraya en otra sección que ninguna herramienta sustituye las políticas, los procesos y los roles («Adquisición, gestión y gobernanza de datos», p. 47–48).' }
+        { type: 'callout', tone: 'warning', title: 'Gobernar no equivale a comprar una herramienta', text: 'La Tabla 4 incluye marcos tecnológicos, pero ninguna herramienta sustituye las políticas, los procesos y los roles («Adquisición, gestión y gobernanza de datos», p. 47–48).' }
       ],
       repaso: [
         { type: 'question', prompt: 'Una oficina propone resolver la dispersión de códigos con un nuevo programa de limpieza nocturna. Según los componentes del marco, ¿qué falta además de la limpieza?', answer: 'Falta definir en metadatos y estándares cuál es el código correcto, quién lo aprueba y dónde se publica el catálogo; sin eso, la limpieza nocturna aplica reglas particulares y los códigos vuelven a divergir. También falta un indicador de calidad que muestre si la divergencia disminuye. La limpieza actúa sobre los síntomas; los componentes de gobernanza atienden la causa.' },
@@ -1228,13 +1225,13 @@ campos con metadatos completos: 0 de 4`, explanation: 'El diccionario es un conj
 
   'estandares-datos': {
     kind: 'academic',
-    context: 'Un estándar de datos fija formatos, codificaciones y reglas de validación para que todos escriban y lean el dato de la misma manera. Se distingue del acto de transformar y de la medición de la calidad, y se ejemplifica con una institución ficticia.',
+    context: 'Un estándar de datos fija formatos, codificaciones y reglas de validación para que todos escriban y lean el dato de la misma manera. Es la regla; transformar y medir la calidad son actos distintos.',
     concepts: ['estandar-datos', 'estandarizacion-datos', 'metadatos', 'validacion-esquema', 'data-contract'],
     guide: { section: '19–20. Estándares, políticas y procedimientos' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué es un estándar de datos' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» describe los estándares de datos como directrices para organizar los datos de forma consistente y uniforme, y menciona cuatro piezas: un glosario empresarial que fije significados (por ejemplo, qué es un cliente activo), formatos consistentes (como ISO 8601 para las fechas y códigos maestros), reglas de validación (integridad, longitud, obligatoriedad y consistencia) y los principios FAIR («Adquisición, gestión y gobernanza de datos», p. 43). La Ruta S1 pide que el texto de gobernanza de la actividad precise, para el conjunto trabajado, el estándar de datos con sus formatos y codificación (Ruta S1, p. 3).' },
+        { type: 'p', text: 'Los estándares de datos son directrices para organizar los datos de forma consistente y uniforme. Reúnen cuatro piezas: un glosario empresarial que fije significados (por ejemplo, qué es un cliente activo), formatos consistentes (como ISO 8601 para las fechas y códigos maestros), reglas de validación (integridad, longitud, obligatoriedad y consistencia) y los principios FAIR («Adquisición, gestión y gobernanza de datos», p. 43). La Ruta S1 pide que el texto de gobernanza de la actividad precise, para el conjunto trabajado, el estándar de datos con sus formatos y codificación (Ruta S1, p. 3).' },
         { type: 'table', caption: 'Piezas de un estándar', headers: ['Pieza', 'Qué fija', 'Ejemplo en la institución ficticia'], rows: [
           ['Glosario', 'El significado de un término', '«Estudiante activo» es quien tiene matrícula vigente en el periodo de corte'],
           ['Formato', 'La forma de escribir el valor', 'Fechas AAAA-MM-DD; código con cuatro dígitos del año, guion y cuatro dígitos'],
@@ -1243,7 +1240,7 @@ campos con metadatos completos: 0 de 4`, explanation: 'El diccionario es un conj
         ] },
         { type: 'p', text: 'La palabra «codificación» tiene dos usos. En los datos de negocio designa el catálogo de códigos que representan las categorías; en los archivos puede referirse además a la codificación de caracteres (por ejemplo, UTF-8), que evita que las tildes y la eñe se corrompan al intercambiar archivos. Un estándar útil declara ambas cosas cuando intervienen.' },
         { type: 'h', text: 'Estandarizar no es normalizar numéricamente' },
-        { type: 'p', text: 'En el libro, estandarizar significa definir reglas y formatos comunes (fechas en ISO 8601, catálogos oficiales, unidades uniformes y nomenclatura de columnas) para que la interpretación sea uniforme («Adquisición, gestión y gobernanza de datos», p. 59 y p. 94). No es la puntuación z de la estadística, que en aprendizaje automático también recibe el nombre de estandarización. Distinguir los tres planos evita confusiones: el **estándar** es la regla escrita, la **transformación** es la acción que lleva un dato a esa regla y la **calidad** mide cuánto del conjunto la cumple; esta última se formaliza en la Clase 03.' }
+        { type: 'p', text: 'Estandarizar significa definir reglas y formatos comunes (fechas en ISO 8601, catálogos oficiales, unidades uniformes y nomenclatura de columnas) para que la interpretación sea uniforme («Adquisición, gestión y gobernanza de datos», p. 59 y p. 94). No es la puntuación z de la estadística, que en aprendizaje automático también recibe el nombre de estandarización. Distinguir los tres planos evita confusiones: el **estándar** es la regla escrita, la **transformación** es la acción que lleva un dato a esa regla y la **calidad** mide cuánto del conjunto la cumple; esta última se formaliza en la Clase 03.' }
       ],
       aplicacion: [
         { type: 'h', text: 'Convertir el estándar en reglas verificables' },
@@ -1291,7 +1288,7 @@ WHERE codigo NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]'
           '**Limitación:** el estándar valida la forma, no la verdad; un código con formato correcto puede pertenecer a otro estudiante.',
           '**Costo de cambio:** modificar un estándar obliga a revisar los procesos que lo usan; conviene que alguien lo versione y lo apruebe.'
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: confundir estándar con transformación', text: 'Escribir «convertir las fechas a ISO» como estándar describe una acción puntual. El estándar dice que las fechas se registran como AAAA-MM-DD en todo el conjunto; la conversión es la acción que acerca los datos existentes a esa regla.' },
+        { type: 'callout', tone: 'error', title: 'Confundir el estándar con la transformación', text: 'Escribir «convertir las fechas a ISO» como estándar describe una acción puntual. El estándar dice que las fechas se registran como AAAA-MM-DD en todo el conjunto; la conversión es la acción que acerca los datos existentes a esa regla.' },
         { type: 'callout', tone: 'warning', title: 'Alcance de la clase', text: 'Aquí se fija el estándar mínimo de formatos y codificación. La validación, la normalización y la estandarización como técnicas formales, con indicadores de calidad, se estudian en la Clase 03.' }
       ],
       repaso: [
@@ -1304,13 +1301,13 @@ WHERE codigo NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]'
 
   'politicas-procedimientos': {
     kind: 'academic',
-    context: 'La política de acceso y uso dice quién puede usar qué datos y con qué propósito; el procedimiento de gestión dice cómo se hace una actividad, cada cuánto se actualiza el conjunto y qué se valida como mínimo. Se diferencian entre sí y del estándar de datos.',
+    context: 'La política de acceso y uso dice quién puede usar qué datos y con qué propósito. El procedimiento de gestión dice cómo se ejecuta una actividad, cada cuánto se actualiza el conjunto y qué se valida como mínimo. Ninguno de los dos es el estándar de datos.',
     concepts: ['politica-datos', 'procedimiento-datos', 'frecuencia-actualizacion', 'control-acceso', 'validacion-esquema'],
     guide: { section: '19–20. Estándares, políticas y procedimientos' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Tres instrumentos que responden preguntas distintas' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» define las políticas de datos como documentos formales sobre cómo proteger y gestionar los datos, incluido quién puede acceder a ellos y con qué criterios («Adquisición, gestión y gobernanza de datos», p. 43 y p. 96), con ejemplos como el consentimiento explícito para datos personales, la autenticación multifactor para datos financieros sensibles, el cifrado según la sensibilidad y la auditoría continua. Los procedimientos, en cambio, guían las actividades del ciclo: caracterización, limpieza, transformación, almacenamiento y retención, eliminación segura y auditoría periódica (p. 44).' },
+        { type: 'p', text: 'Las políticas de datos son documentos formales sobre cómo proteger y gestionar los datos, incluido quién puede acceder a ellos y con qué criterios («Adquisición, gestión y gobernanza de datos», p. 43 y p. 96); por ejemplo, el consentimiento explícito para datos personales, la autenticación multifactor para datos financieros sensibles, el cifrado según la sensibilidad y la auditoría continua. Los procedimientos, en cambio, guían las actividades del ciclo: caracterización, limpieza, transformación, almacenamiento y retención, eliminación segura y auditoría periódica (p. 44).' },
         { type: 'table', caption: 'Estándar, política y procedimiento', headers: ['Instrumento', 'Responde', 'Cuándo se consulta', 'Ejemplo en la institución ficticia'], rows: [
           ['Estándar de datos', '¿Cómo se escribe y se codifica el dato?', 'Al registrar, transformar y validar', 'Fechas ISO 8601 y estados A, R, G, S'],
           ['Política de acceso y uso', '¿Quién puede usar qué, para qué y bajo qué condiciones?', 'Al solicitar o conceder acceso', 'Solo el equipo de permanencia consulta notas por estudiante'],
@@ -1325,7 +1322,7 @@ WHERE codigo NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]'
           ['Registro y revisión', '¿Cómo se deja evidencia y se revisa?', 'Registro de consultas y revisión de permisos cada semestre']
         ] },
         { type: 'h', text: 'Frecuencia de actualización y validaciones mínimas' },
-        { type: 'p', text: 'La Ruta S1 exige que el procedimiento especifique una frecuencia de actualización y validaciones mínimas (Ruta S1, p. 3); el libro no las define ni fija valores. Como orientación de estudio, una frecuencia razonable depende de qué tan rápido cambia el dato y de qué decisión sostiene: un reporte de riesgo de deserción pierde utilidad si se actualiza una vez al año, mientras que un catálogo de programas puede cambiar una vez por periodo. Las validaciones mínimas son comprobaciones simples y automatizables que impiden publicar un extracto roto; no sustituyen la medición de calidad formal de la Clase 03.' }
+        { type: 'p', text: 'La Ruta S1 exige que el procedimiento especifique una frecuencia de actualización y validaciones mínimas (Ruta S1, p. 3), sin que haya valores fijados de antemano. Como orientación de estudio, una frecuencia razonable depende de qué tan rápido cambia el dato y de qué decisión sostiene: un reporte de riesgo de deserción pierde utilidad si se actualiza una vez al año, mientras que un catálogo de programas puede cambiar una vez por periodo. Las validaciones mínimas son comprobaciones simples y automatizables que impiden publicar un extracto roto; no sustituyen la medición de calidad formal de la Clase 03.' }
       ],
       aplicacion: [
         { type: 'h', text: 'Un procedimiento con puerta de validación' },
@@ -1375,7 +1372,7 @@ nota_ausente  fuera_de_rango
           '**Limitación:** pasar las validaciones mínimas no demuestra que el dato sea correcto, solo que no incumple las reglas comprobadas.',
           '**Costo:** cada validación necesita un responsable que decida qué hacer cuando falla; sin eso, el reporte se acumula sin efecto.'
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: una frecuencia sin responsable ni evidencia', text: 'Escribir «se actualiza semanalmente» sin decir quién lo hace, qué se valida y dónde queda el registro no es un procedimiento: es una intención. La frecuencia solo es verificable si deja una evidencia de cada ejecución.' },
+        { type: 'callout', tone: 'error', title: 'Una frecuencia sin responsable ni evidencia', text: 'Escribir «se actualiza semanalmente» sin decir quién lo hace, qué se valida y dónde queda el registro no es un procedimiento: es una intención. La frecuencia solo es verificable si deja una evidencia de cada ejecución.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Si necesitas redactar una política o un procedimiento breve, usa las preguntas de la tabla correspondiente como lista de control: cada celda vacía es una decisión pendiente, no un adorno que se pueda omitir.' }
       ],
       repaso: [
@@ -1388,13 +1385,13 @@ nota_ausente  fuera_de_rango
 
   'ciclo-gobernanza': {
     kind: 'academic',
-    context: 'Ampliación complementaria: la gobernanza funciona como un ciclo de cuatro fases (establecer, implementar, monitorear y mejorar) que se repite, no como un documento que se redacta una vez. Se explica cada fase con un ejemplo y se distingue del ciclo de vida del dato.',
+    context: 'La gobernanza funciona como un ciclo de cuatro fases (establecer, implementar, monitorear y mejorar) que se repite; redactar un documento una sola vez no basta. Ese ciclo es distinto del ciclo de vida del dato.',
     concepts: ['ciclo-gobernanza', 'ciclo-vida-dato', 'gobernanza-datos', 'data-owner', 'data-steward'],
     guide: { section: '21. Ciclo de gobernanza' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Cuatro fases que se repiten' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» presenta un ciclo de gobernanza de cuatro fases en la Figura 12 («Adquisición, gestión y gobernanza de datos», p. 44–45): establecimiento, implementación, monitoreo y mejora continua. Primero se definen estándares, roles, políticas y procedimientos; luego se asignan los roles y se aplican las prácticas; después se supervisa, se mide y se audita; y por último se ajustan las reglas con lo aprendido. Según el libro, se asigna primero al propietario del dato y después al administrador, y el proceso es constante: no se delega a otra persona para dejarlo atrás.' },
+        { type: 'p', text: 'El ciclo de gobernanza tiene cuatro fases: establecimiento, implementación, monitoreo y mejora continua («Adquisición, gestión y gobernanza de datos», Figura 12, p. 44–45). Primero se definen estándares, roles, políticas y procedimientos; luego se asignan los roles y se aplican las prácticas; después se supervisa, se mide y se audita; y por último se ajustan las reglas con lo aprendido. En la asignación va primero el propietario del dato y después el administrador. El proceso es constante: no se delega en otra persona para darlo por terminado.' },
         { type: 'flow', caption: 'Ciclo de gobernanza de datos', steps: ['Establecimiento', 'Implementación', 'Monitoreo', 'Mejora continua'] },
         { type: 'table', caption: 'Qué ocurre en cada fase', headers: ['Fase', 'Actividad central', 'Producto', 'Ejemplo en la institución ficticia'], rows: [
           ['Establecimiento', 'Definir estándares, políticas, procedimientos y roles', 'Documentos aprobados con responsables nombrados', 'Se aprueba el estándar de matrícula y se nombra al owner de datos académicos'],
@@ -1403,7 +1400,7 @@ nota_ausente  fuera_de_rango
           ['Mejora continua', 'Ajustar reglas según los hallazgos', 'Nueva versión del estándar o del procedimiento', 'Se añade un estado faltante al catálogo y se actualiza el glosario']
         ] },
         { type: 'h', text: 'No es el ciclo de vida del dato' },
-        { type: 'p', text: 'El ciclo de vida del dato (adquisición, almacenamiento, procesamiento, análisis, visualización y gobernanza) describe lo que le ocurre a un conjunto de datos a lo largo del tiempo; el ciclo de gobernanza describe lo que le ocurre a las reglas que lo gobiernan. En la tabla 1 del libro la gobernanza aparece como una etapa del primero, y ella misma funciona como un ciclo propio que actúa sobre todas las etapas. Confundirlos lleva a creer que gobernar es un paso final, cuando las reglas deben existir desde la adquisición.' }
+        { type: 'p', text: 'El ciclo de vida del dato (adquisición, almacenamiento, procesamiento, análisis, visualización y gobernanza) describe lo que le ocurre a un conjunto de datos a lo largo del tiempo; el ciclo de gobernanza describe lo que le ocurre a las reglas que lo gobiernan. En la Tabla 1 de «Adquisición, gestión y gobernanza de datos», la gobernanza aparece como una etapa del primero, pero además funciona como un ciclo propio que actúa sobre todas las etapas. Confundirlos lleva a creer que gobernar es un paso final, cuando las reglas deben existir desde la adquisición.' }
       ],
       aplicacion: [
         { type: 'h', text: 'Una vuelta del ciclo en la institución ficticia' },
@@ -1436,12 +1433,12 @@ ORDER BY corte;`, output: `corte    filas  invalidas  pct_invalidas
           '**Limitación:** el monitoreo solo detecta lo que se decidió medir; un indicador mal elegido da una falsa tranquilidad.',
           '**Costo:** mantener el ciclo requiere tiempo de personas con autoridad; sin una revisión programada, la mejora no ocurre.'
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: tratar la gobernanza como un entregable que se firma y se archiva', text: 'Un documento sin implementación, monitoreo ni revisión se vuelve obsoleto. Cada fase deja una evidencia (acta, reporte, versión) que permite comprobar que el ciclo gira.' },
+        { type: 'callout', tone: 'error', title: 'Firmar y archivar la gobernanza', text: 'Un documento sin implementación, monitoreo ni revisión se vuelve obsoleto. Cada fase deja una evidencia (acta, reporte, versión) que permite comprobar que el ciclo gira.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Cuando redactes elementos de gobernanza, indica para cada uno cuándo se revisa y quién decide los ajustes; esa frase es la que conecta el establecimiento con la mejora continua.' }
       ],
       repaso: [
         { type: 'question', prompt: 'El monitoreo muestra que el porcentaje de registros inválidos bajó de 9,0 % a 2,0 %. ¿Qué fase del ciclo corresponde actuar a continuación y qué se debe decidir?', answer: 'Corresponde la mejora continua: analizar por qué bajó el porcentaje, decidir si el cambio se consolida (por ejemplo, fijándolo en el estándar o en el procedimiento) y definir qué indicador seguir. También debe comprobarse que la mejora no se deba a un cambio en el origen de los datos. El monitoreo informa, la mejora decide.' },
-        { type: 'question', prompt: '¿Por qué decir que «gobernanza es una etapa final del ciclo de vida del dato» es una simplificación engañosa?', answer: 'Porque las reglas de gobernanza (estándares, políticas de acceso, roles) deben existir desde la adquisición: sin ellas, el dato se captura con formatos arbitrarios y sin responsable. La Tabla 1 del libro sitúa la gobernanza como una etapa del ciclo de vida, pero el ciclo de gobernanza actúa sobre todas las etapas y se repite. Tratarla como paso final conduce a gobernar solo cuando ya hay problemas.' },
+        { type: 'question', prompt: '¿Por qué decir que «gobernanza es una etapa final del ciclo de vida del dato» es una simplificación engañosa?', answer: 'Porque las reglas de gobernanza (estándares, políticas de acceso, roles) deben existir desde la adquisición: sin ellas, el dato se captura con formatos arbitrarios y sin responsable. La Tabla 1 sitúa la gobernanza como una etapa del ciclo de vida, pero el ciclo de gobernanza actúa sobre todas las etapas y se repite. Tratarla como paso final conduce a gobernar solo cuando ya hay problemas.' },
         { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 13 y p. 44–45 (Tabla 1 y Figura 12)' }, { label: 'Guía de repaso y apoyo, 21. Ciclo de gobernanza' }] }
       ]
     }
@@ -1449,21 +1446,20 @@ ORDER BY corte;`, output: `corte    filas  invalidas  pct_invalidas
 
   'roles-owner-steward': {
     kind: 'academic',
-    context: 'La fuente institucional nombra dos roles de gobernanza: el propietario de los datos (Data Owner) y el administrador de datos (Data Steward). Se distingue quién decide, quién coordina la operación y quién implementa, y se advierte que el reparto concreto cambia entre organizaciones.',
+    context: 'La gobernanza asigna dos roles, el propietario de los datos (Data Owner) y el administrador de datos (Data Steward). Entre ellos y el equipo técnico se reparte quién decide, quién coordina y quién implementa, y ese reparto cambia entre organizaciones.',
     concepts: ['data-owner', 'data-steward', 'data-custodian', 'gobernanza-datos', 'metadatos'],
     guide: { section: '22–23. Roles: Data Owner y Data Steward' },
     sections: {
       fundamentos: [
-        { type: 'h', text: 'Los dos roles de la fuente institucional' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» nombra el rol de propietario de los datos (Data Owner) y de administrador de datos (Data Steward); el primero es responsable del uso estratégico del activo y el segundo gestiona las operaciones («Adquisición, gestión y gobernanza de datos», p. 41 y p. 44). La rúbrica de la Actividad 1.1 pide expresamente precisar el owner y el steward en el texto de gobernanza (Ruta S1, p. 3 y p. 6). Al hablar de responsabilidad, el libro indica que hay que especificar quiénes son propietarios o administradores y quién decide, quién gestiona y quién audita (p. 40).' },
-        { type: 'table', caption: 'Data Owner y Data Steward: qué dice la fuente y qué elabora la clase', headers: ['Rol', 'Según la fuente institucional (Libro, p. 44)', 'Elaboración didáctica de la clase (no es texto de la fuente)', 'Ejemplo en la institución ficticia'], rows: [
+        { type: 'h', text: 'Data Owner y Data Steward' },
+        { type: 'p', text: 'El propietario de los datos (Data Owner) es responsable del uso estratégico del activo, y el administrador de datos (Data Steward) gestiona las operaciones («Adquisición, gestión y gobernanza de datos», p. 41 y p. 44). Asignar responsabilidad exige precisar quiénes son propietarios o administradores y quién decide, quién gestiona y quién audita (p. 40). La rúbrica de la Actividad 1.1 pide expresamente nombrar el owner y el steward en el texto de gobernanza (Ruta S1, p. 3 y p. 6).' },
+        { type: 'table', caption: 'Data Owner y Data Steward en la práctica', headers: ['Rol', 'Definición (p. 44)', 'Cómo se concreta', 'Ejemplo en la institución ficticia'], rows: [
           ['Data Owner (propietario)', 'Responsable del uso estratégico del activo', 'Aprueba el estándar y la política de acceso; define propósitos permitidos; responde ante la organización', 'La dirección de Registro académico para los datos de matrícula y notas'],
           ['Data Steward (administrador)', 'Gestiona las operaciones', 'Coordina validaciones, corrige y documenta, mantiene el glosario, canaliza incidencias y gestiona la implementación con el equipo técnico', 'Una persona del equipo de Registro encargada de calidad y catálogos']
         ] },
-        { type: 'callout', tone: 'warning', title: 'No es lo mismo que un administrador de base de datos', text: 'La expresión «administrador de datos» puede confundirse con el administrador técnico de una base de datos (DBA). El steward de la fuente institucional se ocupa de reglas, significados y calidad operativa; no necesariamente instala, respalda ni configura sistemas.' },
+        { type: 'callout', tone: 'warning', title: 'No es lo mismo que un administrador de base de datos', text: 'La expresión «administrador de datos» puede confundirse con el administrador técnico de una base de datos (DBA). El Data Steward se ocupa de reglas, significados y calidad operativa; no necesariamente instala, respalda ni configura sistemas.' },
         { type: 'h', text: 'Decidir, coordinar, implementar' },
-        { type: 'p', text: 'Una forma útil de diferenciar responsabilidades es preguntar por tres verbos. **Decidir** es autorizar o aprobar: qué se usa, para qué y con qué regla. **Coordinar** es gestionar la operación: reunir a las partes, hacer cumplir el procedimiento, documentar. **Implementar** es ejecutar en los sistemas: crear el permiso, programar la transformación, restaurar un respaldo. Con solo los dos roles de la fuente, el owner se asocia sobre todo con decidir y el steward con coordinar y **gestionar la implementación junto con el equipo técnico** que ejecuta en los sistemas. En el modelo de literatura externa, ese equipo técnico se nombra Data Custodian.' },
-        { type: 'callout', tone: 'info', title: 'Ampliación de literatura externa: Data Custodian', text: 'El libro «Adquisición, gestión y gobernanza de datos» no menciona al Data Custodian. DAMA International (2017, cap. 3) describe funciones de custodia técnica, como mantener la infraestructura donde residen los datos y aplicar controles, que suelen asignarse a un equipo de tecnología. Se incluye solo para nombrar al equipo técnico con el que el steward gestiona la implementación; no es un rol exigido por la fuente institucional ni por la rúbrica.' }
+        { type: 'p', text: 'Una forma útil de diferenciar responsabilidades es preguntar por tres verbos. **Decidir** es autorizar o aprobar: qué se usa, para qué y con qué regla. **Coordinar** es gestionar la operación: reunir a las partes, hacer cumplir el procedimiento, documentar. **Implementar** es ejecutar en los sistemas: crear el permiso, programar la transformación, restaurar un respaldo. Con solo owner y steward, el primero se asocia sobre todo con decidir y el segundo con coordinar y **gestionar la implementación junto con el equipo técnico** que ejecuta en los sistemas. Ese equipo se conoce como Data Custodian. DAMA International (2017, cap. 3) describe sus funciones de custodia técnica, como mantener la infraestructura donde residen los datos y aplicar controles, que suelen asignarse a un equipo de tecnología. La Actividad 1.1 y su rúbrica no exigen este rol.' }
       ],
       aplicacion: [
         { type: 'h', text: 'Repartir decisiones en la institución ficticia' },
@@ -1474,33 +1470,33 @@ ORDER BY corte;`, output: `corte    filas  invalidas  pct_invalidas
           ['Fijar la frecuencia de actualización del extracto', 'Aprueba', 'Opera y verifica la ejecución', 'Revisable cuando cambie el uso del dato'],
           ['Validar formatos en cada corte', 'No interviene en la rutina', 'Ejecuta y registra', 'Eleva al owner las incidencias que exigen cambiar una regla']
         ] },
-        { type: 'p', text: 'Un rol no es una persona ni un cargo: una persona puede ejercer varios roles, y un rol puede recaer en un cargo, en una dependencia o en un comité según el tamaño de la organización. Lo importante es que cada decisión del cuadro anterior tenga un responsable identificable, que no dependa de quién esté disponible ese día. Los casos del libro sobre una clínica y una cadena de supermercados plantean precisamente la pregunta de quién responde por qué («Adquisición, gestión y gobernanza de datos», p. 48–50).' },
+        { type: 'p', text: 'Un rol no es una persona ni un cargo: una persona puede ejercer varios roles, y un rol puede recaer en un cargo, en una dependencia o en un comité según el tamaño de la organización. Cada decisión del cuadro anterior necesita un responsable identificable, que no dependa de quién esté disponible ese día. Los casos de una clínica y una cadena de supermercados plantean precisamente la pregunta de quién responde por qué («Adquisición, gestión y gobernanza de datos», p. 48–50).' },
         { type: 'list', items: [
           '**Ventaja de nombrar roles:** las decisiones dejan de quedar «entre áreas» y los incidentes tienen a quién acudir.',
           '**Limitación:** el reparto de la tabla anterior es una propuesta para una institución imaginaria; otra organización puede asignar el glosario al owner o la autorización de acceso a un comité.',
           '**Riesgo:** nombrar roles sin responsabilidades, autoridad ni tiempo asignado produce cargos nominales.'
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: propietario es quien guarda el archivo', text: 'La propiedad en gobernanza es una responsabilidad de decisión sobre el uso del dato, no la posesión física del archivo ni el acceso técnico a la carpeta. Quien tiene los permisos de escritura no es por ello owner.' },
+        { type: 'callout', tone: 'error', title: 'Creer que propietario es quien guarda el archivo', text: 'La propiedad en gobernanza es una responsabilidad de decisión sobre el uso del dato, no la posesión física del archivo ni el acceso técnico a la carpeta. Quien tiene los permisos de escritura no es por ello owner.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Al describir un rol, escribe tres verbos concretos (por ejemplo, aprueba, coordina, registra) y el producto que genera cada uno. Un rol sin verbos ni productos no se puede evaluar.' }
       ],
       repaso: [
-        { type: 'question', prompt: 'Una persona del área de tecnología crea los permisos en la base y afirma que, por eso, es la propietaria de los datos. ¿Qué respondes con la distinción de la clase?', answer: 'Crear permisos es implementar: ejecutar en los sistemas lo que otro autorizó. La propiedad en gobernanza consiste en decidir sobre el uso estratégico del dato, es decir, aprobar qué se usa, para qué y con qué reglas, y responder por ello. La persona de tecnología cumple una función técnica (en la literatura externa, de custodia) y necesita que un owner autorice las solicitudes; sin esa autorización, el permiso no tiene respaldo.' },
-        { type: 'question', prompt: '¿Qué diferencia hay entre el rol de Data Steward y el de administrador de una base de datos (DBA)?', answer: 'El steward de la fuente institucional gestiona la operación del dato desde el punto de vista de significados, reglas, calidad y documentación: mantiene el glosario, coordina correcciones y valida formatos. El DBA se ocupa de la infraestructura técnica de la base: instalación, rendimiento, respaldos y permisos. Pueden coincidir en una persona en una organización pequeña, pero son responsabilidades distintas y el nombre «administrador» no debe hacer pensar que son lo mismo.' },
-        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 40–41, p. 44 y p. 48–50 (responsabilidad, roles y casos)' }, { label: 'Ruta S1, p. 3 y p. 6 (owner y steward en el texto de gobernanza)' }, { label: 'DAMA International (2017). DAMA-DMBOK (2.ª ed.). Technics Publications, cap. 3 (ampliación de literatura externa sobre custodia)' }, { label: 'Guía de repaso y apoyo, 22–23. Roles: Data Owner y Data Steward' }] }
+        { type: 'question', prompt: 'Una persona del área de tecnología crea los permisos en la base y afirma que, por eso, es la propietaria de los datos. ¿Qué respondes con la distinción de la clase?', answer: 'Crear permisos es implementar: ejecutar en los sistemas lo que otro autorizó. La propiedad en gobernanza consiste en decidir sobre el uso estratégico del dato, es decir, aprobar qué se usa, para qué y con qué reglas, y responder por ello. La persona de tecnología cumple una función de custodia técnica y necesita que un owner autorice las solicitudes; sin esa autorización, el permiso no tiene respaldo.' },
+        { type: 'question', prompt: '¿Qué diferencia hay entre el rol de Data Steward y el de administrador de una base de datos (DBA)?', answer: 'El Data Steward gestiona la operación del dato desde el punto de vista de significados, reglas, calidad y documentación: mantiene el glosario, coordina correcciones y valida formatos. El DBA se ocupa de la infraestructura técnica de la base: instalación, rendimiento, respaldos y permisos. Pueden coincidir en una persona en una organización pequeña, pero son responsabilidades distintas y el nombre «administrador» no debe hacer pensar que son lo mismo.' },
+        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 40–41, p. 44 y p. 48–50 (responsabilidad, roles y casos)' }, { label: 'Ruta S1, p. 3 y p. 6 (owner y steward en el texto de gobernanza)' }, { label: 'DAMA International (2017). DAMA-DMBOK (2.ª ed.). Technics Publications, cap. 3' }, { label: 'Guía de repaso y apoyo, 22–23. Roles: Data Owner y Data Steward' }] }
       ]
     }
   },
 
   'caso-gobernanza': {
     kind: 'academic',
-    context: 'Cinco situaciones recurrentes sirven para practicar quién decide, quién coordina y quién implementa. Una matriz RACI ilustrativa (ampliación de literatura externa) ayuda a visualizar el reparto, y una actividad de discusión sobre deserción estudiantil entrena el razonamiento que pide la acción formativa del curso.',
+    context: 'Ante un acceso, un fallo o un cambio en la fuente hay que saber quién decide, quién coordina y quién implementa. Una matriz RACI permite dejar ese reparto a la vista, y el caso de la deserción estudiantil sirve para ponerlo a prueba.',
     concepts: ['data-owner', 'data-steward', 'data-custodian', 'matriz-raci', 'politica-datos'],
     guide: { section: '22–23. Roles: Data Owner y Data Steward' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Cinco situaciones, tres preguntas' },
-        { type: 'p', text: 'Para cada situación conviene preguntar quién decide, quién coordina y quién implementa. El reparto siguiente es una propuesta ilustrativa para una institución ficticia; las columnas de decisión y coordinación usan los dos roles de la fuente institucional («Adquisición, gestión y gobernanza de datos», p. 41 y p. 44). Con solo esos dos roles, el steward coordina y gestiona la implementación con el equipo técnico; en el modelo de literatura externa, ese equipo se nombra Data Custodian y es quien ejecuta en los sistemas (última columna).' },
-        { type: 'table', caption: 'Situaciones y reparto (ilustrativo)', headers: ['Situación', 'Decide (owner)', 'Coordina y gestiona la implementación (steward)', 'Ejecuta en los sistemas (equipo técnico; Data Custodian en el modelo externo)'], rows: [
+        { type: 'p', text: 'Para cada situación conviene preguntar quién decide, quién coordina y quién implementa. El reparto siguiente es una propuesta ilustrativa para una institución ficticia. Las columnas de decisión y coordinación usan los roles de propietario y administrador («Adquisición, gestión y gobernanza de datos», p. 41 y p. 44). El steward coordina y gestiona la implementación con el equipo técnico, o Data Custodian, que es quien ejecuta en los sistemas (última columna).' },
+        { type: 'table', caption: 'Situaciones y reparto (ilustrativo)', headers: ['Situación', 'Decide (owner)', 'Coordina y gestiona la implementación (steward)', 'Ejecuta en los sistemas (equipo técnico o Data Custodian)'], rows: [
           ['Incumplimiento de reglas de calidad en un extracto', 'Decide si el extracto se publica o se retiene', 'Reúne evidencias y coordina con la fuente y con el equipo técnico la corrección', 'Ajusta la validación o reprocesa el extracto'],
           ['Solicitud de acceso a un conjunto', 'Autoriza o niega según propósito y política', 'Verifica el propósito y las condiciones', 'Crea el permiso con vigencia'],
           ['Fallo de una transformación', 'Se informa si afecta decisiones', 'Responde por el resultado y la comunicación', 'Diagnostica y repara el proceso'],
@@ -1508,8 +1504,7 @@ ORDER BY corte;`, output: `corte    filas  invalidas  pct_invalidas
           ['Incidente de trazabilidad', 'Se informa del impacto', 'Responde por reconstruir el origen de la cifra', 'Restablece los registros de linaje']
         ] },
         { type: 'h', text: 'Matriz RACI ilustrativa' },
-        { type: 'callout', tone: 'info', title: 'Ampliación de literatura externa', text: 'La matriz RACI (Responsible, Accountable, Consulted, Informed) y el rol de Data Custodian no están en la fuente institucional; se toman de la literatura de gestión de datos (DAMA International, 2017, cap. 3). No son requisito de la actividad ni criterio de la rúbrica.' },
-        { type: 'p', text: 'En una matriz RACI, **R** (responsable) ejecuta la tarea, **A** (quien rinde cuentas) responde por el resultado y toma la decisión final, **C** se consulta antes de actuar e **I** se informa después. Dos reglas de buen uso: cada tarea tiene una sola A, y al menos una R.' },
+        { type: 'p', text: 'La matriz RACI reparte la participación en cada tarea: **R** (responsable) la ejecuta, **A** (quien rinde cuentas) responde por el resultado y toma la decisión final, **C** se consulta antes de actuar e **I** se informa después. Dos reglas de buen uso: cada tarea tiene una sola A, y al menos una R. La matriz y el rol de Data Custodian provienen de la literatura de gestión de datos (DAMA International, 2017, cap. 3); la actividad no los exige y la rúbrica no los evalúa.' },
         { type: 'table', caption: 'RACI ilustrativa para la institución ficticia', headers: ['Situación', 'Data Owner', 'Data Steward', 'Data Custodian', 'Analista'], rows: [
           ['Incumplimiento de reglas de calidad', 'A', 'R', 'C', 'I'],
           ['Solicitud de acceso a un conjunto', 'A', 'C', 'R', 'I'],
@@ -1517,7 +1512,7 @@ ORDER BY corte;`, output: `corte    filas  invalidas  pct_invalidas
           ['Cambio de esquema de la fuente', 'A', 'R', 'R', 'C'],
           ['Incidente de trazabilidad', 'I', 'A', 'R', 'C']
         ] },
-        { type: 'callout', tone: 'warning', title: 'La asignación no es una norma universal', text: 'Otra organización puede poner la autorización de accesos en un comité, la custodia en un proveedor externo o el glosario en el owner. Lo que la fuente institucional exige es que existan owner y steward con responsabilidades claras, no que se repartan como en esta tabla.' }
+        { type: 'callout', tone: 'warning', title: 'La asignación no es una norma universal', text: 'Otra organización puede poner la autorización de accesos en un comité, la custodia en un proveedor externo o el glosario en el owner. La actividad pide que owner y steward existan con responsabilidades claras, no que se repartan como en esta tabla.' }
       ],
       aplicacion: [
         { type: 'code', language: 'python', source: `import pandas as pd
@@ -1552,17 +1547,17 @@ filas válidas (una A y al menos una R): 5 de 5`, explanation: 'La matriz se gua
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Antes de responder, clasifica cada problema del caso como transformación, calidad o gobernanza. Una recomendación que solo propone «limpiar más» atiende la transformación y deja sin respuesta la pregunta de quién decide.' }
       ],
       repaso: [
-        { type: 'question', prompt: 'Una transformación nocturna falló y el informe semanal salió con cifras vacías. Según el reparto ilustrativo, ¿quién repara, quién responde y quién debe ser informado?', answer: 'En la matriz ilustrativa, el equipo técnico (Data Custodian en el modelo externo) diagnostica y repara el proceso; el steward, que gestiona la implementación con ese equipo, rinde cuentas por el resultado y por comunicar el efecto; el analista que usa el informe es consultado sobre el impacto, y el owner se informa si el fallo afecta decisiones. Es una propuesta didáctica: en otra organización, la misma situación puede repartirse distinto, pero siempre debe quedar claro quién responde.' },
+        { type: 'question', prompt: 'Una transformación nocturna falló y el informe semanal salió con cifras vacías. Según el reparto ilustrativo, ¿quién repara, quién responde y quién debe ser informado?', answer: 'En la matriz ilustrativa, el equipo técnico (Data Custodian) diagnostica y repara el proceso; el steward, que gestiona la implementación con ese equipo, rinde cuentas por el resultado y por comunicar el efecto; el analista que usa el informe es consultado sobre el impacto, y el owner se informa si el fallo afecta decisiones. Es una propuesta didáctica: en otra organización la misma situación puede repartirse distinto, pero siempre debe quedar claro quién responde.' },
         { type: 'question', prompt: 'En la matriz, la fila del cambio de esquema tiene dos R. ¿Es un error?', answer: 'No. Varios participantes pueden ejecutar partes distintas de una tarea: el steward actualiza glosario y metadatos y el custodian adapta tablas y procesos. Lo que invalidaría la fila sería no tener ninguna A o tener más de una, porque entonces nadie responde o varias personas responden por lo mismo. Revisar «una A por fila y al menos una R» es una comprobación de coherencia, no de adecuación al contexto.' },
         { type: 'question', prompt: '¿Por qué una recomendación para el foro que solo propone «hacer una limpieza general» es insuficiente para el caso de deserción?', answer: 'Porque la limpieza corrige duplicados y formatos de este extracto, pero no establece quién aprueba el formato de código ni quién autoriza el cruce de datos de Bienestar con notas, ni cómo se evitará que los defectos reaparezcan. El caso plantea un problema de gobernanza: faltan estándar, política de acceso, procedimiento con validaciones y roles. La limpieza es necesaria y no suficiente.' },
-        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 40–41, p. 44 y p. 48–51 (responsabilidad, roles y casos)' }, { label: 'Acción formativa 1, p. 2–4 (foro «Gestión de datos», no calificado)' }, { label: 'Ruta S1, p. 3 y p. 6 (owner y steward)' }, { label: 'DAMA International (2017). DAMA-DMBOK (2.ª ed.). Technics Publications, cap. 3 (ampliación de literatura externa: custodia y asignación de responsabilidades)' }, { label: 'Guía de repaso y apoyo, 22–23. Roles: Data Owner y Data Steward' }] }
+        { type: 'references', items: [{ label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 40–41, p. 44 y p. 48–51 (responsabilidad, roles y casos)' }, { label: 'Acción formativa 1, p. 2–4 (foro «Gestión de datos», no calificado)' }, { label: 'Ruta S1, p. 3 y p. 6 (owner y steward)' }, { label: 'DAMA International (2017). DAMA-DMBOK (2.ª ed.). Technics Publications, cap. 3 (custodia y asignación de responsabilidades)' }, { label: 'Guía de repaso y apoyo, 22–23. Roles: Data Owner y Data Steward' }] }
       ]
     }
   },
 
   'actividad': {
     kind: 'academic',
-    context: 'Esta diapositiva orienta la Actividad 1.1 sin resolverla: resume entregables, procedimiento, interpretación esperada, evidencias, criterios de calidad de la rúbrica y la declaración de uso de inteligencia artificial. Las cifras y textos de la clase son ilustrativos y no se copian al trabajo propio.',
+    context: 'La Actividad 1.1 pide perfilar, limpiar, consultar y redactar la gobernanza de un conjunto. Las orientaciones sobre entregables, evidencias, rúbrica y uso de inteligencia artificial no la resuelven, y las cifras y textos de la clase son ilustrativos: no se copian al trabajo propio.',
     concepts: ['evidencia', 'registro-transformaciones', 'consulta-descriptiva', 'estandar-datos', 'politica-datos'],
     guide: { section: '24. Orientaciones para la Actividad 1.1' },
     sections: {
@@ -1610,12 +1605,12 @@ filas válidas (una A y al menos una R): 5 de 5`, explanation: 'La matriz se gua
           '**Revisa que el notebook se ejecute de principio a fin** en un entorno limpio antes de subirlo.'
         ] },
         { type: 'callout', tone: 'warning', title: 'Declaración de uso de inteligencia artificial', text: 'La ruta general indica que el uso de IA debe declararse con transparencia y no sustituye el trabajo propio; un uso indebido afecta la calificación (Ruta general, p. 11). Si empleas una herramienta de IA en alguna parte, declara dónde y para qué, y asegúrate de poder explicar cada resultado que entregas.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: confundir un ejemplo con una respuesta', text: 'Los ejemplos de la clase muestran el razonamiento, no las decisiones correctas para tu conjunto. Copiar una decisión sin comprobar que aplica a tus datos es el modo más habitual de perder puntos en limpieza y consultas.' }
+        { type: 'callout', tone: 'error', title: 'Tomar un ejemplo como respuesta', text: 'Los ejemplos de la clase muestran el razonamiento, no las decisiones correctas para tu conjunto. Copiar una decisión sin comprobar que aplica a tus datos es el modo más habitual de perder puntos en limpieza y consultas.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Tu notebook elimina todas las filas con algún valor faltante y calcula la tasa de abandono sobre lo que queda. ¿Qué debería acompañar a esa decisión según lo visto en la clase?', answer: 'Un registro de cuántas filas había antes y después, cuáles se excluyeron y por qué, y una comparación de la tasa antes y después del cambio. Eliminar filas cambia la población y puede modificar la cifra; sin ese registro, la limpieza no es repetible ni justificable. Si el cambio altera la tasa de forma apreciable, la decisión debe revisarse o argumentarse.' },
         { type: 'question', prompt: 'Para el criterio de gobernanza escribes: «los datos se protegerán y se actualizarán periódicamente». ¿Qué le falta para cumplir lo que pide la rúbrica?', answer: 'Concreción en los cuatro elementos: el estándar (formatos y codificación de las columnas), la política de acceso y uso (quién accede y para qué), el procedimiento de gestión (frecuencia de actualización y validaciones mínimas) y los roles de owner y steward. Debe además estar contextualizado al conjunto y expresar criterios aplicables en una organización, en lugar de enunciados generales como «periódicamente».' },
-        { type: 'question', prompt: '¿Qué debe incluir la declaración de uso de inteligencia artificial y por qué es importante?', answer: 'Debe indicar de forma transparente si se usó IA, en qué parte del trabajo y con qué propósito, y el estudiante debe poder explicar los resultados. Es importante porque la ruta general establece que la IA no sustituye el trabajo propio y que su uso indebido afecta la calificación (Ruta general, p. 11).' },
+        { type: 'question', prompt: '¿Qué debe incluir la declaración de uso de inteligencia artificial y por qué es importante?', answer: 'Debe indicar de forma transparente si se usó IA, en qué parte del trabajo y con qué propósito, y el estudiante debe poder explicar los resultados. La razón está en la ruta general: la IA no sustituye el trabajo propio y su uso indebido afecta la calificación (Ruta general, p. 11).' },
         { type: 'references', items: [{ label: 'Ruta S1, p. 1–6 (descripción, pasos, recursos y rúbrica de la Actividad 1.1)' }, { label: 'Ruta general, p. 5–7 y p. 11–12 (calificación y política de uso de IA)' }, { label: 'Guía de repaso y apoyo, 24. Orientaciones para la Actividad 1.1' }] }
       ]
     }
@@ -1623,7 +1618,7 @@ filas válidas (una A y al menos una R): 5 de 5`, explanation: 'La matriz se gua
 
   'sintesis': {
     kind: 'academic',
-    context: 'La síntesis retoma los tres ejes de la clase (transformación técnica, calidad y gobernanza) y los recorre con un hilo: del dato crudo a una cifra defendible, y de la cifra a una regla con responsable.',
+    context: 'Transformación técnica, calidad y gobernanza se encadenan: un dato crudo llega a ser una cifra defendible, y esa cifra termina respaldada por una regla con responsable.',
     concepts: ['transformacion-datos', 'calidad-datos', 'gobernanza-datos', 'registro-transformaciones', 'trazabilidad'],
     guide: { section: '03–04. Procesar datos: transformar, evaluar calidad y gobernar' },
     sections: {
@@ -1650,7 +1645,7 @@ filas válidas (una A y al menos una R): 5 de 5`, explanation: 'La matriz se gua
           '**Qué dejar para la Clase 03:** dimensiones formales de calidad con indicadores y técnicas de validación y normalización.',
           '**Qué llevar a la actividad:** el procedimiento, no las cifras; el método de registrar, consultar con denominador y redactar reglas con responsables.'
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: concluir sin recorrer los tres ejes', text: 'Una cifra técnicamente correcta puede ser inutilizable si nadie aprobó la definición que la sostiene, y una definición bien aprobada puede producir una cifra errónea si el dato no se transformó con reglas repetibles. Cada eje cubre lo que los otros dos no ven.' },
+        { type: 'callout', tone: 'error', title: 'Concluir sin recorrer los tres ejes', text: 'Una cifra técnicamente correcta puede ser inutilizable si nadie aprobó la definición que la sostiene, y una definición bien aprobada puede producir una cifra errónea si el dato no se transformó con reglas repetibles. Cada eje cubre lo que los otros dos no ven.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Antes de comunicar una cifra, ponla frente a tres preguntas: ¿de qué datos transformados sale?, ¿con qué denominador se leyó? y ¿quién respondería si la definición cambia?' }
       ],
       repaso: [
@@ -1664,7 +1659,7 @@ filas válidas (una A y al menos una R): 5 de 5`, explanation: 'La matriz se gua
 
   'recursos': {
     kind: 'administrative',
-    context: 'Cómo usar la guía, el notebook, los recursos complementarios y la documentación oficial según el propósito de estudio, y qué cuidar al trabajar con ellos.',
+    context: 'La guía, el notebook, los recursos complementarios y la documentación oficial sirven para propósitos de estudio distintos y piden cuidados propios.',
     concepts: ['evidencia', 'metadatos'],
     guide: { section: 'Referencias' },
     sections: {
@@ -1682,7 +1677,7 @@ filas válidas (una A y al menos una R): 5 de 5`, explanation: 'La matriz se gua
         { type: 'list', items: [
           '**Antes de la actividad:** ejecuta el notebook con los datos sintéticos, comprueba que obtienes las mismas cifras de la clase y luego aplica el procedimiento a tu archivo.',
           '**Si no puedes cargar el CSV:** usa la muestra sintética incluida para practicar, y carga el archivo real cuando puedas.',
-          '**Recursos externos:** verifica que el enlace siga disponible y que tengas permiso de uso; los videos divulgativos no sustituyen la lectura del libro «Adquisición, gestión y gobernanza de datos».',
+          '**Recursos externos:** verifica que el enlace siga disponible y que tengas permiso de uso; los videos divulgativos no sustituyen la lectura de «Adquisición, gestión y gobernanza de datos».',
           '**Privacidad:** no subas datos personales reales a servicios externos ni a repositorios; el trabajo de la actividad usa un conjunto público.'
         ] },
         { type: 'callout', tone: 'tip', title: 'Orden de uso sugerido', text: 'Primero la guía para el concepto, luego el notebook para practicar y por último la documentación oficial para resolver dudas puntuales de sintaxis.' }
@@ -1692,13 +1687,13 @@ filas válidas (una A y al menos una R): 5 de 5`, explanation: 'La matriz se gua
 
   'contingencia-eliminar-filas': {
     kind: 'academic',
-    context: 'Diapositiva de reserva: cada decisión de eliminar filas cambia la población sobre la que se calculan las cifras. Se compara el efecto de eliminar un duplicado exacto, filas con un cargo ausente y todas las filas con algún faltante, y se propone una regla de decisión.',
+    context: 'Eliminar filas cambia la población sobre la que se calculan las cifras. El efecto varía mucho según se quite un duplicado exacto, las filas sin un cargo o todas las filas con algún faltante, y por eso hace falta una regla de decisión.',
     concepts: ['limpieza-datos', 'duplicados', 'valores-faltantes', 'registro-transformaciones', 'imputacion'],
     guide: { section: 'Contingencia: eliminar filas, datos personales y linaje' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Eliminar es una decisión con consecuencias' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» define la limpieza como eliminar o corregir registros duplicados, incompletos, incoherentes o erróneos («Adquisición, gestión y gobernanza de datos», p. 93) y señala que en el procedimiento de limpieza los registros inconsistentes, incompletos o redundantes se corrigen o eliminan (p. 44). Eliminar es, por tanto, una de dos opciones, no la opción por omisión. Al hablar de datos maestros, el libro advierte contra completar atributos con inferencias arbitrarias y pide reglas y valores justificados (p. 70).' },
+        { type: 'p', text: 'Limpiar incluye eliminar o corregir registros duplicados, incompletos, incoherentes o erróneos («Adquisición, gestión y gobernanza de datos», p. 93), y en el procedimiento de limpieza los registros inconsistentes, incompletos o redundantes se corrigen o eliminan (p. 44). Eliminar es, por tanto, una de dos opciones, no la opción por omisión. En datos maestros, además, se desaconseja completar atributos con inferencias arbitrarias y se piden reglas y valores justificados (p. 70).' },
         { type: 'p', text: 'Cada fila eliminada cambia la población de la que hablan las cifras posteriores. Si los registros con faltantes se concentran en un segmento (por ejemplo, clientes que cancelaron antes de completar su facturación), quitarlos no solo reduce el tamaño del conjunto: modifica qué tipo de clientes quedan y puede sesgar cualquier tasa calculada después.' },
         { type: 'table', caption: 'Cuatro decisiones sobre el conjunto sintético ajustado', headers: ['Decisión', 'Filas', 'Tasa de abandono', 'Comentario'], rows: [
           ['Conservar el duplicado exacto de C03', '10', '4 de 10 = 40,0 %', 'Cuenta dos veces al mismo cliente'],
@@ -1742,7 +1737,7 @@ WHERE gender IS NOT NULL
           '**Marcar y conservar** permite decidir caso a caso; un indicador de dato faltante o inválido deja evidencia sin perder la fila.',
           '**Informar siempre:** cuántas filas salieron, cuáles y cómo cambiaron las cifras principales.'
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: eliminar todo lo que tenga un NaN', text: 'En el ejemplo, ese atajo deja 6 de 9 filas y hace desaparecer 2 de los 3 abandonos; la tasa baja de 33,3 % a 16,7 % por pérdida de población, no porque los clientes se comporten mejor. Una cifra construida así no representa al conjunto de partida.' }
+        { type: 'callout', tone: 'error', title: 'Eliminar todo lo que tenga un NaN', text: 'En el ejemplo, ese atajo deja 6 de 9 filas y hace desaparecer 2 de los 3 abandonos; la tasa baja de 33,3 % a 16,7 % por pérdida de población, no porque los clientes se comporten mejor. Una cifra construida así no representa al conjunto de partida.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Un compañero propone eliminar todas las filas con algún faltante «para tener un conjunto limpio». ¿Qué le muestras con los datos sintéticos?', answer: 'Que el conjunto pasa de 9 a 6 filas, que desaparecen C05 y C08 (dos de los tres clientes que abandonaron) y C07, y que la tasa baja de 3 de 9 (33,3 %) a 1 de 6 (16,7 %). El cambio proviene de la población que se perdió, no del fenómeno. Una alternativa es conservar las filas, marcar los faltantes y excluirlos solo de las consultas que los necesiten, documentando cuántas filas se usaron en cada una.' },
@@ -1754,13 +1749,13 @@ WHERE gender IS NOT NULL
 
   'contingencia-datos-personales': {
     kind: 'academic',
-    context: 'Diapositiva de reserva: cuando los datos describen personas, la política de acceso decide qué columnas y qué nivel de detalle ve cada rol. Se menciona la normativa de protección de datos personales solo de forma general, sin asesoría legal, y se ilustra el control de acceso por columnas con una institución ficticia.',
+    context: 'Cuando los datos describen personas, la política de acceso decide qué columnas y qué nivel de detalle ve cada rol. El control por columnas se ilustra con una institución ficticia; la normativa de protección de datos personales aparece solo de forma general y sin asesoría legal.',
     concepts: ['proteccion-datos-personales', 'control-acceso', 'seguridad-datos', 'politica-datos', 'data-owner'],
     guide: { section: 'Contingencia: eliminar filas, datos personales y linaje' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Datos personales y acceso' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» menciona la protección de datos personales como parte de la seguridad dentro de un marco de gobernanza y cita la Ley 1581 de 2012 de Colombia y el Reglamento general europeo («Adquisición, gestión y gobernanza de datos», p. 41 y p. 44); entre los ejemplos de política incluye el consentimiento explícito para datos personales (p. 43). Este material solo menciona esas normas de forma general y no constituye asesoría legal: cualquier tratamiento real de datos personales debe consultarse con las áreas jurídica y de protección de datos de la institución.' },
+        { type: 'p', text: 'La protección de datos personales hace parte de la seguridad en un marco de gobernanza, con referentes como la Ley 1581 de 2012 de Colombia y el Reglamento general europeo («Adquisición, gestión y gobernanza de datos», p. 41 y p. 44); entre los ejemplos de política está el consentimiento explícito para datos personales (p. 43). Aquí esas normas solo se mencionan de forma general y nada de esto constituye asesoría legal: cualquier tratamiento real de datos personales debe consultarse con las áreas jurídica y de protección de datos de la institución.' },
         { type: 'table', caption: 'Qué debe decidir una política de acceso con datos personales', headers: ['Decisión', 'Pregunta', 'Ejemplo en la institución ficticia'], rows: [
           ['Finalidad', '¿Para qué se usan los datos?', 'Orientar apoyos académicos, no sancionar'],
           ['Alcance mínimo', '¿Qué columnas necesita cada rol?', 'El equipo de permanencia ve código y riesgo; analítica agregada no ve identificadores'],
@@ -1768,8 +1763,8 @@ WHERE gender IS NOT NULL
           ['Condiciones', '¿Qué se exige para acceder?', 'Autenticación personal y registro de consultas'],
           ['Conservación', '¿Cuánto tiempo se mantienen los datos?', 'Se eliminan al terminar el propósito, con procedimiento seguro']
         ] },
-        { type: 'p', text: 'Un criterio práctico de diseño, que la fuente no nombra pero resume la lógica de la tabla, es entregar a cada rol únicamente lo que necesita para su propósito. Los identificadores directos (nombre, correo, documento) permiten reconocer a una persona; los cuasi-identificadores (programa, edad, barrio) pueden, combinados, hacerlo. Sustituir un identificador por un código (seudonimización) reduce el riesgo, pero el dato sigue refiriéndose a personas y debe protegerse; no equivale a anonimizar.' },
-        { type: 'callout', tone: 'warning', title: 'Alcance', text: 'Esta ampliación no interpreta la ley ni garantiza el cumplimiento normativo. Sirve para entender cómo se traduce una política de acceso en decisiones sobre datos.' }
+        { type: 'p', text: 'Un criterio práctico de diseño resume la lógica de la tabla: entregar a cada rol únicamente lo que necesita para su propósito. Los identificadores directos (nombre, correo, documento) permiten reconocer a una persona; los cuasi-identificadores (programa, edad, barrio) pueden, combinados, hacerlo. Sustituir un identificador por un código (seudonimización) reduce el riesgo, pero el dato sigue refiriéndose a personas y debe protegerse; no equivale a anonimizar.' },
+        { type: 'callout', tone: 'warning', title: 'Alcance', text: 'Estos ejemplos no interpretan la ley ni garantizan el cumplimiento normativo. Sirven para entender cómo se traduce una política de acceso en decisiones sobre datos.' }
       ],
       aplicacion: [
         { type: 'code', language: 'python', source: `import pandas as pd
@@ -1822,7 +1817,7 @@ ING-SIS   2            2.85`, explanation: 'Una vista en SQL expone solo ciertas
           '**Limitación:** limitar columnas no basta si las combinaciones o los grupos pequeños permiten reidentificar a una persona.',
           '**Responsabilidad:** quien autoriza el rol y su propósito es el owner; quien comprueba condiciones y registros es el steward; quien configura el permiso lo implementa.'
         ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: creer que seudonimizar basta', text: 'Reemplazar el correo por un código no impide reconocer a una persona si el programa, el semestre y el promedio son únicos. El riesgo se evalúa con el conjunto completo de atributos que recibe cada rol.' }
+        { type: 'callout', tone: 'error', title: 'Creer que seudonimizar basta', text: 'Reemplazar el correo por un código no impide reconocer a una persona si el programa, el semestre y el promedio son únicos. El riesgo se evalúa con el conjunto completo de atributos que recibe cada rol.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Un informe agregado muestra el promedio por programa y uno de los programas tiene un solo estudiante. ¿Qué problema hay y cómo lo abordarías en la política?', answer: 'El promedio de un grupo de una sola persona es en realidad su dato individual, de modo que el informe revela información que la política pretendía proteger. La política debe fijar un tamaño mínimo de grupo para publicar agregados (el valor lo decide la institución), y agrupar categorías o suprimir los resultados que no lo alcancen. Es una decisión de gobernanza, no un detalle de la consulta.' },
@@ -1834,21 +1829,21 @@ ING-SIS   2            2.85`, explanation: 'Una vista en SQL expone solo ciertas
 
   'contingencia-linaje': {
     kind: 'academic',
-    context: 'Diapositiva de reserva: el linaje permite recorrer hacia atrás el camino de una cifra hasta el dato de origen. Se relaciona con la trazabilidad y el registro de transformaciones y se presentan las herramientas de apoyo que menciona el libro, sin entrenamiento en ninguna de ellas.',
+    context: 'El linaje permite recorrer hacia atrás el camino de una cifra hasta el dato de origen. Se apoya en la trazabilidad y en el registro de transformaciones, y hay herramientas que lo capturan, aunque aquí no se entrena ninguna.',
     concepts: ['linaje', 'trazabilidad', 'registro-transformaciones', 'metadatos', 'data-steward'],
     guide: { section: 'Contingencia: eliminar filas, datos personales y linaje' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Linaje, trazabilidad y registro' },
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» describe el linaje de datos como la posibilidad de visualizar el origen, la transformación y el uso de un dato («Adquisición, gestión y gobernanza de datos», p. 46). La transparencia, según su glosario, exige poder rastrear, comprender y auditar el origen, el propósito y las transformaciones (p. 94), y el apartado sobre transformación pide documentar y versionar las reglas de negocio para poder rastrearlas (p. 66–67). La **trazabilidad** es la propiedad; el **linaje** es el mapa del recorrido; el **registro de transformaciones** es la evidencia que se escribe en cada paso.' },
+        { type: 'p', text: 'El **linaje de datos** permite visualizar el origen, la transformación y el uso de un dato («Adquisición, gestión y gobernanza de datos», p. 46). La transparencia exige poder rastrear, comprender y auditar el origen, el propósito y las transformaciones (p. 94), y para rastrear una transformación las reglas de negocio se documentan y versionan (p. 66–67). La **trazabilidad** es la propiedad; el **linaje** es el mapa del recorrido; el **registro de transformaciones** es la evidencia que se escribe en cada paso.' },
         { type: 'flow', caption: 'Linaje de una cifra del laboratorio', steps: ['Dato crudo', 'Conjunto ajustado', 'Resumen por contrato', 'Cifra del informe'] },
-        { type: 'table', caption: 'Herramientas de gobernanza citadas en el libro (Tabla 5)', headers: ['Categoría', 'Herramientas mencionadas', 'Qué apoya', 'Qué no sustituye'], rows: [
+        { type: 'table', caption: 'Herramientas de gobernanza por función (Tabla 5)', headers: ['Categoría', 'Herramientas mencionadas', 'Qué apoya', 'Qué no sustituye'], rows: [
           ['Catálogo de datos', 'Microsoft Purview, Google Dataplex, Amundsen, DataHub', 'Descubrir y describir los conjuntos', 'La decisión de qué se publica y quién lo aprueba'],
           ['Calidad', 'Great Expectations, OpenRefine, Talend Data Quality', 'Verificar reglas y depurar', 'La definición de las reglas'],
           ['Linaje', 'Apache Atlas, DataHub', 'Visualizar origen, transformación y uso', 'El registro con motivos de cada decisión'],
           ['Seguridad', 'Microsoft Purview, Google Dataplex', 'Aplicar y vigilar controles de acceso', 'La política de acceso y uso']
         ] },
-        { type: 'p', text: 'El libro subraya que no existe una herramienta única y que la gobernanza efectiva depende de políticas, procesos y roles («Adquisición, gestión y gobernanza de datos», p. 47–48). La lista es contenido complementario: no se requiere entrenamiento en ninguna herramienta para esta clase ni para la actividad.' }
+        { type: 'p', text: 'No existe una herramienta única, y la gobernanza efectiva depende de políticas, procesos y roles («Adquisición, gestión y gobernanza de datos», p. 47–48). La lista es contenido complementario: no se requiere entrenamiento en ninguna herramienta para esta clase ni para la actividad.' }
       ],
       aplicacion: [
         { type: 'code', language: 'python', source: `# Registro mínimo de linaje: cada paso declara entrada, salida, regla y conteo de filas

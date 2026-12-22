@@ -97,7 +97,7 @@
     {
       id: 'validez-datos', name: 'Validez (Validity)', english: 'Validity', aliases: ['validity', 'validez', 'formato válido', 'valores permitidos', 'cumplimiento de formato y dominio'],
       category: 'Calidad', topic: 'fund',
-      definition: 'Grado en que los valores presentes respetan el tipo, el formato, el rango o el catálogo permitidos para su atributo. Ampliación de literatura externa.',
+      definition: 'Grado en que los valores presentes respetan el tipo, el formato, el rango o el catálogo permitidos para su atributo.',
       explanation: 'Ampliación de literatura externa (DAMA-DMBOK; Wang y Strong): el libro no la lista entre las tres dimensiones. Se evalúa sobre las celdas presentes, porque los faltantes pertenecen a la completitud. Es la dimensión más fácil de automatizar, pero también la más engañosa: validar formato no demuestra exactitud. Se relaciona con la integridad de dominio: la validez es la dimensión que se mide y el dominio es la restricción que la define.',
       example: 'De 98 celdas obligatorias presentes, 95 son válidas: 95/98 = 96,9 %. Las tres inválidas son C09 (email sin @), C10 (Contract «Three year», fuera del catálogo) y C12 (TotalCharges «1O5.20», con la letra O). En cambio C04 trae MonthlyCharges 42.30: es un número válido, pero inexacto frente al contrato.',
       related: ['integridad-dominio', 'validacion-datos', 'exactitud-datos', 'completitud-datos', 'validacion-esquema', 'tipo-fisico-semantico'],
@@ -107,7 +107,7 @@
     {
       id: 'unicidad-datos', name: 'Unicidad (Uniqueness)', english: 'Uniqueness', aliases: ['uniqueness', 'unicidad', 'sin repetidos', 'claves únicas'],
       category: 'Calidad', topic: 'fund',
-      definition: 'Grado en que cada entidad del mundo real aparece una sola vez en el conjunto, medido por claves distintas entre registros. Ampliación de literatura externa.',
+      definition: 'Grado en que cada entidad del mundo real aparece una sola vez en el conjunto, medido por claves distintas entre registros.',
       explanation: 'Ampliación de literatura externa (DAMA-DMBOK). Se calcula como claves distintas entre registros y mide la repetición de la entidad, no solo las filas idénticas: dos filas con la misma clave y datos en conflicto violan la unicidad aunque no sean copias exactas. Resolver el problema exige decidir qué fila vale y con qué evidencia; borrar una al azar o por orden de llegada es una decisión sin sustento. Se distingue de duplicados (concepto de la Clase 01) por su formulación como indicador con denominador.',
       example: 'En el lote de 13 filas hay 12 customerID distintos: 12/13 = 92,3 %. C07 aparece dos veces con tenure distinto (vacío y 15) y correos distintos. Tras aislar ambas filas en cuarentena quedan 10 filas con 10 claves distintas: 10/10 = 100 %.',
       related: ['duplicados', 'clave-primaria', 'integridad-entidad', 'cuarentena-datos', 'dimension-calidad'],
@@ -117,7 +117,7 @@
     {
       id: 'oportunidad-datos', name: 'Oportunidad (Timeliness)', english: 'Timeliness', aliases: ['timeliness', 'oportunidad', 'actualidad', 'datos a tiempo', 'currentness'],
       category: 'Calidad', topic: 'fund',
-      definition: 'Grado en que los datos están disponibles y vigentes en el momento en que se necesitan. Ampliación de literatura externa.',
+      definition: 'Grado en que los datos están disponibles y vigentes en el momento en que se necesitan.',
       explanation: 'Ampliación de literatura externa (DAMA-DMBOK; Wang y Strong): no figura entre las tres dimensiones del libro y la clase no la calcula, porque el lote didáctico no incluye una regla de oportunidad. Importa porque un dato exacto, completo y consistente puede ser inútil si llega tarde para la decisión. Se evalúa contra un plazo acordado con quien usa el dato, y por eso depende del propósito más que cualquier otra dimensión. En ISO/IEC 25012 se relaciona con la característica Currentness.',
       example: 'Los lotes de monitoreo son semanales (S1 el 2 de noviembre de 2026, S8 el 21 de diciembre). Si el tablero se consulta cada lunes y un lote llegara con dos semanas de retraso, incumpliría oportunidad aunque todo su contenido fuera correcto. Es un ejemplo hipotético: el dataset de la clase no define esa regla.',
       related: ['adecuacion-proposito', 'dimension-calidad', 'monitoreo-calidad', 'iso-25012'],
@@ -231,7 +231,7 @@
     {
       id: 'integridad-datos', name: 'Integridad de datos', english: 'Data integrity', aliases: ['integridad', 'data integrity', 'datos íntegros', 'integridad lógica', 'integridad de la base'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Garantía de que los datos no han sido alterados indebidamente y se mantienen completos y confiables a lo largo del tiempo (glosario del libro, p. 95). Elaboración de la clase: en una base de datos se verifica como coherencia con restricciones y relaciones declaradas (claves, dominios y reglas de negocio).',
+      definition: 'Garantía de que los datos no han sido alterados indebidamente y se mantienen completos y confiables a lo largo del tiempo («Adquisición, gestión y gobernanza de datos», glosario, p. 95). En una base de datos se verifica como coherencia con restricciones y relaciones declaradas (claves, dominios y reglas de negocio).',
       explanation: 'El glosario del libro (p. 95) la describe como datos no alterados indebidamente, completos y confiables en el tiempo; «coherentes con sus restricciones» es elaboración de la clase y no una frase del libro. Las pp. 43–44 mencionan reglas de validación y auditoría para sostenerla. La clasificación en integridad de entidad, referencial, de dominio y semántica es ampliación de literatura externa (Codd; Elmasri y Navathe). Es distinta de la exactitud: una factura puede apuntar a un cliente existente (integridad referencial cumplida) y tener un monto equivocado. La integridad se hace cumplir con restricciones; la exactitud se verifica contra la realidad.',
       example: 'En las 9 facturas, la integridad referencial es 7/8 = 87,5 % (F007 apunta a C99, inexistente; F008 tiene la clave nula y no es evaluable). La clave de clientes tiene 12 valores distintos entre 13 filas (C07 repetida), de modo que falla la integridad de entidad.',
       related: ['integridad-entidad', 'integridad-referencial', 'integridad-dominio', 'integridad-semantica', 'confiabilidad-datos', 'exactitud-datos'],
@@ -241,7 +241,7 @@
     {
       id: 'integridad-entidad', name: 'Integridad de entidad', english: 'Entity integrity', aliases: ['entity integrity', 'identificación única de filas', 'clave sin nulos ni repetidos'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Garantía de que cada fila de una tabla se identifica de forma única y no nula mediante su clave primaria. Ampliación de literatura externa.',
+      definition: 'Garantía de que cada fila de una tabla se identifica de forma única y no nula mediante su clave primaria.',
       explanation: 'Ampliación de literatura externa (Codd; Elmasri y Navathe). Responde a «¿puedo señalar una sola fila?». Se viola con claves repetidas o nulas. Verificarla antes de unir tablas evita que una unión multiplique filas sin que nadie lo note. No dice nada sobre si los demás valores de la fila son correctos.',
       example: 'facturas.factura contiene F001 a F009, todas distintas y no nulas: cumple. clientes.customerID tiene 13 filas y 12 valores distintos porque C07 aparece dos veces: no cumple, y la tabla no podría declararse con clave primaria sin resolver antes ese conflicto.',
       related: ['clave-primaria', 'unicidad-datos', 'integridad-datos', 'duplicados'],
@@ -251,7 +251,7 @@
     {
       id: 'integridad-referencial', name: 'Integridad referencial', english: 'Referential integrity', aliases: ['referential integrity', 'consistencia de claves foráneas', 'relación entre tablas', 'integridad de relaciones'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Garantía de que todo valor no nulo de una clave foránea existe como clave en la tabla referenciada. Ampliación de literatura externa.',
+      definition: 'Garantía de que todo valor no nulo de una clave foránea existe como clave en la tabla referenciada.',
       explanation: 'Ampliación de literatura externa (Codd; Elmasri y Navathe). El indicador didáctico es facturas con cliente existente entre facturas con clave no nula: las facturas con clave nula salen del denominador porque no hay referencia que comprobar, y se tratan aparte (si la clave es obligatoria, se rechazan). Se viola al insertar un hijo sin padre, al borrar un padre con hijos y al corregir una clave en un solo lado.',
       example: 'De 9 facturas, 8 tienen clave no nula y 7 apuntan a un cliente existente: 7/8 = 87,5 %. F007 apunta a C99 (inexistente) y F008 tiene customerID vacío, por lo que no es evaluable y se rechaza por incumplir una clave obligatoria.',
       related: ['clave-foranea', 'clave-primaria', 'registro-huerfano', 'integridad-datos', 'registro-no-evaluable'],
@@ -261,7 +261,7 @@
     {
       id: 'integridad-dominio', name: 'Integridad de dominio', english: 'Domain integrity', aliases: ['domain integrity', 'valores permitidos', 'dominio de un atributo', 'rango y catálogo'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Garantía de que cada valor de una columna pertenece al tipo, rango o conjunto de valores permitidos para ella. Ampliación de literatura externa.',
+      definition: 'Garantía de que cada valor de una columna pertenece al tipo, rango o conjunto de valores permitidos para ella.',
       explanation: 'Ampliación de literatura externa (Codd; Elmasri y Navathe). El dominio se declara en el esquema con tipos, listas y CHECK. La dimensión de validez mide cuánto de los datos lo respeta; la integridad de dominio es la restricción que se declara para exigirlo. Detecta valores imposibles individuales (un monto negativo), pero no los inconsistentes entre columnas, que son de integridad semántica.',
       example: 'C10 tiene Contract «Three year», fuera del dominio {Month-to-month, One year, Two year}. F009 tiene monto −12,00 y viola monto mayor que 0. C12 tiene TotalCharges «1O5.20», que no es numérico. Las tres son violaciones de dominio.',
       related: ['validez-datos', 'restriccion-datos', 'integridad-datos', 'validacion-esquema', 'tipo-fisico-semantico'],
@@ -271,7 +271,7 @@
     {
       id: 'integridad-semantica', name: 'Integridad semántica y reglas de negocio', english: 'Semantic integrity and business rules', aliases: ['reglas de negocio', 'integridad de negocio', 'semantic integrity', 'regla entre columnas', 'coherencia de negocio'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Coherencia de los datos con las reglas del negocio, que suelen involucrar varias columnas o tablas y que el esquema no expresa con restricciones simples. Ampliación de literatura externa.',
+      definition: 'Coherencia de los datos con las reglas del negocio, que suelen involucrar varias columnas o tablas y que el esquema no expresa con restricciones simples.',
       explanation: 'Ampliación de literatura externa (Elmasri y Navathe). Es la integridad que ni la clave primaria, ni la foránea, ni NOT NULL, ni un CHECK de una sola columna garantizan. Se verifica con consultas o reglas que comparan columnas o tablas. Un incumplimiento es una señal que se investiga, no un error demostrado: puede haber una causa legítima, como un cargo adicional.',
       example: 'F002 factura 59,95 al cliente C02, cuyo cargo mensual es 56,95. Ningún tipo de dato ni restricción de columna la rechaza. La regla «el monto coincide con el cargo mensual» la marca, y el plan de remediación indica investigar antes de corregir.',
       related: ['regla-semantica', 'consistencia-datos', 'regla-calidad', 'integridad-datos', 'remediacion-datos'],
@@ -281,7 +281,7 @@
     {
       id: 'clave-primaria', name: 'Clave primaria', english: 'Primary key', aliases: ['primary key', 'PRIMARY KEY', 'PK', 'identificador de fila', 'clave principal'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Columna o combinación de columnas que identifica de forma única cada fila de una tabla y no admite valores nulos ni repetidos. Ampliación de literatura externa.',
+      definition: 'Columna o combinación de columnas que identifica de forma única cada fila de una tabla y no admite valores nulos ni repetidos.',
       explanation: 'Ampliación de literatura externa (Elmasri y Navathe). Cada tabla tiene una; en SQL se declara con PRIMARY KEY y el motor impide duplicados al insertar. Una clave debe ser estable: si cambia, rompe las referencias que la usan. Declararla sobre datos que ya contienen repetidos falla, y por eso primero se resuelven los conflictos con evidencia.',
       example: 'En facturas, la clave primaria es factura (F001 a F009, sin repetidos ni nulos). En clientes se querría customerID, pero con las dos filas de C07 la declaración fallaría hasta aislar o resolver el conflicto.',
       related: ['integridad-entidad', 'clave-foranea', 'unicidad-datos', 'restriccion-datos'],
@@ -291,7 +291,7 @@
     {
       id: 'clave-foranea', name: 'Clave foránea', english: 'Foreign key', aliases: ['foreign key', 'FOREIGN KEY', 'FK', 'llave foránea', 'clave externa', 'REFERENCES'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Columna cuyo valor debe coincidir con la clave primaria de otra tabla (o ser nulo si se permite), y que expresa la relación entre ambas. Ampliación de literatura externa.',
+      definition: 'Columna cuyo valor debe coincidir con la clave primaria de otra tabla (o ser nulo si se permite), y que expresa la relación entre ambas.',
       explanation: 'Ampliación de literatura externa (Elmasri y Navathe). Se declara con REFERENCES o FOREIGN KEY. Permitir nulo o no es una decisión de diseño: si la relación es obligatoria, la columna lleva además NOT NULL. En SQLite, la comprobación de claves foráneas se activa con PRAGMA foreign_keys = ON; por defecto está desactivada. La clave foránea evita huérfanos nuevos, pero no corrige los que ya existen.',
       example: 'facturas.customerID referencia clientes.customerID. F007 (C99) viola la referencia y F008 (nula) viola NOT NULL, de modo que ambas se rechazarían al insertar con las claves activadas.',
       related: ['clave-primaria', 'integridad-referencial', 'registro-huerfano', 'restriccion-datos'],
@@ -301,7 +301,7 @@
     {
       id: 'restriccion-datos', name: 'Restricción (NOT NULL, UNIQUE, CHECK)', english: 'Constraint', aliases: ['constraint', 'restricciones SQL', 'NOT NULL', 'UNIQUE', 'CHECK', 'restricciones de integridad'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Regla declarada en el esquema de la base que el motor hace cumplir al insertar o modificar: NOT NULL, UNIQUE, CHECK, y también PRIMARY KEY y FOREIGN KEY. Ampliación de literatura externa.',
+      definition: 'Regla declarada en el esquema de la base que el motor hace cumplir al insertar o modificar: NOT NULL, UNIQUE, CHECK, y también PRIMARY KEY y FOREIGN KEY.',
       explanation: 'Ampliación de literatura externa (Elmasri y Navathe). Previene en la entrada, a diferencia de la validación posterior en pandas que detecta tras cargar. Cada restricción cubre una parte: NOT NULL la obligatoriedad, UNIQUE la unicidad, CHECK un predicado sobre la fila, PRIMARY KEY y FOREIGN KEY la identificación y las relaciones. Ninguna sustituye a las reglas semánticas entre tablas ni garantiza exactitud.',
       example: 'CHECK (monto > 0) rechaza F009 (−12,00); NOT NULL en customerID rechaza F008; la clave foránea rechaza F007. Ninguna restricción rechaza F002 (59,95 frente a 56,95): es una regla de negocio entre tablas.',
       related: ['clave-primaria', 'clave-foranea', 'integridad-dominio', 'validacion-esquema', 'integridad-semantica'],
@@ -311,7 +311,7 @@
     {
       id: 'registro-huerfano', name: 'Registro huérfano', english: 'Orphan record', aliases: ['huérfano', 'registro sin padre', 'orphan', 'orphan record', 'clave foránea sin referencia'],
       category: 'Integridad', topic: 'integridad',
-      definition: 'Registro hijo cuya clave foránea, no nula, no tiene un registro padre correspondiente en la tabla referenciada. Ampliación de literatura externa.',
+      definition: 'Registro hijo cuya clave foránea, no nula, no tiene un registro padre correspondiente en la tabla referenciada.',
       explanation: 'Se detecta con una unión externa por la izquierda y filtrando las que no encuentran padre (LEFT JOIN con IS NULL en SQL, o merge con indicator en pandas). Un registro con clave nula no es huérfano: tiene otro problema, la clave obligatoria vacía, y debe excluirse de la detección para no mezclar causas. Un huérfano no se borra por reflejo: se aísla y se busca el padre, porque pudo llegar antes que él.',
       example: 'F007 apunta a C99, que no existe en clientes: es huérfana y el plan la aísla. F008 no es huérfana: tiene customerID vacío y se rechaza. En pandas, tras un merge con indicator y filtrar claves no nulas, el resultado es [F007].',
       related: ['integridad-referencial', 'clave-foranea', 'cuarentena-datos', 'remediacion-datos'],
@@ -353,7 +353,7 @@
     {
       id: 'normalizacion-relacional', name: 'Normalización relacional', english: 'Relational normalization', aliases: ['formas normales', 'normal forms', '1FN 2FN 3FN', 'normalización de bases de datos', 'diseño relacional'],
       category: 'Aseguramiento', topic: 'lab',
-      definition: 'Diseño de tablas que reparte los atributos según sus dependencias para evitar redundancia y anomalías de actualización (formas normales). Ampliación de literatura externa.',
+      definition: 'Diseño de tablas que reparte los atributos según sus dependencias para evitar redundancia y anomalías de actualización (formas normales).',
       explanation: 'Ampliación de literatura externa (Elmasri y Navathe): no figura en el libro y no se evalúa. Es el tercer significado de normalizar, referido a la estructura del esquema y no a los valores. Una tabla desnormalizada repite datos del cliente en cada factura y obliga a corregir el mismo valor en varios lugares, con riesgo de contradecirse. Se relaciona con la integridad referencial, que mantiene los vínculos entre las tablas resultantes.',
       example: 'En lugar de copiar Contract y MonthlyCharges en cada fila de facturas, se guardan una vez en clientes y facturas conserva solo customerID como clave foránea. Si C04 cambia de cargo mensual, se corrige en un solo lugar.',
       related: ['clave-primaria', 'clave-foranea', 'integridad-referencial', 'normalizacion-datos', 'normalizacion-estadistica'],

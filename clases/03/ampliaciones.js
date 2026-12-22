@@ -6,12 +6,12 @@ AcademicRegistry.define('03', { expansions: {
   /* ------------------------------------------------------------------ 1 */
   'introduccion': {
     kind: 'administrative',
-    context: 'La sesión pasa de transformar los datos a medir su calidad con reglas, numeradores y denominadores, y a decidir con evidencia. Esta diapositiva presenta el recorrido, los tiempos y lo que se espera al terminar.',
+    context: 'La sesión pasa de transformar los datos a medir su calidad con reglas, numeradores y denominadores, y a decidir con evidencia.',
     concepts: ['calidad-datos', 'dimension-calidad', 'quality-gate', 'data-profiling'],
     guide: { section: '01–02. De la transformación a la medición' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'La Clase 02 terminó con un conjunto de datos ajustado y con decisiones documentadas. La Clase 03 plantea la pregunta siguiente: **¿qué tan buenos son esos datos para el uso que les vamos a dar, cómo lo demuestro con un número y qué hago si no alcanza?** La fuente institucional ubica este eje en la calidad y la integridad: precisión, integridad y consistencia como dimensiones básicas, y la validación, la normalización y la estandarización como técnicas críticas; una mala calidad produce hallazgos erróneos y sesgos en los modelos («Adquisición, gestión y gobernanza de datos», pp. 54–55).' },
+        { type: 'p', text: 'La Clase 02 terminó con un conjunto de datos ajustado y con decisiones documentadas. La Clase 03 plantea la pregunta siguiente: **¿qué tan buenos son esos datos para el uso que les vamos a dar, cómo lo demuestro con un número y qué hago si no alcanza?** Responderla exige trabajar la calidad y la integridad: exactitud (Accuracy), llamada «precisión» en el texto del curso, integridad y consistencia son las dimensiones básicas, y la validación, la normalización y la estandarización, las técnicas críticas. Con datos de mala calidad se obtienen hallazgos erróneos y modelos sesgados («Adquisición, gestión y gobernanza de datos», pp. 54–55).' },
         { type: 'table', caption: 'Recorrido de la sesión (90 minutos en los contadores)', headers: ['Tema', 'Minutos', 'Qué se trabaja'], rows: [
             ['Conexión con las clases 01 y 02', '5', 'De perfilar y transformar a medir'],
             ['Fundamentos y dimensiones', '12', 'Calidad, integridad, exactitud, completitud, consistencia, ISO/IEC 25012'],
@@ -48,7 +48,7 @@ AcademicRegistry.define('03', { expansions: {
   /* ------------------------------------------------------------------ 2 */
   'puente-clases': {
     kind: 'academic',
-    context: 'Perfilar (Clase 01) describe lo que hay, transformar (Clase 02) decide qué hacer y medir (Clase 03) demuestra con un indicador qué tan bien está el dato para su propósito. Esta diapositiva conecta las tres.',
+    context: 'Perfilar (Clase 01) describe lo que hay, transformar (Clase 02) decide qué hacer y medir (Clase 03) demuestra con un indicador qué tan bien está el dato para su propósito. Las tres preguntas se encadenan.',
     concepts: ['data-profiling', 'limpieza-datos', 'calidad-datos', 'registro-transformaciones', 'indicador-calidad'],
     guide: { section: '01–02. De la transformación a la medición' },
     sections: {
@@ -59,7 +59,7 @@ AcademicRegistry.define('03', { expansions: {
             ['02 · Transformar', '¿Qué hago con lo que encontré?', 'Conjunto ajustado y registro de transformaciones con su impacto.'],
             ['03 · Medir', '¿Qué tan bien está para su propósito y cómo lo demuestro?', 'Indicadores con regla, numerador, denominador y umbral; decisiones con evidencia.']
           ] },
-        { type: 'p', text: 'El libro señala que calidad y gobernanza no son lo mismo, pero se trabajan conjuntamente: un marco de gobernanza define las métricas de calidad (por ejemplo, el porcentaje de duplicados o de nulos) y los procesos de mejora continua («Adquisición, gestión y gobernanza de datos», p. 41). La Clase 03 convierte esas métricas en reglas verificables.' },
+        { type: 'p', text: 'Calidad y gobernanza no son lo mismo, pero se trabajan conjuntamente: un marco de gobernanza define las métricas de calidad (por ejemplo, el porcentaje de duplicados o de nulos) y los procesos de mejora continua («Adquisición, gestión y gobernanza de datos», p. 41). La Clase 03 convierte esas métricas en reglas verificables.' },
         { type: 'p', text: 'El lote de esta clase continúa el de la Clase 02: las filas C01 a C09 conservan los valores del conjunto ajustado y se añaden el correo (obligatorio), el teléfono (opcional), tres clientes nuevos y una fila repetida de C07 que llega después con datos distintos. Es la misma empresa ficticia, ahora con defectos que se pueden medir.' },
         { type: 'flow', caption: 'Ciclo de trabajo de las clases 01 a 03', steps: ['Perfilar: describir el lote', 'Transformar: limpiar con registro', 'Medir: reglas e indicadores', 'Decidir: umbral y Quality Gate', 'Monitorear: repetir por lote'] },
         { type: 'h', text: 'Contar no es medir' },
@@ -95,7 +95,7 @@ completitud = 98/104` }
             '**Medir antes y después:** una transformación puede mejorar un indicador y empeorar otro. En este lote, aislar C07 y C12 baja la completitud de 94,2 % a 93,8 % porque salen filas completas del denominador (se explica en la diapositiva de completitud).',
             '**Registro de la decisión:** lo que se mide y lo que se cambia queda documentado, como en el registro de transformaciones de la Clase 02, para poder auditarlo y repetirlo.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Concluir que un dato «limpio» es un dato «de calidad». Limpiar es una operación sobre los datos; la calidad se mide frente a una regla y a un propósito, con un indicador que se puede comparar antes y después.' },
+        { type: 'callout', tone: 'error', title: 'Limpiar no garantiza calidad', text: 'Concluir que un dato «limpio» es un dato «de calidad». Limpiar es una operación sobre los datos; la calidad se mide frente a una regla y a un propósito, con un indicador que se puede comparar antes y después.' },
         { type: 'callout', tone: 'info', title: 'Dónde se sitúa cada clase', text: 'La Clase 04 llevará estos datos a la integración (almacén, lago, virtualización) y la Clase 05 a modelos de aprendizaje automático; en ambos casos la calidad medida aquí es la condición de partida.' }
       ],
       repaso: [
@@ -119,17 +119,17 @@ completitud = 98/104` }
     sections: {
       fundamentos: [
         { type: 'h', text: 'Calidad como adecuación al propósito' },
-        { type: 'p', text: 'El libro sostiene que la calidad de los datos depende de su uso para un propósito específico («Adquisición, gestión y gobernanza de datos», p. 56, a partir de Nicholson et al., 2025). Esa idea se conoce como *fitness for use*: un mismo dato puede ser suficiente para un uso e insuficiente para otro. Por eso la calidad no se declara en abstracto: se define para un propósito y se mide con reglas.' },
+        { type: 'p', text: 'La calidad de los datos depende de su uso para un propósito específico («Adquisición, gestión y gobernanza de datos», p. 56, a partir de Nicholson et al., 2025). Esa idea se conoce como *fitness for use*: un mismo dato puede ser suficiente para un uso e insuficiente para otro. Por eso la calidad no se declara en abstracto: se define para un propósito y se mide con reglas.' },
         { type: 'h', text: 'Integridad de datos' },
-        { type: 'p', text: 'El glosario del libro entiende la integridad como el estado en que los datos no han sido alterados indebidamente y se mantienen completos y confiables en el tiempo («Adquisición, gestión y gobernanza de datos», p. 95). En bases de datos esa idea se concreta en restricciones: claves únicas, referencias que existen, valores dentro de un dominio y reglas de negocio; los cuatro tipos se estudian en la diapositiva de integridad.' },
+        { type: 'p', text: 'Hay integridad cuando los datos no han sido alterados indebidamente y se mantienen completos y confiables en el tiempo («Adquisición, gestión y gobernanza de datos», p. 95). En bases de datos esa idea se concreta en restricciones: claves únicas, referencias que existen, valores dentro de un dominio y reglas de negocio; los cuatro tipos se estudian en la diapositiva de integridad.' },
         { type: 'table', caption: 'Cuatro conceptos que se confunden', headers: ['Concepto', 'Pregunta que responde', 'Ejemplo en el lote'], rows: [
             ['Calidad (adecuación al propósito)', '¿El dato sirve para el uso previsto?', 'Para avisar por correo, el correo importa (11 de 13 presentes); para contar clientes por tipo de contrato, no.'],
-            ['Integridad', '¿Los datos se mantienen completos, sin alteraciones indebidas y coherentes con sus restricciones (esto último, elaboración de la clase)?', 'C07 aparece con dos filas distintas bajo la misma clave; la factura F007 apunta a un cliente C99 que no existe.'],
+            ['Integridad', '¿Los datos se mantienen completos, sin alteraciones indebidas y coherentes con sus restricciones?', 'C07 aparece con dos filas distintas bajo la misma clave; la factura F007 apunta a un cliente C99 que no existe.'],
             ['Exactitud (una dimensión de calidad)', '¿El dato representa el valor verdadero?', 'C04 figura con cargo mensual 42,30 y el contrato verificado dice 45,30.'],
-            ['Confiabilidad (elaboración didáctica)', '¿Puedo apoyar una decisión en este dato?', 'Depende de la calidad medida y de saber de dónde viene y quién lo cambió (trazabilidad y linaje).']
+            ['Confiabilidad', '¿Puedo apoyar una decisión en este dato?', 'Depende de la calidad medida y de saber de dónde viene y quién lo cambió (trazabilidad y linaje).']
           ] },
         { type: 'p', text: 'Los conceptos se cruzan sin coincidir. **C04** cumple tipo, rango y formato (es un número positivo con dos decimales), de modo que no viola ninguna restricción, y aun así no coincide con el contrato: es válido pero inexacto. **C12** tiene todos sus campos presentes y no es utilizable: su `TotalCharges` es «1O5.20», con la letra O en lugar de un cero. Un dato puede estar completo y ser inválido, íntegro y ser inexacto, o exacto y llegar tarde.' },
-        { type: 'callout', tone: 'warning', title: 'Límite', text: 'Esta distinción es didáctica. Algunos textos usan «integridad» como sinónimo de calidad global o de seguridad (que nadie modifique el dato sin autorización). Aquí se usa en el sentido del glosario institucional y de las restricciones de bases de datos.' }
+        { type: 'callout', tone: 'warning', title: 'Límite', text: 'Esta distinción es didáctica. Algunos textos usan «integridad» como sinónimo de calidad global o de seguridad (que nadie modifique el dato sin autorización). Aquí se usa para datos sin alteraciones indebidas y coherentes con las restricciones de la base.' }
       ],
       aplicacion: [
         { type: 'h', text: 'Un mismo lote, tres propósitos' },
@@ -138,8 +138,8 @@ completitud = 98/104` }
             ['Facturar', 'Cargo mensual correcto y cliente existente', 'Exactitud de `MonthlyCharges` 7/8 = 87,5 %; integridad referencial 7/8 = 87,5 % (F007 huérfana).'],
             ['Estimar la antigüedad promedio', '`tenure` presente y coherente', 'Completitud de `tenure` 12/13 = 92,3 %; C07 sin antigüedad y con dos filas conflictivas.']
           ] },
-        { type: 'p', text: 'Cada fila exige reglas, umbrales y criticidades distintos. Un lote puede ser aceptable para estimar antigüedades y no serlo para facturar. Antes de escribir reglas, conviene responder cuatro preguntas: ¿quién usará el dato?, ¿para decidir qué?, ¿qué error cuesta más? y ¿qué dimensión es crítica para ese uso? El libro recuerda además que los costos de la mala calidad existen y que la calidad no es opcional («Adquisición, gestión y gobernanza de datos», p. 60).' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Perseguir «100 % de calidad» sin propósito. Una regla que no responde a un uso concreto consume esfuerzo y puede ocultar las que sí importan; por eso las reglas y umbrales se fijan según el propósito y el riesgo, y se revisan.' },
+        { type: 'p', text: 'Cada fila exige reglas, umbrales y criticidades distintos. Un lote puede ser aceptable para estimar antigüedades y no serlo para facturar. Antes de escribir reglas, responde cuatro preguntas: ¿quién usará el dato?, ¿para decidir qué?, ¿qué error cuesta más? y ¿qué dimensión es crítica para ese uso? La mala calidad tiene además un costo, y por eso la calidad no es opcional («Adquisición, gestión y gobernanza de datos», p. 60).' },
+        { type: 'callout', tone: 'error', title: 'El 100 % sin propósito', text: 'Perseguir «100 % de calidad» sin propósito. Una regla que no responde a un uso concreto consume esfuerzo y puede ocultar las que sí importan; por eso las reglas y umbrales se fijan según el propósito y el riesgo, y se revisan.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Escribe el propósito en una frase («facturar a clientes activos») antes de elegir dimensiones. Si no puedes decir para qué se usará el dato, no puedes decidir qué significa que tenga calidad suficiente.' }
       ],
       repaso: [
@@ -148,7 +148,7 @@ completitud = 98/104` }
         { type: 'question', prompt: '¿Por qué «100 % de calidad» no es un objetivo razonable por defecto?', answer: 'Porque la calidad se define respecto de un propósito y de un costo. Exigir 100 % en todas las reglas ignora cuáles errores cuestan más y puede hacer imposible cualquier carga de datos. Lo razonable es fijar umbrales según el riesgo, marcar como críticas solo las reglas cuyo fallo es inaceptable y revisar el criterio cuando cambia el uso.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 56 (calidad según el propósito; Nicholson et al., 2025), p. 60 (costos de la mala calidad) y p. 95 (glosario: integridad de datos)' },
-            { label: 'Wang, R. Y., & Strong, D. M. (1996). Beyond accuracy: What data quality means to data consumers. Journal of Management Information Systems, 12(4), 5–33 (literatura externa)' }
+            { label: 'Wang, R. Y., & Strong, D. M. (1996). Beyond accuracy: What data quality means to data consumers. Journal of Management Information Systems, 12(4), 5–33' }
           ] }
       ]
     }
@@ -169,7 +169,7 @@ completitud = 98/104` }
             ['Validar', '¿Este registro cumple la regla?', 'No (acepta, marca o rechaza)', 'Decisión por registro', 'C09 no pasa: su correo no tiene arroba.'],
             ['Evaluar calidad', '¿Cuánto cumple el lote y alcanza el umbral?', 'No', 'Indicador con numerador, denominador y umbral', 'Validez del correo: 10/11 = 90,9 %.']
           ] },
-        { type: 'p', text: 'El libro describe la **validación** como la verificación de requisitos de formato, integridad y lógica: campos completos, fechas correctas, rangos, duplicados, una edad que no sea negativa o un código que exista en el catálogo maestro («Adquisición, gestión y gobernanza de datos», p. 58). Validar actúa sobre cada registro y produce una decisión; **evaluar** resume el lote en un indicador. Se parecen porque usan las mismas reglas, y por eso se confunden.' },
+        { type: 'p', text: 'La **validación** es la verificación de requisitos de formato, integridad y lógica: campos completos, fechas correctas, rangos, duplicados, una edad que no sea negativa o un código que exista en el catálogo maestro («Adquisición, gestión y gobernanza de datos», p. 58). Validar actúa sobre cada registro y produce una decisión; **evaluar** resume el lote en un indicador. Se parecen porque usan las mismas reglas, y por eso se confunden.' },
         { type: 'flow', caption: 'Del defecto al indicador', steps: [
             'Perfilar: detectar el defecto',
             'Regla: declarar la condición de conformidad',
@@ -205,7 +205,7 @@ validez del correo: 10/11 = 90.9%` }
             '**Limpiar siempre se registra:** cada cambio queda con su motivo y su evidencia; sin ese registro no hay forma de auditar ni de repetir.',
             '**Evaluar se repite después de cada cambio:** el indicador antes y después de una limpieza es la evidencia de su efecto.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Reportar como «calidad» el conteo de registros que fallaron la validación, sin denominador ni regla. «Falló 1 correo» no dice si es el 1 % o el 50 % del lote ni a qué población se aplica.' },
+        { type: 'callout', tone: 'error', title: 'Un conteo sin denominador', text: 'Reportar como «calidad» el conteo de registros que fallaron la validación, sin denominador ni regla. «Falló 1 correo» no dice si es el 1 % o el 50 % del lote ni a qué población se aplica.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Si la respuesta es un sí o un no por registro, estás validando. Si es un porcentaje del lote con su umbral, estás evaluando. Si cambia los valores, estás limpiando.' }
       ],
       repaso: [
@@ -223,23 +223,23 @@ validez del correo: 10/11 = 90.9%` }
   /* ------------------------------------------------------------------ 5 */
   'dimensiones-calidad': {
     kind: 'academic',
-    context: 'Una dimensión de calidad es un aspecto medible de los datos. El libro destaca tres; la literatura externa añade otras. Aquí se muestran todas con su fuente y con un indicador del lote.',
+    context: 'Una dimensión de calidad es un aspecto medible de los datos. Exactitud, completitud y consistencia son las tres más comúnmente aceptadas; la validez, la unicidad y la oportunidad las complementan.',
     concepts: ['dimension-calidad', 'exactitud-datos', 'completitud-datos', 'consistencia-datos', 'validez-datos', 'unicidad-datos', 'oportunidad-datos'],
     guide: { section: '05–09. Dimensiones de calidad y el modelo ISO/IEC 25012' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué es una dimensión' },
-        { type: 'p', text: 'Una dimensión agrupa un tipo de defecto bajo una pregunta medible: «¿están los datos?», «¿son correctos?», «¿se contradicen?». Cada dimensión se materializa en reglas e indicadores propios. El libro identifica tres dimensiones **comúnmente aceptadas** (exactitud, completitud y consistencia), aclara que **no son las únicas** y recuerda que la primera verificación de calidad se hace conforme a ISO/IEC 25012 («Adquisición, gestión y gobernanza de datos», p. 56, con Pontes y Albuquerque, 2021).' },
-        { type: 'table', caption: 'Dimensiones y su fuente', headers: ['Dimensión', 'Origen en la clase', 'Pregunta', 'Indicador (lote de 13 filas)'], rows: [
-            ['Exactitud (Accuracy)', 'Institucional (el libro la llama «precisión»), p. 57', '¿Representa el valor verdadero?', '5/8 = 62,5 % (cobertura 8/13 = 61,5 %)'],
-            ['Completitud (Completeness)', 'Institucional, p. 57', '¿Están los datos obligatorios?', '98/104 = 94,2 % de celdas; 8/13 = 61,5 % de registros'],
-            ['Consistencia (Consistency)', 'Institucional, pp. 57–58', '¿Hay contradicciones?', '8/9 = 88,9 % (4 no evaluables)'],
-            ['Validez (Validity)', 'Ampliación de literatura externa (DAMA-DMBOK)', '¿Cumple tipo, formato y dominio?', '95/98 = 96,9 %'],
-            ['Unicidad (Uniqueness)', 'Ampliación de literatura externa', '¿Cada entidad aparece una sola vez?', '12/13 = 92,3 %'],
-            ['Oportunidad (Timeliness)', 'Ampliación de literatura externa', '¿Está disponible y actualizado cuando se necesita?', 'No se calcula con este lote: exige una fecha de referencia y una expectativa de actualización']
+        { type: 'p', text: 'Una dimensión agrupa un tipo de defecto bajo una pregunta medible: «¿están los datos?», «¿son correctos?», «¿se contradicen?». Cada dimensión se materializa en reglas e indicadores propios. Exactitud, completitud y consistencia son las tres dimensiones **comúnmente aceptadas**, aunque **no son las únicas**, y la primera verificación de calidad se hace conforme a ISO/IEC 25012 («Adquisición, gestión y gobernanza de datos», p. 56, con Pontes y Albuquerque, 2021).' },
+        { type: 'table', caption: 'Dimensiones y su fuente', headers: ['Dimensión', 'Fuente', 'Pregunta', 'Indicador (lote de 13 filas)'], rows: [
+            ['Exactitud (Accuracy)', '«Adquisición, gestión y gobernanza de datos», p. 57', '¿Representa el valor verdadero?', '5/8 = 62,5 % (cobertura 8/13 = 61,5 %)'],
+            ['Completitud (Completeness)', 'p. 57', '¿Están los datos obligatorios?', '98/104 = 94,2 % de celdas; 8/13 = 61,5 % de registros'],
+            ['Consistencia (Consistency)', 'pp. 57–58', '¿Hay contradicciones?', '8/9 = 88,9 % (4 no evaluables)'],
+            ['Validez (Validity)', 'DAMA-DMBOK', '¿Cumple tipo, formato y dominio?', '95/98 = 96,9 %'],
+            ['Unicidad (Uniqueness)', 'DAMA-DMBOK', '¿Cada entidad aparece una sola vez?', '12/13 = 92,3 %'],
+            ['Oportunidad (Timeliness)', 'DAMA-DMBOK; Wang y Strong', '¿Está disponible y actualizado cuando se necesita?', 'No se calcula con este lote: exige una fecha de referencia y una expectativa de actualización']
           ] },
-        { type: 'p', text: 'La literatura sobre calidad de datos insiste en que la calidad tiene muchas facetas y en que sus dimensiones se eligen según los consumidores del dato (Wang y Strong, 1996). Por eso la lista es abierta: una organización incorpora la dimensión que su propósito exige, la define con una regla y la mide.' },
-        { type: 'callout', tone: 'warning', title: 'Palabras que se confunden', text: 'El libro llama «precisión (Accuracy)» a lo que esta clase llama exactitud (Accuracy), para no confundirla con *Precision* en el sentido de repetibilidad de las mediciones o de métrica de clasificación (diapositiva de contingencia). Las citas del libro conservan su palabra.' },
+        { type: 'p', text: 'La calidad tiene muchas facetas y sus dimensiones se eligen según los consumidores del dato (Wang y Strong, 1996). Por eso la lista es abierta: una organización incorpora la dimensión que su propósito exige, la define con una regla y la mide.' },
+        { type: 'callout', tone: 'warning', title: 'Palabras que se confunden', text: 'La exactitud (Accuracy) aparece en el texto del curso como «precisión (Accuracy)». La clase reserva *Precision* para la repetibilidad de las mediciones y la métrica de clasificación (diapositiva de contingencia); las citas textuales conservan la palabra original.' },
         { type: 'code', language: 'python', source: `import json
 import pandas as pd
 
@@ -271,7 +271,7 @@ for col in obligatorias:
     validas += int(ok.sum())
     for i in lote.index[~falta[col] & ~ok]:
         print("inválida:", lote.loc[i, "customerID"], col, repr(lote.loc[i, col]))
-print(f"validez: {validas}/{presentes} = {validas / presentes:.1%}")`, explanation: 'Dos dimensiones externas calculadas con el lote. La unicidad de `customerID` es 12/13 = 92,3 % porque C07 aparece dos veces. La validez evalúa solo las 98 celdas presentes y encuentra tres inválidas: `Contract` «Three year» de C10 (fuera del catálogo), `TotalCharges` «1O5.20» de C12 (no numérico) y el correo de C09 (sin arroba), lo que da 95/98 = 96,9 %. Las celdas vacías no se cuentan como inválidas: son faltantes y pertenecen a completitud.', output: `unicidad de customerID: 12/13 = 92.3%
+print(f"validez: {validas}/{presentes} = {validas / presentes:.1%}")`, explanation: 'Dos dimensiones complementarias calculadas con el lote. La unicidad de `customerID` es 12/13 = 92,3 % porque C07 aparece dos veces. La validez evalúa solo las 98 celdas presentes y encuentra tres inválidas: `Contract` «Three year» de C10 (fuera del catálogo), `TotalCharges` «1O5.20» de C12 (no numérico) y el correo de C09 (sin arroba), lo que da 95/98 = 96,9 %. Las celdas vacías no se cuentan como inválidas: son faltantes y pertenecen a completitud.', output: `unicidad de customerID: 12/13 = 92.3%
 inválida: C10 Contract 'Three year'
 inválida: C12 TotalCharges '1O5.20'
 inválida: C09 email 'c09correo.test'
@@ -281,15 +281,15 @@ validez: 95/98 = 96.9%` }
         { type: 'h', text: 'Un defecto, una dimensión dueña' },
         { type: 'p', text: 'Para que los indicadores no se solapen, cada defecto se asigna a la dimensión que lo mide. El correo vacío de C03 es un problema de **completitud**; el correo sin arroba de C09, de **validez**; el cargo 42,30 de C04, de **exactitud**; la pareja `tenure` 24 y `TotalCharges` 45,00 de C11, de **consistencia**; la repetición de C07, de **unicidad**. Un mismo registro puede aparecer en varias dimensiones, como C10, que viola el dominio de `Contract` y además discrepa del contrato, pero cada indicador responde su propia pregunta.' },
         { type: 'callout', tone: 'info', title: 'Validez no es exactitud', text: 'Un valor puede estar dentro del dominio y ser falso (C04: 42,30 es un cargo posible pero incorrecto) o ser inválido sin que se pueda decir que sea inexacto (el correo de C09 incumple el formato, pero no hay una fuente de referencia con el correo verdadero). Algunas fuentes, como Batini y Scannapieco (2016), distinguen exactitud sintáctica y semántica; en esta clase la primera se mide como validez y la segunda como exactitud.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Elegir las dimensiones por costumbre en lugar de por propósito. Si la decisión depende de la actualidad del dato, medir solo completitud y exactitud deja sin cubrir la oportunidad.' }
+        { type: 'callout', tone: 'error', title: 'Dimensiones elegidas por costumbre', text: 'Elegir las dimensiones por costumbre en lugar de por propósito. Si la decisión depende de la actualidad del dato, medir solo completitud y exactitud deja sin cubrir la oportunidad.' }
       ],
       repaso: [
-        { type: 'question', prompt: 'Menciona las tres dimensiones del libro y dos dimensiones complementarias, indicando de dónde proviene cada grupo.', answer: 'Las del libro («Adquisición, gestión y gobernanza de datos», pp. 56–57) son exactitud (que el libro llama precisión), completitud y consistencia. Dos complementarias son validez y unicidad, que proceden de la literatura externa sobre gestión de datos (por ejemplo, DAMA-DMBOK) y se rotulan así en la clase. El libro aclara que las tres no son las únicas dimensiones.' },
+        { type: 'question', prompt: 'Menciona las tres dimensiones comúnmente aceptadas y dos complementarias, indicando la fuente de cada grupo.', answer: 'Las comúnmente aceptadas son exactitud, completitud y consistencia, que no son las únicas («Adquisición, gestión y gobernanza de datos», pp. 56–57). Dos complementarias son validez y unicidad, que proceden de la literatura sobre gestión de datos (por ejemplo, DAMA-DMBOK).' },
         { type: 'question', prompt: 'C10 aparece en validez y en exactitud. ¿Se está contando dos veces el mismo error?', answer: 'No. Son dos preguntas distintas sobre el mismo registro. En validez, «Three year» no pertenece al catálogo de `Contract`, así que es inválido. En exactitud, el contrato verificado dice «Two year», así que el valor no representa la realidad. Un valor puede fallar una, la otra o ambas; cada indicador tiene su numerador y su denominador y no se suman entre sí.' },
         { type: 'question', prompt: 'El correo de C09 no tiene arroba. ¿Se puede afirmar que es inexacto?', answer: 'No. Incumple la regla de formato (validez), pero la exactitud exige una fuente de referencia con el valor verdadero y el lote no la tiene para el correo. Lo correcto es decir que es inválido y que su exactitud es indeterminable; se solicita la corrección al origen.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 56 (tres dimensiones comúnmente aceptadas; ISO/IEC 25012) y pp. 57–58 (definiciones)' },
-            { label: 'DAMA International (2017). DAMA-DMBOK: Data Management Body of Knowledge (2.ª ed.). Technics Publications (literatura externa: validez, unicidad, oportunidad)' },
+            { label: 'DAMA International (2017). DAMA-DMBOK: Data Management Body of Knowledge (2.ª ed.). Technics Publications (validez, unicidad, oportunidad)' },
             { label: 'Wang, R. Y., & Strong, D. M. (1996). Beyond accuracy: What data quality means to data consumers. Journal of Management Information Systems, 12(4), 5–33' },
             { label: 'Batini, C., & Scannapieco, M. (2016). Data and Information Quality. Springer' }
           ] }
@@ -306,7 +306,7 @@ validez: 95/98 = 96.9%` }
     sections: {
       fundamentos: [
         { type: 'h', text: 'Definición' },
-        { type: 'p', text: 'El libro define la **precisión (Accuracy)** como qué tanto el dato representa el valor verdadero, y propone dos vías de evaluación: comparar con una fuente verificable o aplicar métodos estadísticos para detectar atípicos («Adquisición, gestión y gobernanza de datos», p. 57). Esta clase usa el nombre **exactitud (Accuracy)** para distinguirla de *Precision*, la repetibilidad de las mediciones, y mantiene la palabra «precisión» solo en las citas del libro.' },
+        { type: 'p', text: 'La **exactitud (Accuracy)**, llamada «precisión» en el texto del curso, es qué tanto el dato representa el valor verdadero. Se evalúa de dos formas: comparando con una fuente verificable o aplicando métodos estadísticos para detectar atípicos («Adquisición, gestión y gobernanza de datos», p. 57). El nombre exactitud la distingue de *Precision*, la repetibilidad de las mediciones.' },
         { type: 'h', text: 'Propósito' },
         { type: 'p', text: 'Responde si lo que está registrado coincide con la realidad que describe. Es la dimensión que más cuesta verificar, porque exige saber cuál es el valor verdadero; sin una fuente de referencia, lo único que se puede decir es que un valor es plausible o válido, no que sea correcto.' },
         { type: 'callout', tone: 'warning', title: 'Exactitud no es validación de formato', text: 'Que `42.30` sea un número positivo con dos decimales es validez. Que sea el cargo mensual real del cliente es exactitud, y solo se sabe comparándolo con el contrato firmado (45,30). Un dato que no está en la fuente de referencia no es incorrecto: está **no verificado**, y el indicador no lo cuenta ni como acierto ni como error.' },
@@ -375,7 +375,7 @@ JOIN referencia AS r ON r.customerID = l.customerID;`, explanation: 'El `JOIN` i
             '**Los métodos estadísticos son otra vía:** un valor atípico sugiere un posible error, pero no prueba que sea falso ni que los valores normales sean verdaderos («Adquisición, gestión y gobernanza de datos», p. 57).',
             '**La cobertura no es una muestra aleatoria:** los ocho verificables no representan necesariamente a los cinco restantes, así que el porcentaje no se extrapola.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'a) Dividir entre 13: 5/13 = 38,5 % mezcla lo desconocido con lo incorrecto. b) Informar la exactitud sin la cobertura. c) Contar un valor «no verificado» como error. d) Confundir un valor válido en formato con un valor correcto. e) Corregir sin evidencia: solo se modifica un valor cuando una fuente de referencia lo respalda.' }
+        { type: 'callout', tone: 'error', title: 'Fallos al calcular la exactitud', text: 'a) Dividir entre 13: 5/13 = 38,5 % mezcla lo desconocido con lo incorrecto. b) Informar la exactitud sin la cobertura. c) Contar un valor «no verificado» como error. d) Confundir un valor válido en formato con un valor correcto. e) Corregir sin evidencia: solo se modifica un valor cuando una fuente de referencia lo respalda.' }
       ],
       repaso: [
         { type: 'question', prompt: '¿Por qué el denominador de la exactitud es 8 y no 13?', answer: 'Porque la exactitud solo puede evaluarse donde existe una fuente de referencia verificada. Ocho clientes tienen contrato; para los otros cinco registros (C05, C07 dos veces, C08, C12) no se sabe si el dato es correcto. Incluirlos como errores falsearía el indicador (5/13 = 38,5 %) y como aciertos también. Se informa la exactitud sobre los verificables (5/8 = 62,5 %) y, aparte, la cobertura (8/13 = 61,5 %).' },
@@ -383,7 +383,7 @@ JOIN referencia AS r ON r.customerID = l.customerID;`, explanation: 'El `JOIN` i
         { type: 'question', prompt: 'Un compañero afirma que `MonthlyCharges` de C04 es exacto porque es un número positivo con dos decimales. ¿Qué dimensión está usando y qué le falta?', answer: 'Está usando validez (tipo, rango y formato). Para hablar de exactitud le falta una fuente de referencia: el contrato verificado de C04 dice 45,30, así que el 42,30 del lote no coincide. Es un valor válido pero inexacto, y la discrepancia solo aparece al compararlo con la referencia.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 57 (precisión / Accuracy: valor verdadero; fuente verificable o métodos estadísticos)' },
-            { label: 'Batini, C., & Scannapieco, M. (2016). Data and Information Quality. Springer (literatura externa)' },
+            { label: 'Batini, C., & Scannapieco, M. (2016). Data and Information Quality. Springer' },
             { label: 'Documentación oficial de Pandas: DataFrame.merge e indicador de coincidencia', href: 'https://pandas.pydata.org/docs/user_guide/merging.html' }
           ] }
       ]
@@ -399,7 +399,7 @@ JOIN referencia AS r ON r.customerID = l.customerID;`, explanation: 'El `JOIN` i
     sections: {
       fundamentos: [
         { type: 'h', text: 'Definición y propósito' },
-        { type: 'p', text: 'El libro define la **completitud (Completeness)** como la presencia de los datos requeridos, y la evalúa a nivel de campo y de registro, considerando solo los atributos obligatorios según la política. Sus indicadores son el porcentaje de faltantes por columna, la proporción de registros incompletos y el grado de obligatoriedad («Adquisición, gestión y gobernanza de datos», p. 57). Responde si el dato que debería estar, está.' },
+        { type: 'p', text: 'La **completitud (Completeness)** es la presencia de los datos requeridos. Se evalúa a nivel de campo y de registro, considerando solo los atributos obligatorios según la política. Sus indicadores son el porcentaje de faltantes por columna, la proporción de registros incompletos y el grado de obligatoriedad («Adquisición, gestión y gobernanza de datos», p. 57). Responde si el dato que debería estar, está.' },
         { type: 'h', text: 'Regla de evaluación' },
         { type: 'list', items: [
             '**Atributos obligatorios:** `customerID`, `gender`, `Contract`, `tenure`, `MonthlyCharges`, `TotalCharges`, `email` y `Churn` (8). `telefono` es opcional y no entra en el cálculo.',
@@ -469,7 +469,7 @@ FROM lote;`, explanation: 'La consulta cuenta los registros y los correos presen
             '**Obligatoriedad condicional:** algunos campos solo son obligatorios en ciertos casos (por ejemplo, un total acumulado puede estar vacío en un cliente recién llegado). La regla de este lote es más simple y debe revisarse en datos reales.',
             '**Completo no es correcto:** C12 tiene las 8 celdas presentes y su `TotalCharges` es ilegible; esa falla pertenece a validez.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'a) Mezclar niveles y comparar 94,2 % con 61,5 % como si fueran el mismo indicador. b) Contar solo los nulos y pasar por alto cadenas vacías o espacios. c) Imputar un valor ficticio para «subir» el indicador: el porcentaje mejora, pero el dato no existe. d) Incluir columnas opcionales en el denominador. e) Olvidar que 61,5 % aparece tres veces en el lote con significados distintos (registros completos 8/13, teléfono presente 8/13 y cobertura de exactitud 8/13): se identifica por su regla, no por su valor.' }
+        { type: 'callout', tone: 'error', title: 'Cómo se distorsiona la completitud', text: 'a) Mezclar niveles y comparar 94,2 % con 61,5 % como si fueran el mismo indicador. b) Contar solo los nulos y pasar por alto cadenas vacías o espacios. c) Imputar un valor ficticio para «subir» el indicador: el porcentaje mejora, pero el dato no existe. d) Incluir columnas opcionales en el denominador. e) Olvidar que 61,5 % aparece tres veces en el lote con significados distintos (registros completos 8/13, teléfono presente 8/13 y cobertura de exactitud 8/13): se identifica por su regla, no por su valor.' }
       ],
       repaso: [
         { type: 'question', prompt: '¿Por qué la completitud de celdas (94,2 %) y la de registros (61,5 %) son tan distintas si usan los mismos faltantes?', answer: 'Porque cuentan unidades distintas. Las 6 celdas faltantes son pocas sobre 104 celdas (5,8 %), pero están repartidas en 5 registros distintos, así que 5 de 13 registros (38,5 %) quedan incompletos. Cuando los faltantes se dispersan en muchas filas, el nivel de registro cae mucho más que el de celda. Cuál usar depende de si el análisis tolera filas incompletas.' },
@@ -492,7 +492,7 @@ FROM lote;`, explanation: 'La consulta cuenta los registros y los correos presen
     sections: {
       fundamentos: [
         { type: 'h', text: 'Definición y propósito' },
-        { type: 'p', text: 'El libro define la **consistencia (Consistency)** como la coherencia entre los datos, dentro de un conjunto y entre sistemas, sin contradicciones. Sus ejemplos son fechas distintas para el mismo hecho en dos sistemas o una fecha de salida anterior a la de entrada, y sus técnicas son las reglas de integridad lógica, la comparación entre sistemas y el uso de diccionarios o catálogos («Adquisición, gestión y gobernanza de datos», pp. 57–58). Responde si los datos pueden ser verdad al mismo tiempo.' },
+        { type: 'p', text: 'La **consistencia (Consistency)** es la coherencia entre los datos, dentro de un conjunto y entre sistemas, sin contradicciones. Son ejemplos de su falta fechas distintas para el mismo hecho en dos sistemas o una fecha de salida anterior a la de entrada, y sus técnicas son las reglas de integridad lógica, la comparación entre sistemas y el uso de diccionarios o catálogos («Adquisición, gestión y gobernanza de datos», pp. 57–58). Responde si los datos pueden ser verdad al mismo tiempo.' },
         { type: 'h', text: 'Regla de evaluación del lote' },
         { type: 'p', text: 'Una regla de consistencia relaciona atributos del mismo registro. Esta clase usa una regla didáctica para la antigüedad (`tenure`, en meses) y el total facturado (`TotalCharges`): un cliente sin antigüedad no puede tener cargos acumulados, y uno con al menos un mes debe haber acumulado al menos un cargo mensual.' },
         { type: 'list', items: [
@@ -562,7 +562,7 @@ FROM evaluables;`, explanation: 'En SQLite `CAST(\'1O5.20\' AS REAL)` devuelve 1
             '**La regla es didáctica:** en un negocio real podría haber descuentos, créditos o cambios de plan que justifiquen un total menor; esas excepciones se acuerdan con quien conoce el proceso.',
             '**La consistencia entre sistemas exige dos fuentes:** comparar el monto de una factura con el cargo mensual del cliente cruza dos tablas; en esta clase se trata como regla de negocio dentro de la integridad semántica.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'a) Contar los no evaluables como no conformes (8/13 = 61,5 %) o como conformes (12/13 = 92,3 %): ambas decisiones inventan información. b) Imputar un valor para forzar la evaluación. c) Convertir texto a número sin detectar lo ilegible (en SQL, `CAST` perdona). d) Informar el porcentaje sin decir cuántos registros no se pudieron evaluar.' }
+        { type: 'callout', tone: 'error', title: 'Atajos que deforman la consistencia', text: 'a) Contar los no evaluables como no conformes (8/13 = 61,5 %) o como conformes (12/13 = 92,3 %): ambas decisiones inventan información. b) Imputar un valor para forzar la evaluación. c) Convertir texto a número sin detectar lo ilegible (en SQL, `CAST` perdona). d) Informar el porcentaje sin decir cuántos registros no se pudieron evaluar.' }
       ],
       repaso: [
         { type: 'question', prompt: '¿Por qué C09, con `TotalCharges` 0,00 y `tenure` 0, es consistente, y C11 no?', answer: 'Porque la regla distingue dos casos. Con `tenure` = 0 exige `TotalCharges` = 0, y C09 lo cumple. Con `tenure` ≥ 1 exige `TotalCharges` ≥ `MonthlyCharges`, y C11 tiene 24 meses pero un total de 45,00 menor que su cargo mensual de 80,00, lo que es contradictorio. La regla no dice cuál valor es el equivocado; por eso C11 se investiga.' },
@@ -584,16 +584,14 @@ FROM evaluables;`, explanation: 'En SQLite `CAST(\'1O5.20\' AS REAL)` devuelve 1
     guide: { section: '05–09. Dimensiones de calidad y el modelo ISO/IEC 25012' },
     sections: {
       fundamentos: [
-        { type: 'h', text: 'Qué dice el libro' },
-        { type: 'p', text: 'El libro presenta exactitud (que llama precisión), completitud y consistencia como las dimensiones más comúnmente aceptadas, aclara que no son las únicas y señala que la primera verificación de calidad se realiza conforme a **ISO/IEC 25012** («Adquisición, gestión y gobernanza de datos», p. 56, con Pontes y Albuquerque, 2021). Es lo único que la fuente institucional afirma sobre la norma; lo que sigue es ampliación de literatura externa.' },
-        { type: 'h', text: 'Ampliación de literatura externa: qué es el modelo' },
-        { type: 'p', text: 'ISO/IEC 25012:2008 forma parte de la familia SQuaRE (calidad de sistemas y software) y define un **modelo de calidad de datos**: un conjunto de **características** que describen aspectos de la calidad de un dato. Las clasifica según dos puntos de vista: **inherente**, cuando la característica depende del dato mismo (su contenido, su dominio, sus relaciones), y **dependiente del sistema**, cuando depende de la tecnología donde el dato se guarda y se usa (acceso, almacenamiento, recuperación). Algunas características pertenecen a ambos puntos de vista. La norma define 15 características; la tabla las nombra como lo hace la literatura sobre ella y conviene consultar el texto de la norma para su redacción oficial.' },
-        { type: 'table', caption: 'Las 15 características (ampliación de literatura externa)', headers: ['Punto de vista', 'Características'], rows: [
+        { type: 'h', text: 'Qué es el modelo' },
+        { type: 'p', text: 'Exactitud (llamada «precisión» en el texto del curso), completitud y consistencia son las dimensiones más comúnmente aceptadas, no las únicas, y la primera verificación de calidad se realiza conforme a **ISO/IEC 25012** («Adquisición, gestión y gobernanza de datos», p. 56, con Pontes y Albuquerque, 2021). ISO/IEC 25012:2008 forma parte de la familia SQuaRE (calidad de sistemas y software) y define un **modelo de calidad de datos**: un conjunto de **características** que describen aspectos de la calidad de un dato. Las clasifica según dos puntos de vista: **inherente**, cuando la característica depende del dato mismo (su contenido, su dominio, sus relaciones), y **dependiente del sistema**, cuando depende de la tecnología donde el dato se guarda y se usa (acceso, almacenamiento, recuperación). Algunas características pertenecen a ambos puntos de vista. La norma define 15 características; la tabla las nombra como lo hace la literatura sobre ella y conviene consultar el texto de la norma para su redacción oficial.' },
+        { type: 'table', caption: 'Las 15 características del modelo', headers: ['Punto de vista', 'Características'], rows: [
             ['Inherente', 'Exactitud (Accuracy), Completitud (Completeness), Consistencia (Consistency), Credibilidad (Credibility), Actualidad (Currentness)'],
             ['Inherente y dependiente del sistema', 'Accesibilidad (Accessibility), Conformidad (Compliance), Confidencialidad (Confidentiality), Eficiencia (Efficiency), Precisión (Precision), Trazabilidad (Traceability), Comprensibilidad (Understandability)'],
             ['Dependiente del sistema', 'Disponibilidad (Availability), Portabilidad (Portability), Recuperabilidad (Recoverability)']
           ] },
-        { type: 'p', text: 'Las tres dimensiones que desarrolla el libro (exactitud, completitud y consistencia) son características inherentes. Las demás son literatura externa para esta clase, y no se evalúan con el lote. Dos aclaraciones sobre nombres: la característica *Precision* de la norma se refiere, según la literatura, al nivel de detalle con que se representa el dato, y no es lo que el libro llama precisión (nuestra exactitud); y validez y unicidad, que la clase mide como dimensiones complementarias, vienen de la literatura de gestión de datos (por ejemplo, DAMA-DMBOK) y no se presentan como características nombradas de la norma.' },
+        { type: 'p', text: 'Exactitud, completitud y consistencia son características inherentes. Con el lote no se evalúan las demás. Dos aclaraciones sobre nombres: la característica *Precision* de la norma se refiere al nivel de detalle con que se representa el dato, y no equivale a la exactitud; y validez y unicidad, que la clase mide como dimensiones complementarias, vienen de la literatura de gestión de datos (por ejemplo, DAMA-DMBOK) y no se presentan como características nombradas de la norma.' },
         { type: 'h', text: 'Modelo frente a métrica' },
         { type: 'table', caption: 'Lo que aporta la norma y lo que define la clase', headers: ['Pregunta', 'Modelo (ISO/IEC 25012)', 'Operativo (esta clase)'], rows: [
             ['¿Qué aspectos de calidad existen?', 'Lista y clasificación de características', 'Se eligen según el propósito'],
@@ -617,15 +615,15 @@ FROM evaluables;`, explanation: 'En SQLite `CAST(\'1O5.20\' AS REAL)` devuelve 1
             '**Las características dependientes del sistema** (disponibilidad, recuperabilidad) se evalúan con métricas de la plataforma, no con reglas sobre el contenido de las filas.',
             '**Documenta lo propio:** la definición operativa (qué es un faltante, cómo se trata un no evaluable) es de la organización y debe quedar escrita.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Citar la norma para justificar un umbral («95 % porque lo dice ISO»). El umbral es una decisión de la organización según su riesgo; la norma aporta el vocabulario de las características, no el número.' }
+        { type: 'callout', tone: 'error', title: 'La norma usada como excusa', text: 'Citar la norma para justificar un umbral («95 % porque lo dice ISO»). El umbral es una decisión de la organización según su riesgo; la norma aporta el vocabulario de las características, no el número.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Un informe dice «nuestro lote cumple ISO/IEC 25012 al 94,2 %». ¿Qué está mal y cómo se corrige?', answer: 'Mezcla un modelo con una métrica. ISO/IEC 25012 define características de calidad y no prescribe esa fórmula ni ese umbral; el 94,2 % es la completitud de celdas del lote según una regla propia (98 celdas presentes de 104 obligatorias). Se corrige informando la regla, el numerador, el denominador y el umbral con su origen: «completitud de celdas obligatorias 98/104 = 94,2 %, frente a un umbral ilustrativo de 95 %».' },
-        { type: 'question', prompt: '¿Qué diferencia hay entre una característica inherente y una dependiente del sistema? Da un ejemplo de cada una.', answer: 'Una característica inherente depende del dato mismo, de su contenido y sus relaciones, por ejemplo la exactitud o la completitud: se evalúa mirando los valores. Una dependiente del sistema depende de la tecnología donde el dato vive, por ejemplo la disponibilidad o la recuperabilidad: se evalúa con el comportamiento de la plataforma. Algunas, como la trazabilidad, dependen de ambos. Esta clasificación es de la norma y se presenta aquí como literatura externa.' },
-        { type: 'question', prompt: 'El libro cita tres dimensiones. ¿Por qué la clase también mide validez y unicidad, y cómo se rotulan?', answer: 'Porque el libro aclara que sus tres dimensiones no son las únicas y la validez y la unicidad responden defectos reales del lote (C10, C12 y C09 inválidos; C07 repetido). Se rotulan como ampliación de literatura externa (gestión de datos, por ejemplo DAMA-DMBOK) y no se atribuyen a la norma ni al libro.' },
+        { type: 'question', prompt: '¿Qué diferencia hay entre una característica inherente y una dependiente del sistema? Da un ejemplo de cada una.', answer: 'Una característica inherente depende del dato mismo, de su contenido y sus relaciones, por ejemplo la exactitud o la completitud: se evalúa mirando los valores. Una dependiente del sistema depende de la tecnología donde el dato vive, por ejemplo la disponibilidad o la recuperabilidad: se evalúa con el comportamiento de la plataforma. Algunas, como la trazabilidad, dependen de ambos. Esta clasificación es la de la norma.' },
+        { type: 'question', prompt: 'Las dimensiones comúnmente aceptadas son tres. ¿Por qué la clase también mide validez y unicidad, y de dónde vienen?', answer: 'Porque esas tres no son las únicas, y la validez y la unicidad responden defectos reales del lote (C10, C12 y C09 inválidos; C07 repetido). Vienen de la literatura de gestión de datos (por ejemplo, DAMA-DMBOK) y no se atribuyen a la norma ni al texto del curso.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 56 (tres dimensiones; verificación conforme a ISO/IEC 25012; Pontes y Albuquerque, 2021)' },
-            { label: 'ISO/IEC 25012:2008. Software engineering. Software product Quality Requirements and Evaluation (SQuaRE). Data quality model (literatura externa)' },
+            { label: 'ISO/IEC 25012:2008. Software engineering. Software product Quality Requirements and Evaluation (SQuaRE). Data quality model' },
             { label: 'DAMA International (2017). DAMA-DMBOK: Data Management Body of Knowledge (2.ª ed.). Technics Publications' }
           ] }
       ]
@@ -635,13 +633,13 @@ FROM evaluables;`, explanation: 'En SQLite `CAST(\'1O5.20\' AS REAL)` devuelve 1
   /* ------------------------------------------------------------------ 10 */
   'anatomia-indicador': {
     kind: 'academic',
-    context: 'Un indicador de calidad es una regla convertida en proporción. Esta diapositiva descompone sus partes (regla, población, numerador, denominador, no evaluables, umbral) para poder leer o escribir cualquiera.',
+    context: 'Un indicador de calidad es una regla convertida en proporción. Con sus partes (regla, población, numerador, denominador, no evaluables, umbral) se puede leer o escribir cualquiera.',
     concepts: ['regla-calidad', 'indicador-calidad', 'umbral-aceptacion', 'registro-no-evaluable', 'criticidad-regla', 'cobertura-verificacion'],
     guide: { section: '10–11. Indicadores: regla, numerador, denominador y no evaluables' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'De la regla al número' },
-        { type: 'p', text: 'Una **regla de calidad** es una condición verificable que un dato debe cumplir; un **indicador** es el porcentaje de la población que la cumple. Sin regla, el indicador no significa nada; sin denominador, tampoco. El libro habla de métricas como el porcentaje de nulos o de duplicados («Adquisición, gestión y gobernanza de datos», p. 41, y p. 57): esta clase les añade una estructura fija para que cualquiera pueda calcularlas igual.' },
+        { type: 'p', text: 'Una **regla de calidad** es una condición verificable que un dato debe cumplir; un **indicador** es el porcentaje de la población que la cumple. Sin regla, el indicador no significa nada; sin denominador, tampoco. Son métricas habituales el porcentaje de nulos o de duplicados («Adquisición, gestión y gobernanza de datos», p. 41, y p. 57): esta clase les añade una estructura fija para que cualquiera pueda calcularlas igual.' },
         { type: 'table', caption: 'Partes de un indicador', headers: ['Parte', 'Qué es', 'Ejemplo: completitud del correo', 'Ejemplo: exactitud'], rows: [
             ['Regla', 'Condición de conformidad, sin ambigüedad', '`email` no es nulo ni vacío', '`Contract` y `MonthlyCharges` coinciden con el contrato verificado'],
             ['Unidad de análisis', 'Qué se cuenta', 'Registro', 'Registro'],
@@ -698,7 +696,7 @@ responsables: Data Steward propone la regla; Data Owner aprueba umbral y priorid
             '**Pregunta 3 · ¿Qué quedó fuera?** Los no evaluables, la cobertura y los registros aislados cambian el significado del número.',
             '**Pregunta 4 · ¿Contra qué umbral y con qué criticidad?** El mismo 94,2 % puede aceptarse en una regla informativa y detener una carga si la regla es crítica.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'a) Informar un porcentaje sin su regla. b) Cambiar el denominador entre dos mediciones y comparar los porcentajes como si midieran lo mismo. c) Convertir 0/0 en 0 % o en 100 %. d) Fijar el umbral después de ver el resultado para que «pase»: el umbral se acuerda antes de medir.' },
+        { type: 'callout', tone: 'error', title: 'Cómo se deforma un porcentaje', text: 'a) Informar un porcentaje sin su regla. b) Cambiar el denominador entre dos mediciones y comparar los porcentajes como si midieran lo mismo. c) Convertir 0/0 en 0 % o en 100 %. d) Fijar el umbral después de ver el resultado para que «pase»: el umbral se acuerda antes de medir.' },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Cuando alguien te dé un porcentaje de calidad, pregunta tres cosas: ¿cuál es la regla, cuántos entran en el denominador y cuántos quedaron fuera por no poder evaluarse?' }
       ],
       repaso: [
@@ -759,7 +757,7 @@ Cobertura = (conformes + no conformes) ÷ registros × 100`, explanation: 'Los n
           ] },
         { type: 'h', text: 'La lección de los denominadores' },
         { type: 'p', text: 'Tras la remediación de referencia, la consistencia es 7/8 = 87,5 %, menos que el 88,9 % inicial. Salió del lote C07·2, que era conforme y evaluable, y no salió ningún no conforme: C11 sigue pendiente de investigación. El porcentaje baja por la composición del denominador, no por un defecto nuevo. Por eso un indicador nunca se interpreta sin sus conteos.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Presentar «sin verificar» como «incorrecto» (en exactitud) o «sin datos» como «inconsistente» (en consistencia). El primer error castiga el dato por no tener referencia; el segundo, por tener un faltante que ya mide la completitud.' },
+        { type: 'callout', tone: 'error', title: 'Confundir lo desconocido con lo incorrecto', text: 'Presentar «sin verificar» como «incorrecto» (en exactitud) o «sin datos» como «inconsistente» (en consistencia). El primer error castiga el dato por no tener referencia; el segundo, por tener un faltante que ya mide la completitud.' },
         { type: 'callout', tone: 'warning', title: 'Límite', text: 'Excluir no evaluables puede ocultar un problema si son muchos. Con cobertura muy baja, el porcentaje describe una porción pequeña del lote y la regla de decisión debe tratarlo así (por ejemplo, exigir una cobertura mínima además del umbral).' }
       ],
       repaso: [
@@ -776,13 +774,13 @@ Cobertura = (conformes + no conformes) ÷ registros × 100`, explanation: 'Los n
   /* ------------------------------------------------------------------ 12 */
   'laboratorio-dimensiones': {
     kind: 'academic',
-    context: 'En el laboratorio se cambia de dimensión y se inspecciona qué registros entran al numerador, al denominador o quedan fuera. Esta ampliación da el mapa de resultados esperados para comprobar lo que muestra el simulador.',
+    context: 'Al cambiar de dimensión en el laboratorio cambian los registros que entran al numerador, al denominador o quedan fuera. El mapa de resultados esperados permite comprobar lo que muestra el simulador.',
     concepts: ['dimension-calidad', 'indicador-calidad', 'registro-no-evaluable', 'validez-datos', 'unicidad-datos', 'cobertura-verificacion'],
     guide: { section: '12. Laboratorio de dimensiones' },
     sections: {
       fundamentos: [
         { type: 'h', text: 'Para qué sirve el laboratorio' },
-        { type: 'p', text: 'El laboratorio permite aplicar cada dimensión al mismo lote, cambiar entre ellas e inspeccionar qué registros son conformes, no conformes o no evaluables. El objetivo no es memorizar cifras, sino ver que **un mismo registro puede aparecer en varias dimensiones con significados distintos** y que cada indicador tiene su propio denominador.' },
+        { type: 'p', text: 'El laboratorio permite aplicar cada dimensión al mismo lote, cambiar entre ellas e inspeccionar qué registros son conformes, no conformes o no evaluables. Más que memorizar cifras, interesa ver que **un mismo registro puede aparecer en varias dimensiones con significados distintos** y que cada indicador tiene su propio denominador.' },
         { type: 'table', caption: 'Mapa de resultados del lote de 13 filas', headers: ['Dimensión', 'Numerador', 'Denominador', 'Resultado', 'Registros que explican el resultado'], rows: [
             ['Completitud de celdas', '98', '104', '94,2 %', 'Faltantes: C03, C05, C06, C07, C08 (dos celdas)'],
             ['Registros completos', '8', '13', '61,5 %', 'Incompletos: C03, C05, C06, C07, C08'],
@@ -816,7 +814,7 @@ Cobertura = (conformes + no conformes) ÷ registros × 100`, explanation: 'Los n
             '**Tarea 5 · Cobertura:** en exactitud, compara el 62,5 % con la cobertura de 61,5 % y escribe qué afirmación haría falta añadir al informar el indicador.'
           ], ordered: true },
         { type: 'callout', tone: 'tip', title: 'Criterio de aplicación', text: 'Cada vez que cambies de dimensión, lee en voz alta el numerador y el denominador antes de leer el porcentaje. Si no puedes decir qué registros son cada uno, aún no entiendes el indicador.' },
-        { type: 'callout', tone: 'warning', title: 'Límite', text: 'Las cifras del laboratorio provienen de un lote de 13 filas diseñado para enseñar. Con datos reales, los porcentajes son más cercanos a 100 % y las diferencias se aprecian en las décimas, por lo que conviene comparar con los conteos y no solo con el porcentaje.' }
+        { type: 'callout', tone: 'warning', title: 'Límite', text: 'Las cifras del laboratorio provienen de un lote de 13 filas diseñado para enseñar. Con datos reales, los porcentajes son más cercanos a 100 % y las diferencias se aprecian en las décimas, así que compara los conteos además del porcentaje.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Predice: al cambiar de consistencia a exactitud, ¿cuántos registros dejan de estar «sin juzgar» y cuáles?', answer: 'En consistencia hay 4 no evaluables (C05, C07, C08, C12). En exactitud hay 5 filas sin verificar (C05, C07, C07·2, C08, C12). Coinciden C05, C07, C08 y C12, pero por motivos distintos: en consistencia, por datos faltantes o ilegibles; en exactitud, por no tener contrato de referencia. C07·2 solo está sin verificar en exactitud, porque su fila sí es evaluable en consistencia (es conforme).' },
@@ -843,7 +841,7 @@ Cobertura = (conformes + no conformes) ÷ registros × 100`, explanation: 'Los n
             '**Criticidad de la regla:** qué tan grave es incumplirla. Una regla **crítica** que falla bloquea el lote (`FAIL_CRITICA`) aunque las demás se cumplan; una de criticidad alta o media que falla no lo bloquea por sí sola, pero tampoco deja que pase (resultado `FAIL`).',
             '**Quality Gate (puerta de calidad):** punto de control donde se evalúan las reglas de un lote. El lote pasa (`PASS`) solo si todas las reglas cumplen su umbral; si falla una regla crítica el resultado es `FAIL_CRITICA` (bloqueo, sin compensación por promedio); si solo fallan reglas no críticas el resultado es `FAIL`: el lote no se acepta automáticamente y su uso solo puede autorizarlo el Data Owner como excepción documentada (decisión de gobernanza, no resultado del gate).'
           ] },
-        { type: 'p', text: 'Un marco de gobernanza define las métricas de calidad y los procesos de mejora («Adquisición, gestión y gobernanza de datos», p. 41); fijar umbrales y criticidades es una decisión de gobernanza que corresponde al Data Owner, apoyada por el Data Steward. Los valores de la tabla siguiente son **ilustrativos** de una organización ficticia; no provienen del libro ni de ninguna norma.' },
+        { type: 'p', text: 'Un marco de gobernanza define las métricas de calidad y los procesos de mejora («Adquisición, gestión y gobernanza de datos», p. 41); fijar umbrales y criticidades es una decisión de gobernanza que corresponde al Data Owner, apoyada por el Data Steward. Los valores de la tabla siguiente son **ilustrativos** de una organización ficticia; ni el texto del curso ni ninguna norma los prescriben.' },
         { type: 'table', caption: 'Umbrales y criticidades ilustrativos', headers: ['Regla', 'Umbral', 'Criticidad', 'Razón didáctica'], rows: [
             ['Completitud', '≥ 95 %', 'Alta', 'Los faltantes limitan análisis, pero se pueden solicitar al origen'],
             ['Validez', '≥ 98 %', 'Media', 'Los formatos inválidos suelen corregirse con reglas de captura'],
@@ -897,7 +895,7 @@ decisión: FAIL_CRITICA (falla regla crítica: exactitud, unicidad)` }
             '**Reservar «crítica» para lo inaceptable:** si todas las reglas son críticas, ninguna lo es y el gate detiene todo.',
             '**Revisar con datos históricos:** un umbral demasiado bajo no protege y uno demasiado alto produce alarmas permanentes; se ajusta con evidencia y con el visto bueno del Data Owner.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'a) Copiar el umbral de otra organización sin revisar el propósito. b) Aprobar el lote porque el promedio de los indicadores es alto cuando una regla crítica falla (se desarrolla en el simulador). c) Comparar el valor redondeado con el umbral. d) Tratar el umbral como verdad normativa: aquí es una convención didáctica.' }
+        { type: 'callout', tone: 'error', title: 'Decisiones mal tomadas en el gate', text: 'a) Copiar el umbral de otra organización sin revisar el propósito. b) Aprobar el lote porque el promedio de los indicadores es alto cuando una regla crítica falla (se desarrolla en el simulador). c) Comparar el valor redondeado con el umbral. d) Tratar el umbral como verdad normativa: aquí es una convención didáctica.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Explica por qué antes de la remediación el resultado del Quality Gate es `FAIL_CRITICA` y después es `FAIL`, aunque completitud y consistencia sigan fallando.', answer: 'Antes fallan exactitud (62,5 % frente a ≥ 95 %) y unicidad (92,3 % frente a = 100 %), que son reglas críticas, y una regla crítica fallida bloquea el lote (`FAIL_CRITICA`). Después, exactitud (8/8 = 100 %) y unicidad (10/10 = 100 %) pasan. Quedan fallando completitud (93,8 %) y consistencia (87,5 %), de criticidad alta: ninguna es crítica, así que no hay bloqueo (`FAIL_CRITICA`), pero el lote tampoco pasa: el resultado es `FAIL` y no se acepta automáticamente; usarlo exigiría que el Data Owner lo autorice como excepción documentada. Esa política es ilustrativa.' },
@@ -914,7 +912,7 @@ decisión: FAIL_CRITICA (falla regla crítica: exactitud, unicidad)` }
   /* ------------------------------------------------------------------ 14 */
   'simulador-quality-gate': {
     kind: 'academic',
-    context: 'El simulador permite probar el Quality Gate con distintas anomalías, reglas, umbrales y criticidades. Esta ampliación explica los casos límite que conviene provocar: igualdad al umbral, denominador cero, regla inválida y una regla crítica que falla con un promedio alto.',
+    context: 'El simulador permite probar el Quality Gate con distintas anomalías, reglas, umbrales y criticidades. Los casos límite que hay que provocar son la igualdad al umbral, denominador cero, regla inválida y una regla crítica que falla con un promedio alto.',
     concepts: ['quality-gate', 'umbral-aceptacion', 'criticidad-regla', 'registro-no-evaluable', 'regla-calidad', 'indicador-calidad'],
     guide: { section: '13–14. Umbrales, criticidad y Quality Gates' },
     sections: {
@@ -1001,7 +999,7 @@ después: FAIL | promedio 96 | fallan: completitud, consistencia` }
             '**Baja el umbral de validez de 98 % a 96 % en el lote inicial:** el indicador sigue siendo 95/98 = 96,9 % y la regla pasa. El indicador no cambió; la decisión depende del umbral acordado, por eso el umbral se fija antes de medir.',
             '**Anota el estado y la causa de cada caso:** SIN_DATOS y REGLA_INVALIDA se resuelven corrigiendo la configuración o investigando el origen, no cambiando el umbral.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Errores frecuentes', text: 'a) Aprobar porque «el promedio es alto». b) Tratar SIN_DATOS como aprobado. c) Cambiar el signo de la comparación sin documentarlo. d) Corregir un umbral para que un lote pase en lugar de revisar el dato.' },
+        { type: 'callout', tone: 'error', title: 'Atajos que hacen pasar un lote', text: 'a) Aprobar porque «el promedio es alto». b) Tratar SIN_DATOS como aprobado. c) Cambiar el signo de la comparación sin documentarlo. d) Corregir un umbral para que un lote pase en lugar de revisar el dato.' },
         { type: 'callout', tone: 'warning', title: 'Límite', text: 'El simulador evalúa reglas aisladas con conteos dados; no ejecuta las reglas sobre las tablas ni sustituye el análisis de cada defecto. Las criticidades y umbrales son ilustrativos.' }
       ],
       repaso: [
@@ -1024,9 +1022,9 @@ después: FAIL | promedio 96 | fallan: completitud, consistencia` }
     sections: {
       fundamentos: [
         { type: 'h', text: 'Qué es integridad de datos' },
-        { type: 'p', text: 'El glosario institucional define la integridad como el estado de datos no alterados indebidamente y que se mantienen completos y confiables en el tiempo («Adquisición, gestión y gobernanza de datos», p. 95). El libro asocia la integridad con reglas de validación como longitud, obligatoriedad y consistencia, y con auditoría y trazabilidad («Adquisición, gestión y gobernanza de datos», pp. 43–44).' },
-        { type: 'p', text: '**Ampliación de literatura externa.** En bases de datos relacionales, la integridad se clasifica en cuatro tipos (Codd; Elmasri y Navathe, 2016). La clasificación es la que se usa en la clase para ordenar las reglas; el libro no la presenta con estos nombres.' },
-        { type: 'table', caption: 'Los cuatro tipos de integridad y su ejemplo (ampliación de literatura externa)', headers: ['Tipo', 'Regla', 'Mecanismo habitual', 'Ejemplo en el lote'], rows: [
+        { type: 'p', text: 'La integridad es el estado de datos no alterados indebidamente y que se mantienen completos y confiables en el tiempo («Adquisición, gestión y gobernanza de datos», p. 95). Se apoya en reglas de validación como longitud, obligatoriedad y consistencia, y en auditoría y trazabilidad («Adquisición, gestión y gobernanza de datos», pp. 43–44).' },
+        { type: 'p', text: 'En bases de datos relacionales se clasifica en cuatro tipos (Codd; Elmasri y Navathe, 2016), que la clase usa para ordenar las reglas.' },
+        { type: 'table', caption: 'Los cuatro tipos de integridad y su ejemplo', headers: ['Tipo', 'Regla', 'Mecanismo habitual', 'Ejemplo en el lote'], rows: [
             ['Entidad', 'Cada fila se identifica con una clave única y no nula', 'Clave primaria (PRIMARY KEY)', '`customerID`: 13 filas y 12 claves distintas; C07 se repite con datos en conflicto. Facturas: 9 claves únicas.'],
             ['Referencial', 'Toda clave foránea informada apunta a una fila que existe', 'Clave foránea (FOREIGN KEY)', 'F007 apunta a C99, que no existe (huérfana). F008 tiene la clave vacía.'],
             ['Dominio', 'El valor pertenece a un conjunto o rango permitido', 'Tipo, catálogo, CHECK, NOT NULL', 'C10 `Contract` = «Three year» (fuera de catálogo); F009 monto −12,00 (no positivo).'],
@@ -1096,7 +1094,7 @@ C07 | 2` }
             '**Dominio y exactitud son distintos:** C10 viola el dominio porque «Three year» no está en el catálogo. Un valor dentro del catálogo (C06 «One year») puede violar la exactitud sin violar el dominio.',
             '**La semántica requiere conocimiento del negocio:** ninguna restricción técnica sabe que el monto debe igualar el cargo mensual; hay que declarar la regla.'
           ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente', text: 'Borrar las huérfanas para «cumplir» la integridad referencial. El indicador mejora y se pierde la evidencia de un cliente que no fue registrado; primero se investiga el origen y, si procede, se aísla.' },
+        { type: 'callout', tone: 'error', title: 'Huérfanas borradas para cumplir', text: 'Borrar las huérfanas para «cumplir» la integridad referencial. El indicador mejora y se pierde la evidencia de un cliente que no fue registrado; primero se investiga el origen y, si procede, se aísla.' },
         { type: 'callout', tone: 'warning', title: 'Límite', text: 'La integridad (el sentido de bases de datos) no garantiza exactitud: una fila puede satisfacer todas las restricciones y seguir siendo falsa. Y, a la inversa, una restricción mal diseñada rechaza datos válidos.' }
       ],
       repaso: [
@@ -1105,7 +1103,7 @@ C07 | 2` }
         { type: 'question', prompt: 'C06 tiene `Contract` «One year» y el contrato dice «Two year». ¿Es un problema de integridad de dominio?', answer: 'No. «One year» pertenece al catálogo de `Contract`, así que no viola el dominio. Es un problema de exactitud: el valor es posible pero no coincide con el contrato verificado. La integridad de dominio detecta valores imposibles (como «Three year»); la exactitud detecta valores posibles pero falsos.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 43–44 (reglas de validación e integridad; auditoría y trazabilidad) y p. 95 (glosario: integridad de datos)' },
-            { label: 'Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson (literatura externa: tipos de integridad)' },
+            { label: 'Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson (tipos de integridad)' },
             { label: 'SQLite: CREATE TABLE y restricciones', href: 'https://www.sqlite.org/lang_createtable.html' }
           ] }
       ]
@@ -1129,7 +1127,7 @@ AcademicRegistry.define('03', { expansions: {
     guide: { section: '15–16. Integridad de datos: claves y restricciones' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» describe la integridad de datos como datos no alterados indebidamente, completos y confiables en el tiempo (glosario, p. 95) y menciona reglas de validación de longitud, obligatoriedad y consistencia (pp. 43–44). **Ampliación de literatura externa:** las bases de datos relacionales llevan esa idea a claves y restricciones declarativas (Codd; Elmasri & Navathe, 2016) que rechazan un registro al cargarlo, en lugar de descubrir el problema después.' },
+        { type: 'p', text: 'Un dato íntegro no ha sido alterado indebidamente y se mantiene completo y confiable en el tiempo («Adquisición, gestión y gobernanza de datos», glosario, p. 95), lo que se controla con reglas de validación de longitud, obligatoriedad y consistencia (pp. 43–44). Las bases de datos relacionales convierten esa exigencia en claves y restricciones declarativas (Codd; Elmasri & Navathe, 2016), que rechazan un registro al cargarlo y evitan que el problema se descubra después.' },
         { type: 'table', caption: 'Restricciones, lo que garantizan y su equivalente en pandas', headers: ['Restricción', 'Qué exige', 'Tipo de integridad', 'Equivalente en pandas', 'Caso del lote'], rows: [
             ['`PRIMARY KEY`', 'Identifica cada fila: valor no nulo y único', 'Entidad', '`is_unique`, `duplicated(keep=False)`', 'C07 aparece en dos filas'],
             ['`NOT NULL`', 'El atributo siempre tiene valor', 'Entidad y completitud', '`isna()`', 'C05 sin `TotalCharges`, C06 sin correo, C07 sin `tenure`, C08 sin `gender`'],
@@ -1289,7 +1287,7 @@ Monto no positivo: ['F009']`, explanation: 'En pandas no hay rechazo automático
         { type: 'question', prompt: 'Si se omite `PRAGMA foreign_keys = ON` en SQLite, ¿qué ocurre con F007?', answer: 'La factura se acepta: SQLite no verifica claves foráneas por omisión y la inserción de una clave inexistente en la tabla padre tiene éxito (comprobado con SQLite 3.49). La tabla queda con una huérfana sin ninguna advertencia y solo una consulta posterior (`LEFT JOIN ... IS NULL` o `merge`) la encontraría. Además el pragma debe ejecutarse al abrir la conexión, antes de iniciar una transacción.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 43–44 (reglas de validación para la integridad) y p. 95 (glosario: integridad de datos)' },
-            { label: 'Ampliación de literatura externa: Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson' },
+            { label: 'Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson' },
             { label: 'Documentación de SQLite: CREATE TABLE', href: 'https://www.sqlite.org/lang_createtable.html' },
             { label: 'Documentación de Pandas: merge e indicator', href: 'https://pandas.pydata.org/docs/user_guide/merging.html' }
           ] }
@@ -1300,12 +1298,12 @@ Monto no positivo: ['F009']`, explanation: 'En pandas no hay rechazo automático
   /* ------------------------------------------------------------------ 17 */
   'simulacion-integridad': {
     kind: 'academic',
-    context: 'Laboratorio con dos tablas relacionadas (clientes y facturas): se ejecutan las comprobaciones de integridad de entidad, referencial, de dominio y semántica y se elige una acción para cada hallazgo. Esta ampliación explica qué mide cada comprobación, con qué denominador y qué decisión sugiere la referencia.',
+    context: 'Laboratorio con dos tablas relacionadas (clientes y facturas): se ejecutan las comprobaciones de integridad de entidad, referencial, de dominio y semántica y se elige una acción para cada hallazgo. Cada comprobación tiene su propio denominador y cada hallazgo, una decisión de referencia.',
     concepts: ['integridad-datos', 'integridad-entidad', 'integridad-referencial', 'integridad-dominio', 'integridad-semantica', 'registro-huerfano', 'registro-no-evaluable'],
     guide: { section: '17–18. Laboratorio de integridad y decisiones de remediación' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'Los cuatro tipos de integridad son **ampliación de literatura externa** (Codd; Elmasri & Navathe, 2016). El libro «Adquisición, gestión y gobernanza de datos» habla de integridad como datos no alterados indebidamente y de reglas de validación (glosario, p. 95; pp. 43–44). Aquí cada tipo se vuelve una regla con numerador, denominador y tratamiento de no evaluables, igual que las dimensiones de calidad.' },
+        { type: 'p', text: 'La integridad protege los datos contra alteraciones indebidas y se apoya en reglas de validación («Adquisición, gestión y gobernanza de datos», glosario, p. 95; pp. 43–44). En una base relacional se examina en cuatro tipos: entidad, referencial, de dominio y semántica (Codd; Elmasri & Navathe, 2016). Aquí cada tipo se vuelve una regla con numerador, denominador y tratamiento de no evaluables, igual que las dimensiones de calidad.' },
         { type: 'table', caption: 'Cuatro comprobaciones sobre 13 filas de clientes y 9 facturas', headers: ['Tipo', 'Regla', 'Numerador / denominador', 'Resultado', 'Hallazgos'], rows: [
             ['Entidad', 'La clave de cliente identifica una sola fila', 'claves distintas / filas', '12/13 = 92,3 %', 'C07 en dos filas con datos en conflicto'],
             [
@@ -1375,7 +1373,7 @@ factura customerID  monto  cargo_mensual
         { type: 'question', prompt: '¿Por qué F009 se investiga y no se rechaza ni se corrige a +12,00?', answer: 'Un monto negativo viola el dominio, pero la causa es desconocida: puede ser una nota crédito mal registrada o un error de signo. Corregir a +12,00 sería una suposición, y rechazar perdería un registro que quizá refleja una operación real. Se investiga con una pregunta concreta (¿es una nota crédito?) y un responsable, y el registro se conserva sin modificar.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 43–44 y p. 95' },
-            { label: 'Ampliación de literatura externa: Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson' },
+            { label: 'Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson' },
             { label: 'Datos sintéticos y resultados de referencia de la clase (lote ficticio de clientes y facturas)' }
           ] }
       ]
@@ -1424,7 +1422,7 @@ factura customerID  monto  cargo_mensual
             'Si la causa se ignora: investigar con pregunta y responsable',
             'Revalidar con las mismas reglas y reportar'
           ] },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: borrar como solución universal', text: 'Borrar C07 por «duplicado» habría eliminado una de dos filas sin saber cuál es la verdadera (`tenure` vacío frente a 15 y dos correos distintos); borrar C11 habría ocultado una posible falla de facturación. Eliminar solo es defendible con evidencia (por ejemplo, un duplicado exacto) y registrado. Aislar conserva el registro y permite reabrir la decisión.' }
+        { type: 'callout', tone: 'error', title: 'Borrar no resuelve cualquier defecto', text: 'Borrar C07 por «duplicado» habría eliminado una de dos filas sin saber cuál es la verdadera (`tenure` vacío frente a 15 y dos correos distintos); borrar C11 habría ocultado una posible falla de facturación. Eliminar solo es defendible con evidencia (por ejemplo, un duplicado exacto) y registrado. Aislar conserva el registro y permite reabrir la decisión.' }
       ],
       aplicacion: [
         { type: 'code', language: 'python', source: `import json
@@ -1474,7 +1472,7 @@ Factura F002: investigar (monto distinto del cargo mensual del cliente)
 Factura F007: aislar (cliente C99 inexistente (huérfana))
 Factura F008: rechazar (clave foránea obligatoria vacía)
 Factura F009: investigar (monto negativo: posible nota crédito mal registrada)`, explanation: 'El plan sale del propio conjunto de datos (`remediacion`). Se corrige sobre una copia con evidencia (3 cambios registrados) y se aísla sin borrar: el lote de 13 filas queda en 10 filas ajustadas y 3 en cuarentena (C07 en sus dos filas y C12). C11, C09, C03 y C06 permanecen en el conjunto con su defecto, marcados para investigar o solicitar al origen: remediar no es dejar los indicadores en verde, y por eso la completitud no sube (se verá en la diapositiva 23).' },
-        { type: 'callout', tone: 'warning', title: 'Corregir sin evidencia es imputar a escondidas', text: 'C12 tiene `1O5.20`, que parece un 105.20 con una letra O. Tentadora, esa corrección sería una inferencia sin respaldo: no hay contrato que la verifique. Se aísla y se solicita la fuente. Lo mismo vale para rellenar el correo de C03 (ver diapositiva 31).' },
+        { type: 'callout', tone: 'warning', title: 'Corregir sin evidencia es imputar a escondidas', text: 'C12 tiene `1O5.20`, que parece un 105.20 con una letra O. La corrección es tentadora, pero sería una inferencia sin respaldo: no hay contrato que la verifique. Se aísla y se solicita la fuente. Lo mismo vale para rellenar el correo de C03 (ver diapositiva 31).' },
         { type: 'list', items: [
             '**Registro mínimo de cada decisión:** identificador, regla incumplida, acción, evidencia, valor antes y después, responsable y fecha.',
             '**Cuarentena con salida:** cada registro aislado indica qué falta para liberarlo (una fuente, una confirmación) y quién la aporta.',
@@ -1501,7 +1499,7 @@ Factura F009: investigar (monto negativo: posible nota crédito mal registrada)`
     concepts: [],
     sections: {
       fundamentos: [
-        { type: 'p', text: 'La pausa separa la parte conceptual (calidad, indicadores e integridad) de la parte práctica (técnicas de aseguramiento, pipeline, reporte y monitoreo). Además de descansar, conviene **preparar el entorno**: abrir el notebook de evaluación de calidad en Google Colab y comprobar que puedes ejecutar una celda. El laboratorio de la presentación usa datos sintéticos y funciona aunque no puedas acceder al notebook.' },
+        { type: 'p', text: 'La pausa separa la parte conceptual (calidad, indicadores e integridad) de la parte práctica (técnicas de aseguramiento, pipeline, reporte y monitoreo). Además de descansar, aprovecha para **preparar el entorno**: abre el notebook de evaluación de calidad en Google Colab y comprueba que puedes ejecutar una celda. El laboratorio de la presentación usa datos sintéticos y funciona aunque no puedas acceder al notebook.' },
         { type: 'list', items: [
             '**Qué repasar durante la pausa:** por qué la integridad referencial es 7/8 y no 8/9 (F008 no es evaluable), por qué C04 pasa todas las restricciones y aun así es inexacto, y por qué se aísla C12 en lugar de corregirlo.',
             '**Contadores:** la diapositiva tiene su propio contador de 10:00 con botones para iniciar y reiniciar. El contador de presentación sigue corriendo porque el descanso forma parte de los 90 minutos planificados; el del tema es independiente.',
@@ -1516,13 +1514,13 @@ Factura F009: investigar (monto negativo: posible nota crédito mal registrada)`
   /* ------------------------------------------------------------------ 20 */
   'tecnicas-aseguramiento': {
     kind: 'academic',
-    context: 'Tres técnicas de aseguramiento de la calidad que el libro presenta juntas: validación (comprobar), normalización de valores (unificar variantes) y estandarización (adoptar una convención común). Se distinguen por si modifican el dato y por la pregunta que responden.',
+    context: 'Validar (comprobar), normalizar valores (unificar variantes) y estandarizar (adoptar una convención común) son tres técnicas de aseguramiento de la calidad que trabajan juntas. Se distinguen por si modifican el dato y por la pregunta que responden.',
     concepts: ['validacion-datos', 'normalizacion-datos', 'estandarizacion-datos', 'estandar-datos', 'validacion-esquema', 'registro-excepciones'],
     guide: { section: '20–21. Validar, normalizar y estandarizar' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» presenta la validación, la normalización y la estandarización como técnicas críticas para asegurar la calidad («Adquisición, gestión y gobernanza de datos», pp. 54–55) y las desarrolla en el apartado 2.4.2 (pp. 58–59). **Validación:** comprobar que los datos cumplen requisitos de formato, integridad y lógica: campos completos, fechas correctas, rangos, duplicados, una edad negativa o un código ausente del catálogo maestro (p. 58). **Normalización de valores:** llevar variantes a una forma común; el libro ejemplifica con estados como «Dado de alta» y «D» (p. 58). **Estandarización:** adoptar convenciones como ISO 8601 para las fechas, catálogos oficiales, unidades y nomenclatura de columnas (p. 59).' },
-        { type: 'table', caption: 'Tres técnicas, tres preguntas', headers: ['Técnica', 'Pregunta que responde', '¿Modifica el dato?', 'Ejemplo del libro', 'Ejemplo del lote'], rows: [
+        { type: 'p', text: 'La validación, la normalización y la estandarización son técnicas críticas para asegurar la calidad («Adquisición, gestión y gobernanza de datos», pp. 54–55; apartado 2.4.2, pp. 58–59). **Validación:** comprobar que los datos cumplen requisitos de formato, integridad y lógica: campos completos, fechas correctas, rangos, duplicados, una edad negativa o un código ausente del catálogo maestro (p. 58). **Normalización de valores:** llevar variantes a una forma común, por ejemplo estados escritos como «Dado de alta» y «D» (p. 58). **Estandarización:** adoptar convenciones como ISO 8601 para las fechas, catálogos oficiales, unidades y nomenclatura de columnas (p. 59).' },
+        { type: 'table', caption: 'Tres técnicas, tres preguntas', headers: ['Técnica', 'Pregunta que responde', '¿Modifica el dato?', 'Ejemplo general', 'Ejemplo del lote'], rows: [
             [
               'Validación',
               '¿Cumple la regla?',
@@ -1545,7 +1543,7 @@ Factura F009: investigar (monto negativo: posible nota crédito mal registrada)`
               'Las 9 fechas de facturas ya están en AAAA-MM-DD'
             ]
           ] },
-        { type: 'p', text: '**Relación con las clases anteriores:** la Clase 02 aplicó una estandarización mínima (espacios, mayúsculas y tipos); aquí se coloca en un marco con la validación que la precede y la sigue. **Relación con las dimensiones:** la validación sustenta la consistencia y la validez (esta última, ampliación de literatura externa); normalizar y estandarizar evita falsas inconsistencias, como contar «D» y «Dado de alta» como categorías distintas.' },
+        { type: 'p', text: '**Relación con las clases anteriores:** la Clase 02 aplicó una estandarización mínima (espacios, mayúsculas y tipos); aquí se coloca en un marco con la validación que la precede y la sigue. **Relación con las dimensiones:** la validación sustenta la consistencia y la validez; normalizar y estandarizar evita falsas inconsistencias, como contar «D» y «Dado de alta» como categorías distintas.' },
         { type: 'callout', tone: 'tip', title: 'Orden de trabajo', text: 'Validar, normalizar o estandarizar y volver a validar. La segunda validación comprueba el efecto: si una regla sigue fallando después de unificar, el problema no era de escritura sino de contenido.' }
       ],
       aplicacion: [
@@ -1590,12 +1588,12 @@ NORMALIZAR  ['D', 'D', 'D', 'D', 'B']
 ESTANDARIZAR ['2026-12-01', '2026-12-01', '2026-12-02']
 Fechas de facturas en ISO 8601: 9 de 9`, explanation: 'La validación cuenta sobre celdas presentes (lo que falta se mide como completitud, no como invalidez) y solo reporta: C10, C09 y C12 incumplen. La normalización lleva cuatro escrituras de «Dado de alta» a `D`; el diccionario es explícito y una escritura desconocida daría `NaN`, que debe revisarse y no rellenarse. La estandarización lleva a ISO 8601 fechas con tres formatos mezclados usando un formato declarado para cada patrón (nunca se adivina el orden día-mes). Los ejemplos de estado y de fechas mezcladas son ilustrativos y están construidos para la clase; las fechas de facturas sí vienen del lote.' },
         { type: 'callout', tone: 'warning', title: 'Normalizar no corrige un error', text: '«Three year» (C10) no es una variante de «Two year»: es un valor fuera del catálogo. Solo la evidencia del contrato permitió corregirlo (diapositiva 18). Normalizar una variante cuyo significado se ignora oculta el problema en lugar de resolverlo.' },
-        { type: 'callout', tone: 'error', title: 'Error frecuente: convertir fechas sin declarar el formato', text: 'La cadena `05/12/2026` puede ser 5 de diciembre o 12 de mayo. Convertir sin `format=` deja la decisión a la configuración regional o a una heurística; estandarizar a ISO 8601 exige declarar primero el formato de origen.' }
+        { type: 'callout', tone: 'error', title: 'Fechas convertidas sin declarar el formato', text: 'La cadena `05/12/2026` puede ser 5 de diciembre o 12 de mayo. Convertir sin `format=` deja la decisión a la configuración regional o a una heurística; estandarizar a ISO 8601 exige declarar primero el formato de origen.' }
       ],
       repaso: [
         { type: 'question', prompt: '¿Por qué la validación no modifica los datos, mientras que la normalización y la estandarización sí?', answer: 'La validación responde si un dato cumple una regla y su resultado es un informe de excepciones; no sabe cuál debería ser el valor correcto. Normalizar y estandarizar aplican una transformación conocida (variantes a un canon; formatos a una convención) y por eso cambian valores. Mantenerlas separadas permite medir el problema antes de tocarlo y comprobar después que la transformación lo resolvió.' },
         { type: 'question', prompt: 'En el lote, C10 tiene `Three year` en `Contract`. ¿Es un caso de normalización de valores? Justifica.', answer: 'No. La normalización unifica variantes de un mismo significado (por ejemplo «Dado de alta» y «D»). `Three year` no es otra escritura de un contrato existente: no pertenece al catálogo (Month-to-month, One year, Two year). Es una violación de dominio que la validación detecta; solo se corrigió porque un contrato verificado indicaba Two year.' },
-        { type: 'question', prompt: 'El libro menciona ISO 8601 al hablar de estandarización. ¿Qué problema resuelve y qué precaución exige al convertir?', answer: 'ISO 8601 fija un formato de fecha inequívoco (AAAA-MM-DD), de modo que dos sistemas lean la misma fecha igual y que el orden alfabético coincida con el cronológico. Al convertir desde otro formato hay que declarar el formato de origen (por ejemplo día/mes/año), porque `05/12/2026` es ambiguo; de lo contrario se estandariza una fecha equivocada con apariencia de correcta.' },
+        { type: 'question', prompt: 'La estandarización de fechas suele apoyarse en ISO 8601. ¿Qué problema resuelve y qué precaución exige al convertir?', answer: 'ISO 8601 fija un formato de fecha inequívoco (AAAA-MM-DD), de modo que dos sistemas lean la misma fecha igual y que el orden alfabético coincida con el cronológico. Al convertir desde otro formato hay que declarar el formato de origen (por ejemplo día/mes/año), porque `05/12/2026` es ambiguo; de lo contrario se estandariza una fecha equivocada con apariencia de correcta.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, pp. 54–55 (técnicas críticas), p. 58 (validación y normalización de valores) y p. 59 (estandarización)' },
             { label: 'Clase 02: estandarización mínima y registro de transformaciones' },
@@ -1613,7 +1611,7 @@ Fechas de facturas en ISO 8601: 9 de 9`, explanation: 'La validación cuenta sob
     guide: { section: '20–21. Validar, normalizar y estandarizar' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» trata la normalización de valores (p. 58) y la normalización estadística, con logaritmos y escalado antes de aprendizaje automático (p. 59); su glosario incluye «Normalización de datos» (p. 95). La **normalización relacional** (formas normales) es **ampliación de literatura externa** (Codd; Elmasri & Navathe, 2016) y no se desarrolla en el libro.' },
+        { type: 'p', text: 'Normalizar puede ser unificar valores («Adquisición, gestión y gobernanza de datos», p. 58) o hacer una normalización estadística, con logaritmos y escalado antes del aprendizaje automático (p. 59); el término «Normalización de datos» figura además en el glosario (p. 95). El tercer significado es la **normalización relacional** o formas normales (Codd; Elmasri & Navathe, 2016), propia del diseño de bases de datos.' },
         { type: 'table', caption: 'Tres significados de normalizar', headers: ['Significado', 'Qué cambia', 'Para qué', 'Quién la usa', 'Fuente'], rows: [
             ['De valores', 'El texto de los valores: variantes a un valor canónico', 'Comparar, agrupar y validar contra catálogos', 'Calidad y limpieza de datos', '«Adquisición, gestión y gobernanza de datos», p. 58'],
             [
@@ -1623,10 +1621,10 @@ Fechas de facturas en ISO 8601: 9 de 9`, explanation: 'La validación cuenta sob
               'Ciencia de datos y aprendizaje automático',
               '«Adquisición, gestión y gobernanza de datos», p. 59'
             ],
-            ['Relacional', 'La estructura de las tablas según sus dependencias', 'Evitar redundancia y anomalías de actualización', 'Diseño de bases de datos', 'Literatura externa']
+            ['Relacional', 'La estructura de las tablas según sus dependencias', 'Evitar redundancia y anomalías de actualización', 'Diseño de bases de datos', 'Codd; Elmasri & Navathe, 2016']
           ] },
-        { type: 'formula', expression: 'x′ = (x − mín) / (máx − mín);  z = (x − μ) / σ;  x′ = log(1 + x)', explanation: 'Fórmulas habituales de la estadística; el libro nombra logaritmos y escalado sin fórmulas. Min-max lleva los valores a [0, 1]; el z-score deja media 0 y desviación 1; el logaritmo reduce el peso de colas largas (con `log1p` se admiten ceros).' },
-        { type: 'callout', tone: 'warning', title: 'Tres palabras iguales, tres decisiones distintas', text: 'Normalizar un campo categórico no escala nada; escalar `MonthlyCharges` no corrige un error de captura (el 42.30 de C04 sigue siendo inexacto en cualquier escala); y la normalización relacional no se hace sobre un DataFrame para «limpiar»: reorganiza tablas para que cada dato dependa de su clave. Al oír «normalicé la base», la primera pregunta es cuál de las tres.' }
+        { type: 'formula', expression: 'x′ = (x − mín) / (máx − mín);  z = (x − μ) / σ;  x′ = log(1 + x)', explanation: 'Fórmulas habituales de la estadística para el escalado y la transformación logarítmica. Min-max lleva los valores a [0, 1]; el z-score deja media 0 y desviación 1; el logaritmo reduce el peso de colas largas (con `log1p` se admiten ceros).' },
+        { type: 'callout', tone: 'warning', title: 'La misma palabra, tres decisiones', text: 'Normalizar un campo categórico no escala nada; escalar `MonthlyCharges` no corrige un error de captura (el 42.30 de C04 sigue siendo inexacto en cualquier escala); y la normalización relacional no se hace sobre un DataFrame para «limpiar»: reorganiza tablas para que cada dato dependa de su clave. Al oír «normalicé la base», la primera pregunta es cuál de las tres.' }
       ],
       aplicacion: [
         { type: 'code', language: 'python', source: `import json
@@ -1677,7 +1675,7 @@ Tabla cliente: (12, 3) - una fila por cliente (sin repetir sus atributos)`, expl
             '**2FN:** además, ningún atributo depende solo de una parte de la clave compuesta.',
             '**3FN:** además, ningún atributo depende de otro atributo que no sea clave (dependencia transitiva).'
           ] },
-        { type: 'callout', tone: 'tip', title: 'Escalar sin filtrar información', text: 'Cuando el escalado prepara un modelo, el mínimo, el máximo, la media y la desviación se calculan con los datos de entrenamiento y se reutilizan para los datos nuevos; calcularlos con todo el conjunto filtra información del futuro. Es práctica estándar de aprendizaje automático (complemento externo).' }
+        { type: 'callout', tone: 'tip', title: 'Escalar sin filtrar información', text: 'Cuando el escalado prepara un modelo, el mínimo, el máximo, la media y la desviación se calculan con los datos de entrenamiento y se reutilizan para los datos nuevos; calcularlos con todo el conjunto filtra información del futuro. Es práctica estándar en aprendizaje automático.' }
       ],
       repaso: [
         { type: 'question', prompt: 'Alguien dice «normalicé la base de clientes». ¿Qué tres preguntas harías para saber qué hizo?', answer: 'Preguntaría si unificó valores (variantes a un canon, normalización de valores), si cambió la escala de variables numéricas (normalización estadística, para un modelo) o si reorganizó tablas según dependencias (normalización relacional, formas normales). Cada una cambia cosas distintas (texto, escala, estructura) y se evalúa con criterios distintos, así que sin precisar cuál no se puede juzgar el resultado.' },
@@ -1685,8 +1683,8 @@ Tabla cliente: (12, 3) - una fila por cliente (sin repetir sus atributos)`, expl
         { type: 'question', prompt: 'La comprobación «cada `customerID` tiene un único correo» falla solo en C07. ¿Qué indica en términos de integridad y de normalización relacional?', answer: 'Indica que la clave `customerID` no determina sus atributos en C07, que aparece en dos filas con correos distintos: es una violación de integridad de entidad (la clave no identifica una sola fila) y, a la vez, el tipo de dependencia que una estructura normalizada protege. La solución no es normalizar más sino resolver el conflicto con evidencia; mientras tanto C07 permanece en cuarentena.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 58 (normalización de valores), p. 59 (normalización estadística) y p. 95 (glosario)' },
-            { label: 'Ampliación de literatura externa: Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson' },
-            { label: 'Ampliación de literatura externa: Codd, E. F. (1970). A relational model of data for large shared data banks. Communications of the ACM, 13(6)' }
+            { label: 'Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems (7.ª ed.). Pearson' },
+            { label: 'Codd, E. F. (1970). A relational model of data for large shared data banks. Communications of the ACM, 13(6)' }
           ] }
       ]
     }
@@ -1700,7 +1698,7 @@ Tabla cliente: (12, 3) - una fila por cliente (sin repetir sus atributos)`, expl
     guide: { section: '22–23. Pipeline de validación y reporte de calidad' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'Un pipeline de validación convierte las ideas de la clase en un procedimiento repetible: **mismas reglas, mismos pasos y cifras comparables**. Es una elaboración didáctica de la clase, apoyada en las técnicas de validación del libro «Adquisición, gestión y gobernanza de datos» (pp. 58–59) y en el diagnóstico que pide la Actividad 2.1 (Actividad 2.1, p. 3).' },
+        { type: 'p', text: 'Un pipeline de validación convierte las ideas de la clase en un procedimiento repetible: **mismas reglas, mismos pasos y cifras comparables**. Los nueve pasos son un diseño de esta clase para aplicar las técnicas de validación («Adquisición, gestión y gobernanza de datos», pp. 58–59) y preparar el diagnóstico que pide la Actividad 2.1 (Actividad 2.1, p. 3).' },
         { type: 'flow', caption: 'Nueve pasos', steps: [
             '1. Cargar datos: el lote tal como llega',
             '2. Identificar estructura: columnas esperadas',
@@ -1876,12 +1874,12 @@ consistencia    8/9 = 88.9    7/8 = 87.5
   /* ------------------------------------------------------------------ 23 */
   'reporte-calidad': {
     kind: 'academic',
-    context: 'Reporte de calidad que compara el lote antes y después de la remediación: cada cifra con numerador y denominador, la cobertura de verificación, los no evaluables y la lectura frente a los umbrales ilustrativos. Explica por qué algunos indicadores empeoran aunque se corrigió el lote.',
+    context: 'Reporte de calidad que compara el lote antes y después de la remediación: cada cifra con numerador y denominador, la cobertura de verificación, los no evaluables y la lectura frente a los umbrales ilustrativos. Algunos indicadores empeoran aunque se haya corregido el lote.',
     concepts: ['reporte-calidad', 'revalidacion', 'indicador-calidad', 'cobertura-verificacion', 'umbral-aceptacion', 'criticidad-regla', 'quality-gate', 'registro-no-evaluable'],
     guide: { section: '22–23. Pipeline de validación y reporte de calidad' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'Un reporte de calidad comunica el resultado de las mediciones para que alguien decida. El libro «Adquisición, gestión y gobernanza de datos» asocia el marco de gobernanza con métricas de calidad definidas y procesos de mejora continua («Adquisición, gestión y gobernanza de datos», p. 41) y con auditoría periódica y trazabilidad (pp. 43–44). La estructura del reporte de esta clase es una elaboración didáctica; los umbrales son ilustrativos de una organización ficticia y no son exigencias.' },
+        { type: 'p', text: 'Un reporte de calidad comunica el resultado de las mediciones para que alguien decida. Un marco de gobernanza define métricas de calidad y procesos de mejora continua («Adquisición, gestión y gobernanza de datos», p. 41), con auditoría periódica y trazabilidad (pp. 43–44). La estructura del reporte es un diseño de esta clase; los umbrales son ilustrativos de una organización ficticia y no son exigencias.' },
         { type: 'table', caption: 'Antes (13 filas) y después (10 filas)', headers: ['Indicador', 'Regla', 'Antes', 'Después', 'Umbral (criticidad)', 'Lectura después'], rows: [
             ['Completitud', 'celdas obligatorias presentes / celdas obligatorias', '98/104 = 94,2 %', '75/80 = 93,8 %', '≥ 95 (alta)', 'FAIL'],
             ['Validez', 'celdas presentes válidas / celdas presentes', '95/98 = 96,9 %', '74/75 = 98,7 %', '≥ 98 (media)', 'PASS'],
@@ -1968,12 +1966,12 @@ No evaluables después: ['C05', 'C08']`, explanation: 'El código continúa el d
   /* ------------------------------------------------------------------ 24 */
   'monitoreo-historico': {
     kind: 'academic',
-    context: 'Monitoreo de tres indicadores en ocho lotes semanales (S1 a S8): completitud del correo, integridad referencial y validez de `Contract`, frente a umbrales ilustrativos. Muestra cómo detectar una incidencia, qué hipótesis plantea y cómo se verifica.',
+    context: 'Monitoreo de tres indicadores en ocho lotes semanales (S1 a S8): completitud del correo, integridad referencial y validez de `Contract`, frente a umbrales ilustrativos. La serie permite detectar una incidencia, plantear una hipótesis y verificarla.',
     concepts: ['monitoreo-calidad', 'indicador-calidad', 'umbral-aceptacion', 'incidencia-calidad', 'completitud-datos', 'integridad-referencial', 'validez-datos'],
     guide: { section: '24–25. Monitoreo histórico, incidencias y roles' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'Medir un lote responde cómo están hoy los datos; monitorear repite la medición con las mismas reglas en el tiempo para ver tendencias y detectar incidencias. El libro «Adquisición, gestión y gobernanza de datos» asocia el marco de gobernanza con métricas de calidad y procesos de mejora continua («Adquisición, gestión y gobernanza de datos», p. 41) y con auditoría periódica (pp. 43–44). Los lotes, las fechas y los umbrales de esta diapositiva son sintéticos e ilustrativos.' },
+        { type: 'p', text: 'Medir un lote responde cómo están hoy los datos; monitorear repite la medición con las mismas reglas en el tiempo para ver tendencias y detectar incidencias. Un marco de gobernanza contempla métricas de calidad y procesos de mejora continua («Adquisición, gestión y gobernanza de datos», p. 41) y auditoría periódica (pp. 43–44). Los lotes, las fechas y los umbrales de esta diapositiva son sintéticos e ilustrativos.' },
         { type: 'table', caption: 'Ocho lotes y tres indicadores (umbrales: correo ≥ 95,0 %; integridad referencial ≥ 99,0 %; `Contract` válido ≥ 98,0 %)', headers: ['Lote', 'Fecha', 'Completitud del correo', 'Integridad referencial', 'Validez de `Contract`', 'Incumple'], rows: [
             ['S1', '2026-11-02', '98,0 %', '100,0 %', '99,5 %', 'ninguno'],
             ['S2', '2026-11-09', '98,1 %', '100,0 %', '99,5 %', 'ninguno'],
@@ -2058,12 +2056,12 @@ Lotes con incumplimiento: ['S5', 'S6']`, explanation: 'Cada indicador se calcula
   /* ------------------------------------------------------------------ 25 */
   'incidencias-roles': {
     kind: 'academic',
-    context: 'Cómo se gestiona una incidencia de calidad: detectar, formular una hipótesis, verificarla con evidencia, actuar, comprobar la recuperación y documentar. Se distingue correlación temporal de causa confirmada y se asignan responsables (Owner, Steward y Custodian; este último es ampliación de literatura externa de la Clase 02, no exigida por la actividad).',
+    context: 'Cómo se gestiona una incidencia de calidad: detectar, formular una hipótesis, verificarla con evidencia, actuar, comprobar la recuperación y documentar. Se distingue correlación temporal de causa confirmada y se asignan responsables (Owner, Steward y Custodian; este último se trabajó en la Clase 02 y la actividad no lo exige).',
     concepts: ['incidencia-calidad', 'monitoreo-calidad', 'data-owner', 'data-steward', 'data-custodian', 'gobernanza-datos', 'trazabilidad', 'remediacion-datos'],
     guide: { section: '24–25. Monitoreo histórico, incidencias y roles' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» afirma que la calidad y la gobernanza no son lo mismo, pero se trabajan conjuntamente, y que un marco de gobernanza define métricas de calidad y procesos de mejora continua («Adquisición, gestión y gobernanza de datos», p. 41; Bernardo et al., 2024). En ese marco aparecen los roles de data owner y data steward (p. 41), junto con auditoría periódica y trazabilidad (pp. 43–44). El rol de custodio es una ampliación de literatura externa trabajada en la Clase 02 y no está exigido por la actividad.' },
+        { type: 'p', text: 'La calidad y la gobernanza no son lo mismo, pero se trabajan conjuntamente: un marco de gobernanza define métricas de calidad y procesos de mejora continua («Adquisición, gestión y gobernanza de datos», p. 41; Bernardo et al., 2024). En ese marco aparecen los roles de data owner y data steward (p. 41), junto con auditoría periódica y trazabilidad (pp. 43–44). El rol de custodio se trabajó en la Clase 02 y la actividad no lo exige.' },
         { type: 'flow', caption: 'Ciclo de una incidencia', steps: [
             'Detectar: el indicador cruza el umbral (S5)',
             'Registrar la incidencia con indicador, lote, valor y umbral',
@@ -2084,7 +2082,7 @@ Lotes con incumplimiento: ['S5', 'S6']`, explanation: 'Cada indicador se calcula
         { type: 'table', caption: 'Roles en la incidencia (cargos de la organización ficticia)', headers: ['Rol', 'Qué hace en una incidencia', 'En el caso'], rows: [
             ['Data Owner', 'Decide umbrales y prioridades; responde por el dato', 'Gerencia comercial: aprueba el umbral y la prioridad'],
             ['Data Steward', 'Investiga, documenta y coordina la corrección', 'Analista de datos de clientes'],
-            ['Data Custodian (ampliación externa, no exigida por la actividad)', 'Aplica los cambios técnicos y protege el dato', 'Equipo de plataforma, que incluye al equipo del formulario: aplica el cambio técnico']
+            ['Data Custodian (no exigido por la actividad)', 'Aplica los cambios técnicos y protege el dato', 'Equipo de plataforma, que incluye al equipo del formulario: aplica el cambio técnico']
           ] },
         { type: 'callout', tone: 'error', title: 'Correlación temporal no es causalidad', text: 'Que dos cosas ocurran en fechas próximas es una pista, no una prueba: otra campaña, un cambio de fuente o un fallo de carga podrían coincidir también. La hipótesis orienta qué revisar; la causa se confirma con evidencia verificable, como la configuración versionada.' }
       ],
@@ -2155,7 +2153,7 @@ S8 correo 204/208 = 98.1 %`, explanation: 'El registro de la incidencia se arma 
   /* ------------------------------------------------------------------ 26 */
   'actividad-21': {
     kind: 'academic',
-    context: 'Orientaciones para la parte de calidad de la Actividad 2.1 (pasos 4 y 5): qué pide, cómo se conecta con lo visto en la clase y qué preguntas conviene hacerse. La clase orienta; no resuelve la actividad ni añade criterios a la rúbrica.',
+    context: 'Orientaciones para la parte de calidad de la Actividad 2.1 (pasos 4 y 5): qué pide, cómo se conecta con lo visto en la clase y qué preguntas orientan el diagnóstico. La clase orienta; no resuelve la actividad ni añade criterios a la rúbrica.',
     concepts: [
   'exactitud-datos',
   'completitud-datos',
@@ -2181,9 +2179,9 @@ S8 correo 204/208 = 98.1 %`, explanation: 'El registro de la incidencia se arma 
         { type: 'callout', tone: 'info', title: 'La rúbrica, solo como información', text: 'La rúbrica de la actividad se reparte en 30 %, 30 %, 25 % y 15 % (Actividad 2.1, rúbrica). Se menciona solo para informar: la clase no la reinterpreta, no añade criterios ni propone una plantilla calificable. Para su detalle, consulta el documento de la actividad y el video institucional que menciona (p. 6).' },
         { type: 'h', text: 'Preguntas para orientar tu propio diagnóstico' },
         { type: 'list', items: [
-            '¿Qué columnas son obligatorias para el propósito de tu análisis y cuál es tu criterio de obligatoriedad? El libro limita la completitud a los atributos obligatorios según la política («Adquisición, gestión y gobernanza de datos», p. 57).',
+            '¿Qué columnas son obligatorias para el propósito de tu análisis y cuál es tu criterio de obligatoriedad? La completitud se mide solo sobre los atributos obligatorios según la política («Adquisición, gestión y gobernanza de datos», p. 57).',
             'Para cada dimensión: ¿cuál es tu regla verificable, cuál es el numerador, cuál es el denominador y qué registros quedan como no evaluables?',
-            'Exactitud: ¿tienes una fuente verificable con la que comparar? Si no, el libro menciona métodos estadísticos para atípicos (p. 57); declara su límite y la cobertura.',
+            'Exactitud: ¿tienes una fuente verificable con la que comparar? Si no, puedes acudir a métodos estadísticos para atípicos (p. 57); declara su límite y la cobertura.',
             'Consistencia: ¿qué relaciones entre atributos o entre sistemas deberían cumplirse? («Adquisición, gestión y gobernanza de datos», pp. 57–58).',
             'Paso 5: ¿qué transformaciones aplicaste, por qué y cómo registraste el antes y el después?',
             '¿Qué decisiones dejaste pendientes por falta de evidencia y quién podría aportarla?'
@@ -2216,7 +2214,7 @@ Correo presente entre todas las filas: 11/13 = 84.6 %  | no evaluables: 0`, expl
       ],
       repaso: [
         { type: 'question', prompt: 'Un diagnóstico informa «exactitud de 100 %» sin más. ¿Qué falta para poder interpretarlo?', answer: 'Falta saber contra qué se comparó y cuántos registros se pudieron verificar: la cobertura de verificación y el denominador. Un 100 % sobre 8 registros verificables de 10 no dice nada de los otros 2, y un 100 % contra una fuente poco confiable no es evidencia de exactitud. La cifra necesita su regla, su numerador, su denominador y su cobertura.' },
-        { type: 'question', prompt: 'Alguien calcula la completitud contando todas las columnas de su conjunto, incluida una opcional con 40 % de vacíos. ¿Qué problema hay?', answer: 'El libro limita la completitud a los atributos obligatorios según la política («Adquisición, gestión y gobernanza de datos», p. 57). Incluir una columna opcional penaliza la cifra por vacíos que son legítimos y mezcla dos preguntas: «¿falta lo obligatorio?» y «¿qué tan poblado está lo opcional?». Lo adecuado es declarar qué columnas son obligatorias y reportar lo opcional aparte.' },
+        { type: 'question', prompt: 'Alguien calcula la completitud contando todas las columnas de su conjunto, incluida una opcional con 40 % de vacíos. ¿Qué problema hay?', answer: 'La completitud se mide solo sobre los atributos obligatorios según la política («Adquisición, gestión y gobernanza de datos», p. 57). Incluir una columna opcional penaliza la cifra por vacíos que son legítimos y mezcla dos preguntas: «¿falta lo obligatorio?» y «¿qué tan poblado está lo opcional?». Lo adecuado es declarar qué columnas son obligatorias y reportar lo opcional aparte.' },
         { type: 'question', prompt: '¿Qué debería quedar registrado al documentar una normalización?', answer: 'Al menos la columna afectada, la regla aplicada (por ejemplo, el diccionario de variantes), cuántas celdas cambiaron, ejemplos del antes y el después, el motivo y quién la decidió. Con ese registro otra persona puede reproducir el resultado y revertir la decisión si era incorrecta; sin él, el cambio es opaco y no trazable.' },
         { type: 'references', items: [
             { label: 'Actividad 2.1, p. 2 (ponderación y entrega), pp. 3–4 (diagnóstico y técnicas de aseguramiento), p. 6 (video institucional) y rúbrica' },
@@ -2308,7 +2306,7 @@ Correo presente entre todas las filas: 11/13 = 84.6 %  | no evaluables: 0`, expl
     guide: { section: '26–27. Orientaciones para la Actividad 2.1' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'Los materiales de la Clase 03 se complementan y cada uno responde a una necesidad distinta. Conviene escoger según lo que se quiere lograr y no abrirlos todos a la vez.' },
+        { type: 'p', text: 'Cada material de la Clase 03 responde a una necesidad distinta. Escoge según lo que quieras lograr, sin abrirlos todos a la vez.' },
         { type: 'table', caption: 'Materiales de la clase y su uso', headers: ['Recurso', 'Para qué sirve', 'Cómo usarlo'], rows: [
             [
               'Guía de repaso y apoyo (PDF)',
@@ -2334,7 +2332,7 @@ Correo presente entre todas las filas: 11/13 = 84.6 %  | no evaluables: 0`, expl
         { type: 'list', items: [
             '**Antes de la actividad:** ejecuta el notebook con los datos sintéticos, comprueba que obtienes las cifras de la clase (por ejemplo 98/104 de completitud y 7/8 de integridad referencial) y luego aplica el procedimiento a tu conjunto.',
             '**Recursos anticipados:** las lecturas sobre integración y aprendizaje automático están marcadas como anticipadas y no son obligatorias.',
-            '**Recursos externos:** verifica que el enlace siga disponible y los permisos de uso; la documentación oficial no sustituye la lectura del libro «Adquisición, gestión y gobernanza de datos».',
+            '**Recursos externos:** verifica que el enlace siga disponible y los permisos de uso; la documentación oficial no sustituye la lectura de «Adquisición, gestión y gobernanza de datos».',
             '**Privacidad:** los datos de la clase son sintéticos; no subas datos personales reales a servicios externos ni a repositorios.'
           ] },
         { type: 'callout', tone: 'tip', title: 'Orden de uso sugerido', text: 'Primero la guía para el concepto, luego el notebook para practicar y por último la documentación oficial para resolver dudas puntuales de sintaxis.' }
@@ -2345,15 +2343,15 @@ Correo presente entre todas las filas: 11/13 = 84.6 %  | no evaluables: 0`, expl
   /* ------------------------------------------------------------------ 30 */
   'contingencia-precision': {
     kind: 'academic',
-    context: 'Reserva: tres significados que se confunden cuando se dice «precisión»: la exactitud (Accuracy), que el libro llama precisión, la Precision como repetibilidad de las mediciones y la Precision como métrica de clasificación.',
+    context: 'Reserva: tres significados que se confunden cuando se dice «precisión»: la exactitud (Accuracy), llamada «precisión» en el texto del curso, la Precision como repetibilidad de las mediciones y la Precision como métrica de clasificación.',
     concepts: ['exactitud-datos', 'precision-medicion', 'fuente-referencia', 'cobertura-verificacion'],
     guide: { section: 'Contingencia: precisión e imputación' },
     sections: {
       fundamentos: [
-        { type: 'p', text: 'El libro «Adquisición, gestión y gobernanza de datos» llama **«Precisión (Accuracy)»** a la dimensión que mide qué tanto el dato representa el valor verdadero, y propone evaluarla comparando con una fuente verificable o con métodos estadísticos de atípicos («Adquisición, gestión y gobernanza de datos», p. 57). Esta clase usa **exactitud (Accuracy)** para la misma dimensión y deja «Precision» para otros dos significados; no cambia la palabra en las citas del libro.' },
+        { type: 'p', text: 'La **exactitud (Accuracy)** mide qué tanto el dato representa el valor verdadero y se evalúa comparando con una fuente verificable o con métodos estadísticos de atípicos («Adquisición, gestión y gobernanza de datos», p. 57). En el texto del curso esta dimensión se llama «precisión (Accuracy)»; aquí «Precision» queda para otros dos significados.' },
         { type: 'table', caption: 'Tres significados que se confunden', headers: ['Término', 'Pregunta que responde', 'Cómo se mide', 'Ejemplo con los datos de la clase', 'Origen'], rows: [
             [
-              'Exactitud (Accuracy); «precisión» en el libro',
+              'Exactitud (Accuracy)',
               '¿El dato se parece al valor verdadero?',
               'Coincidencias / registros verificables, con la cobertura aparte',
               '`MonthlyCharges`: 7/8 = 87,5 %; C04 no coincide con el contrato',
@@ -2364,18 +2362,18 @@ Correo presente entre todas las filas: 11/13 = 84.6 %  | no evaluables: 0`, expl
               '¿Mediciones repetidas dan valores cercanos entre sí?',
               'Dispersión (desviación) de lecturas repetidas',
               'Sistema B: desviación 0.008 pero sesgo −3.00 (lecturas ficticias)',
-              'Estadística de mediciones (complemento externo)'
+              'Estadística de mediciones'
             ],
             [
               'Precision en clasificación',
               'De lo que el modelo predijo positivo, ¿cuánto lo era?',
               'VP / (VP + FP)',
               'Regla ingenua «Month-to-month implica abandono»: 3/6 = 50,0 %',
-              'Aprendizaje automático (complemento externo)'
+              'Aprendizaje automático'
             ]
           ] },
         { type: 'formula', expression: 'Precision (clasificación) = VP / (VP + FP)', explanation: 'VP son los casos que el modelo marcó positivos y lo eran; FP los que marcó positivos sin serlo. No mide si los datos son correctos sino cuán fiable es una predicción positiva.' },
-        { type: 'p', text: 'La literatura sobre el modelo ISO/IEC 25012 distingue además una característica llamada Precision, relacionada con el nivel de detalle o discriminación del dato, de la exactitud (ampliación de literatura externa; sin fórmulas ni umbrales atribuidos a la norma). Un dato puede ser muy preciso en ese sentido y aun así inexacto.' },
+        { type: 'p', text: 'El modelo ISO/IEC 25012 distingue además de la exactitud una característica llamada Precision, relacionada con el nivel de detalle o discriminación del dato; aquí no se le atribuyen a la norma fórmulas ni umbrales. Un dato puede ser muy preciso en ese sentido y aun así inexacto.' },
         { type: 'callout', tone: 'warning', title: 'Accuracy no siempre es la dimensión de calidad', text: 'En aprendizaje automático, `accuracy_score` suele ser la proporción de predicciones correctas: evalúa un modelo, no la calidad de un conjunto de datos. Al leer «Accuracy» conviene preguntar de qué se habla.' }
       ],
       aplicacion: [
@@ -2412,20 +2410,20 @@ Sistema B: sesgo -3.00 | desviación (repetibilidad) 0.008
 Sistema C: sesgo +0.10 | desviación (repetibilidad) 1.061
 Precision (clasificación): 3/6 = 50.0 %`, explanation: 'La primera parte calcula la exactitud de `MonthlyCharges` frente a la referencia verificada: 7 de 8 coinciden y falla C04. La segunda compara tres sistemas de medición ficticios frente a un valor verdadero de 45.30: A es cercano y poco disperso; B es muy repetible pero sesgado (−3.00); C no tiene sesgo claro pero es muy disperso. Un sistema puede ser preciso sin ser exacto, y viceversa. La tercera calcula la Precision de clasificación de una regla ingenua sobre el lote de la clase, solo como ejemplo del término (3 verdaderos positivos entre 6 predichos). Las lecturas de los sistemas A, B y C son inventadas para la clase.' },
         { type: 'list', items: [
-            '**Al escribir:** la primera vez, «exactitud (Accuracy; el libro la llama precisión)»; después, solo exactitud.',
+            '**Al escribir:** la primera vez, «exactitud (Accuracy)», aclarando que también se la llama «precisión»; después, solo exactitud.',
             '**Para dispersión de mediciones:** «Precision (repetibilidad)» o «dispersión».',
             '**Para modelos:** «precision (métrica de clasificación)».',
             '**No mezclar:** una cifra de exactitud acompañada de su cobertura no se cita como «precisión» sin aclarar a cuál de los tres significados se refiere.'
           ] }
       ],
       repaso: [
-        { type: 'question', prompt: 'El libro llama «precisión (Accuracy)» a la dimensión de calidad. ¿Por qué la clase prefiere «exactitud (Accuracy)» y qué evaluaría con los datos del lote?', answer: 'Porque «precisión» también significa repetibilidad de las mediciones y una métrica de clasificación, y usar la misma palabra para tres cosas lleva a conclusiones erróneas. Con el lote se evaluaría la coincidencia con una referencia verificada, por ejemplo `MonthlyCharges`: 7 de 8 coinciden (87,5 %) y C04 difiere (42,30 frente a 45,30). Siempre se informa junto con la cobertura de verificación.' },
+        { type: 'question', prompt: 'La dimensión de calidad también recibe el nombre «precisión (Accuracy)». ¿Por qué la clase prefiere «exactitud (Accuracy)» y qué evaluaría con los datos del lote?', answer: 'Porque «precisión» también significa repetibilidad de las mediciones y una métrica de clasificación, y usar la misma palabra para tres cosas lleva a conclusiones erróneas. Con el lote se evaluaría la coincidencia con una referencia verificada, por ejemplo `MonthlyCharges`: 7 de 8 coinciden (87,5 %) y C04 difiere (42,30 frente a 45,30). Siempre se informa junto con la cobertura de verificación.' },
         { type: 'question', prompt: 'Un sistema de medición entrega siempre valores casi idénticos pero 3 unidades por debajo del valor verdadero. ¿Es preciso, exacto o ambos?', answer: 'Es preciso en el sentido de repetibilidad (poca dispersión) y no es exacto, porque presenta un sesgo sistemático de −3. Se parece al sistema B del ejemplo. La repetibilidad no garantiza que el valor sea correcto; la exactitud exige compararlo con un valor verdadero o una referencia verificable.' },
         { type: 'question', prompt: 'Un clasificador acierta 3 de 6 casos que predijo como positivos. ¿Cuál es su Precision y por qué no es un indicador de calidad de los datos?', answer: 'Su Precision es 3/6 = 50,0 %: la fracción de predicciones positivas que fueron correctas. Evalúa al modelo, no al conjunto de datos: no dice si faltan valores, si hay duplicados o si coinciden con la realidad. Un modelo puede tener buena Precision con datos de mala calidad, o al contrario; por eso se mantienen como métricas distintas.' },
         { type: 'references', items: [
             { label: 'Contreras Ortiz, M. S., Puerto Moreno, S. A. y Suárez Rojas, A. L. (2026). Adquisición, gestión y gobernanza de datos. Ediciones USTA Tunja, p. 57 (precisión [Accuracy]: definición y formas de evaluación)' },
-            { label: 'Ampliación de literatura externa: ISO/IEC 25012:2008. Software engineering. SQuaRE. Data quality model' },
-            { label: 'Ampliación de literatura externa: Batini, C., & Scannapieco, M. (2016). Data and Information Quality. Springer' }
+            { label: 'ISO/IEC 25012:2008. Software engineering. SQuaRE. Data quality model' },
+            { label: 'Batini, C., & Scannapieco, M. (2016). Data and Information Quality. Springer' }
           ] }
       ]
     }
@@ -2446,7 +2444,7 @@ Precision (clasificación): 3/6 = 50.0 %`, explanation: 'La primera parte calcul
             ['Correos reales con formato válido', '7', '7'],
             ['Clientes con quien se puede contactar por correo', 'los mismos', 'los mismos']
           ] },
-        { type: 'callout', tone: 'warning', title: 'Cuando el indicador se vuelve la meta', text: 'Si el objetivo es «llegar a 95 %», rellenar es el atajo más barato. Es la lógica de la ley de Goodhart (complemento externo): una medida usada como meta deja de medir bien. La remediación válida es obtener el dato (solicitar al origen) o reconocer que falta.' },
+        { type: 'callout', tone: 'warning', title: 'Cuando el indicador se vuelve la meta', text: 'Si el objetivo es «llegar a 95 %», rellenar es el atajo más barato. Es la lógica de la ley de Goodhart: una medida usada como meta deja de medir bien. La remediación válida es obtener el dato (solicitar al origen) o reconocer que falta.' },
         { type: 'h', text: 'Cuándo la imputación sí es defendible' },
         { type: 'list', items: [
             'Existe una **regla explicable** (como en la Clase 02: un total acumulado de 0.0 provisional para un cliente con antigüedad 0), no un relleno arbitrario.',

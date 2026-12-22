@@ -3,13 +3,13 @@ import { p, h, list, table, flow, callout, q, refs, formula, code, G } from './h
 export default {
   'laboratorio-integracion': {
     kind: 'academic',
-    context: "El laboratorio recorre diez pasos para integrar CRM, ERP y soporte en una tabla al grano cliente, con reproducción, retroceso y reinicio y con el código sincronizado. Esta ampliación explica la decisión de cada paso, las cifras que debe obtener y los límites del procedimiento.",
+    context: "Integrar CRM, ERP y soporte en una tabla al grano cliente exige tomar decisiones sobre claves, duplicados, huérfanos y conflictos. El laboratorio las recorre en diez pasos, con retroceso, reinicio y código sincronizado.",
     concepts: ['integracion-datos', 'mapeo-columnas', 'clave-integracion', 'reconciliacion-entidades', 'fuente-verdad', 'linaje', 'registro-huerfano', 'duplicados', 'granularidad'],
     guide: { section: G.g6 },
     sections: {
       fundamentos: [
         h("Los diez pasos y la cifra de cada uno"),
-        table("Procedimiento del laboratorio (elaboración didáctica sobre «Adquisición, gestión y gobernanza de datos», pp. 64–70)", ['Paso', 'Qué se hace', 'Cifra o resultado del caso'], [
+        table("Procedimiento del laboratorio", ['Paso', 'Qué se hace', 'Cifra o resultado del caso'], [
           ['1. Cargar', 'Leer las fuentes sin modificarlas', 'CRM 11 filas, ERP 15, soporte 8, planes 3, promociones 3'],
           ['2. Inspeccionar', 'Tipos y nulos por columna', 'ERP: 1 `id_cliente` nulo y 1 `valor` vacío; soporte: 1 `cliente_ref` nulo'],
           ['3. Granularidad', 'Qué es una fila en cada fuente', 'CRM: cliente. ERP: factura (cliente × periodo). Soporte: ticket'],
@@ -28,7 +28,7 @@ export default {
           "**Rechazar, dejar pendiente o conflicto:** F14 no tiene cliente y no se puede ubicar (rechazada); F13 tiene un cliente que no existe en el CRM (pendiente de revisión); T07 se contradice (conflicto de identidad) y T08 no tiene coincidencia (pendiente).",
           "**Reconciliar (paso 9):** la suma de `valor_total` (1 406 800) debe ser igual a la de las 13 facturas válidas; si no, algo se duplicó o se perdió. El valor de F15 es faltante y se suma como ausente: C03 tiene una factura sin valor y su total es 79 900."
         ]),
-        callout('info', "Rótulo", "El procedimiento y sus reglas (nombre más largo, tickets por correo, segmento del CRM como fuente de verdad) son **elaboración didáctica** apoyada en las ideas del libro sobre fusión, transformación y datos maestros (pp. 64–70). Otras organizaciones pueden usar otras reglas.")
+        callout('info', "Reglas del caso", "Las reglas del procedimiento (nombre más largo, tickets por correo, segmento del CRM como fuente de verdad) son decisiones del caso, apoyadas en las ideas de fusión, transformación y datos maestros («Adquisición, gestión y gobernanza de datos», pp. 64–70). Otras organizaciones pueden usar otras reglas.")
       ],
       aplicacion: [
         code('lab_int', "El fragmento reproduce los diez pasos con pandas y comprueba las cifras del laboratorio: 13 facturas válidas, una pendiente y una rechazada; 6 tickets asignados (T07 en conflicto de identidad); un conflicto de segmento (C05); 10 filas, claves únicas, suma 1 406 800 reconciliada y C09 sin facturas. Las últimas líneas muestran cuatro clientes de la tabla final."),
@@ -55,13 +55,13 @@ export default {
 
   'laboratorio-agregacion': {
     kind: 'academic',
-    context: "La agregación resume las filas con sum, count, mean, min y max por grupos. El laboratorio sincroniza pandas y SQL, muestra la diferencia entre COUNT(*) y COUNT(columna), aplica filtros y deriva una variable. Esta ampliación explica los errores típicos: el denominador del promedio, el filtro y el grano.",
+    context: "Resumir filas con sum, count, mean, min y max por grupos es sencillo de escribir y fácil de calcular mal: el denominador del promedio, el filtro y el grano cambian el resultado.",
     concepts: ['agregacion-datos', 'granularidad', 'variable-derivada', 'valores-faltantes', 'duplicacion-metricas', 'consulta-sql', 'segmentacion', 'transformacion-datos'],
     guide: { section: G.g6 },
     sections: {
       fundamentos: [
-        h("Qué dice el libro y qué añade la clase"),
-        p("El libro define la agregación como resumir los datos con suma, promedio, conteo, máximo y mínimo agrupando por dimensiones; es la base de los KPI y de los informes, y una mala agregación puede introducir sesgo si mezcla poblaciones o periodos heterogéneos («Adquisición, gestión y gobernanza de datos», pp. 64–65). También pide criterios de agrupación, trazabilidad y verificación empírica de las agregaciones (pp. 66–67). Las reglas sobre el denominador y la duplicación son **elaboración didáctica**."),
+        h("Agrupar y resumir"),
+        p("Agregar es resumir los datos con suma, promedio, conteo, máximo y mínimo, agrupando por dimensiones. Es la base de los KPI y de los informes, y una mala agregación puede introducir sesgo si mezcla poblaciones o periodos heterogéneos («Adquisición, gestión y gobernanza de datos», pp. 64–65). Exige además criterios de agrupación, trazabilidad y verificación empírica (pp. 66–67), y en la práctica eso incluye cuidar el denominador y evitar la duplicación."),
         table("Agregación por segmento sobre las 13 facturas válidas", ['Segmento', 'Filas (COUNT(*))', 'Con valor (COUNT(valor))', 'Suma', 'Promedio', 'Clientes distintos'], [
           ['Empresa', '5', '5', '949 500', '189 900,00', '4'],
           ['Hogar', '8', '7', '457 300', '65 328,57', '5']
@@ -96,7 +96,7 @@ export default {
 
   'preparacion-variables': {
     kind: 'academic',
-    context: "Antes de entrenar un modelo hay que derivar variables, escalar las numéricas, codificar las categóricas y partir los datos en entrenamiento y prueba. La regla central es que ninguna decisión de preparación puede usar información de la prueba ni posterior al evento que se predice: eso es fuga de información.",
+    context: "Un modelo solo debe aprender de información disponible al momento de predecir. Si la preparación usa datos de la prueba o posteriores al evento, hay fuga de información y el desempeño se ve mejor de lo que es.",
     concepts: ['ingenieria-caracteristicas', 'variable-derivada', 'escalamiento-variables', 'codificacion-categorica', 'particion-entrenamiento-prueba', 'fuga-informacion', 'variable-objetivo', 'normalizacion-estadistica'],
     guide: { section: G.g6 },
     sections: {
@@ -109,7 +109,7 @@ export default {
           ['Particionar', 'Separa entrenamiento y prueba antes de ajustar nada', 'Partición fija y estratificada: aquí 28 y 12 clientes, con abandono 16 y 7'],
           ['Excluir', 'Quita columnas que no son variables', 'Sin el objetivo (`abandono`), el identificador ni el conjunto']
         ]),
-        p("El libro ubica la preparación y la selección de variables entre las etapas de un proyecto de aprendizaje automático («Adquisición, gestión y gobernanza de datos», pp. 34–36) y recuerda la normalización y el escalado antes de ML (p. 59). La partición fija, la fuga y la regla de ajustar con entrenamiento son **elaboración didáctica**; la formulación de la fuga proviene de la literatura (Kaufman et al., 2012), **profundización**."),
+        p("La preparación y la selección de variables son etapas de un proyecto de aprendizaje automático («Adquisición, gestión y gobernanza de datos», pp. 34–36), e incluyen normalizar y escalar antes de modelar (p. 59). Esas transformaciones se ajustan solo con entrenamiento, sobre una partición fija; de lo contrario se produce fuga de información (Kaufman et al., 2012)."),
         h("Por qué las métricas de entrenamiento no son generalización"),
         p("Un modelo se ajusta a los datos de entrenamiento; medirlo con esos mismos datos mide qué tanto los memorizó, no qué tan bien funciona con clientes nuevos. La prueba se reserva para estimar el comportamiento con datos no vistos. Con 12 clientes de prueba, cada cliente pesa 8,3 puntos de accuracy (1/12), por lo que la estimación es muy incierta: el caso ilustra el procedimiento, no una evaluación fiable."),
         callout('error', "Dos formas de fuga", "**Fuga por la prueba:** calcular mín y máx con los 40 clientes antes de partir hace que el escalado «vea» la prueba. **Fuga por variable posterior:** usar como variable algo que ocurre después del evento que se predice (por ejemplo, un motivo de baja o una llamada de retención registrada tras abandonar). En ambos casos el modelo parece mejor de lo que sería en producción.")
@@ -129,7 +129,7 @@ export default {
         q("Un modelo acierta 85,7 % con los datos con los que se entrenó. ¿Es una buena estimación de su desempeño con clientes nuevos?", "No necesariamente: el modelo se ajustó a esos datos. La estimación se hace con la prueba (83,3 % en el caso), y aun así con solo 12 clientes es muy incierta: un cliente cambia el accuracy en 8,3 puntos."),
         refs([
           "«Adquisición, gestión y gobernanza de datos», pp. 34–36 (etapas de un proyecto de aprendizaje automático) y p. 59 (normalización y escalado)",
-          "Profundización: Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining. ACM TKDD, 6(4), 1–21",
+          "Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining. ACM TKDD, 6(4), 1–21",
           "Elaboración didáctica: partición fija 28/12, escalado con entrenamiento y reglas de fuga"
         ])
       ]
@@ -138,7 +138,7 @@ export default {
 
   'aprendizaje-supervisado': {
     kind: 'academic',
-    context: "El aprendizaje supervisado aprende de ejemplos con respuesta conocida (la variable objetivo); el no supervisado busca estructura sin respuesta. En la clase, el árbol de decisión es supervisado y K-Means es no supervisado, ambos sobre la tabla analítica de 40 clientes.",
+    context: "El aprendizaje supervisado aprende de ejemplos con respuesta conocida (la variable objetivo); el no supervisado busca estructura sin ella. Sobre la tabla analítica de 40 clientes, el árbol de decisión es supervisado y K-Means no.",
     concepts: ['aprendizaje-supervisado', 'aprendizaje-no-supervisado', 'variable-objetivo', 'clasificacion-supervisada', 'clustering', 'particion-entrenamiento-prueba', 'arbol-decision', 'k-means'],
     guide: { section: G.g7 },
     sections: {
@@ -151,14 +151,14 @@ export default {
           ['Técnica del caso', 'Árbol de decisión con Gini', 'K-Means'],
           ['Riesgo', 'Fuga de información; sobreajuste', 'Escala de las variables; elegir K sin criterio']
         ]),
-        p("El libro presenta el aprendizaje automático como aprender de los datos para clasificar y predecir y enumera la minería de datos (clasificación, agrupamiento, reglas de asociación y anomalías) («Adquisición, gestión y gobernanza de datos», pp. 34–36). Su ejemplo de segmentación con k-means y de un modelo simple de churn aclara que el objetivo no es la precisión del modelo (pp. 38–39). La clase adopta la misma postura: los modelos se usan para entender el proceso de integración y preparación, no para optimizar un desempeño."),
+        p("El aprendizaje automático aprende de los datos para clasificar y predecir, y la minería de datos abarca clasificación, agrupamiento, reglas de asociación y anomalías («Adquisición, gestión y gobernanza de datos», pp. 34–36). En los ejemplos de segmentación con k-means y de un modelo simple de churn, el objetivo no es la precisión del modelo (pp. 38–39). Aquí los modelos se usan igual: para entender el proceso de integración y preparación, sin optimizar un desempeño."),
         h("El conjunto de la clase"),
         list([
           "**Tabla analítica:** 40 clientes sintéticos, una fila por cliente, con `consumo_mensual`, `tickets_6m`, `meses_antiguedad`, `pagos_tardios` y `abandono`.",
           "**Partición fija:** 28 clientes de entrenamiento (16 abandonos, 57,1 %) y 12 de prueba (7 abandonos, 58,3 %), estratificada para conservar la proporción.",
           "**Variables de la clasificación:** `tickets_6m`, `meses_antiguedad` y `pagos_tardios`; el objetivo es `abandono` (1 = abandona)."
         ]),
-        callout('info', "Rótulos", "La definición de aprendizaje supervisado y no supervisado y las técnicas citadas están en el libro (pp. 34–39). La tabla analítica, la partición y la política del árbol son **elaboración didáctica** sobre datos sintéticos. CART y Gini provienen de Breiman et al. (1984), **profundización**.")
+        callout('info', "Método del árbol", "El árbol sigue el método CART con el índice de Gini, según Breiman et al. (1984), y se aplica a datos sintéticos con una política propia de la clase.")
       ],
       aplicacion: [
         h("Para decidir qué técnica corresponde"),
@@ -175,7 +175,7 @@ export default {
         q("¿Por qué se estratifica la partición entrenamiento/prueba?", "Para que ambos conjuntos conserven aproximadamente la proporción de la clase objetivo (57,1 % de abandonos en entrenamiento y 58,3 % en prueba). Con pocos clientes, una partición al azar podría dejar casi sin casos positivos a uno de los conjuntos y volver inútil la evaluación."),
         refs([
           "«Adquisición, gestión y gobernanza de datos», pp. 34–36 (minería de datos y aprendizaje automático) y pp. 38–39 (k-means y churn)",
-          "Profundización: Breiman, L., Friedman, J., Olshen, R., & Stone, C. (1984). Classification and regression trees. Wadsworth",
+          "Breiman, L., Friedman, J., Olshen, R., & Stone, C. (1984). Classification and regression trees. Wadsworth",
           "Elaboración didáctica: tabla analítica de 40 clientes y partición 28/12"
         ])
       ]
@@ -184,7 +184,7 @@ export default {
 
   'arbol-decision': {
     kind: 'academic',
-    context: "El simulador construye un árbol de decisión con el criterio de Gini sobre los 28 clientes de entrenamiento, hasta profundidad 2, y evalúa en los 12 de prueba. Esta ampliación explica el cálculo del Gini, la impureza ponderada, los umbrales en puntos medios y la lectura de las reglas.",
+    context: "Un árbol de decisión elige, nodo a nodo, la pregunta que deja grupos menos mezclados según el índice de Gini. El simulador lo construye con los 28 clientes de entrenamiento hasta profundidad 2 y lo evalúa en los 12 de prueba.",
     concepts: ['arbol-decision', 'indice-gini', 'clasificacion-supervisada', 'variable-objetivo', 'particion-entrenamiento-prueba', 'matriz-confusion', 'fuga-informacion'],
     guide: { section: G.g7 },
     sections: {
@@ -229,7 +229,7 @@ export default {
         q("El árbol clasifica bien el 85,7 % del entrenamiento. ¿Por qué no basta como evidencia de que funcionará con clientes nuevos?", "Porque el árbol se construyó con esos clientes y sus métricas son optimistas. La evidencia es el desempeño en prueba (83,3 %), que además es muy incierto con solo 12 casos."),
         refs([
           "«Adquisición, gestión y gobernanza de datos», pp. 34–36 (clasificación como técnica de minería de datos)",
-          "Profundización: Breiman et al. (1984), CART y criterio de Gini; documentación oficial de scikit-learn (DecisionTreeClassifier)",
+          "Breiman et al. (1984), CART y criterio de Gini; documentación oficial de scikit-learn (DecisionTreeClassifier)",
           "Elaboración didáctica: política del árbol y partición del caso"
         ])
       ]
@@ -238,7 +238,7 @@ export default {
 
   'metricas-clasificacion': {
     kind: 'academic',
-    context: "La matriz de confusión cuenta aciertos y errores por clase y de ella salen accuracy, precision y recall. Esta ampliación define cada métrica con la matriz del caso, compara entrenamiento y prueba y explica qué error cuesta más según el uso.",
+    context: "La matriz de confusión separa aciertos y errores por clase, y de ella salen accuracy, precision y recall. Cuál importa más depende de qué error cuesta más en el uso previsto.",
     concepts: ['matriz-confusion', 'accuracy-clasificacion', 'precision-clasificacion', 'recall-clasificacion', 'clasificacion-supervisada', 'particion-entrenamiento-prueba', 'fuga-informacion'],
     guide: { section: G.g7 },
     sections: {
@@ -255,8 +255,8 @@ export default {
           ['Precision', 'De los que dije que abandonan, ¿cuántos abandonan?', 'Hay muchos falsos positivos', '77,8 %'],
           ['Recall', 'De los que abandonan, ¿a cuántos detecté?', 'Hay muchos falsos negativos', '100 %']
         ]),
-        callout('warning', "Dos sentidos de «precisión» y «Accuracy»", "La *precisión (Accuracy)* del libro es una dimensión de calidad de datos (Clase 03): qué tan cerca está un dato de la realidad. En clasificación, *Accuracy* es la proporción de predicciones correctas y *Precision* es VP / (VP + FP): no tienen relación con la precisión de una medición. La clase los separa en la contingencia de Accuracy."),
-        p("Estas métricas son **elaboración didáctica** y literatura externa de evaluación (documentación de scikit-learn: métricas de clasificación), **profundización**. El libro no las desarrolla.")
+        callout('warning', "Dos sentidos de «precisión» y «Accuracy»", "La dimensión de calidad de datos llamada *precisión (Accuracy)* en el texto del curso (Clase 03) mide qué tan cerca está un dato de la realidad. En clasificación, *Accuracy* es la proporción de predicciones correctas y *Precision* es VP / (VP + FP), y ninguna de las dos se refiere a la precisión de una medición. La contingencia de Accuracy desarrolla la diferencia."),
+        p("Son las métricas habituales de evaluación de clasificadores (documentación de scikit-learn: métricas de clasificación).")
       ],
       aplicacion: [
         code('metricas_py', "Calcula la matriz con scikit-learn (filas = clase real, columnas = predicha; se extrae `vn, fp, fn, vp`) y las tres métricas para entrenamiento y prueba, y luego repite las fórmulas a mano con la matriz de prueba. Coinciden con el simulador."),
@@ -274,7 +274,7 @@ export default {
         q("¿Por qué no basta con el accuracy para comparar modelos?", "Porque agrupa todos los errores y depende de la proporción de clases: con una clase dominante, un modelo trivial obtiene un accuracy alto. Precision y recall separan los dos tipos de error, y deben leerse con la matriz y con una base de comparación."),
         refs([
           "Elaboración didáctica: matriz del caso y métricas (tests/fixtures/c04/expected.json)",
-          "Profundización: documentación oficial de scikit-learn (métricas de clasificación)",
+          "Documentación oficial de scikit-learn (métricas de clasificación)",
           "«Adquisición, gestión y gobernanza de datos», pp. 34–36 (clasificación en minería de datos)"
         ])
       ]
@@ -283,13 +283,13 @@ export default {
 
   'kmeans': {
     kind: 'academic',
-    context: "K-Means agrupa clientes por distancia a centroides. El simulador calcula el algoritmo con los 40 clientes escalados, muestra asignaciones, centroides e inercia por iteración y declara sus políticas de inicio, empate y grupo vacío. Esta ampliación explica la matemática de cada paso.",
+    context: "K-Means agrupa a los 40 clientes según su distancia a unos centroides que se recalculan en cada iteración. El resultado depende de la escala, del inicio y de cómo se resuelvan los empates y los grupos vacíos.",
     concepts: ['k-means', 'centroide', 'inercia', 'clustering', 'escalamiento-variables', 'aprendizaje-no-supervisado', 'normalizacion-estadistica'],
     guide: { section: G.g8 },
     sections: {
       fundamentos: [
         h("El algoritmo y su matemática"),
-        p("El libro ilustra la segmentación con k-means («Adquisición, gestión y gobernanza de datos», pp. 38–39) y el escalado previo a ML (p. 59). La formulación del algoritmo de Lloyd (Lloyd, 1982) y su análisis son **profundización**; la política del simulador (escalado min-max, empates, grupos vacíos) es **elaboración didáctica**."),
+        p("K-Means sirve para segmentar clientes («Adquisición, gestión y gobernanza de datos», pp. 38–39) y antes de aplicar aprendizaje automático las variables se normalizan y escalan (p. 59). El simulador sigue el algoritmo de Lloyd (Lloyd, 1982) con sus propias políticas de escalado min-max, empates y grupos vacíos."),
         flow("Un ciclo de K-Means", ["Escalar las variables (min-max a [0, 1])", "Elegir K centroides iniciales", "Asignar cada punto al centroide más cercano", "Recalcular cada centroide como la media de sus puntos", "Repetir hasta que las asignaciones no cambien (o 20 iteraciones)"]),
         formula("d²(x, c) = Σ_j (x_j − c_j)²   (distancia euclidiana al cuadrado)", "La distancia euclidiana es la raíz de esta suma. Para asignar basta el cuadrado porque la raíz no cambia cuál centroide es el más cercano. Ejemplo (variables escaladas): el cliente 1 es (0,131429; 0,111111) y los centroides iniciales (clientes 0, 23 y 32) dan distancias 0,125714, 0,896548 y 0,909874: pertenece al grupo 0."),
         formula("c_k = (1 / |G_k|) · Σ_{x ∈ G_k} x", "El nuevo centroide es la media de los puntos del grupo. La media minimiza la suma de distancias al cuadrado: si se deriva Σ(x − c)² respecto de c y se iguala a cero, queda Σ(x − c) = 0, es decir, c = media."),
@@ -315,7 +315,7 @@ export default {
         q("¿Qué hace el simulador si un grupo queda vacío?", "Conserva el centroide anterior y lo informa. Es una política de la clase: no recalcula el centroide de un grupo sin puntos (no existe media de un conjunto vacío) y deja constancia de que el grupo quedó vacío."),
         refs([
           "«Adquisición, gestión y gobernanza de datos», pp. 38–39 (ejemplo de k-means) y p. 59 (escalado)",
-          "Profundización: Lloyd, S. (1982). Least squares quantization in PCM. IEEE Transactions on Information Theory, 28(2), 129–137; documentación oficial de scikit-learn (KMeans)",
+          "Lloyd, S. (1982). Least squares quantization in PCM. IEEE Transactions on Information Theory, 28(2), 129–137; documentación oficial de scikit-learn (KMeans)",
           "Elaboración didáctica: políticas del simulador (inicio, empate, grupo vacío, convergencia)"
         ])
       ]
@@ -324,7 +324,7 @@ export default {
 
   'interpretar-grupos': {
     kind: 'academic',
-    context: "Tras agrupar hay que decidir cuántos grupos usar, comprobar el efecto de la escala e interpretar cada grupo con sus promedios sin confundir correlación con causa. Esta ampliación muestra la inercia frente a K, el efecto del escalado y el perfil de los tres grupos del caso.",
+    context: "Después de agrupar quedan por decidir cuántos grupos usar, comprobar cuánto pesa la escala y leer cada grupo por sus promedios sin convertir una asociación en causa.",
     concepts: ['k-means', 'inercia', 'centroide', 'escalamiento-variables', 'segmentacion', 'clustering', 'aprendizaje-no-supervisado'],
     guide: { section: G.g8 },
     sections: {
@@ -361,7 +361,7 @@ export default {
         q("¿Por qué se escalan las variables antes de K-Means aunque en este lote no cambie la partición?", "Porque el algoritmo usa distancias y una variable de rango grande domina las demás. Que no cambie aquí es una propiedad de estos datos bien separados, no de la técnica; con datos distintos el resultado podría diferir."),
         refs([
           "«Adquisición, gestión y gobernanza de datos», pp. 38–39 (segmentación con k-means) y p. 59 (escalado)",
-          "Profundización: documentación oficial de scikit-learn (KMeans, advertencias sobre la escala)",
+          "Documentación oficial de scikit-learn (KMeans, advertencias sobre la escala)",
           "Elaboración didáctica: inercia frente a K, cliente hipotético y perfil de grupos del caso"
         ])
       ]
@@ -370,7 +370,7 @@ export default {
 
   'actividad-21': {
     kind: 'academic',
-    context: "Orientaciones para los pasos 6 a 8 de la Actividad 2.1 (integrar con una fuente adicional, definir una estrategia de almacenamiento y federación, y aplicar agregación y una técnica de clustering o de clasificación supervisada). La clase orienta; no resuelve la actividad ni añade criterios a la rúbrica.",
+    context: "Los pasos 6 a 8 de la Actividad 2.1 piden integrar con una fuente adicional, definir una estrategia de almacenamiento y federación, y aplicar agregación y una técnica de clustering o de clasificación supervisada. Lo que sigue orienta ese trabajo sin resolverlo ni añadir criterios a la rúbrica.",
     concepts: ['integracion-datos', 'fusion-datos', 'agregacion-datos', 'clustering', 'clasificacion-supervisada', 'fuga-informacion', 'data-warehouse', 'data-lake', 'federacion-datos'],
     guide: { section: G.g9 },
     sections: {
@@ -407,7 +407,7 @@ export default {
 
   'cierre': {
     kind: 'academic',
-    context: "Cierre de la Clase 04: cómo se encadenan integrar con claves y cardinalidad conocidas, elegir una arquitectura según el escenario, modelar con grano declarado y preparar variables sin fuga para clasificar y agrupar.",
+    context: "La Clase 04 encadena cuatro decisiones: integrar con claves y cardinalidad conocidas, elegir la arquitectura según el escenario, modelar con el grano declarado y preparar variables sin fuga antes de clasificar y agrupar.",
     concepts: ['integracion-datos', 'cardinalidad-relacion', 'esquema-estrella', 'fuga-informacion', 'k-means', 'arbol-decision'],
     guide: { section: G.g9 },
     sections: {
@@ -423,10 +423,10 @@ export default {
           ['Gini y umbral', 'Raíz 0,489796; `tickets_6m ≤ 4` deja 0,285714'],
           ['Métricas en prueba', 'Accuracy 83,3 %, precision 77,8 %, recall 100 %']
         ]),
-        callout('tip', "Para llevarse", "Antes de unir, declara el grano y la cardinalidad; después de unir, reconcilia filas y sumas; antes de modelar, particiona; y nunca interpretes una cifra sin su denominador y su base de comparación.")
+        callout('tip', "Para llevarse", "Antes de unir, declara el grano y la cardinalidad; después, reconcilia filas y sumas; antes de modelar, particiona. Lee cada cifra junto con su denominador y su base de comparación.")
       ],
       aplicacion: [
-        p("Una forma práctica de cerrar la sesión es repasar el recorrido completo con una sola pregunta por etapa. Al integrar: ¿qué clave une las fuentes, qué cardinalidad se espera y qué registros quedan rechazados, pendientes o en conflicto? Al elegir arquitectura: ¿el escenario exige consolidar, federar o virtualizar, y qué controles de gobierno acompañan esa decisión? Al modelar y agregar: ¿cuál es el grano del hecho y qué medidas se pueden sumar sin duplicarse? Al preparar el modelo: ¿la partición se hizo antes de ajustar escalados y codificaciones, y las métricas se informan por separado para entrenamiento y prueba?"),
+        p("Para repasar la sesión, responde una pregunta por etapa. Al integrar: ¿qué clave une las fuentes, qué cardinalidad se espera y qué registros quedan rechazados, pendientes o en conflicto? Al elegir arquitectura: ¿el escenario exige consolidar, federar o virtualizar, y qué controles de gobierno acompañan esa decisión? Al modelar y agregar: ¿cuál es el grano del hecho y qué medidas se pueden sumar sin duplicarse? Al preparar el modelo: ¿la partición se hizo antes de ajustar escalados y codificaciones, y las métricas se informan por separado para entrenamiento y prueba?"),
         p("Cada respuesta deja una evidencia verificable: un conteo de filas antes y después de unir, una suma que cuadra con la fuente, un registro de decisiones, una semilla fija. Esas evidencias son las que sostienen la interpretación del clustering y de la clasificación: si la tabla integrada duplicó filas o perdió registros, los grupos y las métricas describen el error de integración y no el comportamiento de los clientes."),
         list([
           "Recorre el laboratorio de integración con tu propio conjunto y registra las decisiones.",
@@ -447,7 +447,7 @@ export default {
 
   'recursos': {
     kind: 'administrative',
-    context: "Cómo usar la guía de repaso y apoyo, el notebook de integración y analítica, los recursos complementarios y la documentación oficial de pandas, SQLite y scikit-learn.",
+    context: "La guía de repaso y apoyo, el notebook de integración y analítica, los recursos complementarios y la documentación de pandas, SQLite y scikit-learn sirven para momentos distintos del estudio.",
     concepts: ['integracion-datos'],
     guide: { section: G.g9 },
     sections: {
@@ -465,7 +465,7 @@ export default {
       aplicacion: [
         list([
           "**Antes de la actividad:** ejecuta el notebook y comprueba que obtienes las cifras de la clase (por ejemplo 10 clientes y suma 1 406 800), y luego aplica el procedimiento a tu conjunto.",
-          "**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura del libro «Adquisición, gestión y gobernanza de datos».",
+          "**Recursos externos:** verifica que el enlace siga disponible; la documentación oficial no sustituye la lectura de «Adquisición, gestión y gobernanza de datos».",
           "**Privacidad:** los datos de la clase son sintéticos; no subas datos personales reales a servicios externos."
         ]),
         callout('tip', "Orden de uso sugerido", "Primero la guía para el concepto, luego el notebook para practicar y por último la documentación oficial para resolver dudas de sintaxis.")
@@ -475,7 +475,7 @@ export default {
 
   'contingencia-granularidad': {
     kind: 'academic',
-    context: "Cuando se unen dos tablas de grano distinto por una clave compartida y luego se suma una medida, la medida se repite. Esta diapositiva de contingencia muestra el error con el caso (Hogar 640 900 en lugar de 457 300), cómo detectarlo y cómo corregirlo agregando primero.",
+    context: "Al unir dos tablas de grano distinto por una clave compartida y sumar después, la medida se repite. En el caso, Hogar pasa a 640 900 cuando lo correcto es 457 300; agregar antes de unir lo corrige.",
     concepts: ['grano-hecho', 'granularidad', 'expansion-filas', 'duplicacion-metricas', 'agregacion-datos', 'cardinalidad-relacion', 'tabla-hechos'],
     guide: { section: G.g10 },
     sections: {
@@ -504,7 +504,7 @@ export default {
         q("Hogar pasa de 457 300 a 640 900 al unir con tickets. ¿De dónde sale la diferencia de 183 600?", "De C01: tiene dos facturas de 45 900 y tres tickets; tras el LEFT JOIN cada factura aparece 3 veces en lugar de 1, así que el valor suma 2 × 3 × 45 900 = 275 400 en vez de 91 800, es decir, +183 600. Los demás clientes de Hogar tienen a lo sumo un ticket."),
         q("¿Cómo corregirías la consulta para obtener `valor` por segmento junto con el número de tickets?", "Agrupando primero los tickets por cliente (una fila por cliente con `n_tickets`) y uniendo ese resultado a las facturas con una relación muchos a uno; después se suma `valor` por segmento. La suma debe coincidir con la de las facturas (457 300 y 949 500)."),
         refs([
-          "Profundización: Kimball & Ross (2013), grano en el modelado dimensional",
+          "Kimball & Ross (2013), grano en el modelado dimensional",
           "Elaboración didáctica: error de granularidad del caso (tests/fixtures/c04/expected.json)"
         ])
       ]
@@ -513,18 +513,18 @@ export default {
 
   'contingencia-accuracy': {
     kind: 'academic',
-    context: "La palabra Accuracy tiene dos sentidos en el curso: la dimensión de calidad de datos del libro (Clase 03) y la métrica de clasificación. Además, un accuracy alto puede ser engañoso si una clase domina. Esta contingencia los separa y compara el árbol con un clasificador trivial.",
+    context: "En el curso, Accuracy nombra la dimensión de calidad que el texto llama «precisión (Accuracy)» (Clase 03) y también una métrica de clasificación. Esta última, además, puede ser alta sin que el modelo aporte nada si una clase domina.",
     concepts: ['accuracy-clasificacion', 'precision-clasificacion', 'recall-clasificacion', 'exactitud-datos', 'matriz-confusion', 'calidad-datos'],
     guide: { section: G.g10 },
     sections: {
       fundamentos: [
         table("Dos sentidos de Accuracy", ['Aspecto', 'Precisión (Accuracy) de calidad de datos', 'Accuracy de clasificación'], [
-          ['Dónde aparece', '«Adquisición, gestión y gobernanza de datos», Clase 03', 'Evaluación de modelos de clasificación (profundización)'],
+          ['Dónde aparece', '«Adquisición, gestión y gobernanza de datos», Clase 03', 'Evaluación de modelos de clasificación'],
           ['Qué mide', 'Qué tan cerca está un dato de la realidad', 'Proporción de predicciones correctas: (VP + VN) / n'],
           ['Objeto evaluado', 'Los datos', 'Un modelo y su partición de prueba'],
           ['Ejemplo', 'Un correo que coincide con la fuente de referencia', '83,3 % en prueba del caso']
         ]),
-        p("De manera análoga, la **Precision** de clasificación (VP / (VP + FP)) no es la precisión de una medida (repetibilidad o cifras significativas). Esta separación es una decisión didáctica de la clase para evitar confusiones entre la Clase 03 y la 04."),
+        p("De manera análoga, la **Precision** de clasificación (VP / (VP + FP)) no es la precisión de una medida (repetibilidad o cifras significativas). Separar los nombres evita confundir lo visto en la Clase 03 con lo de la 04."),
         h("Un accuracy alto no basta"),
         p("En la prueba, 7 de 12 clientes abandonan (58,3 %). Un clasificador trivial que **siempre** prediga abandono acierta esos 7 y falla 5: accuracy 58,3 %, precision 58,3 %, recall 100 %. El árbol alcanza 83,3 %, 77,8 % y 100 %: mejora la accuracy en 25 puntos y la precision en 19,5. Sin esta comparación, 83,3 % no dice si el modelo aporta algo; con clases muy desbalanceadas (por ejemplo, 95 % de una clase) el modelo trivial obtendría un accuracy alto sin detectar nada.")
       ],
@@ -542,7 +542,7 @@ export default {
         q("Un informe de calidad dice «precisión (Accuracy) del 100 %». ¿Es lo mismo que un modelo con accuracy de 100 %?", "No. El primero indica que los datos verificables coinciden con una referencia de la realidad (dimensión de calidad); el segundo, que un modelo clasificó bien todos los casos de una partición de prueba. Son conceptos y objetos distintos."),
         refs([
           "«Adquisición, gestión y gobernanza de datos» (Clase 03): precisión (Accuracy) como dimensión de calidad",
-          "Profundización: documentación oficial de scikit-learn (métricas de clasificación y DummyClassifier)",
+          "Documentación oficial de scikit-learn (métricas de clasificación y DummyClassifier)",
           "Elaboración didáctica: comparación con la clase mayoritaria en el caso"
         ])
       ]

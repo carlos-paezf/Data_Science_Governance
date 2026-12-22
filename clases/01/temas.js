@@ -3,7 +3,7 @@
 AcademicRegistry.define('01', {
   topicStudy: {
     fund: {
-      intro: 'Antes de elegir una técnica hay que saber qué representa cada dato, para qué decisión se necesita y qué evidencia permite sustentarla. Este tema parte del problema de abandono de clientes (churn) y fija el vocabulario base: dato, información, conocimiento y evidencia, junto con la unidad de análisis, la granularidad y el ciclo de vida. Es el marco que usarán todos los temas siguientes.',
+      intro: 'Antes de elegir una técnica hay que saber qué representa cada dato, para qué decisión se necesita y qué evidencia permite sustentarla. Este tema parte del problema de abandono de clientes (churn) y fija el vocabulario base: dato, información, conocimiento y evidencia, junto con la unidad de análisis, la granularidad y el ciclo de vida. Ese marco se usa en el resto de la clase.',
       objectives: [
         'Distinguir dato, información, conocimiento y evidencia a partir de un mismo valor, por ejemplo el 85 de MonthlyCharges.',
         'Formular la unidad de análisis y el período de referencia de una pregunta de negocio sobre abandono.',
@@ -12,7 +12,7 @@ AcademicRegistry.define('01', {
       ]
     },
     acq: {
-      intro: 'Una vez definido el problema, hay que decidir qué datos adquirir, de dónde y con qué condiciones. Este tema recorre la identificación de requerimientos, fuentes y viabilidad, y presenta el contrato de datos como acuerdo entre quien entrega y quien consume. Prepara el terreno para el tema siguiente, donde se examinan formatos y mecanismos concretos.',
+      intro: 'Una vez definido el problema, hay que decidir qué datos adquirir, de dónde y con qué condiciones. La respuesta empieza por identificar requerimientos, fuentes y viabilidad, y queda pactada en el contrato de datos, el acuerdo entre quien entrega y quien consume. Los formatos y mecanismos concretos vienen después.',
       objectives: [
         'Formular un requerimiento de datos con propósito, variables, granularidad, corte temporal, frecuencia y restricciones.',
         'Distinguir fuente, mecanismo, formato y destino en una cadena de adquisición.',
@@ -21,7 +21,7 @@ AcademicRegistry.define('01', {
       ]
     },
     src: {
-      intro: 'Los datos llegan con formas y por vías distintas. Este tema compara datos estructurados, semiestructurados y no estructurados, y los mecanismos de acceso (archivos CSV, consultas SQL, APIs y eventos), con sus controles críticos. Conecta con el anterior al convertir los requerimientos en decisiones de extracción, y con el siguiente al mostrar dónde se aplican las validaciones.',
+      intro: 'Los datos llegan con formas y por vías distintas. Pueden ser estructurados, semiestructurados o no estructurados, y se accede a ellos mediante archivos CSV, consultas SQL, APIs o eventos, cada uno con sus controles críticos. Aquí los requerimientos se convierten en decisiones de extracción y se ve dónde se aplican las validaciones.',
       objectives: [
         'Clasificar un conjunto de datos como estructurado, semiestructurado o no estructurado y justificar la decisión.',
         'Interpretar una respuesta de API paginada y decidir cuándo termina la extracción.',
@@ -30,7 +30,7 @@ AcademicRegistry.define('01', {
       ]
     },
     quality: {
-      intro: 'Si un defecto entra al sistema, se propaga a todo lo que viene después. Este tema presenta la calidad por diseño: controles técnicos y semánticos desde la adquisición, dimensiones de calidad y prácticas de trazabilidad. Responde a la pregunta que deja abierta el tema anterior: cómo saber si lo que se adquirió es adecuado para el propósito.',
+      intro: 'Si un defecto entra al sistema, se propaga a todo lo que viene después. La calidad por diseño pone controles técnicos y semánticos desde la adquisición y se apoya en las dimensiones de calidad y en prácticas de trazabilidad para saber si lo adquirido es adecuado para el propósito.',
       objectives: [
         'Diferenciar un control técnico de una regla semántica con un ejemplo de cada uno.',
         'Asociar cada dimensión de calidad (completitud, validez, unicidad, consistencia, exactitud, oportunidad) con una pregunta y un control.',
@@ -39,7 +39,7 @@ AcademicRegistry.define('01', {
       ]
     },
     stream: {
-      intro: 'Los datos pueden procesarse por lotes o a medida que llegan, y esa elección cambia la espera, la complejidad y el costo. Este tema compara batch, streaming y microbatch, introduce latencia, throughput y lag, y usa una simulación de 12 eventos para calcular esperas. Se apoya en el mecanismo de eventos del tema anterior y deja lista la idea de capacidad.',
+      intro: 'Los datos pueden procesarse por lotes o a medida que llegan, y esa elección cambia la espera, la complejidad y el costo. Batch, streaming y microbatch se comparan con las medidas de latencia, throughput y lag, y una simulación de 12 eventos permite calcular las esperas. El punto de partida son los eventos como mecanismo de acceso; de aquí sale la idea de capacidad.',
       objectives: [
         'Calcular la espera media de un lote completo con (B − 1) / 2 y contrastarla con streaming para B = 2, 4 y 6.',
         'Distinguir latencia, throughput y lag, y explicar por qué no son intercambiables.',
@@ -51,7 +51,7 @@ AcademicRegistry.define('01', {
       ]
     },
     store: {
-      intro: 'Una vez adquiridos y procesados, los datos se conservan según cómo se usarán. Este tema compara perfiles de almacenamiento (relacional, NoSQL, data warehouse, data lake), los patrones OLTP y OLAP, y la organización por filas y columnas, y cierra con la recuperación y consulta de datos. Enlaza el procesamiento con el análisis que se practica después del descanso.',
+      intro: 'Una vez adquiridos y procesados, los datos se conservan según cómo se usarán. De ese uso depende la elección entre perfiles de almacenamiento (relacional, NoSQL, data warehouse, data lake), entre patrones OLTP y OLAP y entre organización por filas o por columnas, así como la forma de recuperar y consultar. Es el paso previo al análisis que se practica después del descanso.',
       objectives: [
         'Elegir un perfil de almacenamiento para una necesidad concreta y justificar la elección por la carga de trabajo.',
         'Distinguir OLTP de OLAP y explicar por qué un reporte pesado puede competir con las operaciones.',
@@ -64,7 +64,7 @@ AcademicRegistry.define('01', {
       objectives: []
     },
     case: {
-      intro: 'Con los conceptos de la primera parte, se presenta el caso Telco Customer Churn: un conjunto de datos de clientes de telecomunicaciones con servicios, contrato, cargos y condición de abandono. Este tema fija la unidad de análisis, el significado de las variables principales y la preparación del entorno antes del perfilamiento.',
+      intro: 'El caso Telco Customer Churn reúne datos de clientes de telecomunicaciones: servicios, contrato, cargos y condición de abandono. Antes de perfilarlo hay que fijar la unidad de análisis, entender las variables principales y preparar el entorno.',
       objectives: [
         'Identificar el significado y el tipo semántico de customerID, tenure, MonthlyCharges y Churn.',
         'Formular qué debe verificarse antes de asumir que cada fila es un cliente único.',
@@ -72,7 +72,7 @@ AcademicRegistry.define('01', {
       ]
     },
     profile: {
-      intro: 'Antes de limpiar o modelar hay que diagnosticar. Este tema presenta el Data Profiling en tres niveles (estructural, de contenido y de relaciones), la carga e inspección inicial con Pandas y la diferencia entre tipo físico y tipo semántico. Culmina en un laboratorio con una muestra sintética de seis filas donde cada cifra se puede reproducir.',
+      intro: 'Antes de limpiar o modelar hay que diagnosticar. El Data Profiling lo hace en tres niveles (estructural, de contenido y de relaciones), a partir de la carga e inspección inicial con Pandas y de la diferencia entre tipo físico y tipo semántico. En el laboratorio, con una muestra sintética de seis filas, cada cifra se puede reproducir.',
       objectives: [
         'Ejecutar e interpretar una inspección inicial con Pandas: dimensiones, tipos, nulos y duplicados.',
         'Calcular completitud, tasa de convertibilidad y proporciones en la muestra de seis filas.',
@@ -81,14 +81,14 @@ AcademicRegistry.define('01', {
       ]
     },
     activity: {
-      intro: 'Este tema orienta la práctica aplicada de la Actividad 1.1: cargar el conjunto de datos, realizar un diagnóstico preliminar e interpretar sus resultados. Resume qué evidencias conviene conservar y cómo se conecta con la rúbrica oficial, sin sustituir ni resolver la actividad calificable.',
+      intro: 'La práctica de la Actividad 1.1 consiste en cargar el conjunto de datos, hacer un diagnóstico preliminar e interpretar sus resultados. Aquí se indica qué evidencias conservar y cómo se conectan con la rúbrica oficial, sin sustituir ni resolver la actividad calificable.',
       objectives: [
         'Planificar un diagnóstico inicial de columnas críticas, tipos, nulos, duplicados y variables categóricas o numéricas.',
         'Redactar una observación de perfilamiento que enlace evidencia, significado y acción propuesta.'
       ]
     },
     close: {
-      intro: 'Cierre y síntesis de la clase. Retoma las preguntas que organizan el diagnóstico: de dónde provienen los datos, qué evidencia hay de su calidad y qué decisión permite tomar.',
+      intro: 'Tres preguntas organizan el diagnóstico y sirven para cerrar la clase: de dónde provienen los datos, qué evidencia hay de su calidad y qué decisión permite tomar.',
       objectives: [
         'Responder con evidencia a las tres preguntas de cierre sobre procedencia, calidad y decisión.',
         'Explicar por qué un diagnóstico no implica eliminar automáticamente toda anomalía.'

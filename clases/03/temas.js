@@ -11,17 +11,17 @@ AcademicRegistry.define('03', {
       ]
     },
     fund: {
-      intro: 'La calidad de un dato no es una propiedad absoluta: depende del uso para el que se emplea. Este tema define calidad, integridad y confiabilidad, presenta las tres dimensiones del libro (exactitud, completitud y consistencia) y las complementarias que añade la literatura externa, y aclara qué aporta ISO/IEC 25012: un modelo de características, no fórmulas ni umbrales. Incluye la contingencia sobre la palabra «precisión».',
+      intro: 'La calidad de un dato no es una propiedad absoluta: depende del uso para el que se emplea. Este tema define calidad, integridad y confiabilidad, presenta tres dimensiones básicas (exactitud, completitud y consistencia) y otras complementarias, y aclara qué aporta ISO/IEC 25012: un modelo de características, no fórmulas ni umbrales. Incluye la contingencia sobre la palabra «precisión».',
       objectives: [
         'Explicar por qué la calidad se define como adecuación al propósito y dar un ejemplo en que el mismo lote sea adecuado para un uso e inadecuado para otro.',
         'Diferenciar calidad, integridad y exactitud con un caso del lote (por ejemplo, un valor válido en formato pero inexacto).',
         'Calcular completitud (98/104 = 94,2 %) y consistencia (8/9 = 88,9 %) sobre el lote e identificar a qué dimensión pertenece cada defecto.',
-        'Distinguir exactitud (Accuracy), Precision y la palabra «precisión» del libro, y decir qué sentido tiene cada una.',
+        'Distinguir exactitud (Accuracy), Precision y «precisión», nombre que el texto del curso da a la exactitud, y decir qué sentido tiene cada una.',
         'Explicar qué aporta y qué no aporta ISO/IEC 25012 a la medición de la calidad.'
       ]
     },
     indicadores: {
-      intro: 'Una dimensión se vuelve medible cuando se escribe como regla y se calcula como indicador con numerador, denominador y tratamiento explícito de los no evaluables. Este tema muestra por qué el denominador importa tanto como el numerador, cómo se separa la cobertura de verificación del resultado y cómo los umbrales y la criticidad alimentan un Quality Gate que no se deja engañar por un promedio. Incluye la contingencia sobre imputación.',
+      intro: 'Una dimensión se vuelve medible cuando se escribe como regla y se calcula como indicador con numerador, denominador y tratamiento explícito de los no evaluables. Este tema muestra por qué el denominador importa tanto como el numerador, cómo se separa la cobertura de verificación del resultado y cómo los umbrales y la criticidad alimentan un Quality Gate que no depende de un promedio. Incluye la contingencia sobre imputación.',
       objectives: [
         'Formular una regla de calidad verificable e identificar su numerador, su denominador y sus registros no evaluables.',
         'Calcular validez (95/98), unicidad (12/13) y exactitud (5/8, cobertura 8/13) sobre el lote e interpretar cada cifra.',
@@ -31,7 +31,7 @@ AcademicRegistry.define('03', {
       ]
     },
     integridad: {
-      intro: 'La integridad pregunta si los datos conservan sus relaciones y restricciones: filas identificables, referencias que apuntan a algo, valores dentro de su dominio y reglas de negocio respetadas. Este tema recorre los cuatro tipos (ampliación de literatura externa), las claves y restricciones con SQL y pandas, y las cuatro decisiones de remediación: corregir, aislar, rechazar e investigar.',
+      intro: 'La integridad pregunta si los datos conservan sus relaciones y restricciones: filas identificables, referencias que apuntan a algo, valores dentro de su dominio y reglas de negocio respetadas. Este tema recorre los cuatro tipos, las claves y restricciones con SQL y pandas, y las cuatro decisiones de remediación: corregir, aislar, rechazar e investigar.',
       objectives: [
         'Clasificar un defecto en integridad de entidad, referencial, de dominio o semántica.',
         'Interpretar una definición SQL con PRIMARY KEY, FOREIGN KEY, NOT NULL y CHECK y predecir qué filas rechazaría.',
@@ -72,7 +72,7 @@ AcademicRegistry.define('03', {
       ]
     },
     close: {
-      intro: 'Cierre y síntesis: medir con reglas, decidir con evidencia. Retoma la secuencia de la clase: propósito, dimensiones, indicadores con denominador, umbrales y criticidad, integridad, remediación con registro, revalidación y monitoreo con responsables.',
+      intro: 'Cierre y síntesis. Retoma la secuencia de la clase: propósito, dimensiones, indicadores con denominador, umbrales y criticidad, integridad, remediación con registro, revalidación y monitoreo con responsables.',
       objectives: [
         'Resumir el recorrido desde el propósito hasta el monitoreo en una secuencia de pasos.',
         'Enumerar qué debe informar un indicador para poder interpretarse.'
